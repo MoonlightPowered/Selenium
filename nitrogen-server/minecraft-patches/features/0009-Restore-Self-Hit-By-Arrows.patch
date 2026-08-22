@@ -12,7 +12,7 @@ At the time of writing this, this has successfully re-enabled bow boosting,
   however, it isn't as easy to trigger as it was in 1.8.
 
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 91e2626809be2ea717063517d63e11ed1831b0d6..562e161cc67a8846940445103ae7b6adb3ff7e6c 100644
+index eb4c33bc5ffd4190f44abf0c77d5f9a37b290cc6..ba563d34e36b3a91cbabff36566e2371a0a89c44 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -147,6 +147,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {

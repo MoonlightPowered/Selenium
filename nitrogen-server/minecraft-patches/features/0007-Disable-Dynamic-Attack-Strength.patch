@@ -5,7 +5,7 @@ Subject: [PATCH] Disable Dynamic Attack Strength
 
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index c9f61291866bb0cf7ebb7aac698a233de191103c..211e842f455c45ec380568c98926443f2dc8aac8 100644
+index 5b1adf3fe4ec1916f82fc44e7fc3772b21ae3784..8ca56be6b3d54579294368602d69a02f86c392a1 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1136,6 +1136,7 @@ public abstract class Player extends Avatar implements ContainerUser {
