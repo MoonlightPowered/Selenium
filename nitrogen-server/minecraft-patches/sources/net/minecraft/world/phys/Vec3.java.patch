@@ -1,0 +1,19 @@
+--- a/net/minecraft/world/phys/Vec3.java
++++ b/net/minecraft/world/phys/Vec3.java
+@@ -167,6 +_,16 @@
+         return new Vec3(this.x * xScale, this.y * yScale, this.z * zScale);
+     }
+ 
++    // Hadamard division
++    public Vec3 divide(final Vec3 scale) {
++        return this.divide(scale.x, scale.y, scale.z);
++    }
++
++    // Hadamard division
++    public Vec3 divide(final double xScale, final double yScale, final double zScale) {
++        return new Vec3(this.x / xScale, this.y / yScale, this.z / zScale);
++    }
++
+     public Vec3 horizontal() {
+         return new Vec3(this.x, 0.0, this.z);
+     }

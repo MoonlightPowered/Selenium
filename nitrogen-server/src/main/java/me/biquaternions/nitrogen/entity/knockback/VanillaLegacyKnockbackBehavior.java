@@ -54,7 +54,7 @@ public class VanillaLegacyKnockbackBehavior implements KnockbackBehavior {
         Vec3 deltaMovement = thiz.getDeltaMovement();
         double magnitude = Math.sqrt(xd * xd + zd * zd);
         Vec3 targetMovement = deltaMovement
-            .multiply(1.0 / this.horizontalFriction, 1.0 / this.verticalFriction, 1.0 / this.horizontalFriction)
+            .divide(this.horizontalFriction, this.verticalFriction, this.horizontalFriction)
             .add(
                 -(xd / magnitude * this.horizontal),
                 this.vertical,
