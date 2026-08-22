@@ -32,3 +32,16 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..efcaf289897354a59a0f29a3818f0e8a
          }
  
          float damageMultiplier = 1.0F - modifiedArmorFraction;
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index 019a5c3142e7bfd524a66ed3f4150d1e29501b9e..1e9091021882397834b76cf22d90293f9df92eb2 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2349,7 +2349,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
+         if (!(damage <= 0.0F)) {
+-            int durabilityDamage = (int)Math.max(1.0F, damage / 4.0F);
++            int durabilityDamage = 1; // Nitrogen - Legacy armor durability damage
+ 
+             for (EquipmentSlot slot : slots) {
+                 ItemStack itemStack = this.getItemBySlot(slot);
