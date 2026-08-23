@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -112,7 +_,7 @@
+     protected static final int PICKUP_REACH = 1;
+     private static final Vec3i ITEM_PICKUP_REACH = new Vec3i(1, 0, 1);
+     private static final List<EquipmentSlot> EQUIPMENT_POPULATION_ORDER = List.of(
+-        EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
++        EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD // Nitrogen - Reverse equipment order
+     );
+     public static final float MAX_WEARING_ARMOR_CHANCE = 0.15F;
+     public static final float WEARING_ARMOR_UPGRADE_MATERIAL_CHANCE = 0.1087F;
