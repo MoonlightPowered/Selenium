@@ -30,3 +30,4 @@
 - [ ] Restore getting self-hit by potions
 - [ ] Make fishing hook pull configurable in the combat profile API
 - [ ] Merge all combat profile API patches into one once the API is more mature
+- [ ] Disable collisions per combat profile

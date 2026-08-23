@@ -1,9 +1,14 @@
 package me.biquaternions.nitrogen.entity;
 
+import me.biquaternions.nitrogen.entity.combat.CombatType;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public abstract class CombatProfile {
+
+    public abstract String getName();
+
+    public abstract CombatType getCombatType();
 
     public abstract KnockbackProfile getKnockback();
 
@@ -23,5 +28,7 @@ public abstract class CombatProfile {
     public abstract float getRegenerationExhaustion();
 
     public abstract float getCriticalMultiplier();
+
+    public abstract float getKnockbackExtraMultiplier();
 
 }

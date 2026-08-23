@@ -5,10 +5,10 @@ Subject: [PATCH] Legacy Armor
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 019a5c3142e7bfd524a66ed3f4150d1e29501b9e..3ea920b821432ded6663edf9c086c2397bb9d0a6 100644
+index 036bdd3b006692125b0b468ca69b95bab842cfef..5926ff8cd2815324863ecec57e854da04efd024b 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2349,7 +2349,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2351,7 +2351,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
          if (!(damage <= 0.0F)) {

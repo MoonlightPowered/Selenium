@@ -122,11 +122,41 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..6e5fa810004b32aefc9a5e6c2254d2d5
              } else if (drop && validData) {
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
+diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
+index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..a869ca9874bfd253bf58a7b1345741c2358b9925 100644
+--- a/net/minecraft/world/entity/Entity.java
++++ b/net/minecraft/world/entity/Entity.java
+@@ -2776,6 +2776,11 @@ public abstract class Entity
+                 output.putBoolean("Paper.FreezeLock", true);
+             }
+             // Paper end
++            // Nitrogen start - Persist Combat Profiles
++            if (this instanceof LivingEntity living) {
++                output.putString("Nitrogen.CombatProfile", living.getBukkitLivingEntity().getCombatProfile().getName());
++            }
++            // Nitrogen end - Persist Combat Profiles
+         } catch (Throwable t) {
+             CrashReport report = CrashReport.forThrowable(t, "Saving entity NBT");
+             CrashReportCategory category = report.addCategory("Entity being saved");
+@@ -2895,6 +2900,13 @@ public abstract class Entity
+             }
+             freezeLocked = input.getBooleanOr("Paper.FreezeLock", false);
+             // Paper end
++            // Nitrogen start - Persist Combat Profiles
++            if (this instanceof LivingEntity living) {
++                input.getString("Nitrogen.CombatProfile").flatMap(me.biquaternions.nitrogen.service.CombatProfileService::getProfileByName).ifPresent(profile -> {
++                    living.getBukkitLivingEntity().setCombatProfile(profile);
++                });
++            }
++            // Nitrogen end - Persist Combat Profiles
+         } catch (Throwable t) {
+             CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
+             CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..019a5c3142e7bfd524a66ed3f4150d1e29501b9e 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..036bdd3b006692125b0b468ca69b95bab842cfef 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2067,9 +2067,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2067,9 +2067,17 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -134,16 +164,18 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..019a5c3142e7bfd524a66ed3f4150d1e
 +        power = Math.clamp(this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0); // Nitrogen - Turn resistance scale back into chance
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
++            // Nitrogen start - Knockback Profiles
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(source);
-+            final me.biquaternions.nitrogen.entity.knockback.KnockbackBehavior behavior = this.getBukkitLivingEntity().getCombatProfile().getKnockback().getBehaviorFromDamageSource(craftDamageSource);
-+            final me.biquaternions.nitrogen.entity.knockback.KnockbackVelocitySummary summary = behavior.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker.getBukkitEntity(), eventCause);
++            final me.biquaternions.nitrogen.entity.KnockbackProfile profile = this.getBukkitLivingEntity().getCombatProfile().getKnockback();
++            final me.biquaternions.nitrogen.entity.knockback.KnockbackVelocitySummary summary = profile.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker.getBukkitEntity(), eventCause);
 +            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
 +            if (false) {
++            // Nitrogen end - Knockback Profiles
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2083,15 +2089,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2083,15 +2091,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -177,7 +209,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..94fac0a450e286ed92396bc1af650d9b
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938e265abaf 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..19b60500279ddf76c7edbbfbd814caa435a9f6db 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1053,7 +1053,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -189,7 +221,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938
                      }
  
                      float totalDamage = baseDamage + magicBoost;
-@@ -1066,8 +1066,20 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1066,8 +1066,18 @@ public abstract class Player extends Avatar implements ContainerUser {
                      Vec3 oldMovement = entity.getDeltaMovement();
                      boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
                      if (wasHurt) {
@@ -200,9 +232,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938
 +                            // In modern we use 'knockbackAttack' which is only true when is sprinting and a full strength attack
 +                            // Nitrogen will disable the cooldown logic, so all attacks will be on full strength
 +                            // See: https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/EntityHuman#L944
-+                            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
-+                            final me.biquaternions.nitrogen.entity.knockback.KnockbackBehavior behavior = this.getBukkitEntity().getCombatProfile().getKnockback().getBehaviorFromDamageSource(craftDamageSource);
-+                            knockbackMultiplier = behavior.getMultiplierExtra();
++                            knockbackMultiplier = this.getBukkitEntity().getCombatProfile().getKnockbackExtraMultiplier();
 +                        }
 +                        // Nitrogen end - Extra knockback multiplier
                          this.causeExtraKnockback(
@@ -211,15 +241,15 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938
                          );
                          if (sweepAttack) {
                              this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
-@@ -1211,6 +1223,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1211,6 +1221,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          final boolean comesFromEffect
      ) {
          if (knockbackAmount > 0.0F) {
 +            // Nitrogen start - Handle Knockback extra
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
 +            final me.biquaternions.nitrogen.entity.CombatProfile profile = this.getBukkitEntity().getCombatProfile();
-+            final me.biquaternions.nitrogen.entity.knockback.KnockbackBehavior behavior = profile.getKnockback().getBehaviorFromDamageSource(craftDamageSource);
-+            behavior.handleExtraKnockback(this.getBukkitEntity(), entity.getBukkitEntity(), knockbackAmount, org.bukkit.craftbukkit.util.CraftVector.toBukkit(oldMovement), craftDamageSource, damage, comesFromEffect);
++            final me.biquaternions.nitrogen.entity.KnockbackProfile kbProfile = profile.getKnockback();
++            kbProfile.handleExtraKnockback(this.getBukkitEntity(), entity.getBukkitEntity(), knockbackAmount, org.bukkit.craftbukkit.util.CraftVector.toBukkit(oldMovement), craftDamageSource, damage, comesFromEffect);
 +            if (profile.interruptsSprintOnHit()) {
 +                this.setSprinting(false);
 +            }
@@ -228,7 +258,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938
              if (entity instanceof LivingEntity livingTarget) {
                  livingTarget.knockback(
                      knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
-@@ -1225,6 +1247,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1225,6 +1245,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              this.setSprinting(false);
              }
              // Paper end - Configurable sprint interruption on attack
@@ -236,7 +266,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..954f4ac1e5857a0e8d7a56d851d8c938
          }
  
          if (entity instanceof ServerPlayer serverPlayer && entity.hurtMarked) {
-@@ -1993,7 +2016,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1993,7 +2014,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public void detectEquipmentUpdates() {
          super.detectEquipmentUpdates();
  

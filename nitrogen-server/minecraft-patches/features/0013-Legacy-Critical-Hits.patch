@@ -5,10 +5,10 @@ Subject: [PATCH] Legacy Critical Hits
 
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 8ca56be6b3d54579294368602d69a02f86c392a1..f77ee45664ee5caf25f6270d782a23f13906f077 100644
+index 1352c9cf562068179c4e86b6fca60b51b84eae35..f70fbd99d3cd54ef24c4f7f87632a076a912d124 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1132,7 +1132,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1130,7 +1130,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && !this.isMobilityRestricted()
              && !this.isPassenger()
              && entity instanceof LivingEntity
