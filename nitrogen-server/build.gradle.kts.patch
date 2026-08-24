@@ -53,17 +53,17 @@
  dependencies {
 -    implementation(project(":pufferfish-api")) // Pufferfish
 +    implementation(project(":nitrogen-api")) // Pufferfish
-     implementation("ca.spottedleaf:leafpile:1.0.0")
+     implementation("ca.spottedleaf:leafpile:1.1.0")
      implementation("org.jline:jline-terminal-ffm:3.27.1") // use ffm on java 22+
      implementation("org.jline:jline-terminal-jni:3.27.1") // fall back to jni on java 21
 @@ -187,8 +_,8 @@
      testImplementation("org.junit-pioneer:junit-pioneer:2.3.0") // CartesianTest
  
      // Spark
--    implementation("me.biquaternions.spark:spark-api:1.5-pufferfish")
--    implementation("me.biquaternions.spark:spark-paper:1.5-pufferfish")
-+    implementation("net.serlith.spark:spark-api:1.10.9") // Nitrogen - Custom spark
-+    implementation("net.serlith.spark:spark-paper:1.10.9") // Nitrogen - Custom spark
+-    implementation("me.biquaternions.spark:spark-api:1.6-pufferfish")
+-    implementation("me.biquaternions.spark:spark-paper:1.6-pufferfish")
++    implementation("net.serlith.spark:spark-api:1.10.10") // Nitrogen - Custom spark
++    implementation("net.serlith.spark:spark-paper:1.10.10") // Nitrogen - Custom spark
  }
  
  tasks.jar {
