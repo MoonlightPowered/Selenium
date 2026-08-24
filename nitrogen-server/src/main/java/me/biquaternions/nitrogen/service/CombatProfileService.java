@@ -1,6 +1,7 @@
 package me.biquaternions.nitrogen.service;
 
 import me.biquaternions.nitrogen.entity.CombatProfile;
+import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -10,18 +11,15 @@ import java.util.function.Supplier;
 @NullMarked
 public class CombatProfileService {
 
-    private static final ConcurrentMap<String, CombatProfile> PROFILES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, CombatProfile> PROFILES = new ConcurrentHashMap<>();
 
-    public static CombatProfile getProfileByNameOrElse(final String name, final Supplier<CombatProfile> profileSupplier) {
-        CombatProfile profile = PROFILES.get(name);
-        if (profile != null) {
-            return profile;
-        }
-        return profileSupplier.get();
+    @SuppressWarnings("PatternValidation")
+    public static Optional<CombatProfile> getProfileByKey(final String key) {
+        return CombatProfileService.getProfileByKey(Key.key(key));
     }
 
-    public static Optional<CombatProfile> getProfileByName(final String name) {
-        return Optional.ofNullable(PROFILES.get(name));
+    public static Optional<CombatProfile> getProfileByKey(final Key key) {
+        return Optional.ofNullable(PROFILES.get(key));
     }
 
 }

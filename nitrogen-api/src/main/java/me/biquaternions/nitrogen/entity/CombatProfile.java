@@ -1,12 +1,15 @@
 package me.biquaternions.nitrogen.entity;
 
 import me.biquaternions.nitrogen.entity.combat.CombatType;
+import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public abstract class CombatProfile {
 
-    public abstract String getName();
+    public abstract Key getKey();
+
+    public abstract String getDisplayName();
 
     public abstract CombatType getCombatType();
 

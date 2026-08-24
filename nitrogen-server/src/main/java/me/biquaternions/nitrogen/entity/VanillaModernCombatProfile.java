@@ -1,12 +1,14 @@
 package me.biquaternions.nitrogen.entity;
 
 import me.biquaternions.nitrogen.entity.combat.CombatType;
+import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public class VanillaModernCombatProfile extends CombatProfile {
 
-    private final String name;
+    private final Key key;
+    private final String displayName;
 
     private final KnockbackProfile knockback;
 
@@ -20,11 +22,12 @@ public class VanillaModernCombatProfile extends CombatProfile {
     private final float knockbackExtraMultiplier;
 
     public VanillaModernCombatProfile() {
-        this("modern", new VanillaModernKnockbackProfile(), true, true, true, true, 0.6F, 1.5F, 0.5F);
+        this(Key.key("modern"), "Vanilla Modern", new VanillaModernKnockbackProfile(), true, true, true, true, 0.6F, 1.5F, 0.5F);
     }
 
     protected VanillaModernCombatProfile(
-        final String name,
+        final Key key,
+        final String displayName,
         final KnockbackProfile knockback,
         final boolean projectilesInheritVelocity,
         final boolean interruptsSprintOnHit,
@@ -34,7 +37,8 @@ public class VanillaModernCombatProfile extends CombatProfile {
         final float criticalMultiplier,
         final float knockbackExtraMultiplier
     ) {
-        this.name = name;
+        this.key = key;
+        this.displayName = displayName;
         this.knockback = knockback;
         this.projectilesInheritVelocity = projectilesInheritVelocity;
         this.interruptsSprintOnHit = interruptsSprintOnHit;
@@ -45,10 +49,14 @@ public class VanillaModernCombatProfile extends CombatProfile {
         this.knockbackExtraMultiplier = knockbackExtraMultiplier;
     }
 
+    @Override
+    public Key getKey() {
+        return this.key;
+    }
 
     @Override
-    public String getName() {
-        return this.name;
+    public String getDisplayName() {
+        return this.displayName;
     }
 
     @Override
