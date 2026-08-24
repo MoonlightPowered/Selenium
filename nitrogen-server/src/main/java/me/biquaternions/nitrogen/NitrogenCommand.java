@@ -50,6 +50,7 @@ public class NitrogenCommand {
                     return Command.SINGLE_SUCCESS;
                 })
             )
+            // TODO: Add command to manage combat profiles
             .build();
 
         PaperCommands.INSTANCE.registerWithFlagsInternal(null, "pufferfish", "Nitrogen", command, "Nitrogen related commands", List.of(), Set.of());

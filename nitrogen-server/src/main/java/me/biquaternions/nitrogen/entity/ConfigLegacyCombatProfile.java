@@ -1,0 +1,84 @@
+package me.biquaternions.nitrogen.entity;
+
+import me.biquaternions.nitrogen.configuration.ConfigLegacyCombatProfilePojo;
+import me.biquaternions.nitrogen.configuration.IConfigReloadable;
+import me.biquaternions.nitrogen.entity.combat.CombatType;
+import net.kyori.adventure.key.Key;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public class ConfigLegacyCombatProfile extends CombatProfile implements IConfigReloadable {
+
+    private final ConfigLegacyCombatProfilePojo pojo;
+    private final ConfigLegacyKnockbackProfile knockback;
+
+    private final Key key;
+
+    public ConfigLegacyCombatProfile(ConfigLegacyCombatProfilePojo pojo) {
+        this.pojo = pojo;
+        this.key = pojo.key;
+
+        this.knockback = new ConfigLegacyKnockbackProfile(this.pojo);
+    }
+
+    @Override
+    public void reload() {
+        this.knockback.reload();
+    }
+
+    @Override
+    public Key getKey() {
+        return this.key;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return this.pojo.details.getDisplayName();
+    }
+
+    @Override
+    public CombatType getCombatType() {
+        return this.pojo.details.getType();
+    }
+
+    @Override
+    public KnockbackProfile getKnockback() {
+        return this.knockback;
+    }
+
+    @Override
+    public boolean projectilesInheritVelocity() {
+        return this.pojo.global.projectilesInheritVelocity;
+    }
+
+    @Override
+    public boolean interruptsSprintOnHit() {
+        return this.pojo.global.interruptsSprintOnHit;
+    }
+
+    @Override
+    public boolean canAttributeSwap() {
+        return this.pojo.global.canAttributeSwap;
+    }
+
+    @Override
+    public boolean canRegenerateOnSaturation() {
+        return this.pojo.global.canRegenerateOnSaturation;
+    }
+
+    @Override
+    public float getRegenerationExhaustion() {
+        return this.pojo.global.regenerationExhaustion;
+    }
+
+    @Override
+    public float getCriticalMultiplier() {
+        return this.pojo.global.criticalMultiplier;
+    }
+
+    @Override
+    public float getKnockbackExtraMultiplier() {
+        return this.pojo.global.knockbackExtraMultiplier;
+    }
+
+}
