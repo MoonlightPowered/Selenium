@@ -1,18 +1,7 @@
 package me.biquaternions.nitrogen.entity;
 
-import io.papermc.paper.event.entity.EntityKnockbackEvent;
-import me.biquaternions.nitrogen.entity.knockback.KnockbackVelocitySummary;
 import me.biquaternions.nitrogen.entity.knockback.VanillaLegacyKnockbackProperties;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
-import org.bukkit.craftbukkit.entity.CraftEntity;
-import org.bukkit.craftbukkit.entity.CraftLivingEntity;
-import org.bukkit.craftbukkit.util.CraftVector;
-import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 @NullMarked
 public class VanillaLegacyKnockbackProfile extends AbstractLegacyKnockbackProfile {

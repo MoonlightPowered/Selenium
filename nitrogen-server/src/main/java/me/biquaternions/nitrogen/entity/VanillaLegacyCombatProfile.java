@@ -5,12 +5,12 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaLegacyCombatProfile extends CombatProfile {
+public class VanillaLegacyCombatProfile extends CombatProfile<VanillaLegacyKnockbackProfile> {
 
     private final Key key;
     private final String displayName;
 
-    private final KnockbackProfile knockback;
+    private final VanillaLegacyKnockbackProfile knockback;
 
     private final boolean projectilesInheritVelocity;
     private final boolean interruptsSprintOnHit;
@@ -28,7 +28,7 @@ public class VanillaLegacyCombatProfile extends CombatProfile {
     protected VanillaLegacyCombatProfile(
         final Key key,
         final String displayName,
-        final KnockbackProfile knockback,
+        final VanillaLegacyKnockbackProfile knockback,
         final boolean projectilesInheritVelocity,
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
@@ -65,7 +65,7 @@ public class VanillaLegacyCombatProfile extends CombatProfile {
     }
 
     @Override
-    public KnockbackProfile getKnockback() {
+    public VanillaLegacyKnockbackProfile getKnockback() {
         return this.knockback;
     }
 

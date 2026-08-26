@@ -7,7 +7,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigLegacyCombatProfile extends CombatProfile implements IConfigReloadable {
+public class ConfigLegacyCombatProfile extends CombatProfile<ConfigLegacyKnockbackProfile> implements IConfigReloadable {
 
     private final ConfigLegacyCombatProfilePojo pojo;
     private final ConfigLegacyKnockbackProfile knockback;
@@ -42,7 +42,7 @@ public class ConfigLegacyCombatProfile extends CombatProfile implements IConfigR
     }
 
     @Override
-    public KnockbackProfile getKnockback() {
+    public ConfigLegacyKnockbackProfile getKnockback() {
         return this.knockback;
     }
 

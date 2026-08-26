@@ -17,29 +17,29 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public abstract class KnockbackProfile {
+public abstract class KnockbackProfile <T extends KnockbackProperties> {
 
     // Melee
-    protected abstract KnockbackProperties getMelee();
+    protected abstract T getMelee();
 
     // Projectiles according to ThrowableItemProjectile (except potions)
-    protected abstract KnockbackProperties getFishingHook();
-    protected abstract KnockbackProperties getSnowball();
-    protected abstract KnockbackProperties getEgg();
-    protected abstract KnockbackProperties getEnderpearl();
+    protected abstract T getFishingHook();
+    protected abstract T getSnowball();
+    protected abstract T getEgg();
+    protected abstract T getEnderpearl();
 
     // Projectiles according to AbstractArrow
-    protected abstract KnockbackProperties getArrow();
-    protected abstract KnockbackProperties getSpectralArrow();
-    protected abstract KnockbackProperties getTrident();
+    protected abstract T getArrow();
+    protected abstract T getSpectralArrow();
+    protected abstract T getTrident();
 
     // Fallback
-    protected abstract KnockbackProperties getFallback();
+    protected abstract T getFallback();
 
     public abstract KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source0, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause);
     public abstract void handleExtraKnockback(final org.bukkit.entity.LivingEntity self, final org.bukkit.entity.Entity entity0, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect);
 
-    protected final KnockbackProperties getPropertiesFromDamageSource(final DamageSource source) {
+    protected final T getPropertiesFromDamageSource(final DamageSource source) {
         return switch (source.getDirectEntity()) {
             case Player _ -> this.getMelee();
             case FishHook _ -> this.getFishingHook();

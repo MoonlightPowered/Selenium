@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index ab18c028fd800a7b2da91e5c32a4547beea1d92b..bf1efdbc2c860d88cfff69d90c747df02c3439c1 100644
+index ab18c028fd800a7b2da91e5c32a4547beea1d92b..a49e14fe1621eda12356c18c7c377ff8ad8da1b0 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
 @@ -1559,4 +1559,23 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
@@ -19,7 +19,7 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..bf1efdbc2c860d88cfff69d90c747df0
 +     *
 +     * @return combat profile
 +     */
-+    default me.biquaternions.nitrogen.entity.@org.jspecify.annotations.NonNull CombatProfile getCombatProfile() {
++    default me.biquaternions.nitrogen.entity.@org.jspecify.annotations.NonNull CombatProfile<?> getCombatProfile() {
 +        return null;
 +    }
 +
@@ -28,7 +28,7 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..bf1efdbc2c860d88cfff69d90c747df0
 +     *
 +     * @param profile combat profile
 +     */
-+    default void setCombatProfile(me.biquaternions.nitrogen.entity.@org.jspecify.annotations.NonNull CombatProfile profile) {
++    default void setCombatProfile(me.biquaternions.nitrogen.entity.@org.jspecify.annotations.NonNull CombatProfile<?> profile) {
 +    }
 +    // Nitrogen end - Combat Profiles API
  }

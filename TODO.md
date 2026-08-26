@@ -31,3 +31,4 @@
 - [ ] Make fishing hook pull configurable in the combat profile API
 - [ ] Merge all combat profile API patches into one once the API is more mature
 - [ ] Disable collisions per combat profile
+- [ ] Use attacker knockback profile to perform the kb (right now is inverted)

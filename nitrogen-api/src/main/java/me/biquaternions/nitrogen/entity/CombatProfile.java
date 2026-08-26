@@ -1,11 +1,12 @@
 package me.biquaternions.nitrogen.entity;
 
 import me.biquaternions.nitrogen.entity.combat.CombatType;
+import me.biquaternions.nitrogen.entity.knockback.KnockbackProperties;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public abstract class CombatProfile {
+public abstract class CombatProfile <KB extends KnockbackProfile<?>> {
 
     public abstract Key getKey();
 
@@ -13,7 +14,7 @@ public abstract class CombatProfile {
 
     public abstract CombatType getCombatType();
 
-    public abstract KnockbackProfile getKnockback();
+    public abstract KB getKnockback();
 
     /* TODO
     CooldownProfile getCooldownBehavior();

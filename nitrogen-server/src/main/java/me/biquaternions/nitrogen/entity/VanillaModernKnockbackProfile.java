@@ -18,7 +18,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public class VanillaModernKnockbackProfile extends KnockbackProfile {
+public class VanillaModernKnockbackProfile extends KnockbackProfile<VanillaModernKnockbackProperties> {
 
     private final VanillaModernKnockbackProperties melee;
     private final VanillaModernKnockbackProperties fishingHook;
@@ -108,7 +108,7 @@ public class VanillaModernKnockbackProfile extends KnockbackProfile {
     @Override
     public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause) {
         LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        VanillaModernKnockbackProperties properties = (VanillaModernKnockbackProperties) this.getPropertiesFromDamageSource(source);
+        VanillaModernKnockbackProperties properties = this.getPropertiesFromDamageSource(source);
 
         power *= 1.0 - thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         Vec3 deltaMovement = thiz.getDeltaMovement();
@@ -133,7 +133,7 @@ public class VanillaModernKnockbackProfile extends KnockbackProfile {
         LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
         Entity entity = ((CraftEntity) entity0).getHandle();
         DamageSource damageSource = ((CraftDamageSource) damageSource0).getHandle();
-        VanillaModernKnockbackProperties properties = (VanillaModernKnockbackProperties) this.getPropertiesFromDamageSource(damageSource0);
+        VanillaModernKnockbackProperties properties = this.getPropertiesFromDamageSource(damageSource0);
 
         if (entity instanceof LivingEntity livingTarget) {
             livingTarget.knockback(
