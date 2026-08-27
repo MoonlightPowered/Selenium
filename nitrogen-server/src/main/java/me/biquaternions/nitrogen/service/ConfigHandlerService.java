@@ -32,7 +32,7 @@ public class ConfigHandlerService {
     private static final ConcurrentMap<Key, ConfigurablePojo<?>> CONFIGS = new ConcurrentHashMap<>();
 
     public static void initialize(final Path configDir) {
-        NitrogenConfig.init();
+        NitrogenConfig.init(configDir);
 
         Path combatProfilesDir = configDir.resolve(COMBAT_PROFILES_DIR);
         try {

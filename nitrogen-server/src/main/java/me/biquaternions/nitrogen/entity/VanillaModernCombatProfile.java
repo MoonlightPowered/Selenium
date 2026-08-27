@@ -7,6 +7,8 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnockbackProfile> {
 
+    public static final Key DEFAULT_KEY = Key.key("modern");
+
     private final Key key;
     private final String displayName;
 
@@ -22,7 +24,7 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
     private final float knockbackExtraMultiplier;
 
     public VanillaModernCombatProfile() {
-        this(Key.key("modern"), "Vanilla Modern", new VanillaModernKnockbackProfile(), true, true, true, true, 0.6F, 1.5F, 0.5F);
+        this(DEFAULT_KEY, "Vanilla Modern", new VanillaModernKnockbackProfile(), true, true, true, true, 0.6F, 1.5F, 0.5F);
     }
 
     protected VanillaModernCombatProfile(
