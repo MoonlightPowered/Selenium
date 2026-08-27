@@ -11,6 +11,7 @@ import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSele
 import me.biquaternions.nitrogen.command.argument.CombatTypeArgument;
 import me.biquaternions.nitrogen.entity.CombatProfile;
 import me.biquaternions.nitrogen.entity.combat.CombatType;
+import me.biquaternions.nitrogen.key.NitrogenKey;
 import me.biquaternions.nitrogen.service.CombatProfileService;
 import me.biquaternions.nitrogen.service.ConfigHandlerService;
 import net.kyori.adventure.key.Key;
@@ -31,12 +32,10 @@ import java.util.regex.Pattern;
 
 public class NitrogenCommand {
 
-    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#feabff:#94ffeb>Nitrogen</gradient> <#e79eff>⮞</#e79eff> </white>");
+    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#FF3700:#FFBF00:#FF3700>Nitrogen</gradient> <color:#FFBF00>⮞</color> </white>");
     private static final Component FEEDBACK_RELOAD_SUCCESS = PREFIX.append(Component.text("Nitrogen configuration has been reloaded.", NamedTextColor.WHITE));
     private static final Component FEEDBACK_RELOAD_FAILED = PREFIX.append(Component.text("Failed to reload.", NamedTextColor.RED));
     private static Component FEEDBACK_CURRENT_VERSION = null;
-
-    private static final String NITROGEN_NAMESPACE = "nitrogen";
 
     public static void init() {
 
@@ -134,7 +133,7 @@ public class NitrogenCommand {
                                 }
 
                                 //noinspection PatternValidation
-                                if (ConfigHandlerService.createCombatProfile(Key.key(NITROGEN_NAMESPACE, name), type)) {
+                                if (ConfigHandlerService.createCombatProfile(NitrogenKey.key(name), type)) {
                                     sender.sendMessage(PREFIX.append(Component.text("Created combat profile", NamedTextColor.GREEN)));
                                     return Command.SINGLE_SUCCESS;
                                 }

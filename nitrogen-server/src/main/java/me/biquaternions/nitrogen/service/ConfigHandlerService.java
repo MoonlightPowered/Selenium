@@ -7,7 +7,9 @@ import me.biquaternions.nitrogen.NitrogenConfig;
 import me.biquaternions.nitrogen.configuration.ConfigLegacyCombatProfilePojo;
 import me.biquaternions.nitrogen.entity.ConfigLegacyCombatProfile;
 import me.biquaternions.nitrogen.entity.combat.CombatType;
+import me.biquaternions.nitrogen.key.NitrogenKey;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.key.KeyPattern;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -21,6 +23,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 @NullMarked
@@ -68,8 +72,15 @@ public class ConfigHandlerService {
                             // Get the key back from the file name
                             String relativePathString = combatProfilesDir.relativize(profilePath).toString();
                             String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
-                            Key key = Key.key(name.replace(FILE_NAMESPACE_SEPARATOR, KEY_NAMESPACE_SEPARATOR));
 
+                            final Pattern pattern = Pattern.compile(KeyPattern.VALUE_PATTERN);
+                            final Matcher matcher = pattern.matcher(name);
+                            if (!matcher.matches()) {
+                                LOGGER.warn("Invalid filename for '{}' combat profile, skipping...", relativePathString);
+                                continue;
+                            }
+
+                            Key key = NitrogenKey.key(name);
                             ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                                 .withComments()
                                 .load(ConfigLegacyCombatProfilePojo::new);
@@ -108,7 +119,7 @@ public class ConfigHandlerService {
             throw new IllegalStateException("Combat profile dir not initialized");
         }
 
-        final Path profilePath = combatProfilesDir.resolve(String.format("%s.yml", key.asString().replace(KEY_NAMESPACE_SEPARATOR, FILE_NAMESPACE_SEPARATOR)));
+        final Path profilePath = combatProfilesDir.resolve(String.format("%s.yml", key.value()));
         if (type == CombatType.LEGACY) {
             ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                 .withComments()
