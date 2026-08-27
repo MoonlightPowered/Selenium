@@ -14,9 +14,9 @@ public class ConfigLegacyCombatProfile extends CombatProfile<ConfigLegacyKnockba
 
     private final Key key;
 
-    public ConfigLegacyCombatProfile(ConfigLegacyCombatProfilePojo pojo) {
+    public ConfigLegacyCombatProfile(final Key key, final ConfigLegacyCombatProfilePojo pojo) {
+        this.key = key;
         this.pojo = pojo;
-        this.key = pojo.key;
 
         this.knockback = new ConfigLegacyKnockbackProfile(this.pojo);
     }

@@ -6,26 +6,8 @@ import me.biquaternions.nitrogen.configuration.combat.LegacyKnockbackProperties;
 import me.biquaternions.nitrogen.configuration.combat.ProfileDetails;
 import me.biquaternions.nitrogen.configuration.misc.ConfigInfo;
 import me.biquaternions.nitrogen.entity.combat.CombatType;
-import net.kyori.adventure.key.Key;
-import java.nio.file.Path;
 
 public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacyCombatProfilePojo> {
-
-    private static final String KEY_NAMESPACE_SEPARATOR = ":";
-    private static final String FILE_NAMESPACE_SEPARATOR = "$";
-
-    public transient final Path path;
-    public transient final String name;
-    public transient final Key key;
-
-    @SuppressWarnings("PatternValidation")
-    public ConfigLegacyCombatProfilePojo(final Path directory, final Path path) {
-        String relativePathString = directory.relativize(path).toString();
-        this.path = path;
-        this.name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
-        this.key = Key.key(this.name.replace(FILE_NAMESPACE_SEPARATOR, KEY_NAMESPACE_SEPARATOR));
-    }
-
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");

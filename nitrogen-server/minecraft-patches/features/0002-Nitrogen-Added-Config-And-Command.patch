@@ -28,15 +28,15 @@ index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..5708fc9a6c61999ab5cdc51b7f94f5af
          this.advancements = new ServerAdvancementManager(loadingContext);
          this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
      }
-diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 318a358288b88ef439ec7c2bf6c78fc3e4cd1af7..0c5d6497fcc075f096a42ab38a8fb6138b10f71b 100644
---- a/net/minecraft/server/dedicated/DedicatedServer.java
-+++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -252,6 +252,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
-         com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
-         com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
-         gg.pufferfish.pufferfish.PufferfishConfig.init(); // Pufferfish - Config and command
-+        me.biquaternions.nitrogen.NitrogenConfig.init(); // Nitrogen start - Config and command
- 
-         // this.worldData.setGameType(properties.gameMode.get()); // CraftBukkit - moved to world loading
-         LOGGER.info("Default game type: {}", properties.gameMode.get());
+diff --git a/net/minecraft/server/Services.java b/net/minecraft/server/Services.java
+index c3c23a152c098e4dddfe0d0d10676fc20a35f0e0..269f4610746a8bb2ecce32c3fca70bfbb1b7289e 100644
+--- a/net/minecraft/server/Services.java
++++ b/net/minecraft/server/Services.java
+@@ -46,6 +46,7 @@ public record Services(
+         final java.nio.file.Path legacyConfigPath = ((File) options.valueOf("paper-settings")).toPath();
+         final java.nio.file.Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
+         io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurations.setup(legacyConfigPath, configDirPath, nameCacheDir.toPath(), (File) options.valueOf("spigot-settings"));
++        me.biquaternions.nitrogen.service.ConfigHandlerService.initialize(configDirPath); // Nitrogen start - Config and command
+         PaperServices paperServices = new PaperServices(
+             paperConfigurations,
+             new io.papermc.paper.profile.PaperFilledProfileCache()

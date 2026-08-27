@@ -1,18 +1,33 @@
 package me.biquaternions.nitrogen;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.PaperCommands;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
+import me.biquaternions.nitrogen.command.argument.CombatTypeArgument;
+import me.biquaternions.nitrogen.entity.CombatProfile;
+import me.biquaternions.nitrogen.entity.combat.CombatType;
+import me.biquaternions.nitrogen.service.CombatProfileService;
+import me.biquaternions.nitrogen.service.ConfigHandlerService;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.key.KeyPattern;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class NitrogenCommand {
 
@@ -20,6 +35,8 @@ public class NitrogenCommand {
     private static final Component FEEDBACK_RELOAD_SUCCESS = PREFIX.append(Component.text("Nitrogen configuration has been reloaded.", NamedTextColor.WHITE));
     private static final Component FEEDBACK_RELOAD_FAILED = PREFIX.append(Component.text("Failed to reload.", NamedTextColor.RED));
     private static Component FEEDBACK_CURRENT_VERSION = null;
+
+    private static final String NITROGEN_NAMESPACE = "nitrogen";
 
     public static void init() {
 
@@ -31,6 +48,7 @@ public class NitrogenCommand {
                     MinecraftServer console = MinecraftServer.getServer();
                     try {
                         NitrogenConfig.getInstance().reload();
+                        ConfigHandlerService.reloadAllConfigs();
                     } catch (Exception e) {
                         sender.sendMessage(FEEDBACK_RELOAD_FAILED);
                         console.server.getLogger().severe(e.getMessage());
@@ -50,7 +68,109 @@ public class NitrogenCommand {
                     return Command.SINGLE_SUCCESS;
                 })
             )
-            // TODO: Add command to manage combat profiles
+            .then(Commands.literal("player")
+                    .then(Commands.argument("players", ArgumentTypes.players())
+                        .then(Commands.literal("set-profile")
+                            .then(Commands.argument("key", ArgumentTypes.key())
+                                .suggests((ctx, builder) -> {
+                                    for (Key key : CombatProfileService.getCombatProfileKeys()) {
+                                        builder.suggest(key.asString());
+                                    }
+                                    return builder.buildFuture();
+                                })
+                                .executes(ctx -> {
+                                    final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
+                                    final List<Player> players = resolver.resolve(ctx.getSource());
+                                    final Key key = ctx.getArgument("key", Key.class);
+                                    final CommandSender sender = ctx.getSource().getSender();
+
+                                    Optional<Supplier<CombatProfile<?>>> generatorOptional = CombatProfileService.getProfileGeneratorByKey(key);
+                                    if (generatorOptional.isEmpty()) {
+                                        sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
+                                        return Command.SINGLE_SUCCESS;
+                                    }
+
+                                    Supplier<CombatProfile<?>> generator = generatorOptional.get();
+                                    for (Player player : players) {
+                                        player.setCombatProfile(generator.get());
+                                    }
+
+                                    sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
+                                    return Command.SINGLE_SUCCESS;
+                                })
+                            )
+                        )
+                        .then(Commands.literal("view-profile")
+                            .executes(ctx -> {
+                                final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
+                                final List<Player> players = resolver.resolve(ctx.getSource());
+                                final CommandSender sender = ctx.getSource().getSender();
+
+                                for (Player player : players) {
+                                    sender.sendMessage(PREFIX.append(Component.text(String.format("%s is using %s combat profile", player.getName(), player.getCombatProfile().getKey().asString()))));
+                                }
+
+                                return Command.SINGLE_SUCCESS;
+                            })
+                        )
+                    )
+                // TODO: Implement command to assign combat profiles
+            )
+            .then(Commands.literal("combat-profile")
+                .then(Commands.literal("create")
+                    .then(Commands.argument("name", StringArgumentType.word())
+                        .then(Commands.argument("type", new CombatTypeArgument())
+                            .executes(ctx -> {
+                                //noinspection PatternValidation
+                                final String name = ctx.getArgument("name", String.class);
+                                final CombatType type = ctx.getArgument("type", CombatType.class);
+                                final CommandSender sender = ctx.getSource().getSender();
+
+                                final Pattern pattern = Pattern.compile(KeyPattern.VALUE_PATTERN);
+                                final Matcher matcher = pattern.matcher(name);
+                                if (!matcher.matches()) {
+                                    sender.sendMessage(PREFIX.append(Component.text("Invalid keys in name, only alphanumeric characters allowed", NamedTextColor.RED)));
+                                    return Command.SINGLE_SUCCESS;
+                                }
+
+                                //noinspection PatternValidation
+                                if (ConfigHandlerService.createCombatProfile(Key.key(NITROGEN_NAMESPACE, name), type)) {
+                                    sender.sendMessage(PREFIX.append(Component.text("Created combat profile", NamedTextColor.GREEN)));
+                                    return Command.SINGLE_SUCCESS;
+                                }
+
+                                sender.sendMessage(PREFIX.append(Component.text("Combat profile already exists", NamedTextColor.RED)));
+                                return Command.SINGLE_SUCCESS;
+                            })
+                        )
+                    )
+                )
+                .then(Commands.literal("edit")
+                    // TODO: Implement command to edit combat profiles via dialogs
+                )
+                .then(Commands.literal("delete")
+                    .then(Commands.argument("key", ArgumentTypes.key())
+                        .suggests((ctx, builder) -> {
+                            for (Key key : ConfigHandlerService.getCombatProfileKeys()) {
+                                builder.suggest(key.asString());
+                            }
+                            return builder.buildFuture();
+                        })
+                        .executes(ctx -> {
+                            final Key key = ctx.getArgument("key", Key.class);
+                            final CommandSender sender = ctx.getSource().getSender();
+
+                            if (ConfigHandlerService.deleteCombatProfile(key)) {
+                                sender.sendMessage(PREFIX.append(Component.text("Deleted combat profile", NamedTextColor.GREEN)));
+                                return Command.SINGLE_SUCCESS;
+                            }
+
+                            sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
+                            return Command.SINGLE_SUCCESS;
+                        })
+                    )
+                )
+            )
             .build();
 
         PaperCommands.INSTANCE.registerWithFlagsInternal(null, "pufferfish", "Nitrogen", command, "Nitrogen related commands", List.of(), Set.of());

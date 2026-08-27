@@ -21,16 +21,6 @@ public class NitrogenConfig extends ConfigurablePojo<NitrogenConfig> {
     }
 
     private static boolean INITIALIZED = false;
-    public static void init() {
-        if (INITIALIZED) {
-            return;
-        }
-
-        INSTANCE = ConfigurationLoader.from(Path.of("nitrogen.yml"))
-            .withComments()
-            .load(NitrogenConfig::new);
-        INITIALIZED = true;
-    }
     public static void init(final Path configPath) {
         if (INITIALIZED) {
             return;

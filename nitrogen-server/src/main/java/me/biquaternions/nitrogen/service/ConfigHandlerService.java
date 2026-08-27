@@ -2,12 +2,15 @@ package me.biquaternions.nitrogen.service;
 
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
+import it.unimi.dsi.fastutil.Pair;
 import me.biquaternions.nitrogen.NitrogenConfig;
 import me.biquaternions.nitrogen.configuration.ConfigLegacyCombatProfilePojo;
+import me.biquaternions.nitrogen.entity.ConfigLegacyCombatProfile;
 import me.biquaternions.nitrogen.entity.combat.CombatType;
 import net.kyori.adventure.key.Key;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -28,15 +31,23 @@ public class ConfigHandlerService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigHandlerService.class);
 
-    private static final String COMBAT_PROFILES_DIR = "combat-profiles";
-    private static final ConcurrentMap<Key, ConfigurablePojo<?>> CONFIGS = new ConcurrentHashMap<>();
+    private static final String COMBAT_PROFILES_DIR_STRING = "combat-profiles";
+    private static final ConcurrentMap<Key, Pair<Path, ConfigurablePojo<?>>> CONFIGS = new ConcurrentHashMap<>();
 
+    private static final String KEY_NAMESPACE_SEPARATOR = ":";
+    private static final String FILE_NAMESPACE_SEPARATOR = "$";
+
+    private static @Nullable Path COMBAT_PROFILES_DIR = null;
+
+    @SuppressWarnings("PatternValidation")
     public static void initialize(final Path configDir) {
         NitrogenConfig.init(configDir);
 
-        Path combatProfilesDir = configDir.resolve(COMBAT_PROFILES_DIR);
+        Path combatProfilesDir = configDir.resolve(COMBAT_PROFILES_DIR_STRING);
+        COMBAT_PROFILES_DIR = combatProfilesDir;
         try {
 
+            Files.createDirectories(combatProfilesDir);
             try (Stream<Path> paths = Files.walk(combatProfilesDir)) {
                 List<Path> profilesPaths = paths
                     .filter(Files::isRegularFile)
@@ -44,9 +55,8 @@ public class ConfigHandlerService {
                     .toList();
 
                 for (Path profilePath : profilesPaths) {
-
-                    // TODO: Find the type field to infer the type of combat to read
                     try (final Reader reader = Files.newBufferedReader(profilePath)) {
+                        // Easiest way to get the type field, sadly this means it will read the file twice
                         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(reader);
                         String configType = (String) yaml.get("details.type", "NONE");
                         if (configType.equalsIgnoreCase("NONE")) {
@@ -55,10 +65,16 @@ public class ConfigHandlerService {
 
                         CombatType type = CombatType.valueOf(configType);
                         if (type == CombatType.LEGACY) {
-                            ConfigLegacyCombatProfilePojo profile = ConfigurationLoader.from(profilePath)
+                            // Get the key back from the file name
+                            String relativePathString = combatProfilesDir.relativize(profilePath).toString();
+                            String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
+                            Key key = Key.key(name.replace(FILE_NAMESPACE_SEPARATOR, KEY_NAMESPACE_SEPARATOR));
+
+                            ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                                 .withComments()
-                                .load(() -> new ConfigLegacyCombatProfilePojo(combatProfilesDir, profilePath));
-                            CONFIGS.put(profile.key, profile);
+                                .load(ConfigLegacyCombatProfilePojo::new);
+                            CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
+                            CONFIGS.put(key, Pair.of(profilePath, pojo));
                         }
 
                     } catch (IllegalArgumentException | ClassCastException e) {
@@ -78,7 +94,51 @@ public class ConfigHandlerService {
         return CONFIGS.keySet();
     }
 
-    public static void createCombatProfile(final Key key, final CombatType type) {
+    public static void reloadAllConfigs() {
+        CONFIGS.values().forEach(pair -> pair.second().reload());
+    }
+
+    public static boolean createCombatProfile(final Key key, final CombatType type) {
+        if (CONFIGS.containsKey(key)) {
+            return false;
+        }
+
+        final Path combatProfilesDir = COMBAT_PROFILES_DIR;
+        if (combatProfilesDir == null) {
+            throw new IllegalStateException("Combat profile dir not initialized");
+        }
+
+        final Path profilePath = combatProfilesDir.resolve(String.format("%s.yml", key.asString().replace(KEY_NAMESPACE_SEPARATOR, FILE_NAMESPACE_SEPARATOR)));
+        if (type == CombatType.LEGACY) {
+            ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                .withComments()
+                .load(ConfigLegacyCombatProfilePojo::new);
+            CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
+            CONFIGS.put(key, Pair.of(profilePath, pojo));
+            return true;
+        }
+
+        return false;
+    }
+
+    public static boolean deleteCombatProfile(final Key key) {
+        final Pair<Path, ConfigurablePojo<?>> pojo = CONFIGS.remove(key);
+        if (pojo == null) {
+            return false;
+        }
+
+        final Path combatProfilesDir = COMBAT_PROFILES_DIR;
+        if (combatProfilesDir == null) {
+            throw new IllegalStateException("Combat profile dir not initialized");
+        }
+
+        try {
+            Files.deleteIfExists(pojo.first());
+        } catch (IOException e) {
+            LOGGER.error("Failed to delete combat profile {}", key, e);
+        }
+
+        return CombatProfileService.unregisterProfileGenerator(key);
     }
 
 }
