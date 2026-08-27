@@ -153,7 +153,7 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..3ce4d9a91771305a5c12abcb8137e22e
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..e0b8234f9d7661f17e783fd6b6d901513946cb74 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..686328692b499445cd30207790b59c07d9197d22 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,17 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -166,8 +166,8 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..e0b8234f9d7661f17e783fd6b6d90151
              // this.needsSync = true; // Paper - moved down
 +            // Nitrogen start - Knockback Profiles
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(source);
-+            final me.biquaternions.nitrogen.entity.KnockbackProfile<?> profile = this.getBukkitLivingEntity().getCombatProfile().getKnockback();
-+            final me.biquaternions.nitrogen.entity.knockback.KnockbackVelocitySummary summary = profile.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker.getBukkitEntity(), eventCause);
++            final me.biquaternions.nitrogen.entity.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : me.biquaternions.nitrogen.NitrogenConfig.getInstance().entities.fallbackCombat.getKnockback();
++            final me.biquaternions.nitrogen.entity.knockback.KnockbackVelocitySummary summary = profile.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker != null ? attacker.getBukkitEntity() : null, eventCause);
 +            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
 +            if (false) {
