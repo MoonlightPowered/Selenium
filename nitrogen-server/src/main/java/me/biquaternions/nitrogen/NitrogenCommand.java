@@ -7,8 +7,10 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.PaperCommands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import me.biquaternions.nitrogen.command.argument.CombatTypeArgument;
+import me.biquaternions.nitrogen.configuration.IConfigReloadable;
 import me.biquaternions.nitrogen.entity.CombatProfile;
 import me.biquaternions.nitrogen.entity.combat.CombatType;
 import me.biquaternions.nitrogen.key.NitrogenKey;
@@ -22,6 +24,8 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Optional;
@@ -33,8 +37,10 @@ import java.util.regex.Pattern;
 public class NitrogenCommand {
 
     private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#FF3700:#FFBF00:#FF3700>Nitrogen</gradient> <color:#FFBF00>⮞</color> </white>");
-    private static final Component FEEDBACK_RELOAD_SUCCESS = PREFIX.append(Component.text("Nitrogen configuration has been reloaded.", NamedTextColor.WHITE));
-    private static final Component FEEDBACK_RELOAD_FAILED = PREFIX.append(Component.text("Failed to reload.", NamedTextColor.RED));
+    private static final Component FEEDBACK_RELOAD_CONFIG_SUCCESS = PREFIX.append(Component.text("Nitrogen configurations have been reloaded.", NamedTextColor.WHITE));
+    private static final Component FEEDBACK_RELOAD_CONFIG_FAILED = PREFIX.append(Component.text("Failed to reload configurations.", NamedTextColor.RED));
+    private static final Component FEEDBACK_RELOAD_PROFILE_SUCCESS = PREFIX.append(Component.text("Selected entities combat profiles have been reloaded.", NamedTextColor.WHITE));
+    private static final Component FEEDBACK_RELOAD_PROFILE_FAILED = PREFIX.append(Component.text("Failed to reload combat profiles.", NamedTextColor.RED));
     private static Component FEEDBACK_CURRENT_VERSION = null;
 
     public static void init() {
@@ -42,21 +48,47 @@ public class NitrogenCommand {
         LiteralCommandNode<CommandSourceStack> command = Commands.literal("nitrogen")
             .requires(s -> s.getSender().hasPermission("bukkit.command.nitrogen"))
             .then(Commands.literal("reload")
-                .executes(ctx -> {
-                    CommandSender sender = ctx.getSource().getSender();
-                    MinecraftServer console = MinecraftServer.getServer();
-                    try {
-                        NitrogenConfig.getInstance().reload();
-                        ConfigHandlerService.reloadAllConfigs();
-                    } catch (Exception e) {
-                        sender.sendMessage(FEEDBACK_RELOAD_FAILED);
-                        console.server.getLogger().severe(e.getMessage());
+                .then(Commands.literal("configs")
+                    .executes(ctx -> {
+                        final CommandSender sender = ctx.getSource().getSender();
+                        final MinecraftServer console = MinecraftServer.getServer();
+                        try {
+                            NitrogenConfig.getInstance().reload();
+                            ConfigHandlerService.reloadAllConfigs();
+                        } catch (Exception e) {
+                            sender.sendMessage(FEEDBACK_RELOAD_CONFIG_FAILED);
+                            console.server.getLogger().severe(e.getMessage());
+                            return Command.SINGLE_SUCCESS;
+                        }
+                        console.server.reloadCount++;
+                        sender.sendMessage(FEEDBACK_RELOAD_CONFIG_SUCCESS);
                         return Command.SINGLE_SUCCESS;
-                    }
-                    console.server.reloadCount++;
-                    sender.sendMessage(FEEDBACK_RELOAD_SUCCESS);
-                    return Command.SINGLE_SUCCESS;
-                })
+                    })
+                )
+                .then(Commands.literal("profiles")
+                    .then(Commands.argument("targets", ArgumentTypes.entities())
+                        .executes(ctx -> {
+                            final EntitySelectorArgumentResolver resolver = ctx.getArgument("targets", EntitySelectorArgumentResolver.class);
+                            final List<Entity> entities = resolver.resolve(ctx.getSource());
+                            final CommandSender sender = ctx.getSource().getSender();
+                            final MinecraftServer console = MinecraftServer.getServer();
+                            try {
+                                for (Entity entity : entities) {
+                                    if (entity instanceof LivingEntity living && living.getCombatProfile() instanceof IConfigReloadable reloadable) {
+                                        reloadable.reload();
+                                    }
+                                }
+                            } catch (Exception e) {
+                                sender.sendMessage(FEEDBACK_RELOAD_PROFILE_FAILED);
+                                console.server.getLogger().severe(e.getMessage());
+                                return Command.SINGLE_SUCCESS;
+                            }
+                            console.server.reloadCount++;
+                            sender.sendMessage(FEEDBACK_RELOAD_PROFILE_SUCCESS);
+                            return Command.SINGLE_SUCCESS;
+                        })
+                    )
+                )
             )
             .then(Commands.literal("version")
                 .executes(ctx -> {
