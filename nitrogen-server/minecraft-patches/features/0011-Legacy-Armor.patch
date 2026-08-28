@@ -5,7 +5,7 @@ Subject: [PATCH] Legacy Armor
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 104b6ebccc58c19b4cd6ff12a7ed6566b5d4afcd..92531b83b744ab3f454581f1f41738c91f7fd6ac 100644
+index af3a55589f949c009966e304dde031d22541f962..d5f267d6cb21e660955db376a56ca05145f1966d 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2352,7 +2352,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
