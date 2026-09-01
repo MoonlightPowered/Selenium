@@ -4,6 +4,18 @@ Date: Tue, 18 Aug 2026 22:13:35 -0500
 Subject: [PATCH] Configurable Combat Profiles
 
 
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+index 328784ba08236553e49d62320b79f7222292412f..665605a0b2b027a8982b0430e1130267313073a7 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+@@ -449,6 +449,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+         }
+ 
+         entity.setLevelCallback(new EntityCallback(entity));
++        entity.selenite$refreshDetails(); // Selenite
+ 
+         this.addEntityCallback(entity);
+ 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 index 9a848431f86fccc284b3090a8285dd19a263b15e..ef7cfd53148fffa1690a10bbc14a4e245b3365a5 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
@@ -123,7 +135,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..ef7cfd53148fffa1690a10bbc14a4e24
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..a1384c32f82064cf61f0b0d86b30e7c0c459d0e7 100644
+index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..4ed791d5ed8d8e436a7ab74a9d68a922e3ea5728 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -152,8 +164,16 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..a1384c32f82064cf61f0b0d86b30e7c0
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
+@@ -5466,6 +5478,7 @@ public abstract class Entity
+             return this.save;
+         }
+     }
++    public void selenite$refreshDetails() {} // Selenite
+ 
+     // Paper start
+     public boolean isTicking() {
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..132fc37199934d1dcbc20be2e6173ad03902c32e 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..4067dc26c0198d45db21e6eaf00278fc6ae29577 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -195,6 +215,28 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..132fc37199934d1dcbc20be2e6173ad0
              // Paper end - knockback events
          }
      }
+@@ -4080,7 +4090,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+     // Paper start - Climbing should not bypass cramming gamerule
+     @Override
+     public boolean isPushable() {
+-        return this.isCollidable(this.level().paperConfig().collisions.fixClimbingBypassingCrammingRule);
++        return this.getBukkitLivingEntity().getCombatProfile().canPushEntities() && this.isCollidable(this.level().paperConfig().collisions.fixClimbingBypassingCrammingRule);
+     }
+ 
+     @Override
+@@ -4910,6 +4920,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             }
+         }
+     }
++    // Selenite start
++    @Override
++    public void selenite$refreshDetails() {
++        this.invulnerableDuration = this.getBukkitLivingEntity().getCombatProfile().getInvulnerabilityTicks();
++    }
++    // Selenite end
+ 
+     @Override
+     public Waypoint.Icon waypointIcon() {
 diff --git a/net/minecraft/world/entity/ai/attributes/Attributes.java b/net/minecraft/world/entity/ai/attributes/Attributes.java
 index 54a8384f1bc805865e81aeebcf1eadc89d097c91..ad36ca5619ae3bec979c646fa25e5155cb8f52b8 100644
 --- a/net/minecraft/world/entity/ai/attributes/Attributes.java

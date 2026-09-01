@@ -24,6 +24,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.craftbukkit.entity.CraftLivingEntity;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -76,6 +77,7 @@ public class SeleniteCommand {
                                 for (Entity entity : entities) {
                                     if (entity instanceof LivingEntity living && living.getCombatProfile() instanceof IConfigReloadable reloadable) {
                                         reloadable.reload();
+                                        ((CraftLivingEntity) living).getHandle().selenite$refreshDetails();
                                     }
                                 }
                             } catch (Exception e) {
