@@ -24,7 +24,8 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
-import org.bukkit.craftbukkit.entity.CraftLivingEntity;
+import org.bukkit.craftbukkit.entity.CraftEntity;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -37,7 +38,7 @@ import java.util.regex.Pattern;
 
 public class SeleniteCommand {
 
-    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#00DBB9:#75FFEC:#00DBB9>Selenite</gradient> <color:#75FFEC>⮞</color> </white>");
+    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#A8A8A8:#75FFEC:#00DBB9>Selenite</gradient> <color:#A8A8A8>⮞</color> </white>");
     private static final Component FEEDBACK_RELOAD_CONFIG_SUCCESS = PREFIX.append(Component.text("Selenite configurations have been reloaded.", NamedTextColor.WHITE));
     private static final Component FEEDBACK_RELOAD_CONFIG_FAILED = PREFIX.append(Component.text("Failed to reload configurations.", NamedTextColor.RED));
     private static final Component FEEDBACK_RELOAD_PROFILE_SUCCESS = PREFIX.append(Component.text("Selected entities combat profiles have been reloaded.", NamedTextColor.WHITE));
@@ -77,8 +78,8 @@ public class SeleniteCommand {
                                 for (Entity entity : entities) {
                                     if (entity instanceof LivingEntity living && living.getCombatProfile() instanceof IConfigReloadable reloadable) {
                                         reloadable.reload();
-                                        ((CraftLivingEntity) living).getHandle().selenite$refreshDetails();
                                     }
+                                    ((CraftEntity) entity).getHandle().selenite$refreshDetails();
                                 }
                             } catch (Exception e) {
                                 sender.sendMessage(FEEDBACK_RELOAD_PROFILE_FAILED);
@@ -126,6 +127,7 @@ public class SeleniteCommand {
                                     Supplier<CombatProfile<?>> generator = generatorOptional.get();
                                     for (Player player : players) {
                                         player.setCombatProfile(generator.get());
+                                        ((CraftPlayer) player).getHandle().selenite$refreshDetails();
                                     }
 
                                     sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
