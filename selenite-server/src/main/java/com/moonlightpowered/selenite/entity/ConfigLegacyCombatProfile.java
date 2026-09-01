@@ -7,7 +7,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigLegacyCombatProfile extends CombatProfile<ConfigLegacyKnockbackProfile> implements IConfigReloadable {
+public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnockbackProfile>, IConfigReloadable {
 
     private final ConfigLegacyCombatProfilePojo pojo;
     private final ConfigLegacyKnockbackProfile knockback;
@@ -67,6 +67,11 @@ public class ConfigLegacyCombatProfile extends CombatProfile<ConfigLegacyKnockba
     }
 
     @Override
+    public boolean canPushEntities() {
+        return this.pojo.global.canPushEntities;
+    }
+
+    @Override
     public float getRegenerationExhaustion() {
         return this.pojo.global.regenerationExhaustion;
     }
@@ -79,6 +84,11 @@ public class ConfigLegacyCombatProfile extends CombatProfile<ConfigLegacyKnockba
     @Override
     public float getKnockbackExtraMultiplier() {
         return this.pojo.global.knockbackExtraMultiplier;
+    }
+
+    @Override
+    public int getInvulnerabilityTicks() {
+        return this.pojo.global.invulnerabilityTicks;
     }
 
 }

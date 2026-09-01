@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenite.entity.knockback;
 
-public class VanillaLegacyKnockbackProperties implements KnockbackProperties {
+public class VanillaLegacyKnockbackProperties {
 
     private final double horizontal;
     private final double vertical;

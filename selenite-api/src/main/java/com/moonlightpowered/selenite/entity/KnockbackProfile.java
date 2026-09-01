@@ -1,13 +1,14 @@
 package com.moonlightpowered.selenite.entity;
 
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
-import com.moonlightpowered.selenite.entity.knockback.KnockbackProperties;
 import com.moonlightpowered.selenite.entity.knockback.KnockbackVelocitySummary;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Egg;
 import org.bukkit.entity.EnderPearl;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.FishHook;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.entity.SpectralArrow;
@@ -16,29 +17,86 @@ import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Knockback behavior and properties per form of attack
+ *
+ * @param <T> Object containing knockback properties
+ */
 @NullMarked
-public abstract class KnockbackProfile <T extends KnockbackProperties> {
+public abstract class KnockbackProfile<T> {
 
-    // Melee
+    /**
+     * Knockback when attacking melee: with the player hands or holding an item
+     *
+     * @return Knockback properties
+     */
     protected abstract T getMelee();
 
-    // Projectiles according to ThrowableItemProjectile (except potions)
+    /**
+     * Knockback hitting another player with a {@link FishHook}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getFishingHook();
+
+    /**
+     * Knockback hitting another player with a {@link Snowball}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getSnowball();
+
+    /**
+     * Knockback hitting another player with an {@link Egg}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getEgg();
+
+    /**
+     * Knockback hitting another player with an {@link EnderPearl}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getEnderpearl();
 
-    // Projectiles according to AbstractArrow
+    /**
+     * Knockback hitting another player with an {@link Arrow}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getArrow();
+
+    /**
+     * Knockback hitting another player with a {@link SpectralArrow}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getSpectralArrow();
+
+    /**
+     * Knockback hitting another player with a {@link Trident}
+     *
+     * @return Knockback properties
+     */
     protected abstract T getTrident();
 
-    // Fallback
+    /**
+     * Knockback hitting another player with via an unknown source
+     *
+     * @return Knockback properties
+     */
     protected abstract T getFallback();
 
-    public abstract KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source0, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause);
-    public abstract void handleExtraKnockback(final org.bukkit.entity.LivingEntity self, final org.bukkit.entity.Entity entity0, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect);
+    public abstract KnockbackVelocitySummary handleKnockback(final LivingEntity victim, double power, final double xd, final double zd, final DamageSource source0, final float damage, final boolean comesFromEffect, final @Nullable Entity attacker, final EntityKnockbackEvent.Cause eventCause);
 
+    public abstract void handleExtraKnockback(final LivingEntity attacker, final Entity victim, final float knockbackAmount, final Vector oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect);
+
+    /**
+     * Gets the appropriate knockback property depending on the direct source of damage
+     *
+     * @return Knockback properties
+     */
     protected final T getPropertiesFromDamageSource(final DamageSource source) {
         return switch (source.getDirectEntity()) {
             case Player _ -> this.getMelee();

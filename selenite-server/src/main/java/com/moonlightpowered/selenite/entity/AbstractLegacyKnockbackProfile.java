@@ -6,6 +6,7 @@ import com.moonlightpowered.selenite.entity.knockback.VanillaLegacyKnockbackProp
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.entity.CraftLivingEntity;
@@ -22,8 +23,10 @@ public abstract class AbstractLegacyKnockbackProfile extends KnockbackProfile<Va
         LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
         VanillaLegacyKnockbackProperties properties = this.getPropertiesFromDamageSource(source0);
 
-        Vec3 deltaMovement = thiz.getDeltaMovement();
+        double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         double magnitude = Math.sqrt(xd * xd + zd * zd);
+
+        Vec3 deltaMovement = thiz.getDeltaMovement();
         Vec3 targetMovement = deltaMovement
             .divide(properties.getHorizontalFriction(), properties.getVerticalFriction(), properties.getHorizontalFriction())
             .add(
@@ -35,7 +38,7 @@ public abstract class AbstractLegacyKnockbackProfile extends KnockbackProfile<Va
             targetMovement = new Vec3(targetMovement.x(), properties.getVerticalLimit(), targetMovement.z());
         }
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement));
+        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement), thiz.getRandom().nextDouble() >= resistanceChance);
     }
 
     @Override

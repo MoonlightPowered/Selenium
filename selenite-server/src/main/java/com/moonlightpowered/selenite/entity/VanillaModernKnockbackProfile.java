@@ -125,7 +125,7 @@ public class VanillaModernKnockbackProfile extends KnockbackProfile<VanillaModer
             deltaMovement.z / 2.0 - deltaVector.z
         );
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement));
+        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement), true);
     }
 
     @Override

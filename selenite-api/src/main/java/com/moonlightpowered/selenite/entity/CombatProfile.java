@@ -1,38 +1,41 @@
 package com.moonlightpowered.selenite.entity;
 
 import com.moonlightpowered.selenite.entity.combat.CombatType;
-import com.moonlightpowered.selenite.entity.knockback.KnockbackProperties;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public abstract class CombatProfile <KB extends KnockbackProfile<?>> {
+public interface CombatProfile <KB extends KnockbackProfile<?>> {
 
-    public abstract Key getKey();
+    Key getKey();
 
-    public abstract String getDisplayName();
+    String getDisplayName();
 
-    public abstract CombatType getCombatType();
+    CombatType getCombatType();
 
-    public abstract KB getKnockback();
+    KB getKnockback();
 
     /* TODO
     CooldownProfile getCooldownBehavior();
     PearlProfile getPearlBehavior();
      */
 
-    public abstract boolean projectilesInheritVelocity();
+    boolean projectilesInheritVelocity();
 
-    public abstract boolean interruptsSprintOnHit();
+    boolean interruptsSprintOnHit();
 
-    public abstract boolean canAttributeSwap();
+    boolean canAttributeSwap();
 
-    public abstract boolean canRegenerateOnSaturation();
+    boolean canRegenerateOnSaturation();
 
-    public abstract float getRegenerationExhaustion();
+    boolean canPushEntities();
 
-    public abstract float getCriticalMultiplier();
+    float getRegenerationExhaustion();
 
-    public abstract float getKnockbackExtraMultiplier();
+    float getCriticalMultiplier();
+
+    float getKnockbackExtraMultiplier();
+
+    int getInvulnerabilityTicks();
 
 }

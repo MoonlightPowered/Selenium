@@ -5,7 +5,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnockbackProfile> {
+public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKnockbackProfile> {
 
     public static final Key DEFAULT_KEY = Key.key("modern");
 
@@ -18,13 +18,28 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
     private final boolean interruptsSprintOnHit;
     private final boolean canAttributeSwap;
     private final boolean canRegenerateOnSaturation;
+    private final boolean canPushEntities;
 
     private final float regenerationExhaustion;
     private final float criticalMultiplier;
     private final float knockbackExtraMultiplier;
+    private final int invulnerabilityTicks;
 
     public VanillaModernCombatProfile() {
-        this(DEFAULT_KEY, "Vanilla Modern", new VanillaModernKnockbackProfile(), true, true, true, true, 0.6F, 1.5F, 0.5F);
+        this(
+            DEFAULT_KEY,
+            "Vanilla Modern",
+            new VanillaModernKnockbackProfile(),
+            true,
+            true,
+            true,
+            true,
+            true,
+            0.6F,
+            1.5F,
+            0.5F,
+            20
+        );
     }
 
     protected VanillaModernCombatProfile(
@@ -35,9 +50,11 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
         final boolean canRegenerateOnSaturation,
+        final boolean canPushEntities,
         final float regenerationExhaustion,
         final float criticalMultiplier,
-        final float knockbackExtraMultiplier
+        final float knockbackExtraMultiplier,
+        final int invulnerabilityTicks
     ) {
         this.key = key;
         this.displayName = displayName;
@@ -46,9 +63,11 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
         this.interruptsSprintOnHit = interruptsSprintOnHit;
         this.canAttributeSwap = canAttributeSwap;
         this.canRegenerateOnSaturation = canRegenerateOnSaturation;
+        this.canPushEntities = canPushEntities;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
         this.knockbackExtraMultiplier = knockbackExtraMultiplier;
+        this.invulnerabilityTicks = invulnerabilityTicks;
     }
 
     @Override
@@ -92,6 +111,11 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
     }
 
     @Override
+    public boolean canPushEntities() {
+        return this.canPushEntities;
+    }
+
+    @Override
     public float getRegenerationExhaustion() {
         return this.regenerationExhaustion;
     }
@@ -104,6 +128,11 @@ public class VanillaModernCombatProfile extends CombatProfile<VanillaModernKnock
     @Override
     public float getKnockbackExtraMultiplier() {
         return this.knockbackExtraMultiplier;
+    }
+
+    @Override
+    public int getInvulnerabilityTicks() {
+        return this.invulnerabilityTicks;
     }
 
 }

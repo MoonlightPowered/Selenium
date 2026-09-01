@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenite.configuration;
 
+import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import com.moonlightpowered.selenite.configuration.combat.LegacyKnockbackProperties;
@@ -19,26 +20,32 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     public Global global = new Global();
     public static class Global {
 
-        @de.bsommerfeld.jshepherd.annotation.Key("projectiles-inherit-velocity")
+        @Key("projectiles-inherit-velocity")
         public boolean projectilesInheritVelocity = false;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("interrupts-sprint-on-hit")
+        @Key("interrupts-sprint-on-hit")
         public boolean interruptsSprintOnHit = true;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("can-attribute-swap")
+        @Key("can-attribute-swap")
         public boolean canAttributeSwap = true;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("can-regenerate-on-saturation")
+        @Key("can-regenerate-on-saturation")
         public boolean canRegenerateOnSaturation = false;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("regeneration-exhaustion")
+        @Key("can-push-entities")
+        public boolean canPushEntities = false;
+
+        @Key("regeneration-exhaustion")
         public float regenerationExhaustion = 3.0F;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("critical-multiplier")
+        @Key("critical-multiplier")
         public float criticalMultiplier = 1.5F;
 
-        @de.bsommerfeld.jshepherd.annotation.Key("knockback-extra-multiplier")
+        @Key("knockback-extra-multiplier")
         public float knockbackExtraMultiplier = 1.0F;
+
+        @Key("invulnerability-ticks")
+        public int invulnerabilityTicks = 20;
 
     }
 
