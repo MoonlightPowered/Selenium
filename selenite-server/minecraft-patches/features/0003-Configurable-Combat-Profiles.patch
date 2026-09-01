@@ -5,7 +5,7 @@ Subject: [PATCH] Configurable Combat Profiles
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9a848431f86fccc284b3090a8285dd19a263b15e..6e5fa810004b32aefc9a5e6c2254d2d5de638d4f 100644
+index 9a848431f86fccc284b3090a8285dd19a263b15e..ef7cfd53148fffa1690a10bbc14a4e245b3365a5 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1106,7 +1106,7 @@ public class ServerGamePacketListenerImpl
@@ -123,7 +123,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..6e5fa810004b32aefc9a5e6c2254d2d5
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..3ce4d9a91771305a5c12abcb8137e22eac6e21b6 100644
+index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..a1384c32f82064cf61f0b0d86b30e7c0c459d0e7 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -153,15 +153,14 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..3ce4d9a91771305a5c12abcb8137e22e
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..289be084317a993f6a188855baebe58a39c93ad3 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..132fc37199934d1dcbc20be2e6173ad03902c32e 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2067,9 +2067,17 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
 -        power *= 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-+        double resistanceChance = Math.clamp(this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0); // Selenite - Turn resistance scale back into chance
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
 +            // Selenite start - Knockback Profiles
@@ -175,7 +174,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..289be084317a993f6a188855baebe58a
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2083,15 +2091,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2083,15 +2090,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -188,7 +187,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..289be084317a993f6a188855baebe58a
                  return;
              }
  
-+            if (this.random.nextDouble() >= resistanceChance) { // Selenite - Turn resistance scale back into chance
++            if (summary.shouldKnockback()) { // Selenite - Turn resistance scale back into chance
              this.needsSync = true;
 -            this.setDeltaMovement(deltaMovement.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ()));
 +            this.setDeltaMovement(originalVelocity.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ())); // Selenite
@@ -197,7 +196,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..289be084317a993f6a188855baebe58a
          }
      }
 diff --git a/net/minecraft/world/entity/ai/attributes/Attributes.java b/net/minecraft/world/entity/ai/attributes/Attributes.java
-index 54a8384f1bc805865e81aeebcf1eadc89d097c91..94fac0a450e286ed92396bc1af650d9b126ac0af 100644
+index 54a8384f1bc805865e81aeebcf1eadc89d097c91..ad36ca5619ae3bec979c646fa25e5155cb8f52b8 100644
 --- a/net/minecraft/world/entity/ai/attributes/Attributes.java
 +++ b/net/minecraft/world/entity/ai/attributes/Attributes.java
 @@ -59,6 +59,7 @@ public class Attributes {
@@ -209,7 +208,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..94fac0a450e286ed92396bc1af650d9b
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..af488d99cb387b1d6798360fdba3f60a22f1bd30 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4d45168f02edc4d78ab8a74bd672315f48ab3d63 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1053,7 +1053,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -276,7 +275,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..af488d99cb387b1d6798360fdba3f60a
          }
  
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index bbb088d7e94d4ad808f8d20a449a2f377934666c..eb4c33bc5ffd4190f44abf0c77d5f9a37b290cc6 100644
+index bbb088d7e94d4ad808f8d20a449a2f377934666c..ef19567d5baed31110112ef2fb01a8a7f0191cf3 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -191,7 +191,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
@@ -289,7 +288,7 @@ index bbb088d7e94d4ad808f8d20a449a2f377934666c..eb4c33bc5ffd4190f44abf0c77d5f9a3
          }
          // Paper end - allow disabling relative velocity
 diff --git a/net/minecraft/world/food/FoodData.java b/net/minecraft/world/food/FoodData.java
-index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..daab0b55ebd09110eb1d172c8df09258b9780f4a 100644
+index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..7a7f0c579833ea15fc345a45b162c619b82417e9 100644
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
 @@ -66,7 +66,8 @@ public class FoodData {
