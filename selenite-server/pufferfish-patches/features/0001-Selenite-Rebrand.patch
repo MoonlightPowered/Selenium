@@ -5,7 +5,7 @@ Subject: [PATCH] Selenite Rebrand
 
 
 diff --git a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..76a707ac09f14afda6529cc68740b12207659c72 100644
+index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..7a54d08a2023a5af5de7a348c40a9ff93b8f2a00 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 @@ -34,12 +34,12 @@ import static net.minecraft.server.MinecraftServer.COMPONENT_LOGGER;
@@ -21,7 +21,7 @@ index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..76a707ac09f14afda6529cc68740b122
 -    private static final TextColor COLOR_SECONDARY = TextColor.color(0x87, 0xDD, 0xFF);
 +    private static final String REPOSITORY = "MoonlightPowered/Selenite"; // Selenite - Rebrand
 +    private static final String DOWNLOAD_PAGE = "https://github.com/MoonlightPowered/Selenite/releases"; // Selenite - Rebrand
-+    private static final TextColor COLOR_SECONDARY = TextColor.color(0x5D, 0xE8, 0xD4); // Selenite - Rebrand
++    private static final TextColor COLOR_SECONDARY = TextColor.color(0x9C, 0xFF, 0xF0); // Selenite - Rebrand
  
      private static final int DISTANCE_ERROR = -1;
      private static final int DISTANCE_UNKNOWN = -2;
