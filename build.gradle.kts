@@ -15,23 +15,23 @@ paperweight {
 
         patchFile {
             path = "pufferfish-server/build.gradle.kts"
-            outputFile = file("nitrogen-server/build.gradle.kts")
-            patchFile = file("nitrogen-server/build.gradle.kts.patch")
+            outputFile = file("selenite-server/build.gradle.kts")
+            patchFile = file("selenite-server/build.gradle.kts.patch")
         }
         patchFile {
             path = "pufferfish-api/build.gradle.kts"
-            outputFile = file("nitrogen-api/build.gradle.kts")
-            patchFile = file("nitrogen-api/build.gradle.kts.patch")
+            outputFile = file("selenite-api/build.gradle.kts")
+            patchFile = file("selenite-api/build.gradle.kts.patch")
         }
         patchRepo("paperApi") {
             upstreamPath = "paper-api"
-            patchesDir = file("nitrogen-api/paper-patches")
+            patchesDir = file("selenite-api/paper-patches")
             outputDir = file("paper-api")
         }
         patchDir("pufferfishApi") {
             upstreamPath = "pufferfish-api"
             excludes = setOf("build.gradle.kts", "build.gradle.kts.patch", "paper-patches")
-            patchesDir = file("nitrogen-api/pufferfish-patches")
+            patchesDir = file("selenite-api/pufferfish-patches")
             outputDir = file("pufferfish-api")
         }
     }
@@ -87,7 +87,7 @@ tasks.register("printMinecraftVersion") {
     }
 }
 
-tasks.register("printNitrogenVersion") {
+tasks.register("printSeleniteVersion") {
     doLast {
         println(project.version)
     }

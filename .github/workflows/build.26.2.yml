@@ -48,30 +48,30 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
           BUILD_NUMBER: ${{ env.BUILD_NUMBER }}
 
-      - name: Upload Nitrogen
+      - name: Upload Selenite
         uses: actions/upload-artifact@main
         with:
-          name: Nitrogen 26.2
-          path: ./nitrogen-server/build/libs/nitrogen-paperclip-*.jar
+          name: Selenite 26.2
+          path: ./selenite-server/build/libs/selenite-paperclip-*.jar
 
-      - name: Release Nitrogen
+      - name: Release Selenite
         uses: softprops/action-gh-release@master
         with:
-          name: "⚛️ Nitrogen 26.2 (Build ${{ env.BUILD_NUMBER }})"
+          name: "⚛️ Selenite 26.2 (Build ${{ env.BUILD_NUMBER }})"
           tag_name: "ver-26.2"
           files: |
-            ./nitrogen-server/build/libs/nitrogen-paperclip-*.jar
-            ./nitrogen-api/build/libs/nitrogen-api-*.jar
+            ./selenite-server/build/libs/selenite-paperclip-*.jar
+            ./selenite-api/build/libs/selenite-api-*.jar
           body_path: "./RELEASE.md"
           token: "${{ secrets.GITHUB_TOKEN }}"
           target_commitish: "${{ github.sha }}"
           draft: false
           prerelease: false
 
-      - name: Publish Nitrogen Version
+      - name: Publish Selenite Version
         uses: fjogeleit/http-request-action@v1
         with:
           url: https://version.serlith.net/api/v1/project/submit
           method: 'POST'
           customHeaders: '{"Content-Type": "application/json", "X-API-Token": "${{ secrets.VERSION_TOKEN }}"}'
-          data: '{ "software": "nitrogen", "version": "26.2", "build": ${{ env.BUILD_NUMBER }} }'
+          data: '{ "software": "selenite", "version": "26.2", "build": ${{ env.BUILD_NUMBER }} }'

@@ -15,24 +15,24 @@ if (!file(".git").exists()) {
     val errorText = """
         
         =====================[ ERROR ]=====================
-         The Nitrogen project directory is not a properly cloned Git repository.
+         The Selenite project directory is not a properly cloned Git repository.
          
-         In order to build Nitrogen from source you must clone
-         the Nitrogen repository using Git, not download a code
+         In order to build Selenite from source you must clone
+         the Selenite repository using Git, not download a code
          zip from GitHub.
          
-         Built Nitrogen jars are available for download at
-         https://github.com/Biquaternions/Nitrogen
+         Built Selenite jars are available for download at
+         https://github.com/Biquaternions/Selenite
          
-         See https://github.com/Biquaternions/Nitrogen/blob/HEAD/CONTRIBUTING.md
-         for further information on building and modifying Nitrogen.
+         See https://github.com/Biquaternions/Selenite/blob/HEAD/CONTRIBUTING.md
+         for further information on building and modifying Selenite.
         ===================================================
     """.trimIndent()
     error(errorText)
 }
 
-rootProject.name = "nitrogen"
-for (name in listOf("nitrogen-api", "nitrogen-server")) {
+rootProject.name = "selenite"
+for (name in listOf("selenite-api", "selenite-server")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
     findProject(":$projName")!!.projectDir = file(name)

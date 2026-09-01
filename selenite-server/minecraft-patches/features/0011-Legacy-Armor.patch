@@ -1,0 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sat, 22 Aug 2026 16:16:33 -0500
+Subject: [PATCH] Legacy Armor
+
+
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index af3a55589f949c009966e304dde031d22541f962..d5f267d6cb21e660955db376a56ca05145f1966d 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2352,7 +2352,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
+         if (!(damage <= 0.0F)) {
+-            int durabilityDamage = (int)Math.max(1.0F, damage / 4.0F);
++            int durabilityDamage = damageSource.is(DamageTypes.EXPLOSION) || damageSource.is(DamageTypes.PLAYER_EXPLOSION) ? (int)Math.max(1.0F, damage / 4.0F) : 1; // Selenite - Legacy armor durability damage
+ 
+             for (EquipmentSlot slot : slots) {
+                 ItemStack itemStack = this.getItemBySlot(slot);

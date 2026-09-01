@@ -43,7 +43,7 @@ echo "" >> $RELEASE_NOTES
 
 # Get checksums
 shopt -s nullglob
-for file in ./nitrogen-server/build/libs/nitrogen-paperclip-*.jar; do
+for file in ./selenite-server/build/libs/selenite-paperclip-*.jar; do
     SHA256=$(sha256sum "$file" | awk '{ print $1 }')
     SHA512=$(sha512sum "$file" | awk '{ print $1 }')
     FILENAME=$(basename "$file")

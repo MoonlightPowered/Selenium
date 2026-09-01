@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sat, 22 Aug 2026 16:16:33 -0500
+Subject: [PATCH] Legacy Armor
+
+
+diff --git a/net/minecraft/world/damagesource/CombatRules.java b/net/minecraft/world/damagesource/CombatRules.java
+index 9cc810a308c9b9581ced90e31afc36f5f39bb950..efcaf289897354a59a0f29a3818f0e8a4f1ad699 100644
+--- a/net/minecraft/world/damagesource/CombatRules.java
++++ b/net/minecraft/world/damagesource/CombatRules.java
+@@ -16,15 +16,21 @@ public class CombatRules {
+     public static float getDamageAfterAbsorb(
+         final LivingEntity victim, final float damage, final DamageSource source, final float totalArmor, final float armorToughness
+     ) {
++        // Selenite start - Legacy armor protection
++        float legacyRealArmor = damage * (25 - totalArmor);
++        float legacyArmorFraction = legacyRealArmor / 25.0F;
++        if (false) {
++        // Selenite end - Legacy armor protection
+         float toughness = 2.0F + armorToughness / 4.0F;
+         float realArmor = Mth.clamp(totalArmor - damage / toughness, totalArmor * 0.2F, 20.0F);
+         float armorFraction = realArmor / 25.0F;
++        } // Selenite
+         ItemStack weaponItem = source.getWeaponItem();
+         float modifiedArmorFraction;
+         if (weaponItem != null && victim.level() instanceof ServerLevel level) {
+-            modifiedArmorFraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F);
++            modifiedArmorFraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, legacyArmorFraction), 0.0F, 1.0F); // Selenite
+         } else {
+-            modifiedArmorFraction = armorFraction;
++            modifiedArmorFraction = legacyArmorFraction; // Selenite
+         }
+ 
+         float damageMultiplier = 1.0F - modifiedArmorFraction;
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index 019a5c3142e7bfd524a66ed3f4150d1e29501b9e..3ea920b821432ded6663edf9c086c2397bb9d0a6 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2349,7 +2349,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
+         if (!(damage <= 0.0F)) {
+-            int durabilityDamage = (int)Math.max(1.0F, damage / 4.0F);
++            int durabilityDamage = damageSource.is(DamageTypes.EXPLOSION) || damageSource.is(DamageTypes.PLAYER_EXPLOSION) ? (int)Math.max(1.0F, damage / 4.0F) : 1; // Selenite - Legacy armor durability damage
+ 
+             for (EquipmentSlot slot : slots) {
+                 ItemStack itemStack = this.getItemBySlot(slot);

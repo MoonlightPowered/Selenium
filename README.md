@@ -1,7 +1,7 @@
 <div align="center">
 
-## ⚛️ Nitrogen ⚛️
-Nitrogen is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork designed to restore legacy 1.8 combat.
+## ⚛️ Selenite ⚛️
+Selenite is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork designed to restore legacy 1.8 combat.
 
 
 </div>
@@ -19,12 +19,12 @@ Nitrogen is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://git
 >
 
 > [!CAUTION]
-> Migration from Paper or other forks to Nitrogen is possible, however
-> migration from Nitrogen to Paper or other forks is not supported. \
-> Nitrogen modifies, some items data components **permanently**, these will
+> Migration from Paper or other forks to Selenite is possible, however
+> migration from Selenite to Paper or other forks is not supported. \
+> Selenite modifies, some items data components **permanently**, these will
 > persist after migration. \
 > For example, all exiting swords will still be able to block attacks after migrating
-> to other software. Nitrogen has no reliable way to undo these changes for migration.
+> to other software. Selenite has no reliable way to undo these changes for migration.
 >
 
 ## Design
@@ -34,17 +34,17 @@ data components, will only have the default values changed to match legacy comba
 Anything that cannot be achieved with components, will instead have its own dedicated patch, trying to keep plugin compatibility
 whenever possible.
 
-This project can be considered a pseudo-fork of [PandaSpigot](https://github.com/hpfxd/pandaspigot). Nitrogen doesn't take patches
+This project can be considered a pseudo-fork of [PandaSpigot](https://github.com/hpfxd/pandaspigot). Selenite doesn't take patches
 directly from PandaSpigot, but I use their setup to have access to 1.8 source code.
 
 ## Limitations
 Legacy combat will not be toggleable for the foreseeable future. This means all players will experience legacy combat
-when playing in servers running Nitrogen with no way to use modern combat.
+when playing in servers running Selenite with no way to use modern combat.
 
 This also means that plugin compatibility is limited in terms of combat mechanics, as it breaks expectations over how often can
 players attack, how the default knockback is going to be, etc. \
 I also expect plugins that attempt to mimic legacy combat, such as OldCombatMechanics, will be fundamentally incompatible
-with Nitrogen, as both do the same thing.
+with Selenite, as both do the same thing.
 
 ## License
 All patches are licensed under the MIT license.
@@ -71,11 +71,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 #### Compiling
 
 Use the command `./gradlew build` to build the API and server. Compiled JARs
-will be placed under `nitrogen-api/build/libs` and `nitrogen-server/build/libs`.
+will be placed under `selenite-api/build/libs` and `selenite-server/build/libs`.
 **These JARs are not used to start a server.**
 
 To compile a server-ready paperclip jar, run `./gradlew createBundlerJar`.
-To install the `nitrogen-api` and `nitrogen` dependencies to your local Maven repo, run `./gradlew publishToMavenLocal`. The compiled paperclip jar will be in `nitrogen-server/build/libs`.
+To install the `selenite-api` and `selenite` dependencies to your local Maven repo, run `./gradlew publishToMavenLocal`. The compiled paperclip jar will be in `selenite-server/build/libs`.
 
 # Credits:
 

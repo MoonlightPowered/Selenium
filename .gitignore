@@ -53,11 +53,11 @@ manifest.mf
 # other stuff
 /run
 
-/nitrogen-server/build.gradle.kts
-/nitrogen-server/src/minecraft
+/selenite-server/build.gradle.kts
+/selenite-server/src/minecraft
 /pufferfish-server
 /paper-server
-/nitrogen-api/build.gradle.kts
+/selenite-api/build.gradle.kts
 /pufferfish-api
 /paper-api
 *.jar
