@@ -173,7 +173,7 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..4ed791d5ed8d8e436a7ab74a9d68a922
      // Paper start
      public boolean isTicking() {
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..4067dc26c0198d45db21e6eaf00278fc6ae29577 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..c051c3df7ddd50fbf66db246b575d8899945d01d 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -224,7 +224,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..4067dc26c0198d45db21e6eaf00278fc
      }
  
      @Override
-@@ -4910,6 +4920,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4910,6 +4920,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -232,6 +232,10 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..4067dc26c0198d45db21e6eaf00278fc
 +    @Override
 +    public void selenite$refreshDetails() {
 +        this.invulnerableDuration = this.getBukkitLivingEntity().getCombatProfile().getInvulnerabilityTicks();
++        final AttributeInstance entityInteractionRange = this.attributes.getInstance(Attributes.ENTITY_INTERACTION_RANGE);
++        if (entityInteractionRange != null) {
++            entityInteractionRange.setBaseValue(this.getBukkitLivingEntity().getCombatProfile().getEntityInteractionRange());
++        }
 +    }
 +    // Selenite end
  

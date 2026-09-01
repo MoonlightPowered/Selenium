@@ -30,6 +30,8 @@ public interface CombatProfile <KB extends KnockbackProfile<?>> {
 
     boolean canPushEntities();
 
+    double getEntityInteractionRange();
+
     float getRegenerationExhaustion();
 
     float getCriticalMultiplier();

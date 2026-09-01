@@ -72,6 +72,11 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
+    public double getEntityInteractionRange() {
+        return this.pojo.global.entityInteractionRange;
+    }
+
+    @Override
     public float getRegenerationExhaustion() {
         return this.pojo.global.regenerationExhaustion;
     }
