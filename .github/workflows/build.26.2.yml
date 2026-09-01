@@ -57,7 +57,7 @@ jobs:
       - name: Release Selenite
         uses: softprops/action-gh-release@master
         with:
-          name: "⚛️ Selenite 26.2 (Build ${{ env.BUILD_NUMBER }})"
+          name: "💎 Selenite 26.2 (Build ${{ env.BUILD_NUMBER }})"
           tag_name: "ver-26.2"
           files: |
             ./selenite-server/build/libs/selenite-paperclip-*.jar

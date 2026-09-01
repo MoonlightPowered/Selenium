@@ -5,7 +5,7 @@ Subject: [PATCH] Selenite Rebrand
 
 
 diff --git a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..da6d8c783798e546f7f9e51a8b6188990641a958 100644
+index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..76a707ac09f14afda6529cc68740b12207659c72 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 @@ -34,12 +34,12 @@ import static net.minecraft.server.MinecraftServer.COMPONENT_LOGGER;
@@ -19,9 +19,9 @@ index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..da6d8c783798e546f7f9e51a8b618899
 -    private static final String REPOSITORY = "SerlithNetwork/Puffernot";
 -    private static final String DOWNLOAD_PAGE = "https://github.com/SerlithNetwork/Puffernot/releases";
 -    private static final TextColor COLOR_SECONDARY = TextColor.color(0x87, 0xDD, 0xFF);
-+    private static final String REPOSITORY = "Biquaternions/Selenite"; // Selenite - Rebrand
-+    private static final String DOWNLOAD_PAGE = "https://github.com/Biquaternions/Selenite/releases"; // Selenite - Rebrand
-+    private static final TextColor COLOR_SECONDARY = TextColor.color(0xFF, 0xAB, 0xAB); // Selenite - Rebrand
++    private static final String REPOSITORY = "MoonlightPowered/Selenite"; // Selenite - Rebrand
++    private static final String DOWNLOAD_PAGE = "https://github.com/MoonlightPowered/Selenite/releases"; // Selenite - Rebrand
++    private static final TextColor COLOR_SECONDARY = TextColor.color(0x5D, 0xE8, 0xD4); // Selenite - Rebrand
  
      private static final int DISTANCE_ERROR = -1;
      private static final int DISTANCE_UNKNOWN = -2;
@@ -44,7 +44,7 @@ index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..da6d8c783798e546f7f9e51a8b618899
              } catch (final SocketTimeoutException ex) {
                  return DISTANCE_ERROR;
 diff --git a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java b/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
-index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..b20d10be8eab3e2fb7190df5b5ac575143c0d8ca 100644
+index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..e93691c7c16aab8f81b3f57eb828397bf6701f33 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
 @@ -25,7 +25,8 @@ public class ServerConfigurations {
@@ -58,7 +58,7 @@ index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..b20d10be8eab3e2fb7190df5b5ac5751
  
      private static final String[] hiddenConfigEntries = new String[]{
 diff --git a/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java b/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
-index 3acffffcb5c63ca0a63691c52808369e85494eed..92206e47ebd20fc9f95a2b0698b385692e1d1b01 100644
+index 3acffffcb5c63ca0a63691c52808369e85494eed..c419b6dba907bc31c9a5e3dc245224010f4898c0 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
 @@ -33,6 +33,7 @@ public class PluginLookup {

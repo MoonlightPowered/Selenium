@@ -5,7 +5,7 @@ Subject: [PATCH] Selenite Rebrand
 
 
 diff --git a/src/main/java/com/destroystokyo/paper/Metrics.java b/src/main/java/com/destroystokyo/paper/Metrics.java
-index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..42594ed0959cc37c43f0c59caa5a2073dba7343b 100644
+index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..e3fbf0e90e93b3be146c87d54bbd6275de3b17bc 100644
 --- a/src/main/java/com/destroystokyo/paper/Metrics.java
 +++ b/src/main/java/com/destroystokyo/paper/Metrics.java
 @@ -593,7 +593,7 @@ public class Metrics {
@@ -32,7 +32,7 @@ index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..42594ed0959cc37c43f0c59caa5a2073
                  metrics.addCustomChart(new Metrics.DrilldownPie("java_version", () -> {
                      Map<String, Map<String, Integer>> map = new HashMap<>();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 6f51bf5fd79f2f136c6985eff4d2a8a44295d1b9..d4d51b0f4a66c15e1933ce18ebf45b308effd674 100644
+index 6f51bf5fd79f2f136c6985eff4d2a8a44295d1b9..a054aa0775292ce8c30723b3752afcef3734c8ac 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 @@ -21,7 +21,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
@@ -45,7 +45,7 @@ index 6f51bf5fd79f2f136c6985eff4d2a8a44295d1b9..d4d51b0f4a66c15e1933ce18ebf45b30
                  .completer(new ConsoleCommandCompleter(this.server))
                  .option(LineReader.Option.COMPLETE_IN_WORD, true);
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
-index 9c9c3658a458e76d93785ae63744850d61a46fc3..f4102a9998864e1282aae1facb6cf5b21552cb7c 100644
+index 9c9c3658a458e76d93785ae63744850d61a46fc3..d6ed71975aec9653ef8b2ac692db51d244f99571 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 @@ -32,6 +32,7 @@ public record ServerBuildInfoImpl(
@@ -78,7 +78,7 @@ index 9c9c3658a458e76d93785ae63744850d61a46fc3..f4102a9998864e1282aae1facb6cf5b2
  
      @Override
 diff --git a/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java b/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
-index 8aa4e2286704e43503abbdae0d88ccfd5e0bf7e4..f74a9bc2c9c799cd48ac7a5f40f30f48a60bee3d 100644
+index 8aa4e2286704e43503abbdae0d88ccfd5e0bf7e4..eae823ed68c3d0529d6fbf675edb789ebd953359 100644
 --- a/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
 +++ b/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
 @@ -494,7 +494,7 @@ public class CraftScheduler implements BukkitScheduler {
@@ -91,7 +91,7 @@ index 8aa4e2286704e43503abbdae0d88ccfd5e0bf7e4..f74a9bc2c9c799cd48ac7a5f40f30f48
                  // (async tasks must live with race-conditions if they attempt to cancel between these few lines of code)
              }
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index 244476685b2656649fddb0ff735d9022e0e3fbae..eebebc46ae6e4377f4631bfc58385f5f39eee5cb 100644
+index 244476685b2656649fddb0ff735d9022e0e3fbae..39973a2bfb99e10c9c6f4532f0a7e7ebe566c0b5 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
 @@ -25,7 +25,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
@@ -114,7 +114,7 @@ index 244476685b2656649fddb0ff735d9022e0e3fbae..eebebc46ae6e4377f4631bfc58385f5f
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
                      logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
 -                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Pufferfish bug, please report this to https://github.com/SerlithNetwork/Puffernot/issues"); // Pufferfish - Rebrand
-+                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Selenite bug, please report this to https://github.com/Biquaternions/Selenite/issues"); // Pufferfish - Rebrand // Selenite - Rebrand
++                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Selenite bug, please report this to https://github.com/MoonlightPowered/Selenite/issues"); // Pufferfish - Rebrand // Selenite - Rebrand
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");
 -                    logger.log(Level.SEVERE, "Pufferfish version: " + Bukkit.getServer().getVersion()); // Pufferfish - Rebrand
 +                    logger.log(Level.SEVERE, "Selenite version: " + Bukkit.getServer().getVersion()); // Pufferfish - Rebrand // Selenite - Rebrand

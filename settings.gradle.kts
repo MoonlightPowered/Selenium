@@ -22,9 +22,9 @@ if (!file(".git").exists()) {
          zip from GitHub.
          
          Built Selenite jars are available for download at
-         https://github.com/Biquaternions/Selenite
+         https://github.com/MoonlightPowered/Selenite
          
-         See https://github.com/Biquaternions/Selenite/blob/HEAD/CONTRIBUTING.md
+         See https://github.com/MoonlightPowered/Selenite/blob/HEAD/CONTRIBUTING.md
          for further information on building and modifying Selenite.
         ===================================================
     """.trimIndent()
