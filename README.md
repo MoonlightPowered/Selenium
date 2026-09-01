@@ -1,6 +1,6 @@
 <div align="center">
 
-## ⚛️ Selenite ⚛️
+## 💎 Selenite 💎
 Selenite is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork designed to restore legacy 1.8 combat.
 
 
