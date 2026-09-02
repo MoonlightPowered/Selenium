@@ -34,7 +34,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
             true,
             true,
             false,
-            2.0D,
+            3.1D,
             0.3F,
             1.5F,
             1.0F,
