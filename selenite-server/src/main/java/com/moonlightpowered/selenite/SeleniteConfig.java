@@ -41,6 +41,18 @@ public class SeleniteConfig extends ConfigurablePojo<SeleniteConfig> {
 
     }
 
+    @Section("client")
+    public Client client = new Client();
+    public static class Client {
+
+        @Key("legacy-hitboxes")
+        public boolean legacyHitboxes;
+
+        @Key("push-players")
+        public boolean pushPlayers;
+
+    }
+
     @Section("entities")
     public Entities entities = new Entities();
     public static class Entities {

@@ -173,7 +173,7 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..4ed791d5ed8d8e436a7ab74a9d68a922
      // Paper start
      public boolean isTicking() {
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..c051c3df7ddd50fbf66db246b575d8899945d01d 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..091735531249444f415847f1ab6a5530dd2f1866 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -215,15 +215,6 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..c051c3df7ddd50fbf66db246b575d889
              // Paper end - knockback events
          }
      }
-@@ -4080,7 +4090,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
-     // Paper start - Climbing should not bypass cramming gamerule
-     @Override
-     public boolean isPushable() {
--        return this.isCollidable(this.level().paperConfig().collisions.fixClimbingBypassingCrammingRule);
-+        return this.getBukkitLivingEntity().getCombatProfile().canPushEntities() && this.isCollidable(this.level().paperConfig().collisions.fixClimbingBypassingCrammingRule);
-     }
- 
-     @Override
 @@ -4910,6 +4920,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }

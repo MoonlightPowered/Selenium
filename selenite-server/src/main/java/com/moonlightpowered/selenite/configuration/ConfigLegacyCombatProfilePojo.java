@@ -32,9 +32,6 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
         @Key("can-regenerate-on-saturation")
         public boolean canRegenerateOnSaturation = false;
 
-        @Key("can-push-entities")
-        public boolean canPushEntities = false;
-
         @Key("entity-interaction-range")
         public double entityInteractionRange = 3.0D;
 

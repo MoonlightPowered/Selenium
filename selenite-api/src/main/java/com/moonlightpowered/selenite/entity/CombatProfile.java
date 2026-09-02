@@ -28,8 +28,6 @@ public interface CombatProfile <KB extends KnockbackProfile<?>> {
 
     boolean canRegenerateOnSaturation();
 
-    boolean canPushEntities();
-
     double getEntityInteractionRange();
 
     float getRegenerationExhaustion();

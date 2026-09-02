@@ -67,11 +67,6 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
-    public boolean canPushEntities() {
-        return this.pojo.global.canPushEntities;
-    }
-
-    @Override
     public double getEntityInteractionRange() {
         return this.pojo.global.entityInteractionRange;
     }

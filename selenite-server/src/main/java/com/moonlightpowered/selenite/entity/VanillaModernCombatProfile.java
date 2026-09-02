@@ -18,7 +18,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     private final boolean interruptsSprintOnHit;
     private final boolean canAttributeSwap;
     private final boolean canRegenerateOnSaturation;
-    private final boolean canPushEntities;
 
     private final double entityInteractionRange;
     private final float regenerationExhaustion;
@@ -31,7 +30,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             DEFAULT_KEY,
             "Vanilla Modern",
             new VanillaModernKnockbackProfile(),
-            true,
             true,
             true,
             true,
@@ -52,7 +50,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
         final boolean canRegenerateOnSaturation,
-        final boolean canPushEntities,
         final double entityInteractionRange,
         final float regenerationExhaustion,
         final float criticalMultiplier,
@@ -66,7 +63,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.interruptsSprintOnHit = interruptsSprintOnHit;
         this.canAttributeSwap = canAttributeSwap;
         this.canRegenerateOnSaturation = canRegenerateOnSaturation;
-        this.canPushEntities = canPushEntities;
         this.entityInteractionRange = entityInteractionRange;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
@@ -112,11 +108,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public boolean canRegenerateOnSaturation() {
         return this.canRegenerateOnSaturation;
-    }
-
-    @Override
-    public boolean canPushEntities() {
-        return this.canPushEntities;
     }
 
     @Override
