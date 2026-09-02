@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="https://moonlightpowered.com">
+  <img src="assets/moon_banner.png" alt="Selenite">
+</a>
+
 ## 💎 Selenite 💎
 Selenite is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork designed to restore legacy 1.8 combat.
 
@@ -45,6 +49,30 @@ This also means that plugin compatibility is limited in terms of combat mechanic
 players attack, how the default knockback is going to be, etc. \
 I also expect plugins that attempt to mimic legacy combat, such as OldCombatMechanics, will be fundamentally incompatible
 with Selenite, as both do the same thing.
+
+## Goals and Non-goals
+### Goals
+1. Selenite will restore al the required server-side changes for players to experience 1.8 combat
+  in modern versions. This means players running 1.8 clients will experience 1:1 1.8 combat when the server
+  runs ViaRewind
+2. Support the latest version of Minecraft on the server, and both 1.8 and the latest version of any client.
+3. Provide features common to legacy 1.8 forks in terms of combat. This includes: configurable knockback, 
+  API for knockback behaviors, custom pearl behavior.
+
+### Non-goals
+1. Selenite will not use server-side tricks to re-create 1.8 combat on modern clients. This means, for example,
+  that players connecting through a modern client will not experience the inflated hitboxes 1.8 used to have.
+2. Selenite will not support older server versions, or other version in between 1.8 and the latest on the 
+  client (e.g. 1.16, 1.19, etc.).
+3. Selenite will not provide optimizations or features from other forks such as Purpur, Leaf, Canvas, etc. It
+  will also not restore legacy world generation, biomes or any non-combat related features.
+
+## Use cases
+1. Practice
+2. Bedwars
+3. Skywars
+4. HCF
+5. Factions
 
 ## License
 All patches are licensed under the MIT license.
