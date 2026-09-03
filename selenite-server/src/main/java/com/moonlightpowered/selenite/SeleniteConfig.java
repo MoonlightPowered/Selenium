@@ -61,6 +61,29 @@ public class SeleniteConfig extends ConfigurablePojo<SeleniteConfig> {
         public String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
         public transient CombatProfile<?> fallbackCombat;
 
+
+        // TODO: Probably create a projectile profile and set an owner like enderpearls do
+        @Key("thrown-potions")
+        public ThrownPotion thrownPotion = new ThrownPotion();
+        public static class ThrownPotion {
+
+            @Key("speed")
+            public double speed;
+
+            @Key("gravity")
+            public double gravity;
+
+            @Key("air-drag")
+            public double airDrag;
+
+            @Key("vertical-offset")
+            public double verticalOffset;
+
+            @Key("horizontal-offset")
+            public double horizontalOffset;
+
+        }
+
     }
 
     @PostInject
