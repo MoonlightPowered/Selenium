@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
 
 public class SeleniteCommand {
 
-    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#A8A8A8:#75FFEC:#00DBB9>Selenite</gradient> <color:#A8A8A8>⮞</color> </white>");
+    private static final Component PREFIX = MiniMessage.miniMessage().deserialize("<white><gradient:#75FFEC:#A8A8A8:#75FFEC>Selenite</gradient> <color:#A8A8A8>⮞</color> </white>");
     private static final Component FEEDBACK_RELOAD_CONFIG_SUCCESS = PREFIX.append(Component.text("Selenite configurations have been reloaded.", NamedTextColor.WHITE));
     private static final Component FEEDBACK_RELOAD_CONFIG_FAILED = PREFIX.append(Component.text("Failed to reload configurations.", NamedTextColor.RED));
     private static final Component FEEDBACK_RELOAD_PROFILE_SUCCESS = PREFIX.append(Component.text("Selected entities combat profiles have been reloaded.", NamedTextColor.WHITE));
