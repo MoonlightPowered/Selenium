@@ -5,7 +5,7 @@ Subject: [PATCH] Selenium Rebrand
 
 
 diff --git a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..7a54d08a2023a5af5de7a348c40a9ff93b8f2a00 100644
+index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..3f2962edfc9c6582b5efd30d38fff9920d7350b8 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
 @@ -34,12 +34,12 @@ import static net.minecraft.server.MinecraftServer.COMPONENT_LOGGER;
@@ -44,7 +44,7 @@ index d7ae8d9f402fd3031a80beaa5b7bab1a2c1ce622..7a54d08a2023a5af5de7a348c40a9ff9
              } catch (final SocketTimeoutException ex) {
                  return DISTANCE_ERROR;
 diff --git a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java b/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
-index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..e93691c7c16aab8f81b3f57eb828397bf6701f33 100644
+index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..cfb70cbf32996f1932bda77b14269e9b437db512 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
 @@ -25,7 +25,8 @@ public class ServerConfigurations {
@@ -53,12 +53,12 @@ index 5ad53edffc891bf1fc35977e7c09cfaaa72af4d1..e93691c7c16aab8f81b3f57eb828397b
          "config/paper-world-defaults.yml",
 -        "pufferfish.yml"
 +        "pufferfish.yml",
-+        "selenium.yml"
++        "config/selenium-global.yml"
      };
  
      private static final String[] hiddenConfigEntries = new String[]{
 diff --git a/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java b/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
-index 3acffffcb5c63ca0a63691c52808369e85494eed..c419b6dba907bc31c9a5e3dc245224010f4898c0 100644
+index 3acffffcb5c63ca0a63691c52808369e85494eed..aeec1806e14876245af13671aea95b12e6de28d3 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
 +++ b/src/main/java/gg/pufferfish/pufferfish/flare/PluginLookup.java
 @@ -33,6 +33,7 @@ public class PluginLookup {
