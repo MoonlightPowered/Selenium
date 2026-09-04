@@ -53,11 +53,11 @@ manifest.mf
 # other stuff
 /run
 
-/selenite-server/build.gradle.kts
-/selenite-server/src/minecraft
+/selenium-server/build.gradle.kts
+/selenium-server/src/minecraft
 /pufferfish-server
 /paper-server
-/selenite-api/build.gradle.kts
+/selenium-api/build.gradle.kts
 /pufferfish-api
 /paper-api
 *.jar

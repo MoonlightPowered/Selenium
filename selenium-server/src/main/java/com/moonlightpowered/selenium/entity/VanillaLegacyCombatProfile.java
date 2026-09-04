@@ -1,0 +1,147 @@
+package com.moonlightpowered.selenium.entity;
+
+import com.moonlightpowered.selenium.entity.combat.CombatType;
+import net.kyori.adventure.key.Key;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKnockbackProfile, VanillaProjectileProfile> {
+
+    public static final Key DEFAULT_KEY = Key.key("legacy");
+
+    private final Key key;
+    private final String displayName;
+
+    private final VanillaLegacyKnockbackProfile knockback;
+    private final VanillaProjectileProfile projectile;
+
+    private final boolean projectilesInheritVelocity;
+    private final boolean interruptsSprintOnHit;
+    private final boolean canAttributeSwap;
+    private final boolean canRegenerateOnSaturation;
+
+    private final double entityInteractionRange;
+    private final float regenerationExhaustion;
+    private final float criticalMultiplier;
+    private final float knockbackExtraMultiplier;
+    private final int invulnerabilityTicks;
+
+    public VanillaLegacyCombatProfile() {
+        this(
+            DEFAULT_KEY,
+            "Vanilla Legacy",
+            new VanillaLegacyKnockbackProfile(),
+            new VanillaProjectileProfile(),
+            false,
+            true,
+            true,
+            false,
+            3.1D,
+            0.3F,
+            1.5F,
+            1.0F,
+            20
+        );
+    }
+
+    protected VanillaLegacyCombatProfile(
+        final Key key,
+        final String displayName,
+        final VanillaLegacyKnockbackProfile knockback,
+        final VanillaProjectileProfile projectile,
+        final boolean projectilesInheritVelocity,
+        final boolean interruptsSprintOnHit,
+        final boolean canAttributeSwap,
+        final boolean canRegenerateOnSaturation,
+        final double entityInteractionRange,
+        final float regenerationExhaustion,
+        final float criticalMultiplier,
+        final float knockbackExtraMultiplier,
+        final int invulnerabilityTicks
+    ) {
+        this.key = key;
+        this.displayName = displayName;
+        this.knockback = knockback;
+        this.projectile = projectile;
+        this.projectilesInheritVelocity = projectilesInheritVelocity;
+        this.interruptsSprintOnHit = interruptsSprintOnHit;
+        this.canAttributeSwap = canAttributeSwap;
+        this.canRegenerateOnSaturation = canRegenerateOnSaturation;
+        this.entityInteractionRange = entityInteractionRange;
+        this.regenerationExhaustion = regenerationExhaustion;
+        this.criticalMultiplier = criticalMultiplier;
+        this.knockbackExtraMultiplier = knockbackExtraMultiplier;
+        this.invulnerabilityTicks = invulnerabilityTicks;
+    }
+
+    @Override
+    public Key getKey() {
+        return this.key;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return this.displayName;
+    }
+
+    @Override
+    public CombatType getCombatType() {
+        return CombatType.LEGACY;
+    }
+
+    @Override
+    public VanillaLegacyKnockbackProfile getKnockback() {
+        return this.knockback;
+    }
+
+    @Override
+    public VanillaProjectileProfile getProjectile() {
+        return this.projectile;
+    }
+
+    @Override
+    public boolean projectilesInheritVelocity() {
+        return this.projectilesInheritVelocity;
+    }
+
+    @Override
+    public boolean interruptsSprintOnHit() {
+        return this.interruptsSprintOnHit;
+    }
+
+    @Override
+    public boolean canAttributeSwap() {
+        return this.canAttributeSwap;
+    }
+
+    @Override
+    public boolean canRegenerateOnSaturation() {
+        return this.canRegenerateOnSaturation;
+    }
+
+    @Override
+    public double getEntityInteractionRange() {
+        return this.entityInteractionRange;
+    }
+
+    @Override
+    public float getRegenerationExhaustion() {
+        return this.regenerationExhaustion;
+    }
+
+    @Override
+    public float getCriticalMultiplier() {
+        return this.criticalMultiplier;
+    }
+
+    @Override
+    public float getKnockbackExtraMultiplier() {
+        return this.knockbackExtraMultiplier;
+    }
+
+    @Override
+    public int getInvulnerabilityTicks() {
+        return this.invulnerabilityTicks;
+    }
+
+}

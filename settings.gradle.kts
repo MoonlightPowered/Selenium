@@ -15,24 +15,24 @@ if (!file(".git").exists()) {
     val errorText = """
         
         =====================[ ERROR ]=====================
-         The Selenite project directory is not a properly cloned Git repository.
+         The Selenium project directory is not a properly cloned Git repository.
          
-         In order to build Selenite from source you must clone
-         the Selenite repository using Git, not download a code
+         In order to build Selenium from source you must clone
+         the Selenium repository using Git, not download a code
          zip from GitHub.
          
-         Built Selenite jars are available for download at
-         https://github.com/MoonlightPowered/Selenite
+         Built Selenium jars are available for download at
+         https://github.com/MoonlightPowered/Selenium
          
-         See https://github.com/MoonlightPowered/Selenite/blob/HEAD/CONTRIBUTING.md
-         for further information on building and modifying Selenite.
+         See https://github.com/MoonlightPowered/Selenium/blob/HEAD/CONTRIBUTING.md
+         for further information on building and modifying Selenium.
         ===================================================
     """.trimIndent()
     error(errorText)
 }
 
-rootProject.name = "selenite"
-for (name in listOf("selenite-api", "selenite-server")) {
+rootProject.name = "selenium"
+for (name in listOf("selenium-api", "selenium-server")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
     findProject(":$projName")!!.projectDir = file(name)

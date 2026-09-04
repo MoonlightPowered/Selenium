@@ -1,0 +1,89 @@
+--- a/pufferfish-server/build.gradle.kts
++++ b/pufferfish-server/build.gradle.kts
+@@ -31,9 +_,26 @@
+             outputDir = rootDirectory.dir("paper-server")
+         }
+     }
+-    activeFork = pufferfish
+     // Pufferfish end - Rebrand
+ 
++    // Selenium start - Rebrand
++    val selenium = forks.register("selenium") {
++        forks = pufferfish
++        upstream.patchRepo("paperServer") {
++            upstreamRepo = pufferfish.patchedRepo("paperServer")
++            patchesDir = rootDirectory.dir("selenium-server/paper-patches")
++            outputDir = rootDirectory.dir("paper-server")
++        }
++        upstream.patchDir("pufferfishServer") {
++            upstreamPath = "pufferfish-server"
++            excludes = setOf("src/minecraft", "paper-patches", "minecraft-patches", "build.gradle.kts", "build.gradle.kts.patch")
++            patchesDir = rootDirectory.dir("selenium-server/pufferfish-patches")
++            outputDir = rootDirectory.dir("pufferfish-server")
++        }
++    }
++    activeFork = selenium
++    // Selenium end - Rebrand
++
+     /* Pufferfish - Unneeded
+     updatingMinecraft {
+         // oldPaperCommit = "d4fe85375af18bfa88f44d7c1e6a61904ae550cc"
+@@ -105,10 +_,18 @@
+     main {
+         java { srcDir("../paper-server/src/main/java") }
+         resources { srcDir("../paper-server/src/main/resources") }
++        // Selenium start - Rebrand
++        java { srcDir("../pufferfish-server/src/main/java") }
++        resources { srcDir("../pufferfish-server/src/main/resources") }
++        // Selenium end - Rebrand
+     }
+     test {
+         java { srcDir("../paper-server/src/test/java") }
+         resources { srcDir("../paper-server/src/test/resources") }
++        // Selenium start - Rebrand
++        java { srcDir("../pufferfish-server/src/test/java") }
++        resources { srcDir("../pufferfish-server/src/test/resources") }
++        // Selenium end - Rebrand
+     }
+ }
+ val log4jPlugins = sourceSets.create("log4jPlugins") {
+@@ -137,7 +_,7 @@
+ }
+ 
+ dependencies {
+-    implementation(project(":pufferfish-api")) // Pufferfish
++    implementation(project(":selenium-api")) // Pufferfish
+     implementation("ca.spottedleaf:leafpile:1.2.0")
+     implementation("org.jline:jline-terminal-ffm:3.27.1") // use ffm on java 22+
+     implementation("org.jline:jline-terminal-jni:3.27.1") // fall back to jni on java 21
+@@ -187,8 +_,8 @@
+     testImplementation("org.junit-pioneer:junit-pioneer:2.3.0") // CartesianTest
+ 
+     // Spark
+-    implementation("me.biquaternions.spark:spark-api:1.7-pufferfish")
+-    implementation("me.biquaternions.spark:spark-paper:1.7-pufferfish")
++    implementation("net.serlith.spark:spark-api:1.10.11") // Selenium - Custom spark
++    implementation("net.serlith.spark:spark-paper:1.10.11") // Selenium - Custom spark
+ }
+ 
+ tasks.jar {
+@@ -203,14 +_,14 @@
+         val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
+         attributes(
+             "Main-Class" to "org.bukkit.craftbukkit.Main",
+-            "Implementation-Title" to "Puffernot", // Pufferfish
++            "Implementation-Title" to "Selenium", // Pufferfish // Selenium
+             "Implementation-Version" to implementationVersion,
+             "Implementation-Vendor" to date,
+-            "Specification-Title" to "Puffernot", // Pufferfish
++            "Specification-Title" to "Selenium", // Pufferfish // Selenium
+             "Specification-Version" to project.version,
+-            "Specification-Vendor" to "Pufferfish Host & Serlith Network", // Pufferfish
+-            "Brand-Id" to "pufferfish:pufferfish", // Pufferfish
+-            "Brand-Name" to "Pufferfish", // Pufferfish
++            "Specification-Vendor" to "Biquaternions", // Pufferfish // Selenium
++            "Brand-Id" to "biquaternions:selenium", // Pufferfish // Selenium
++            "Brand-Name" to "Selenium", // Pufferfish // Selenium
+             "Build-Number" to (build ?: ""),
+             "Build-Time" to buildTime.toString(),
+             "Git-Branch" to gitBranch,

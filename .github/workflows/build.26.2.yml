@@ -48,30 +48,30 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
           BUILD_NUMBER: ${{ env.BUILD_NUMBER }}
 
-      - name: Upload Selenite
+      - name: Upload Selenium
         uses: actions/upload-artifact@main
         with:
-          name: Selenite 26.2
-          path: ./selenite-server/build/libs/selenite-paperclip-*.jar
+          name: Selenium 26.2
+          path: ./selenium-server/build/libs/selenium-paperclip-*.jar
 
-      - name: Release Selenite
+      - name: Release Selenium
         uses: softprops/action-gh-release@master
         with:
-          name: "💎 Selenite 26.2 (Build ${{ env.BUILD_NUMBER }})"
+          name: "💎 Selenium 26.2 (Build ${{ env.BUILD_NUMBER }})"
           tag_name: "ver-26.2"
           files: |
-            ./selenite-server/build/libs/selenite-paperclip-*.jar
-            ./selenite-api/build/libs/selenite-api-*.jar
+            ./selenium-server/build/libs/selenium-paperclip-*.jar
+            ./selenium-api/build/libs/selenium-api-*.jar
           body_path: "./RELEASE.md"
           token: "${{ secrets.GITHUB_TOKEN }}"
           target_commitish: "${{ github.sha }}"
           draft: false
           prerelease: false
 
-      - name: Publish Selenite Version
+      - name: Publish Selenium Version
         uses: fjogeleit/http-request-action@v1
         with:
           url: https://version.serlith.net/api/v1/project/submit
           method: 'POST'
           customHeaders: '{"Content-Type": "application/json", "X-API-Token": "${{ secrets.VERSION_TOKEN }}"}'
-          data: '{ "software": "selenite", "version": "26.2", "build": ${{ env.BUILD_NUMBER }} }'
+          data: '{ "software": "selenium", "version": "26.2", "build": ${{ env.BUILD_NUMBER }} }'

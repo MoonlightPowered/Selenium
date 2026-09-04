@@ -1,0 +1,105 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Wed, 12 Aug 2026 14:58:32 -0500
+Subject: [PATCH] Restore Legacy Fishing Hook
+
+==== WIP ====
+This event restores the old tick behavior on fishing hooks, dealing knockback instead
+  of hooking to an entity.
+For the most part, regular actual fishing behavior should not be affected.
+
+==== WIP ====
+At this time, this patch only changes the position the fishing hook will spawn.
+It does not change the mechanics.
+
+diff --git a/net/minecraft/world/entity/EntityTypes.java b/net/minecraft/world/entity/EntityTypes.java
+index 95b2af33117400cbfa7c62ddbf46e44ab2b49360..5305acec90891482443ec9006ac40841b2bfd10d 100644
+--- a/net/minecraft/world/entity/EntityTypes.java
++++ b/net/minecraft/world/entity/EntityTypes.java
+@@ -1177,7 +1177,7 @@ public class EntityTypes {
+             .noLootTable()
+             .noSave()
+             .noSummon()
+-            .sized(0.25F, 0.25F)
++            .sized(0.25F, 0.25F) // Selenium - Fishing hook dimensions are created here
+             .clientTrackingRange(4)
+             .updateInterval(5)
+     );
+diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
+index c0bb1b62dfcdebbd34a8e8423fa36eb4924a55e5..d9503c619ef06a5a67461f30fa84894502ba96bd 100644
+--- a/net/minecraft/world/entity/projectile/FishingHook.java
++++ b/net/minecraft/world/entity/projectile/FishingHook.java
+@@ -101,6 +101,22 @@ public class FishingHook extends Projectile {
+         this.setOwner(player);
+         float xRot1 = player.getXRot();
+         float yRot1 = player.getYRot();
++        // Selenium start - Restore Legacy Fishing Hook
++        this.snapTo(player.getX(), player.getEyeY(), player.getZ(), yRot1, xRot1);
++        Vec3 legacyPosition = new Vec3(
++            this.position().x() - (Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * 0.16F),
++            this.position().y() - 0.10000000149011612D,
++            this.position().z() - (Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * 0.16F)
++        );
++        this.setPos(legacyPosition);
++        Vec3 legacyRotation = new Vec3(
++            -(Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * Mth.cos(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F),
++            -(Mth.sin(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F),
++            Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * Mth.cos(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F
++        );
++        this.selenium$updateMomentum(legacyRotation, 1.5F, 1.0F);
++        if (true) return;
++        // Selenium end - Restore Legacy Fishing Hook
+         float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
+         float ySin = Mth.sin(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
+         float xCos = -Mth.cos(-xRot1 * Mth.DEG_TO_RAD);
+@@ -122,6 +138,21 @@ public class FishingHook extends Projectile {
+         this.yRotO = this.getYRot();
+         this.xRotO = this.getXRot();
+     }
++    // Selenium start - Restore Legacy Fishing Hook
++    private void selenium$updateMomentum(final Vec3 momentum, final float f, final float f1) {
++        Vec3 motion = momentum.normalize()
++            .add(this.random.nextGaussian() * 0.007499999832361937D * f1)
++            .multiply(f, f, f);
++        this.setDeltaMovement(motion);
++        double horizontal = motion.horizontalDistance();
++        this.setRot(
++            (float) (Mth.atan2(motion.x(), motion.z()) * Mth.RAD_TO_DEG),
++            (float) (Mth.atan2(motion.y(), horizontal) * Mth.RAD_TO_DEG)
++        );
++        this.setOldRot();
++        this.life = 0;
++    }
++    // Selenium end - Restore Legacy Fishing Hook
+ 
+     @Override
+     public InterpolationHandler getInterpolation() {
+@@ -254,7 +285,7 @@ public class FishingHook extends Projectile {
+             }
+ 
+             if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) {
+-                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.03, 0.0));
++                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.04, 0.0)); // Selenium - Restore gravity
+             }
+ 
+             this.move(MoverType.SELF, this.getDeltaMovement());
+@@ -299,6 +330,7 @@ public class FishingHook extends Projectile {
+     protected void onHitEntity(final EntityHitResult hitResult) {
+         super.onHitEntity(hitResult);
+         if (!this.level().isClientSide()) {
++            hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().mobProjectile(this, this.getPlayerOwner()), 0.0F); // Selenium - Fishing rod knockback
+             this.setHookedEntity(hitResult.getEntity());
+         }
+     }
+@@ -594,6 +626,11 @@ public class FishingHook extends Projectile {
+     public void pullEntity(final Entity entity) {
+         Entity owner = this.getOwner();
+         if (owner != null) {
++            // Selenium start - Legacy fishing hook pull
++            Vec3 difference = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ());
++            entity.setDeltaMovement(entity.getDeltaMovement().add(difference.scale(0.1).add(0.0, Math.sqrt(difference.length()) * 0.08, 0.0)));
++            if (true) return;
++            // Selenium end - Legacy fishing hook pull
+             Vec3 delta = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ()).scale(0.1);
+             entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
+         }
