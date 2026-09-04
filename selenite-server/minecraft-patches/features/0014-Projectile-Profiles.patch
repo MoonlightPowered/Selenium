@@ -1,0 +1,399 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Thu, 3 Sep 2026 22:21:42 -0500
+Subject: [PATCH] Projectile Profiles
+
+
+diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+index 62a073c3cf878b8ef7592f5157b729b969e32107..962cd8a492d15b9c41093679f29e95a7c7824e6c 100644
+--- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
++++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+@@ -83,7 +83,7 @@ public abstract class ThrowableProjectile extends Projectile {
+                     );
+             }
+ 
+-            inertia = 0.8F;
++            inertia = this.getWaterDrag(); // Selenite - Projectile Profiles
+         } else {
+             inertia = this.getAirDrag();
+         }
+@@ -95,6 +95,11 @@ public abstract class ThrowableProjectile extends Projectile {
+     protected float getAirDrag() {
+         return 0.99F;
+     }
++    // Selenite start - Projectile Profiles
++    protected float getWaterDrag() {
++        return 0.8F;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     private void handleFirstTickBubbleColumn() {
+         if (this.firstTick) {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
+index 187cca14c69b2b472770d949cf61e4c0b7e098c6..873dcc1d5928af18261ab10624495cb350797a67 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
+@@ -27,25 +27,56 @@ public abstract class AbstractThrownPotion extends ThrowableItemProjectile {
+     public static final double SPLASH_RANGE = 4.0;
+     protected static final double SPLASH_RANGE_SQ = 16.0;
+     public static final Predicate<LivingEntity> WATER_SENSITIVE_OR_ON_FIRE = livingEntity -> livingEntity.isSensitiveToWater() || livingEntity.isOnFire();
++    // Selenite start - Projectile Profiles
++    private final double selenite$gravity;
++    private final float selenite$waterDrag;
++    private final float selenite$airDrag;
++    // Selenite end - Projectile Profiles
+ 
+     public AbstractThrownPotion(final EntityType<? extends AbstractThrownPotion> type, final Level level) {
+         super(type, level);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.05;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public AbstractThrownPotion(final EntityType<? extends AbstractThrownPotion> type, final Level level, final LivingEntity owner, final ItemStack itemStack) {
+         super(type, owner, level, itemStack);
++        // Selenite start - Projectile Profiles
++        com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = owner.getBukkitLivingEntity().getCombatProfile().getProjectile().getThrownPotion();
++        this.selenite$gravity = properties.getGravity();
++        this.selenite$airDrag = properties.getAirDrag();
++        this.selenite$waterDrag = properties.getWaterDrag();
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public AbstractThrownPotion(
+         final EntityType<? extends AbstractThrownPotion> type, final Level level, final double x, final double y, final double z, final ItemStack itemStack
+     ) {
+         super(type, x, y, z, level, itemStack);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.05;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     @Override
+     protected double getDefaultGravity() {
+-        return 0.05;
++        return this.selenite$gravity; // Selenite - Projectile Profiles
+     }
++    // Selenite start - Projectile Profiles
++    @Override
++    protected float getAirDrag() {
++        return this.selenite$airDrag;
++    }
++    @Override
++    protected float getWaterDrag() {
++        return this.selenite$waterDrag;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     @Override
+     protected void onHitBlock(final BlockHitResult hitResult) {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
+index d183a75c87626c680b96016c535f31acdfbc710e..7e668b1ebca5f509c03d5e8418b855c395fdd994 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
+@@ -18,17 +18,52 @@ import net.minecraft.world.phys.EntityHitResult;
+ import net.minecraft.world.phys.HitResult;
+ 
+ public class Snowball extends ThrowableItemProjectile {
++    // Selenite start - Projectile Profiles
++    private final double selenite$gravity;
++    private final float selenite$waterDrag;
++    private final float selenite$airDrag;
++    // Selenite end - Projectile Profiles
+     public Snowball(final EntityType<? extends Snowball> type, final Level level) {
+         super(type, level);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.03;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public Snowball(final Level level, final LivingEntity mob, final ItemStack itemStack) {
+         super(EntityTypes.SNOWBALL, mob, level, itemStack);
++        // Selenite start - Projectile Profiles
++        com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getSnowball();
++        this.selenite$gravity = properties.getGravity();
++        this.selenite$airDrag = properties.getAirDrag();
++        this.selenite$waterDrag = properties.getWaterDrag();
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public Snowball(final Level level, final double x, final double y, final double z, final ItemStack itemStack) {
+         super(EntityTypes.SNOWBALL, x, y, z, level, itemStack);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.03;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
++    // Selenite start - Projectile Profiles
++    @Override
++    protected double getDefaultGravity() {
++        return this.selenite$gravity;
++    }
++    @Override
++    protected float getAirDrag() {
++        return this.selenite$airDrag;
++    }
++    @Override
++    protected float getWaterDrag() {
++        return this.selenite$waterDrag;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     @Override
+     protected Item getDefaultItem() {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
+index b844dee92b175ddef4506d96e513e5ca3d27750d..7dc16f6f9a2088ce06b41033ff6cd4a60973b1e6 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
+@@ -21,18 +21,53 @@ import net.minecraft.world.phys.HitResult;
+ 
+ public class ThrownEgg extends ThrowableItemProjectile {
+     private static final EntityDimensions ZERO_SIZED_DIMENSIONS = EntityDimensions.fixed(0.0F, 0.0F);
++    // Selenite start - Projectile Profiles
++    private final double selenite$gravity;
++    private final float selenite$waterDrag;
++    private final float selenite$airDrag;
++    // Selenite end - Projectile Profiles
+ 
+     public ThrownEgg(final EntityType<? extends ThrownEgg> type, final Level level) {
+         super(type, level);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.03;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public ThrownEgg(final Level level, final LivingEntity mob, final ItemStack itemStack) {
+         super(EntityTypes.EGG, mob, level, itemStack);
++        // Selenite start - Projectile Profiles
++        com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getEgg();
++        this.selenite$gravity = properties.getGravity();
++        this.selenite$airDrag = properties.getAirDrag();
++        this.selenite$waterDrag = properties.getWaterDrag();
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public ThrownEgg(final Level level, final double x, final double y, final double z, final ItemStack itemStack) {
+         super(EntityTypes.EGG, x, y, z, level, itemStack);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.03;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
++    // Selenite start - Projectile Profiles
++    @Override
++    protected double getDefaultGravity() {
++        return this.selenite$gravity;
++    }
++    @Override
++    protected float getAirDrag() {
++        return this.selenite$airDrag;
++    }
++    @Override
++    protected float getWaterDrag() {
++        return this.selenite$waterDrag;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     @Override
+     public void handleEntityEvent(final byte id) {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..f29e86ad346891b2a21b9cf6d6986fe984e815f6 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+@@ -32,14 +32,44 @@ import org.jspecify.annotations.Nullable;
+ 
+ public class ThrownEnderpearl extends ThrowableItemProjectile {
+     private long ticketTimer = 0L;
++    // Selenite start - Projectile Profiles
++    private final double selenite$gravity;
++    private final float selenite$waterDrag;
++    private final float selenite$airDrag;
++    // Selenite end - Projectile Profiles
+ 
+     public ThrownEnderpearl(final EntityType<? extends ThrownEnderpearl> type, final Level level) {
+         super(type, level);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.03;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public ThrownEnderpearl(final Level level, final LivingEntity mob, final ItemStack itemStack) {
+         super(EntityTypes.ENDER_PEARL, mob, level, itemStack);
++        // Selenite start - Projectile Profiles
++        com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getEnderpearl();
++        this.selenite$gravity = properties.getGravity();
++        this.selenite$airDrag = properties.getAirDrag();
++        this.selenite$waterDrag = properties.getWaterDrag();
++        // Selenite end - Projectile Profiles
+     }
++    // Selenite start - Projectile Profiles
++    @Override
++    protected double getDefaultGravity() {
++        return this.selenite$gravity;
++    }
++    @Override
++    protected float getAirDrag() {
++        return this.selenite$airDrag;
++    }
++    @Override
++    protected float getWaterDrag() {
++        return this.selenite$waterDrag;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     @Override
+     protected Item getDefaultItem() {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
+index 170642939ef25e22e775e75c0fddfed70f7e59b8..aa2d783ea03dbdf1705cb708ebf4f878b7409a9c 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
+@@ -15,16 +15,37 @@ import net.minecraft.world.phys.HitResult;
+ import net.minecraft.world.phys.Vec3;
+ 
+ public class ThrownExperienceBottle extends ThrowableItemProjectile {
++    // Selenite start - Projectile Profiles
++    private final double selenite$gravity;
++    private final float selenite$waterDrag;
++    private final float selenite$airDrag;
++    // Selenite end - Projectile Profiles
+     public ThrownExperienceBottle(final EntityType<? extends ThrownExperienceBottle> type, final Level level) {
+         super(type, level);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.07;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public ThrownExperienceBottle(final Level level, final LivingEntity mob, final ItemStack itemStack) {
+         super(EntityTypes.EXPERIENCE_BOTTLE, mob, level, itemStack);
++        // Selenite start - Projectile Profiles
++        com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getExperienceBottle();
++        this.selenite$gravity = properties.getGravity();
++        this.selenite$airDrag = properties.getAirDrag();
++        this.selenite$waterDrag = properties.getWaterDrag();
++        // Selenite end - Projectile Profiles
+     }
+ 
+     public ThrownExperienceBottle(final Level level, final double x, final double y, final double z, final ItemStack itemStack) {
+         super(EntityTypes.EXPERIENCE_BOTTLE, x, y, z, level, itemStack);
++        // Selenite start - Projectile Profiles
++        this.selenite$gravity = 0.07;
++        this.selenite$airDrag = 0.99F;
++        this.selenite$waterDrag = 0.8F;
++        // Selenite end - Projectile Profiles
+     }
+ 
+     @Override
+@@ -34,8 +55,18 @@ public class ThrownExperienceBottle extends ThrowableItemProjectile {
+ 
+     @Override
+     protected double getDefaultGravity() {
+-        return 0.07;
++        return this.selenite$gravity; // Selenite - Projectile Profiles
+     }
++    // Selenite start - Projectile Profiles
++    @Override
++    protected float getAirDrag() {
++        return this.selenite$airDrag;
++    }
++    @Override
++    protected float getWaterDrag() {
++        return this.selenite$waterDrag;
++    }
++    // Selenite end - Projectile Profiles
+ 
+     @Override
+     protected void onHit(final HitResult hitResult) {
+diff --git a/net/minecraft/world/item/EggItem.java b/net/minecraft/world/item/EggItem.java
+index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..c8592eb485287a6572a7a2ae4c6a5716bd470ef0 100644
+--- a/net/minecraft/world/item/EggItem.java
++++ b/net/minecraft/world/item/EggItem.java
+@@ -24,7 +24,10 @@ public class EggItem extends Item implements ProjectileItem {
+     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+         ItemStack itemStack = player.getItemInHand(hand);
+         // Paper start
+-        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, 0.0F, EggItem.PROJECTILE_SHOOT_POWER, 1.0F);
++        // Selenite start - Projectile Profiles
++        final com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEgg();
++        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.selenite$spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
++        // Selenite end - Projectile Profiles
+         com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownEgg.projectile().getBukkitEntity());
+         if (event.callEvent() && thrownEgg.attemptSpawn()) {
+             if (event.shouldConsume()) {
+diff --git a/net/minecraft/world/item/EnderpearlItem.java b/net/minecraft/world/item/EnderpearlItem.java
+index 17a005321601b0fef71604e4468134f1e98cd974..e42a134df23e7c3843dcca38e29e650c69d87df0 100644
+--- a/net/minecraft/world/item/EnderpearlItem.java
++++ b/net/minecraft/world/item/EnderpearlItem.java
+@@ -24,7 +24,10 @@ public class EnderpearlItem extends Item {
+         if (level instanceof ServerLevel serverLevel) {
+             // CraftBukkit start
+             // Paper start - PlayerLaunchProjectileEvent
+-            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, 0.0F, EnderpearlItem.PROJECTILE_SHOOT_POWER, 1.0F);
++            // Selenite start - Projectile Profiles
++            final com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEnderpearl();
++            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.selenite$spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
++            // Selenite end - Projectile Profiles
+             com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownEnderpearl.projectile().getBukkitEntity());
+             if (event.callEvent() && thrownEnderpearl.attemptSpawn()) {
+                 if (event.shouldConsume()) {
+diff --git a/net/minecraft/world/item/ExperienceBottleItem.java b/net/minecraft/world/item/ExperienceBottleItem.java
+index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..f2b07150bf35770e6cb03dd8812964a880227dfa 100644
+--- a/net/minecraft/world/item/ExperienceBottleItem.java
++++ b/net/minecraft/world/item/ExperienceBottleItem.java
+@@ -24,7 +24,10 @@ public class ExperienceBottleItem extends Item implements ProjectileItem {
+         // Paper - PlayerLaunchProjectileEvent - moved down
+         if (level instanceof ServerLevel serverLevel) {
+             // Paper start - PlayerLaunchProjectileEvent
+-            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, -20.0F, 0.7F, 1.0F);
++            // Selenite start - Projectile Profiles
++            final com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getExperienceBottle();
++            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.selenite$spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
++            // Selenite end - Projectile Profiles
+             com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownExperienceBottle.projectile().getBukkitEntity());
+             if (event.callEvent() && thrownExperienceBottle.attemptSpawn()) {
+                 if (event.shouldConsume()) {
+diff --git a/net/minecraft/world/item/SnowballItem.java b/net/minecraft/world/item/SnowballItem.java
+index 101b259068875deb0cc8790d61664d9cd85e0667..7bfb3aaba5bd97172c516a9ccd25abc9332bff26 100644
+--- a/net/minecraft/world/item/SnowballItem.java
++++ b/net/minecraft/world/item/SnowballItem.java
+@@ -26,7 +26,10 @@ public class SnowballItem extends Item implements ProjectileItem {
+         // CraftBukkit start - moved down
+         if (level instanceof ServerLevel serverLevel) {
+             // Paper start - PlayerLaunchProjectileEvent
+-            final Projectile.Delayed<Snowball> snowball = Projectile.spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, 0.0F, SnowballItem.PROJECTILE_SHOOT_POWER, 1.0F);
++            // Selenite start - Projectile Profiles
++            final com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getSnowball();
++            final Projectile.Delayed<Snowball> snowball = Projectile.selenite$spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
++            // Selenite end - Projectile Profiles
+             com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) snowball.projectile().getBukkitEntity());
+             if (event.callEvent() && snowball.attemptSpawn()) {
+                 player.awardStat(Stats.ITEM_USED.get(this));
+diff --git a/net/minecraft/world/item/ThrowablePotionItem.java b/net/minecraft/world/item/ThrowablePotionItem.java
+index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..9440931f5c4d0146e0889af9ac0888b8061eb8ce 100644
+--- a/net/minecraft/world/item/ThrowablePotionItem.java
++++ b/net/minecraft/world/item/ThrowablePotionItem.java
+@@ -24,7 +24,10 @@ public abstract class ThrowablePotionItem extends PotionItem implements Projecti
+         ItemStack itemStack = player.getItemInHand(hand);
+         if (level instanceof ServerLevel serverLevel) {
+             // Paper start - PlayerLaunchProjectileEvent
+-            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, -20.0F, 0.5F, 1.0F);
++            // Selenite start - Projectile Profiles
++            final com.moonlightpowered.selenite.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.selenite$spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
++            // Selenite end - Projectile Profiles
+             com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownPotion.projectile().getBukkitEntity());
+             if (event.callEvent() && thrownPotion.attemptSpawn()) {
+                 if (event.shouldConsume()) {

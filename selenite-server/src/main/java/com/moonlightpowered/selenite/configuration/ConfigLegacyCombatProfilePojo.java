@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenite.configuration;
 
+import com.moonlightpowered.selenite.configuration.combat.ProjectileProperties;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
@@ -79,6 +80,27 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
 
         @Section("fallback")
         public LegacyKnockbackProperties fallback = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
+
+    }
+
+    @Section("projectile")
+    public Projectile projectile = new Projectile();
+    public static class Projectile {
+
+        @Section("thrown-potion")
+        public ProjectileProperties thrownPotion = new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
+
+        @Section("snowball")
+        public ProjectileProperties snowball = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
+
+        @Section("egg")
+        public ProjectileProperties egg = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
+
+        @Section("enderpearl")
+        public ProjectileProperties enderpearl = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
+
+        @Section("experience-bottle")
+        public ProjectileProperties experienceBottle = new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
 
     }
 

@@ -118,13 +118,13 @@ public class SeleniteCommand {
                                     final Key key = ctx.getArgument("key", Key.class);
                                     final CommandSender sender = ctx.getSource().getSender();
 
-                                    Optional<Supplier<CombatProfile<?>>> generatorOptional = CombatProfileService.getProfileGeneratorByKey(key);
+                                    Optional<Supplier<CombatProfile<?,?>>> generatorOptional = CombatProfileService.getProfileGeneratorByKey(key);
                                     if (generatorOptional.isEmpty()) {
                                         sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
                                         return Command.SINGLE_SUCCESS;
                                     }
 
-                                    Supplier<CombatProfile<?>> generator = generatorOptional.get();
+                                    Supplier<CombatProfile<?,?>> generator = generatorOptional.get();
                                     for (Player player : players) {
                                         player.setCombatProfile(generator.get());
                                         ((CraftPlayer) player).getHandle().selenite$refreshDetails();

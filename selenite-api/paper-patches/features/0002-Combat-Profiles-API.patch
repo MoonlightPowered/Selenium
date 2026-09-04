@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index a8e67888e63ae1d387e432827dc96590767b7b7f..53e6b96c2f2c46bb353ba4512ec6000adb7f7d16 100644
+index a8e67888e63ae1d387e432827dc96590767b7b7f..7229bbdaeba7b19c47c0006980d34cf78a09744c 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
 @@ -2774,4 +2774,7 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
@@ -13,11 +13,11 @@ index a8e67888e63ae1d387e432827dc96590767b7b7f..53e6b96c2f2c46bb353ba4512ec6000a
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping
 +    // Selenite start - Combat Profiles API
-+    void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenite.entity.CombatProfile<?>> supplier);
++    void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenite.entity.CombatProfile<?,?>> supplier);
 +    // Selenite end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index ab18c028fd800a7b2da91e5c32a4547beea1d92b..a49e14fe1621eda12356c18c7c377ff8ad8da1b0 100644
+index ab18c028fd800a7b2da91e5c32a4547beea1d92b..928788c4ac1282d91dc47675fb6d0f2afa3b9490 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
 @@ -1559,4 +1559,23 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
@@ -31,7 +31,7 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..a49e14fe1621eda12356c18c7c377ff8
 +     *
 +     * @return combat profile
 +     */
-+    default com.moonlightpowered.selenite.entity.@org.jspecify.annotations.NonNull CombatProfile<?> getCombatProfile() {
++    default com.moonlightpowered.selenite.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getCombatProfile() {
 +        return null;
 +    }
 +
@@ -40,7 +40,7 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..a49e14fe1621eda12356c18c7c377ff8
 +     *
 +     * @param profile combat profile
 +     */
-+    default void setCombatProfile(com.moonlightpowered.selenite.entity.@org.jspecify.annotations.NonNull CombatProfile<?> profile) {
++    default void setCombatProfile(com.moonlightpowered.selenite.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> profile) {
 +    }
 +    // Selenite end - Combat Profiles API
  }

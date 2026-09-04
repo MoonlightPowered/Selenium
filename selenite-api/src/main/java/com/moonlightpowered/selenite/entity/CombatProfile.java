@@ -5,7 +5,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public interface CombatProfile <KB extends KnockbackProfile<?>> {
+public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends ProjectileProfile<?>> {
 
     Key getKey();
 
@@ -14,6 +14,8 @@ public interface CombatProfile <KB extends KnockbackProfile<?>> {
     CombatType getCombatType();
 
     KB getKnockback();
+
+    PJ getProjectile();
 
     /* TODO
     CooldownProfile getCooldownBehavior();

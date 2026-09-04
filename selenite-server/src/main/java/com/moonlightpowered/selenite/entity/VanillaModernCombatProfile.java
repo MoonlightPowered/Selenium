@@ -5,7 +5,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKnockbackProfile> {
+public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKnockbackProfile, VanillaProjectileProfile> {
 
     public static final Key DEFAULT_KEY = Key.key("modern");
 
@@ -13,6 +13,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     private final String displayName;
 
     private final VanillaModernKnockbackProfile knockback;
+    private final VanillaProjectileProfile projectile;
 
     private final boolean projectilesInheritVelocity;
     private final boolean interruptsSprintOnHit;
@@ -30,6 +31,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             DEFAULT_KEY,
             "Vanilla Modern",
             new VanillaModernKnockbackProfile(),
+            new VanillaProjectileProfile(),
             true,
             true,
             true,
@@ -46,6 +48,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final Key key,
         final String displayName,
         final VanillaModernKnockbackProfile knockback,
+        final VanillaProjectileProfile projectile,
         final boolean projectilesInheritVelocity,
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
@@ -59,6 +62,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.key = key;
         this.displayName = displayName;
         this.knockback = knockback;
+        this.projectile = projectile;
         this.projectilesInheritVelocity = projectilesInheritVelocity;
         this.interruptsSprintOnHit = interruptsSprintOnHit;
         this.canAttributeSwap = canAttributeSwap;
@@ -88,6 +92,11 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public VanillaModernKnockbackProfile getKnockback() {
         return this.knockback;
+    }
+
+    @Override
+    public VanillaProjectileProfile getProjectile() {
+        return this.projectile;
     }
 
     @Override
