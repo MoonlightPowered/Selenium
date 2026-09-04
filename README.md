@@ -80,7 +80,7 @@ All patches are licensed under the MIT license.
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
 ## Taking patches from Selenium
-If you're a user scraping the internet for patches, please take the following configurations:
+If you're a user scraping the internet for patches, please take the following considerations:
 1. Do not omit or relocate/rename the packages or classes.
 2. Be sure to include your fork as brand-compatible with `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
 3. Do not omit the (SeleniumClient)[https://github.com/MoonlightPowered/SeleniumClient] protocol
