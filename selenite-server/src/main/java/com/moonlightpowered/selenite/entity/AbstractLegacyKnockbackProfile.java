@@ -16,12 +16,12 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public abstract class AbstractLegacyKnockbackProfile extends KnockbackProfile<VanillaLegacyKnockbackProperties> {
+public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnockbackProperties> extends KnockbackProfile<T> {
 
     @Override
     public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source0, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause) {
         LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        VanillaLegacyKnockbackProperties properties = this.getPropertiesFromDamageSource(source0);
+        T properties = this.getPropertiesFromDamageSource(source0);
 
         double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         double magnitude = Math.sqrt(xd * xd + zd * zd);
@@ -45,7 +45,7 @@ public abstract class AbstractLegacyKnockbackProfile extends KnockbackProfile<Va
     public void handleExtraKnockback(final org.bukkit.entity.LivingEntity self, final org.bukkit.entity.Entity entity0, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect) {
         LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
         Entity entity = ((CraftEntity) entity0).getHandle();
-        VanillaLegacyKnockbackProperties properties = this.getPropertiesFromDamageSource(damageSource0);
+        T properties = this.getPropertiesFromDamageSource(damageSource0);
 
         Vec3 motion = new Vec3(
             -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * properties.getHorizontalExtra()),

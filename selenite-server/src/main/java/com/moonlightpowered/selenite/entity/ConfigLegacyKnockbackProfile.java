@@ -3,10 +3,11 @@ package com.moonlightpowered.selenite.entity;
 import com.moonlightpowered.selenite.configuration.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenite.configuration.IConfigReloadable;
 import com.moonlightpowered.selenite.entity.knockback.ConfigLegacyKnockbackProperties;
+import com.moonlightpowered.selenite.entity.knockback.VanillaLegacyKnockbackProperties;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigLegacyKnockbackProfile extends AbstractLegacyKnockbackProfile implements IConfigReloadable {
+public class ConfigLegacyKnockbackProfile extends AbstractLegacyKnockbackProfile<ConfigLegacyKnockbackProperties> implements IConfigReloadable {
 
     private final ConfigLegacyCombatProfilePojo pojo;
 

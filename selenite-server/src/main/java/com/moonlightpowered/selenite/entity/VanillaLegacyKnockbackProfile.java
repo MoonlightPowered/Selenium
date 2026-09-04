@@ -4,7 +4,7 @@ import com.moonlightpowered.selenite.entity.knockback.VanillaLegacyKnockbackProp
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaLegacyKnockbackProfile extends AbstractLegacyKnockbackProfile {
+public class VanillaLegacyKnockbackProfile extends AbstractLegacyKnockbackProfile<VanillaLegacyKnockbackProperties> {
 
     private final VanillaLegacyKnockbackProperties melee;
     private final VanillaLegacyKnockbackProperties fishingHook;
