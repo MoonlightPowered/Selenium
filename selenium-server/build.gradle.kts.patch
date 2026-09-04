@@ -81,8 +81,8 @@
 -            "Specification-Vendor" to "Pufferfish Host & Serlith Network", // Pufferfish
 -            "Brand-Id" to "pufferfish:pufferfish", // Pufferfish
 -            "Brand-Name" to "Pufferfish", // Pufferfish
-+            "Specification-Vendor" to "Biquaternions", // Pufferfish // Selenium
-+            "Brand-Id" to "biquaternions:selenium", // Pufferfish // Selenium
++            "Specification-Vendor" to "MoonlightPowered", // Pufferfish // Selenium
++            "Brand-Id" to "moonlight:selenium", // Pufferfish // Selenium
 +            "Brand-Name" to "Selenium", // Pufferfish // Selenium
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),

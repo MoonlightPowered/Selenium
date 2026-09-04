@@ -79,6 +79,17 @@ All patches are licensed under the MIT license.
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
+## Taking patches from Selenium
+If you're a user scraping the internet for patches, please take the following configurations:
+1. Do not omit or relocate/rename the packages or classes.
+2. Be sure to include your fork as brand-compatible with `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
+3. Do not omit the (SeleniumClient)[https://github.com/MoonlightPowered/SeleniumClient] protocol
+
+One of the goals of this project is to provide a standard for people that want to run 1.8 combat, but don't want
+to be limited by +10-year-old features. \
+For this to work, the API has to remain standardized across all platforms that implement it, the packages and classes have to match,
+the client protocol has to exist, and plugins should be able to check for brand compatibility easily.
+
 ## Building and setting up
 
 #### Initial setup
