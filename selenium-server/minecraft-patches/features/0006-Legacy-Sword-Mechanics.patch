@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 036bdd3b006692125b0b468ca69b95bab842cfef..104b6ebccc58c19b4cd6ff12a7ed6566b5d4afcd 100644
+index 700d5106e1e77f0d630eea966beb72e0019cb894..937a9e62d9f8939ddd8941de148f5ff29b0ac177 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1489,6 +1489,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -23,18 +23,9 @@ index 036bdd3b006692125b0b468ca69b95bab842cfef..104b6ebccc58c19b4cd6ff12a7ed6566
                  return false;
              }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 19b60500279ddf76c7edbbfbd814caa435a9f6db..ab087e0035a3861544a8c94109225b379a3885d5 100644
+index 5773d5a00700e27c828e89ac3fee42b1f65d8499..f6ab1408006e4b15464c6c14fb54095adea291b6 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -220,7 +220,7 @@ public abstract class Player extends Avatar implements ContainerUser {
-         return LivingEntity.createLivingAttributes()
-             .add(Attributes.ATTACK_DAMAGE, 1.0)
-             .add(Attributes.MOVEMENT_SPEED, 0.1F)
--            .add(Attributes.ATTACK_SPEED)
-+            .add(Attributes.ATTACK_SPEED, 1024.0F) // Selenium - Disable attack cooldown
-             .add(Attributes.LUCK)
-             .add(Attributes.BLOCK_INTERACTION_RANGE)
-             .add(Attributes.BLOCK_BREAK_SPEED)
 @@ -1977,6 +1977,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
@@ -43,8 +34,25 @@ index 19b60500279ddf76c7edbbfbd814caa435a9f6db..ab087e0035a3861544a8c94109225b37
          float requiredStrength = itemStack.getOrDefault(DataComponents.MINIMUM_ATTACK_CHARGE, 0.0F);
          float optimisticStrength = (this.attackStrengthTicker + tolerance) / this.getCurrentItemAttackStrengthDelay();
          return requiredStrength > 0.0F && optimisticStrength < requiredStrength;
+@@ -2228,6 +2229,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+     public boolean onClimbable() {
+         return !this.abilities.flying && super.onClimbable();
+     }
++    // Selenium start - Legacy attack speed
++    @Override
++    public void selenium$refreshDetails() {
++        final net.minecraft.world.entity.ai.attributes.AttributeInstance attackSpeed = this.getAttributes().getInstance(Attributes.ATTACK_SPEED);
++        if (attackSpeed != null) {
++            attackSpeed.setBaseValue(80.0);
++        }
++        super.selenium$refreshDetails();
++    }
++    // Selenium end - Legacy attack speed
+ 
+     public String debugInfo() {
+         return MoreObjects.toStringHelper(this)
 diff --git a/net/minecraft/world/item/Items.java b/net/minecraft/world/item/Items.java
-index f7d7bd4f06358183b1ed54bfef4c4db822ebe0f9..e61b052a1639d775146aca325c75267b136020d0 100644
+index f7d7bd4f06358183b1ed54bfef4c4db822ebe0f9..2192b5973aaec96109f87e371fa3a483199137b2 100644
 --- a/net/minecraft/world/item/Items.java
 +++ b/net/minecraft/world/item/Items.java
 @@ -996,38 +996,38 @@ public class Items {

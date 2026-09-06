@@ -5,7 +5,7 @@ Subject: [PATCH] Configurable Combat Profiles
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
-index 328784ba08236553e49d62320b79f7222292412f..665605a0b2b027a8982b0430e1130267313073a7 100644
+index 328784ba08236553e49d62320b79f7222292412f..6680bbad957238a5db45c4725b4984be4f77556f 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 @@ -449,6 +449,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
@@ -17,7 +17,7 @@ index 328784ba08236553e49d62320b79f7222292412f..665605a0b2b027a8982b0430e1130267
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9a848431f86fccc284b3090a8285dd19a263b15e..ef7cfd53148fffa1690a10bbc14a4e245b3365a5 100644
+index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5990ccf7f 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1106,7 +1106,7 @@ public class ServerGamePacketListenerImpl
@@ -135,7 +135,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..ef7cfd53148fffa1690a10bbc14a4e24
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..4ed791d5ed8d8e436a7ab74a9d68a922e3ea5728 100644
+index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..40c48aaaea7b4ddebdecbd9e7dd80b516084d5bf 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -164,16 +164,8 @@ index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..4ed791d5ed8d8e436a7ab74a9d68a922
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
-@@ -5466,6 +5478,7 @@ public abstract class Entity
-             return this.save;
-         }
-     }
-+    public void selenium$refreshDetails() {} // Selenium
- 
-     // Paper start
-     public boolean isTicking() {
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..091735531249444f415847f1ab6a5530dd2f1866 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..700d5106e1e77f0d630eea966beb72e0019cb894 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -233,7 +225,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..091735531249444f415847f1ab6a5530
      @Override
      public Waypoint.Icon waypointIcon() {
 diff --git a/net/minecraft/world/entity/ai/attributes/Attributes.java b/net/minecraft/world/entity/ai/attributes/Attributes.java
-index 54a8384f1bc805865e81aeebcf1eadc89d097c91..ad36ca5619ae3bec979c646fa25e5155cb8f52b8 100644
+index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb7e512b26 100644
 --- a/net/minecraft/world/entity/ai/attributes/Attributes.java
 +++ b/net/minecraft/world/entity/ai/attributes/Attributes.java
 @@ -59,6 +59,7 @@ public class Attributes {
@@ -245,7 +237,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..ad36ca5619ae3bec979c646fa25e5155
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..310ed7a7617b745ff18b2e139b45aaca52469023 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..5773d5a00700e27c828e89ac3fee42b1f65d8499 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1053,7 +1053,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -312,7 +304,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..310ed7a7617b745ff18b2e139b45aaca
          }
  
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 131ec92755d4f00f03347269d2c6ba90d1b460ca..80d4bead28adc241b9eb3609d1c164bdf9221256 100644
+index bfe5545a9d9ec1e8c85136ad73fed3ae956ad647..7ad40e15d33e6295e7c24ee05b1cea611199ea11 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -202,7 +202,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
@@ -325,7 +317,7 @@ index 131ec92755d4f00f03347269d2c6ba90d1b460ca..80d4bead28adc241b9eb3609d1c164bd
          }
          // Paper end - allow disabling relative velocity
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-index 62a073c3cf878b8ef7592f5157b729b969e32107..962cd8a492d15b9c41093679f29e95a7c7824e6c 100644
+index 62a073c3cf878b8ef7592f5157b729b969e32107..534e1735c4bd2e95c7efe754bbd87c496907e132 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 +++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 @@ -83,7 +83,7 @@ public abstract class ThrowableProjectile extends Projectile {
@@ -350,7 +342,7 @@ index 62a073c3cf878b8ef7592f5157b729b969e32107..962cd8a492d15b9c41093679f29e95a7
      private void handleFirstTickBubbleColumn() {
          if (this.firstTick) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
-index 187cca14c69b2b472770d949cf61e4c0b7e098c6..873dcc1d5928af18261ab10624495cb350797a67 100644
+index 187cca14c69b2b472770d949cf61e4c0b7e098c6..8c42b822f28fd47682c56d6ac62ba032cf4d7d97 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 @@ -27,25 +27,56 @@ public abstract class AbstractThrownPotion extends ThrowableItemProjectile {
@@ -412,7 +404,7 @@ index 187cca14c69b2b472770d949cf61e4c0b7e098c6..873dcc1d5928af18261ab10624495cb3
      @Override
      protected void onHitBlock(final BlockHitResult hitResult) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-index d183a75c87626c680b96016c535f31acdfbc710e..7e668b1ebca5f509c03d5e8418b855c395fdd994 100644
+index d183a75c87626c680b96016c535f31acdfbc710e..4ea5d434581130254599ec9882b59055bc914a5a 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 @@ -18,17 +18,52 @@ import net.minecraft.world.phys.EntityHitResult;
@@ -469,7 +461,7 @@ index d183a75c87626c680b96016c535f31acdfbc710e..7e668b1ebca5f509c03d5e8418b855c3
      @Override
      protected Item getDefaultItem() {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
-index b844dee92b175ddef4506d96e513e5ca3d27750d..7dc16f6f9a2088ce06b41033ff6cd4a60973b1e6 100644
+index b844dee92b175ddef4506d96e513e5ca3d27750d..72394cea2f51e934f4aacb6b29f967f046ad0541 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 @@ -21,18 +21,53 @@ import net.minecraft.world.phys.HitResult;
@@ -527,7 +519,7 @@ index b844dee92b175ddef4506d96e513e5ca3d27750d..7dc16f6f9a2088ce06b41033ff6cd4a6
      @Override
      public void handleEntityEvent(final byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..f29e86ad346891b2a21b9cf6d6986fe984e815f6 100644
+index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e7f5baefd9dc97a73b469f6ff50e9bf29326edde 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -32,14 +32,44 @@ import org.jspecify.annotations.Nullable;
@@ -576,7 +568,7 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..f29e86ad346891b2a21b9cf6d6986fe9
      @Override
      protected Item getDefaultItem() {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
-index 170642939ef25e22e775e75c0fddfed70f7e59b8..aa2d783ea03dbdf1705cb708ebf4f878b7409a9c 100644
+index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a1e129caf 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 @@ -15,16 +15,37 @@ import net.minecraft.world.phys.HitResult;
@@ -638,7 +630,7 @@ index 170642939ef25e22e775e75c0fddfed70f7e59b8..aa2d783ea03dbdf1705cb708ebf4f878
      @Override
      protected void onHit(final HitResult hitResult) {
 diff --git a/net/minecraft/world/food/FoodData.java b/net/minecraft/world/food/FoodData.java
-index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..7a7f0c579833ea15fc345a45b162c619b82417e9 100644
+index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..39803e4a5672f2cd0fbab59b57e66929eed4d703 100644
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
 @@ -66,7 +66,8 @@ public class FoodData {
@@ -661,7 +653,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..7a7f0c579833ea15fc345a45b162c619
              }
          } else if (this.foodLevel <= 0) {
 diff --git a/net/minecraft/world/item/EggItem.java b/net/minecraft/world/item/EggItem.java
-index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..c8592eb485287a6572a7a2ae4c6a5716bd470ef0 100644
+index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..12ad90cfb30a10c1126c61ae383be34b722ccd6e 100644
 --- a/net/minecraft/world/item/EggItem.java
 +++ b/net/minecraft/world/item/EggItem.java
 @@ -24,7 +24,10 @@ public class EggItem extends Item implements ProjectileItem {
@@ -677,7 +669,7 @@ index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..c8592eb485287a6572a7a2ae4c6a5716
          if (event.callEvent() && thrownEgg.attemptSpawn()) {
              if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/EnderpearlItem.java b/net/minecraft/world/item/EnderpearlItem.java
-index 17a005321601b0fef71604e4468134f1e98cd974..e42a134df23e7c3843dcca38e29e650c69d87df0 100644
+index 17a005321601b0fef71604e4468134f1e98cd974..cc1eff836a6d9d386cca4a883223b2831499791d 100644
 --- a/net/minecraft/world/item/EnderpearlItem.java
 +++ b/net/minecraft/world/item/EnderpearlItem.java
 @@ -24,7 +24,10 @@ public class EnderpearlItem extends Item {
@@ -693,7 +685,7 @@ index 17a005321601b0fef71604e4468134f1e98cd974..e42a134df23e7c3843dcca38e29e650c
              if (event.callEvent() && thrownEnderpearl.attemptSpawn()) {
                  if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/ExperienceBottleItem.java b/net/minecraft/world/item/ExperienceBottleItem.java
-index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..f2b07150bf35770e6cb03dd8812964a880227dfa 100644
+index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..c54d879b6cce932db4478b6c797d26686ac28373 100644
 --- a/net/minecraft/world/item/ExperienceBottleItem.java
 +++ b/net/minecraft/world/item/ExperienceBottleItem.java
 @@ -24,7 +24,10 @@ public class ExperienceBottleItem extends Item implements ProjectileItem {
@@ -709,7 +701,7 @@ index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..f2b07150bf35770e6cb03dd8812964a8
              if (event.callEvent() && thrownExperienceBottle.attemptSpawn()) {
                  if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/SnowballItem.java b/net/minecraft/world/item/SnowballItem.java
-index 101b259068875deb0cc8790d61664d9cd85e0667..7bfb3aaba5bd97172c516a9ccd25abc9332bff26 100644
+index 101b259068875deb0cc8790d61664d9cd85e0667..1c56d8e23ab68b8346533ede905e9780db8ec0f8 100644
 --- a/net/minecraft/world/item/SnowballItem.java
 +++ b/net/minecraft/world/item/SnowballItem.java
 @@ -26,7 +26,10 @@ public class SnowballItem extends Item implements ProjectileItem {
@@ -725,7 +717,7 @@ index 101b259068875deb0cc8790d61664d9cd85e0667..7bfb3aaba5bd97172c516a9ccd25abc9
              if (event.callEvent() && snowball.attemptSpawn()) {
                  player.awardStat(Stats.ITEM_USED.get(this));
 diff --git a/net/minecraft/world/item/ThrowablePotionItem.java b/net/minecraft/world/item/ThrowablePotionItem.java
-index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..9440931f5c4d0146e0889af9ac0888b8061eb8ce 100644
+index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..332f80320c0d93d2322886116a9bb024ecf2ba0b 100644
 --- a/net/minecraft/world/item/ThrowablePotionItem.java
 +++ b/net/minecraft/world/item/ThrowablePotionItem.java
 @@ -24,7 +24,10 @@ public abstract class ThrowablePotionItem extends PotionItem implements Projecti
