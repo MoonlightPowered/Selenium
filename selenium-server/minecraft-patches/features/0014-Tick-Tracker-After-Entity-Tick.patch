@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sat, 5 Sep 2026 22:30:36 -0500
+Subject: [PATCH] Tick Tracker After Entity Tick
+
+In 1.14 the entity tracker is updated while ticking chunks, which happens before ticking entities.
+See: https://github.com/PaperMC/Paper/pull/13094
+
+This behavior existed back in 1.8 as well:
+See: https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/MinecraftServer#L744
+
+This patch was rejected due to the possibility of causing issues.
+I've checked this myself and it doesn't seem that it would throw exceptions at the very least.
+It does have the possibility of interfering with entity culling plugins or any plugins that:
+  1. Expect tracking packets to be sent earlier
+  2. Knockback to be delayed (hopefully not knockback-sync)
+It is unlikely to cause visual bugs, but I'll cross that bridge when it happens.
+
+diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
+index e3beaa4fa4d9a0cfcbeb226cd3b3d50d52ce85ed..12529308f71c4f2689bfed9cefe8d9a110b20a04 100644
+--- a/net/minecraft/server/level/ServerChunkCache.java
++++ b/net/minecraft/server/level/ServerChunkCache.java
+@@ -493,7 +493,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+         if (tickChunks) {
+             ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.level).moonrise$getPlayerChunkLoader().tick(); // Paper - rewrite chunk system
+             this.tickChunks();
+-            this.chunkMap.tick();
+         }
+ 
+         profiler.popPush("unload");
+diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
+index 135b2bec89b5255f3b3e354e74cfd75d66ffdc54..190df679121037a4823dab7b3e7dc1f7cdc04e1f 100644
+--- a/net/minecraft/server/level/ServerLevel.java
++++ b/net/minecraft/server/level/ServerLevel.java
+@@ -917,6 +917,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+             this.spigotConfig.currentPrimedTnt = 0; // Spigot
+         }
+ 
++        // Selenium start - Move entity trackers
++        profiler.push("tracker");
++        this.chunkSource.chunkMap.tick();
++        profiler.pop();
++        // Selenium end - Move entity trackers
+         profiler.push("entityManagement");
+         // Paper - rewrite chunk system
+         profiler.pop();
