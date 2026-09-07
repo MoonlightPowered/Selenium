@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Mon, 7 Sep 2026 12:04:45 -0500
+Subject: [PATCH] Loggers
+
+
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..580bb1565723c11ad338402dea4ec61f1f076718 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2067,6 +2067,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         this.knockback(power, xd, zd, source, damage, comesFromEffect, null, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.UNKNOWN); // Paper - knockback events
+     }
+ 
++    public static final Logger LOGGER_0 = org.slf4j.LoggerFactory.getLogger("K");
++    public final java.util.concurrent.atomic.AtomicInteger selenium$counter = new java.util.concurrent.atomic.AtomicInteger(80);
+     public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
+         if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
+             // this.needsSync = true; // Paper - moved down
+@@ -3416,6 +3418,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+     @Override
+     public void tick() {
++        if (this.selenium$counter.getAndIncrement() < 80) {
++            Vec3 selenium$position = this.position();
++            LOGGER_0.warn("[{}] Moved to position: ({}, {}, {})", this.getPlainTextName(), selenium$position.x, selenium$position.y, selenium$position.z);
++        }
+         super.tick();
+         this.updatingUsingItem();
+         this.updateSwimAmount();
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 9766d15c7aedf9ff42ef9faf405f8be2d81d98d1..e207183576c58c46b73fb61d41d20b6dbd6e9704 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -1068,7 +1068,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+                     if (wasHurt) {
+                         // Selenium start - Extra knockback multiplier
+                         float knockbackMultiplier = 0.0F;
+-                        if (knockbackAttack) {
++                        if (true) { // Force for loggers
+                             // Players get an extra knockback from the enchantment level + 1 if they're sprinting
+                             // In modern we use 'knockbackAttack' which is only true when is sprinting and a full strength attack
+                             // Selenium will disable the cooldown logic, so all attacks will be on full strength
+@@ -1079,6 +1079,11 @@ public abstract class Player extends Avatar implements ContainerUser {
+                         this.causeExtraKnockback(
+                             entity, this.getKnockback(entity, damageSource) + knockbackMultiplier, oldMovement, damageSource, totalDamage, true // Selenium - Extra knockback multiplier
+                         );
++                        if (entity instanceof LivingEntity living) {
++                            living.selenium$counter.set(0);
++                            Vec3 selenium$delta = this.getDeltaMovement();
++                            LOGGER_0.error("[{}] Experienced knockback with vector: ({}, {}, {})", living.getPlainTextName(), selenium$delta.x, selenium$delta.y, selenium$delta.z);
++                        }
+                         if (sweepAttack) {
+                             this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
+                         }
