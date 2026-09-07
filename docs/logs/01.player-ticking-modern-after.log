@@ -1,0 +1,305 @@
+[00:20:20 WARN]: [E] [Biquaternions][105][ServerPlayer][138] No damage ticks is 0 with max 20
+[00:20:20 WARN]: [E] [Binarions][138][LivingEntity][139] No damage ticks is 19 with max 20
+[00:20:20 WARN]: [E] [Biquaternions][106][LivingEntity][139] No damage ticks is 0 with max 20
+[00:20:20 WARN]: [E] [Binarions][139][ServerPlayer][139] No damage ticks is 19 with max 20
+[00:20:20 WARN]: [E] [Biquaternions][107][ServerPlayer][139] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][140][LivingEntity][140] No damage ticks is 18 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][108][LivingEntity][140] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][141][ServerPlayer][140] No damage ticks is 18 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][109][ServerPlayer][140] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][142][LivingEntity][141] No damage ticks is 17 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][110][LivingEntity][141] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][143][ServerPlayer][141] No damage ticks is 17 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][111][ServerPlayer][141] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][144][LivingEntity][142] No damage ticks is 16 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][112][LivingEntity][142] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][145][ServerPlayer][142] No damage ticks is 16 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][113][ServerPlayer][142] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][146][LivingEntity][143] No damage ticks is 15 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][114][LivingEntity][143] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][147][ServerPlayer][143] No damage ticks is 15 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][115][ServerPlayer][143] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][148][LivingEntity][144] No damage ticks is 14 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][116][LivingEntity][144] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][149][ServerPlayer][144] No damage ticks is 14 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][117][ServerPlayer][144] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][150][LivingEntity][145] No damage ticks is 13 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][118][LivingEntity][145] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][151][ServerPlayer][145] No damage ticks is 13 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][119][ServerPlayer][145] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][152][LivingEntity][146] No damage ticks is 12 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][120][LivingEntity][146] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][153][ServerPlayer][146] No damage ticks is 12 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][121][ServerPlayer][146] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][154][LivingEntity][147] No damage ticks is 11 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][122][LivingEntity][147] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][155][ServerPlayer][147] No damage ticks is 11 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][123][ServerPlayer][147] No damage ticks is 0 with max 20
+[00:20:21 ERROR]: [E] [Binarions][147] Took full damage at tick invulnerable time 10
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.hurtServer(LivingEntity.java:1507) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.hurtServer(Player.java:749) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.hurtServer(ServerPlayer.java:1308) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.hurtOrSimulate(Entity.java:2480) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.attack(Player.java:1067) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.handleAttack(ServerGamePacketListenerImpl.java:2862) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:21) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:9) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:97) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1513) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1243) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1359) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Binarions][156][LivingEntity][148] No damage ticks is 20 with max 20
+[00:20:21 WARN]: [E] [LivingEntity] Stacktrace
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:506) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.tick(Entity.java:868) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:3426) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.tick(Player.java:280) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.doTick(ServerPlayer.java:807) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tickPlayer(ServerGamePacketListenerImpl.java:387) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tick(ServerGamePacketListenerImpl.java:366) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.Connection.selenium$tickPlayerConnections(Connection.java:654) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerConnectionListener.selenium$tickPlayerConnections(ServerConnectionListener.java:333) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runAllTasksAtTickStart(MinecraftServer.java:1201) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1684) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Biquaternions][124][LivingEntity][148] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][157][ServerPlayer][148] No damage ticks is 20 with max 20
+[00:20:21 WARN]: [E] [ServerPlayer] Stacktrace
+java.lang.Throwable
+	at net.minecraft.server.level.ServerPlayer.tick(ServerPlayer.java:730) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1411) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:1522) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.lambda$tick$0(ServerLevel.java:905) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:886) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1830) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1626) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:406) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1685) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Biquaternions][125][ServerPlayer][148] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][158][LivingEntity][149] No damage ticks is 19 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][126][LivingEntity][149] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][159][ServerPlayer][149] No damage ticks is 19 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][127][ServerPlayer][149] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][160][LivingEntity][150] No damage ticks is 18 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][128][LivingEntity][150] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][161][ServerPlayer][150] No damage ticks is 18 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][129][ServerPlayer][150] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][162][LivingEntity][151] No damage ticks is 17 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][130][LivingEntity][151] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][163][ServerPlayer][151] No damage ticks is 17 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][131][ServerPlayer][151] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][164][LivingEntity][152] No damage ticks is 16 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][132][LivingEntity][152] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][165][ServerPlayer][152] No damage ticks is 16 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][133][ServerPlayer][152] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][166][LivingEntity][153] No damage ticks is 15 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][134][LivingEntity][153] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][167][ServerPlayer][153] No damage ticks is 15 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][135][ServerPlayer][153] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][168][LivingEntity][154] No damage ticks is 14 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][136][LivingEntity][154] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][169][ServerPlayer][154] No damage ticks is 14 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][137][ServerPlayer][154] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][170][LivingEntity][155] No damage ticks is 13 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][138][LivingEntity][155] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][171][ServerPlayer][155] No damage ticks is 13 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][139][ServerPlayer][155] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][172][LivingEntity][156] No damage ticks is 12 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][140][LivingEntity][156] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][173][ServerPlayer][156] No damage ticks is 12 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][141][ServerPlayer][156] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][174][LivingEntity][157] No damage ticks is 11 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][142][LivingEntity][157] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][175][ServerPlayer][157] No damage ticks is 11 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][143][ServerPlayer][157] No damage ticks is 0 with max 20
+[00:20:21 ERROR]: [E] [Binarions][157] Took full damage at tick invulnerable time 10
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.hurtServer(LivingEntity.java:1507) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.hurtServer(Player.java:749) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.hurtServer(ServerPlayer.java:1308) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.hurtOrSimulate(Entity.java:2480) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.attack(Player.java:1067) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.handleAttack(ServerGamePacketListenerImpl.java:2862) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:21) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:9) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:97) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1513) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1243) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1359) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Binarions][176][LivingEntity][158] No damage ticks is 20 with max 20
+[00:20:21 WARN]: [E] [LivingEntity] Stacktrace
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:506) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.tick(Entity.java:868) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:3426) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.tick(Player.java:280) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.doTick(ServerPlayer.java:807) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tickPlayer(ServerGamePacketListenerImpl.java:387) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tick(ServerGamePacketListenerImpl.java:366) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.Connection.selenium$tickPlayerConnections(Connection.java:654) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerConnectionListener.selenium$tickPlayerConnections(ServerConnectionListener.java:333) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runAllTasksAtTickStart(MinecraftServer.java:1201) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1684) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Biquaternions][144][LivingEntity][158] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][177][ServerPlayer][158] No damage ticks is 20 with max 20
+[00:20:21 WARN]: [E] [ServerPlayer] Stacktrace
+java.lang.Throwable
+	at net.minecraft.server.level.ServerPlayer.tick(ServerPlayer.java:730) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1411) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:1522) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.lambda$tick$0(ServerLevel.java:905) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:886) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1830) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1626) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:406) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1685) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:21 WARN]: [E] [Biquaternions][145][ServerPlayer][158] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][178][LivingEntity][159] No damage ticks is 19 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][146][LivingEntity][159] No damage ticks is 0 with max 20
+[00:20:21 WARN]: [E] [Binarions][179][ServerPlayer][159] No damage ticks is 19 with max 20
+[00:20:21 WARN]: [E] [Biquaternions][147][ServerPlayer][159] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][180][LivingEntity][160] No damage ticks is 18 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][148][LivingEntity][160] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][181][ServerPlayer][160] No damage ticks is 18 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][149][ServerPlayer][160] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][182][LivingEntity][161] No damage ticks is 17 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][150][LivingEntity][161] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][183][ServerPlayer][161] No damage ticks is 17 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][151][ServerPlayer][161] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][184][LivingEntity][162] No damage ticks is 16 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][152][LivingEntity][162] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][185][ServerPlayer][162] No damage ticks is 16 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][153][ServerPlayer][162] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][186][LivingEntity][163] No damage ticks is 15 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][154][LivingEntity][163] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][187][ServerPlayer][163] No damage ticks is 15 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][155][ServerPlayer][163] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][188][LivingEntity][164] No damage ticks is 14 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][156][LivingEntity][164] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][189][ServerPlayer][164] No damage ticks is 14 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][157][ServerPlayer][164] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][190][LivingEntity][165] No damage ticks is 13 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][158][LivingEntity][165] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][191][ServerPlayer][165] No damage ticks is 13 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][159][ServerPlayer][165] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][192][LivingEntity][166] No damage ticks is 12 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][160][LivingEntity][166] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][193][ServerPlayer][166] No damage ticks is 12 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][161][ServerPlayer][166] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][194][LivingEntity][167] No damage ticks is 11 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][162][LivingEntity][167] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][195][ServerPlayer][167] No damage ticks is 11 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][163][ServerPlayer][167] No damage ticks is 0 with max 20
+[00:20:22 ERROR]: [E] [Binarions][167] Took full damage at tick invulnerable time 10
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.hurtServer(LivingEntity.java:1507) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.hurtServer(Player.java:749) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.hurtServer(ServerPlayer.java:1308) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.hurtOrSimulate(Entity.java:2480) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.attack(Player.java:1067) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.handleAttack(ServerGamePacketListenerImpl.java:2862) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:21) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.protocol.game.ServerboundAttackPacket.handle(ServerboundAttackPacket.java:9) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:97) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1513) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1243) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1359) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:22 WARN]: [E] [Binarions][196][LivingEntity][168] No damage ticks is 20 with max 20
+[00:20:22 WARN]: [E] [LivingEntity] Stacktrace
+java.lang.Throwable
+	at net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:506) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.Entity.tick(Entity.java:868) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:3426) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.entity.player.Player.tick(Player.java:280) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerPlayer.doTick(ServerPlayer.java:807) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tickPlayer(ServerGamePacketListenerImpl.java:387) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.tick(ServerGamePacketListenerImpl.java:366) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.network.Connection.selenium$tickPlayerConnections(Connection.java:654) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.network.ServerConnectionListener.selenium$tickPlayerConnections(ServerConnectionListener.java:333) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runAllTasksAtTickStart(MinecraftServer.java:1201) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1684) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:22 WARN]: [E] [Biquaternions][164][LivingEntity][168] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][197][ServerPlayer][168] No damage ticks is 20 with max 20
+[00:20:22 WARN]: [E] [ServerPlayer] Stacktrace
+java.lang.Throwable
+	at net.minecraft.server.level.ServerPlayer.tick(ServerPlayer.java:730) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1411) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:1522) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.lambda$tick$0(ServerLevel.java:905) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:886) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1830) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1626) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:406) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1685) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1353) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[selenium-26.2.jar:26.2-DEV-96d784a]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[00:20:22 WARN]: [E] [Biquaternions][165][ServerPlayer][168] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][198][LivingEntity][169] No damage ticks is 19 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][166][LivingEntity][169] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][199][ServerPlayer][169] No damage ticks is 19 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][167][ServerPlayer][169] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][200][LivingEntity][170] No damage ticks is 18 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][168][LivingEntity][170] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][201][ServerPlayer][170] No damage ticks is 18 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][169][ServerPlayer][170] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][202][LivingEntity][171] No damage ticks is 17 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][170][LivingEntity][171] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][203][ServerPlayer][171] No damage ticks is 17 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][171][ServerPlayer][171] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][204][LivingEntity][172] No damage ticks is 16 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][172][LivingEntity][172] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][205][ServerPlayer][172] No damage ticks is 16 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][173][ServerPlayer][172] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][206][LivingEntity][173] No damage ticks is 15 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][174][LivingEntity][173] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][207][ServerPlayer][173] No damage ticks is 15 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][175][ServerPlayer][173] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][208][LivingEntity][174] No damage ticks is 14 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][176][LivingEntity][174] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][209][ServerPlayer][174] No damage ticks is 14 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][177][ServerPlayer][174] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][210][LivingEntity][175] No damage ticks is 13 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][178][LivingEntity][175] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][211][ServerPlayer][175] No damage ticks is 13 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][179][ServerPlayer][175] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][212][LivingEntity][176] No damage ticks is 12 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][180][LivingEntity][176] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][213][ServerPlayer][176] No damage ticks is 12 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][181][ServerPlayer][176] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][214][LivingEntity][177] No damage ticks is 11 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][182][LivingEntity][177] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][215][ServerPlayer][177] No damage ticks is 11 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][183][ServerPlayer][177] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][216][LivingEntity][178] No damage ticks is 10 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][184][LivingEntity][178] No damage ticks is 0 with max 20
+[00:20:22 WARN]: [E] [Binarions][217][ServerPlayer][178] No damage ticks is 10 with max 20
+[00:20:22 WARN]: [E] [Biquaternions][185][ServerPlayer][178] No damage ticks is 0 with max 20

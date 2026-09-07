@@ -1,44 +1,45 @@
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1152] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1329] No damage ticks is 19 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1153] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1330] No damage ticks is 19 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1154] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1331] No damage ticks is 18 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1155] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1332] No damage ticks is 18 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1156] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1333] No damage ticks is 17 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1157] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1334] No damage ticks is 17 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1158] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1335] No damage ticks is 16 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1159] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1336] No damage ticks is 16 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1160] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1337] No damage ticks is 15 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1161] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1338] No damage ticks is 15 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1162] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1339] No damage ticks is 14 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1163] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1340] No damage ticks is 14 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1164] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1341] No damage ticks is 13 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1165] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1342] No damage ticks is 13 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1166] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1343] No damage ticks is 12 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1167] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1344] No damage ticks is 12 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1168] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1345] No damage ticks is 11 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1169] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1346] No damage ticks is 11 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1170] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1347] No damage ticks is 10 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1171] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1348] No damage ticks is 10 with max 20
-[21:33:51 ERROR]: [Binarions] Took full damage at tick invulnerable time 9
+[00:02:28 WARN]: [ServerPlayer][Biquaternions][368][252] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Biquaternions][369][253] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Binarions][421][253] No damage ticks is 19 with max 20
+[00:02:28 WARN]: [ServerPlayer][Binarions][422][253] No damage ticks is 19 with max 20
+[00:02:28 WARN]: [ServerPlayer][Biquaternions][370][253] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Biquaternions][371][254] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Binarions][423][254] No damage ticks is 18 with max 20
+[00:02:28 WARN]: [ServerPlayer][Binarions][424][254] No damage ticks is 18 with max 20
+[00:02:28 WARN]: [ServerPlayer][Biquaternions][372][254] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Biquaternions][373][255] No damage ticks is 0 with max 20
+[00:02:28 WARN]: [LivingEntity][Binarions][425][255] No damage ticks is 17 with max 20
+[00:02:28 WARN]: [ServerPlayer][Binarions][426][255] No damage ticks is 17 with max 20
+[00:02:28 WARN]: [ServerPlayer][Biquaternions][374][255] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][375][256] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][427][256] No damage ticks is 16 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][428][256] No damage ticks is 16 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][376][256] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][377][257] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][429][257] No damage ticks is 15 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][430][257] No damage ticks is 15 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][378][257] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][379][258] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][431][258] No damage ticks is 14 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][432][258] No damage ticks is 14 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][380][258] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][381][259] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][433][259] No damage ticks is 13 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][434][259] No damage ticks is 13 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][382][259] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][383][260] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][435][260] No damage ticks is 12 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][436][260] No damage ticks is 12 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][384][260] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][385][261] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][437][261] No damage ticks is 11 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][438][261] No damage ticks is 11 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][386][261] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][387][262] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][439][262] No damage ticks is 10 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][440][262] No damage ticks is 10 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][388][262] No damage ticks is 0 with max 20
+[00:02:29 ERROR]: [Binarions][263] Took full damage at tick invulnerable time 9
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.damageEntity(EntityLiving.java:752) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.EntityHuman.damageEntity(EntityHuman.java:801) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -57,9 +58,9 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1172] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1349] No damage ticks is 20 with max 20
-[21:33:51 WARN]: [LivingEntity] Stacktrace
+[00:02:29 WARN]: [LivingEntity][Biquaternions][389][263] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][441][263] No damage ticks is 20 with max 20
+[00:02:29 WARN]: [LivingEntity] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.K(EntityLiving.java:240) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.Entity.t_(Entity.java:278) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -78,9 +79,8 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1173] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1350] No damage ticks is 20 with max 20
-[21:33:51 WARN]: [ServerPlayer] Stacktrace
+[00:02:29 WARN]: [ServerPlayer][Binarions][442][263] No damage ticks is 20 with max 20
+[00:02:29 WARN]: [ServerPlayer] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityPlayer.t_(EntityPlayer.java:210) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.World.entityJoinedWorld(World.java:1785) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -92,43 +92,44 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1174] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1351] No damage ticks is 19 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1175] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1352] No damage ticks is 19 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1176] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1353] No damage ticks is 18 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1177] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1354] No damage ticks is 18 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1178] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1355] No damage ticks is 17 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1179] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1356] No damage ticks is 17 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1180] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1357] No damage ticks is 16 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1181] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1358] No damage ticks is 16 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1182] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1359] No damage ticks is 15 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1183] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1360] No damage ticks is 15 with max 20
-[21:33:51 WARN]: [LivingEntity][Biquaternions][1184] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [LivingEntity][Binarions][1361] No damage ticks is 14 with max 20
-[21:33:51 WARN]: [ServerPlayer][Biquaternions][1185] No damage ticks is 0 with max 20
-[21:33:51 WARN]: [ServerPlayer][Binarions][1362] No damage ticks is 14 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1186] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1363] No damage ticks is 13 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1187] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1364] No damage ticks is 13 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1188] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1365] No damage ticks is 12 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1189] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1366] No damage ticks is 12 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1190] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1367] No damage ticks is 11 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1191] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1368] No damage ticks is 11 with max 20
-[21:33:52 ERROR]: [Binarions] Took full damage at tick invulnerable time 10
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][390][263] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][391][264] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][443][264] No damage ticks is 19 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][444][264] No damage ticks is 19 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][392][264] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][393][265] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][445][265] No damage ticks is 18 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][446][265] No damage ticks is 18 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][394][265] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][395][266] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][447][266] No damage ticks is 17 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][448][266] No damage ticks is 17 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][396][266] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][397][267] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][449][267] No damage ticks is 16 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][450][267] No damage ticks is 16 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][398][267] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][399][268] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][451][268] No damage ticks is 15 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][452][268] No damage ticks is 15 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][400][268] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][401][269] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][453][269] No damage ticks is 14 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][454][269] No damage ticks is 14 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][402][269] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][403][270] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][455][270] No damage ticks is 13 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][456][270] No damage ticks is 13 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][404][270] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][405][271] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][457][271] No damage ticks is 12 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][458][271] No damage ticks is 12 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][406][271] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][407][272] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][459][272] No damage ticks is 11 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][460][272] No damage ticks is 11 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][408][272] No damage ticks is 0 with max 20
+[00:02:29 ERROR]: [Binarions][273] Took full damage at tick invulnerable time 10
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.damageEntity(EntityLiving.java:752) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.EntityHuman.damageEntity(EntityHuman.java:801) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -147,9 +148,9 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1192] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1369] No damage ticks is 20 with max 20
-[21:33:52 WARN]: [LivingEntity] Stacktrace
+[00:02:29 WARN]: [LivingEntity][Biquaternions][409][273] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][461][273] No damage ticks is 20 with max 20
+[00:02:29 WARN]: [LivingEntity] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.K(EntityLiving.java:240) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.Entity.t_(Entity.java:278) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -168,9 +169,8 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1193] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1370] No damage ticks is 20 with max 20
-[21:33:52 WARN]: [ServerPlayer] Stacktrace
+[00:02:29 WARN]: [ServerPlayer][Binarions][462][273] No damage ticks is 20 with max 20
+[00:02:29 WARN]: [ServerPlayer] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityPlayer.t_(EntityPlayer.java:210) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.World.entityJoinedWorld(World.java:1785) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -182,43 +182,44 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1194] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1371] No damage ticks is 19 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1195] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1372] No damage ticks is 19 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1196] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1373] No damage ticks is 18 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1197] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1374] No damage ticks is 18 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1198] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1375] No damage ticks is 17 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1199] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1376] No damage ticks is 17 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1200] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1377] No damage ticks is 16 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1201] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1378] No damage ticks is 16 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1202] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1379] No damage ticks is 15 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1203] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1380] No damage ticks is 15 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1204] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1381] No damage ticks is 14 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1205] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1382] No damage ticks is 14 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1206] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1383] No damage ticks is 13 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1207] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1384] No damage ticks is 13 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1208] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1385] No damage ticks is 12 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1209] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1386] No damage ticks is 12 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1210] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1387] No damage ticks is 11 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1211] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1388] No damage ticks is 11 with max 20
-[21:33:52 ERROR]: [Binarions] Took full damage at tick invulnerable time 10
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][410][273] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][411][274] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][463][274] No damage ticks is 19 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][464][274] No damage ticks is 19 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][412][274] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Biquaternions][413][275] No damage ticks is 0 with max 20
+[00:02:29 WARN]: [LivingEntity][Binarions][465][275] No damage ticks is 18 with max 20
+[00:02:29 WARN]: [ServerPlayer][Binarions][466][275] No damage ticks is 18 with max 20
+[00:02:29 WARN]: [ServerPlayer][Biquaternions][414][275] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][415][276] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][467][276] No damage ticks is 17 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][468][276] No damage ticks is 17 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][416][276] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][417][277] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][469][277] No damage ticks is 16 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][470][277] No damage ticks is 16 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][418][277] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][419][278] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][471][278] No damage ticks is 15 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][472][278] No damage ticks is 15 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][420][278] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][421][279] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][473][279] No damage ticks is 14 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][474][279] No damage ticks is 14 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][422][279] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][423][280] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][475][280] No damage ticks is 13 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][476][280] No damage ticks is 13 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][424][280] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][425][281] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][477][281] No damage ticks is 12 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][478][281] No damage ticks is 12 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][426][281] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][427][282] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][479][282] No damage ticks is 11 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][480][282] No damage ticks is 11 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][428][282] No damage ticks is 0 with max 20
+[00:02:30 ERROR]: [Binarions][283] Took full damage at tick invulnerable time 10
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.damageEntity(EntityLiving.java:752) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.EntityHuman.damageEntity(EntityHuman.java:801) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -237,9 +238,9 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1212] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1389] No damage ticks is 20 with max 20
-[21:33:52 WARN]: [LivingEntity] Stacktrace
+[00:02:30 WARN]: [LivingEntity][Biquaternions][429][283] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][481][283] No damage ticks is 20 with max 20
+[00:02:30 WARN]: [LivingEntity] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityLiving.K(EntityLiving.java:240) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.Entity.t_(Entity.java:278) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -258,9 +259,8 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1213] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1390] No damage ticks is 20 with max 20
-[21:33:52 WARN]: [ServerPlayer] Stacktrace
+[00:02:30 WARN]: [ServerPlayer][Binarions][482][283] No damage ticks is 20 with max 20
+[00:02:30 WARN]: [ServerPlayer] Stacktrace
 java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.EntityPlayer.t_(EntityPlayer.java:210) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.World.entityJoinedWorld(World.java:1785) ~[patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
@@ -272,91 +272,44 @@ java.lang.Throwable
 	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:760) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:649) [patched_1.8.8.jar:git-PandaSpigot-"1a51d34"]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1214] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1391] No damage ticks is 19 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1215] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1392] No damage ticks is 19 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1216] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1393] No damage ticks is 18 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1217] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1394] No damage ticks is 18 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1218] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1395] No damage ticks is 17 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1219] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1396] No damage ticks is 17 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1220] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1397] No damage ticks is 16 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1221] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1398] No damage ticks is 16 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1222] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1399] No damage ticks is 15 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1223] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1400] No damage ticks is 15 with max 20
-[21:33:52 WARN]: [LivingEntity][Biquaternions][1224] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [LivingEntity][Binarions][1401] No damage ticks is 14 with max 20
-[21:33:52 WARN]: [ServerPlayer][Biquaternions][1225] No damage ticks is 0 with max 20
-[21:33:52 WARN]: [ServerPlayer][Binarions][1402] No damage ticks is 14 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1226] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1403] No damage ticks is 13 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1227] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1404] No damage ticks is 13 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1228] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1405] No damage ticks is 12 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1229] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1406] No damage ticks is 12 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1230] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1407] No damage ticks is 11 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1231] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1408] No damage ticks is 11 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1232] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1409] No damage ticks is 10 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1233] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1410] No damage ticks is 10 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1234] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1411] No damage ticks is 9 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1235] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1412] No damage ticks is 9 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1236] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1413] No damage ticks is 8 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1237] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1414] No damage ticks is 8 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1238] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1415] No damage ticks is 7 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1239] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1416] No damage ticks is 7 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1240] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1417] No damage ticks is 6 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1241] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1418] No damage ticks is 6 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1242] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1419] No damage ticks is 5 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1243] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1420] No damage ticks is 5 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1244] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1421] No damage ticks is 4 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1245] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1422] No damage ticks is 4 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1246] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1423] No damage ticks is 3 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1247] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1424] No damage ticks is 3 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1248] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1425] No damage ticks is 2 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1249] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1426] No damage ticks is 2 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1250] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1427] No damage ticks is 1 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1251] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1428] No damage ticks is 1 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1252] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1429] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1253] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1430] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1254] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1431] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1255] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1432] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Biquaternions][1256] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [LivingEntity][Binarions][1433] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Biquaternions][1257] No damage ticks is 0 with max 20
-[21:33:53 WARN]: [ServerPlayer][Binarions][1434] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][430][283] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][431][284] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][483][284] No damage ticks is 19 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][484][284] No damage ticks is 19 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][432][284] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][433][285] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][485][285] No damage ticks is 18 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][486][285] No damage ticks is 18 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][434][285] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][435][286] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][487][286] No damage ticks is 17 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][488][286] No damage ticks is 17 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][436][286] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][437][287] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][489][287] No damage ticks is 16 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][490][287] No damage ticks is 16 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][438][287] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][439][288] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][491][288] No damage ticks is 15 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][492][288] No damage ticks is 15 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][440][288] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][441][289] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][493][289] No damage ticks is 14 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][494][289] No damage ticks is 14 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][442][289] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][443][290] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][495][290] No damage ticks is 13 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][496][290] No damage ticks is 13 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][444][290] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][445][291] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][497][291] No damage ticks is 12 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][498][291] No damage ticks is 12 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][446][291] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][447][292] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][499][292] No damage ticks is 11 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][500][292] No damage ticks is 11 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][448][292] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Biquaternions][449][293] No damage ticks is 0 with max 20
+[00:02:30 WARN]: [LivingEntity][Binarions][501][293] No damage ticks is 10 with max 20
+[00:02:30 WARN]: [ServerPlayer][Binarions][502][293] No damage ticks is 10 with max 20
+[00:02:30 WARN]: [ServerPlayer][Biquaternions][450][293] No damage ticks is 0 with max 20

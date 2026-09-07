@@ -26,7 +26,8 @@ Additional references:
      https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/MinecraftServer#L744
 2. Player ticking legacy vs modern:
      /docs/logs/01.player-ticking-legacy.log
-     /docs/logs/01.player-ticking-modern.log
+     /docs/logs/01.player-ticking-modern.log (Notice the LivingEntity logger doesn't print, as it has already been lowered by ServerPlayer)
+     /docs/logs/01.player-ticking-modern-after.log (Matches legacy)
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
