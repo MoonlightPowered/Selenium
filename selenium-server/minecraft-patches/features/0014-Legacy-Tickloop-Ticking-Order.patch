@@ -84,11 +84,63 @@ index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7
  
      protected void tickSecond() {
          this.averageSentPackets = Mth.lerp(0.75F, this.sentPackets, this.averageSentPackets);
+diff --git a/net/minecraft/network/PacketProcessor.java b/net/minecraft/network/PacketProcessor.java
+index 408cb996fc8ff77785da8919f19baff2cf4bd789..3ce0f080d601193a2287ed5e50cb7fde2641fd14 100644
+--- a/net/minecraft/network/PacketProcessor.java
++++ b/net/minecraft/network/PacketProcessor.java
+@@ -56,6 +56,37 @@ public class PacketProcessor implements AutoCloseable {
+         }
+         // Paper end - improve tick loop
+     }
++    private final Queue<PacketProcessor.ListenerAndPacket<?>> selenium$highPriorityPackets = Queues.newConcurrentLinkedQueue();
++    public final boolean selenium$executeSingleHighPriorityPacket() {
++        if (this.closed) {
++            return false;
++        }
++
++        final PacketProcessor.ListenerAndPacket<?> task = this.selenium$highPriorityPackets.poll();
++        if (task == null) {
++            return false;
++        }
++
++        task.handle();
++        return true;
++    }
++    public <T extends PacketListener> void selenium$scheduleHighPriorityIfPossible(final T listener, final Packet<T> packet) {
++        if (this.closed) {
++            throw new io.papermc.paper.util.ServerStopRejectedExecutionException("Server already shutting down"); // Paper - do not prematurely disconnect players on stop
++        }
++        // Paper start - improve tick loop
++        // wake up main thread inbetween ticks to process packets
++        final boolean isEmpty = this.selenium$highPriorityPackets.isEmpty();
++        final ListenerAndPacket<T> toAdd = new PacketProcessor.ListenerAndPacket<>(listener, packet);
++        this.selenium$highPriorityPackets.add(toAdd);
++        if (isEmpty || this.selenium$highPriorityPackets.peek() == toAdd) {
++            // only unpark if we are the first packet OR are at the head of the queue
++            // we unpark if we are at the head in case the main thread emptied the queue
++            // immediately before we added but after checking isEmpty
++            java.util.concurrent.locks.LockSupport.unpark(this.runningThread);
++        }
++        // Paper end - improve tick loop
++    }
+ 
+     public void processQueuedPackets() {
+         if (!this.closed) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 48aee19db9513c86fad3b178d5fb158bf6cda14d..7a4d2f8dfbceac27ba67bdde469e1800b02a88dc 100644
+index 48aee19db9513c86fad3b178d5fb158bf6cda14d..1b8ba0b01eb104ea79188942f1207ac77cd848d8 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1196,6 +1196,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1191,11 +1191,20 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+             ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
+             this.packetProcessor.executeSinglePacket();
+         }
++        profiler.popPush("selenium:tick_high_priority_packets");
++        while (this.packetProcessor.selenium$executeSingleHighPriorityPacket()) {
++            // execute possibly latency sensitive chunk system tasks (see above)
++            ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
++        }
+         profiler.popPush("moonrise:run_all_packets");
+         while (this.packetProcessor.executeSinglePacket()) {
              // execute possibly latency sensitive chunk system tasks (see above)
              ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
          }
@@ -166,3 +218,25 @@ index 8a2f1ebcf06bb0c1e8b352652de69b6c1d74daf3..2a54e9adb445a8f309f5650d7a76840f
      // Paper start
      public void handleAllDisconnections() {
          synchronized (this.connections) {
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index e8fa440b639d2940fbba5d0a43748dd5990ccf7f..8f5ccf5f78eab7bcb1f9792623738e644f8bd747 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -2183,7 +2183,7 @@ public class ServerGamePacketListenerImpl
+ 
+     @Override
+     public void handleUseItem(final ServerboundUseItemPacket packet) {
+-        PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
++        com.moonlightpowered.selenium.network.protocol.SeleniumPacketUtils.ensureRunningOnSameThreadHighPriority(packet, this, this.player.level()); // Selenium
+         if (this.player.isImmobile()) return; // CraftBukkit
+         if (!this.checkLimit(packet.timestamp)) return; // Spigot - check limit
+         if (this.hasClientLoaded()) {
+@@ -2834,7 +2834,7 @@ public class ServerGamePacketListenerImpl
+ 
+     @Override
+     public void handleAttack(final ServerboundAttackPacket packet) {
+-        PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
++        com.moonlightpowered.selenium.network.protocol.SeleniumPacketUtils.ensureRunningOnSameThreadHighPriority(packet, this, this.player.level()); // Selenium
+         if (this.player.isImmobile()) return; // Paper
+         if (this.hasClientLoaded() && !this.player.isSpectator()) {
+             ServerLevel level = this.player.level();
