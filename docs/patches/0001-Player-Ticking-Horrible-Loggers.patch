@@ -20,7 +20,7 @@ index 3cd4e850f223100b61ac6831a87dd38f3a3bb58f..7852814d5f0633e382af905eb6ad5852
              this.invulnerableTime--;
          }
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..3db47e0774e174e7430578a2339b59fb87322cc2 100644
+index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..7258791ec01b18a849669624580dde97c9cfc744 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -437,6 +437,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -37,7 +37,7 @@ index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..3db47e0774e174e7430578a2339b59fb
          }
  
 +        LOGGER_0.warn("[{}][{}][LivingEntity][{}] No damage ticks is {} with max {}", this.getPlainTextName(), this.selenium$counter.getAndIncrement(), net.minecraft.server.MinecraftServer.currentTick, this.invulnerableTime, this.invulnerableDuration);
-+        if (this.invulnerableTime == 19) {
++        if (this.invulnerableTime == 20) { // WARNING: Change to 19 when profiling the original tick order
 +            LOGGER_0.warn("[LivingEntity] Stacktrace", new Throwable());
 +        }
          if (this.invulnerableTime > 0 && !(this instanceof ServerPlayer)) {
