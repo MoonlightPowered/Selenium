@@ -1,0 +1,114 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sun, 6 Sep 2026 22:26:18 -0500
+Subject: [PATCH] Legacy Tickloop Ticking Order
+
+
+diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
+index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7555480c9 100644
+--- a/net/minecraft/network/Connection.java
++++ b/net/minecraft/network/Connection.java
+@@ -596,6 +596,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+     private static int currTick; // Paper - Buffer joins to world
+     public void tick() {
+         this.flushQueue();
++        if (false) { // Selenium - Moved down
+         // Paper start - Buffer joins to world
+         if (Connection.currTick != net.minecraft.server.MinecraftServer.currentTick) {
+             Connection.currTick = net.minecraft.server.MinecraftServer.currentTick;
+@@ -620,6 +621,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+         if (!this.isConnected() && !this.disconnectionHandled) {
+             this.handleDisconnection();
+         }
++        } // Selenium
+ 
+         if (this.channel != null) {
+             if (enableExplicitFlush) this.channel.eventLoop().execute(() -> this.channel.flush()); // Paper - Disable explicit connection flushing; we don't need to explicit flush here, but allow opt in incase issues are found to a better version
+@@ -633,6 +635,34 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+             this.bandwidthDebugMonitor.tick();
+         }
+     }
++    // Selenium start - Tick players before entities
++    public void selenium$tickPlayerConnections() {
++        // Paper start - Buffer joins to world
++        if (Connection.currTick != net.minecraft.server.MinecraftServer.currentTick) {
++            Connection.currTick = net.minecraft.server.MinecraftServer.currentTick;
++            Connection.joinAttemptsThisTick = 0;
++        }
++        // Paper end - Buffer joins to world
++        if (this.packetListener instanceof TickablePacketListener tickable) {
++            // Paper start - Buffer joins to world
++            if (!(this.packetListener instanceof net.minecraft.server.network.ServerLoginPacketListenerImpl loginPacketListener)
++                || loginPacketListener.state != net.minecraft.server.network.ServerLoginPacketListenerImpl.State.VERIFYING
++                || Connection.joinAttemptsThisTick++ < MAX_PER_TICK) {
++                // Paper start - detailed watchdog information
++                net.minecraft.network.PacketProcessor.packetProcessing.push(this.packetListener);
++                try {
++                    tickable.tick();
++                } finally {
++                    net.minecraft.network.PacketProcessor.packetProcessing.pop();
++                } // Paper end - detailed watchdog information
++            } // Paper end - Buffer joins to world
++        }
++
++        if (!this.isConnected() && !this.disconnectionHandled) {
++            this.handleDisconnection();
++        }
++    }
++    // Selenium end - Tick players before entities
+ 
+     protected void tickSecond() {
+         this.averageSentPackets = Mth.lerp(0.75F, this.sentPackets, this.averageSentPackets);
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index 48aee19db9513c86fad3b178d5fb158bf6cda14d..9e85d7849f58cf610d91c614cc4c2db4282ef95f 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -1196,6 +1196,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+             // execute possibly latency sensitive chunk system tasks (see above)
+             ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
+         }
++        profiler.popPush("selenium:tick_players");
++        this.getConnection().selenium$tickPlayerConnections();
+         profiler.popPush("moonrise:run_all_chunk");
+         // Paper start - rewrite chunk system
+         for (final ServerLevel world : this.getAllLevels()) {
+diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
+index 8a2f1ebcf06bb0c1e8b352652de69b6c1d74daf3..1e9eb15fcfe0812e062356e2c7f51a73767b889c 100644
+--- a/net/minecraft/server/network/ServerConnectionListener.java
++++ b/net/minecraft/server/network/ServerConnectionListener.java
+@@ -322,6 +322,35 @@ public class ServerConnectionListener {
+             }
+         }
+     }
++    // Selenium start - Tick players before entities
++    public void selenium$tickPlayerConnections() {
++        synchronized (this.connections) {
++            Iterator<Connection> iterator = this.connections.iterator();while (iterator.hasNext()) {
++                Connection connection = iterator.next();
++                if (!connection.isConnecting()) {
++                    if (connection.isConnected()) {
++                        try {
++                            connection.selenium$tickPlayerConnections();
++                        } catch (Exception e) {
++                            if (connection.isMemoryConnection()) {
++                                throw new ReportedException(CrashReport.forThrowable(e, "Ticking players"));
++                            }
++
++                            LOGGER.warn("Failed to tick player {}", connection.getLoggableAddress(this.server.logIPs()), e);
++                            Component component = Component.literal("Internal server error");
++                            connection.send(new ClientboundDisconnectPacket(component), PacketSendListener.thenRun(() -> connection.disconnect(component)));
++                            connection.setReadOnly();
++                        }
++                    } else {
++                        if (connection.preparing) continue; // Spigot - Fix a race condition where a Connection could be unregistered just before connection
++                        iterator.remove();
++                        connection.handleDisconnection();
++                    }
++                }
++            }
++        }
++    }
++    // Selenium end - Tick players before entities
+     // Paper start
+     public void handleAllDisconnections() {
+         synchronized (this.connections) {

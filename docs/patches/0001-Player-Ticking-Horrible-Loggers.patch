@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sun, 6 Sep 2026 21:57:29 -0500
+Subject: [PATCH] Player Ticking Horrible Loggers
+
+
+diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
+index 3cd4e850f223100b61ac6831a87dd38f3a3bb58f..041d2ce284b843780614675a504ccc5972af67bf 100644
+--- a/net/minecraft/server/level/ServerPlayer.java
++++ b/net/minecraft/server/level/ServerPlayer.java
+@@ -725,6 +725,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+         this.connection.tickClientLoadTimeout();
+         this.gameMode.tick();
+         this.wardenSpawnTracker.tick();
++        LOGGER_0.warn("[{}][{}][ServerPlayer] No damage ticks is {} with max {}", this.getPlainTextName(), this.selenium$counter.getAndIncrement(), this.invulnerableTime, this.invulnerableDuration);
++        if (this.invulnerableTime == 20) {
++            LOGGER_0.warn("[ServerPlayer] Stacktrace", new Throwable());
++        }
+         if (this.invulnerableTime > 0) {
+             this.invulnerableTime--;
+         }
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..aa0c620e922c3e3b8d658910ab4fe4497a434511 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -437,6 +437,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         return this.getDeltaMovement().y() < 1.0E-5F && this.isInLiquid();
+     }
+ 
++    protected final java.util.concurrent.atomic.AtomicLong selenium$counter = new java.util.concurrent.atomic.AtomicLong(0L);
++    protected static final org.slf4j.Logger LOGGER_0 = org.slf4j.LoggerFactory.getLogger("LivingEntity");
+     @Override
+     public void baseTick() {
+         this.oAttackAnim = this.attackAnim;
+@@ -499,6 +501,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             this.hurtTime--;
+         }
+ 
++        LOGGER_0.warn("[{}][{}] No damage ticks is {} with max {}", this.getPlainTextName(), this.selenium$counter.getAndIncrement(), this.invulnerableTime, this.invulnerableDuration);
++        if (this.invulnerableTime == 19) {
++            LOGGER_0.warn("[LivingEntity] Stacktrace", new Throwable());
++        }
+         if (this.invulnerableTime > 0 && !(this instanceof ServerPlayer)) {
+             this.invulnerableTime--;
+         }
+@@ -1498,6 +1504,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             this.lastHurt = damage;
+             tookFullDamage = false;
+         } else {
++            LOGGER_0.error("[{}] Took full damage at tick invulnerable time {}", this.getPlainTextName(), this.invulnerableTime, new Throwable());
+             // Paper start - only call damage event when actuallyHurt will be called - move call logic down
+             event = this.handleEntityDamage(source, damage, 0); // Paper - fix invulnerability reduction in EntityDamageEvent - pass lastDamage reduction (none in this branch)
+             damage = this.computeAmountFromEntityDamageEvent(event);
