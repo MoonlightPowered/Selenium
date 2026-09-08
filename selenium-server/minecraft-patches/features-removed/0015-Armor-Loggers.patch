@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Tue, 8 Sep 2026 10:40:49 -0500
+Subject: [PATCH] Armor Loggers
+
+
+diff --git a/net/minecraft/world/damagesource/CombatRules.java b/net/minecraft/world/damagesource/CombatRules.java
+index ef4770cb3067a1c85e7c7601bb969aeb32164577..098f73f217f0750e40a1a83733142e2df69ceeff 100644
+--- a/net/minecraft/world/damagesource/CombatRules.java
++++ b/net/minecraft/world/damagesource/CombatRules.java
+@@ -16,9 +16,13 @@ public class CombatRules {
+     public static float getDamageAfterAbsorb(
+         final LivingEntity victim, final float damage, final DamageSource source, final float totalArmor, final float armorToughness
+     ) {
++        LivingEntity.LOGGER_0.warn("Damage input: {}", damage);
++        LivingEntity.LOGGER_0.warn("Total armor: {}", totalArmor);
+         // Selenium start - Legacy armor protection
+         float legacyRealArmor = damage * (25 - totalArmor);
+         float legacyArmorFraction = legacyRealArmor / 25.0F;
++        LivingEntity.LOGGER_0.warn("Real armor: {}", legacyRealArmor);
++        LivingEntity.LOGGER_0.warn("Fraction armor: {}", legacyArmorFraction);
+         if (false) {
+         // Selenium end - Legacy armor protection
+         float toughness = 2.0F + armorToughness / 4.0F;
+@@ -32,6 +36,8 @@ public class CombatRules {
+         } else {
+             modifiedArmorFraction = legacyArmorFraction;
+         }
++        LivingEntity.LOGGER_0.warn("Modified fraction armor: {}", modifiedArmorFraction);
++        LivingEntity.LOGGER_0.warn("Final damage: {}", modifiedArmorFraction);
+         if (true) return modifiedArmorFraction;
+ 
+         float damageMultiplier = 1.0F - modifiedArmorFraction;
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2..aeb3c2cc0c775f9aec3ea0a64460c5a857e5119e 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2363,6 +2363,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+     }
+ 
++    public static final org.slf4j.Logger LOGGER_0 = org.slf4j.LoggerFactory.getLogger("A");
+     protected float getDamageAfterArmorAbsorb(final DamageSource damageSource, float damage) {
+         if (!damageSource.is(DamageTypeTags.BYPASSES_ARMOR)) {
+             // this.hurtArmor(damageSource, damage); // CraftBukkit - actuallyHurt(DamageSource, float, EntityDamageEvent) for damage handling
+@@ -2466,6 +2467,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+ 
+         com.google.common.base.Function<Double, Double> armor = mod -> -(mod - LivingEntity.this.getDamageAfterArmorAbsorb(damagesource, mod.floatValue()));
+         float armorModifier = armor.apply((double) damage).floatValue();
++        LOGGER_0.error("[LivingEntity] Armor modifier or whatever this is: {}    -    {}", armorModifier, damage + armorModifier);
+         damage += armorModifier;
+ 
+         com.google.common.base.Function<Double, Double> resistance = mod -> {
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 9766d15c7aedf9ff42ef9faf405f8be2d81d98d1..c5d0d6d82805be6df9895b30f4be12868c7e7401 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -817,6 +817,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+             dmg = this.getDamageAfterArmorAbsorb(source, dmg);
+             dmg = this.getDamageAfterMagicAbsorb(source, dmg);
+             float originalDamage = dmg;
++            LOGGER_0.error("[Player] Final damage after armor and magic: {}", originalDamage);
+             dmg = Math.max(dmg - this.getAbsorptionAmount(), 0.0F);
+             this.setAbsorptionAmount(this.getAbsorptionAmount() - (originalDamage - dmg));
+             float absorbedDamage = originalDamage - dmg;

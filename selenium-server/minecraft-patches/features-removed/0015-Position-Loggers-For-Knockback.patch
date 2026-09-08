@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Biquaternions <biquaternions@serlith.net>
 Date: Mon, 7 Sep 2026 12:04:45 -0500
-Subject: [PATCH] Loggers
+Subject: [PATCH] Position Loggers For Knockback
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java

@@ -4,8 +4,36 @@ Date: Sat, 22 Aug 2026 16:16:33 -0500
 Subject: [PATCH] Legacy Armor
 
 
+diff --git a/net/minecraft/world/damagesource/CombatRules.java b/net/minecraft/world/damagesource/CombatRules.java
+index 9cc810a308c9b9581ced90e31afc36f5f39bb950..75f1444467fa2b386610432f4ed88a4ad11f202b 100644
+--- a/net/minecraft/world/damagesource/CombatRules.java
++++ b/net/minecraft/world/damagesource/CombatRules.java
+@@ -16,16 +16,21 @@ public class CombatRules {
+     public static float getDamageAfterAbsorb(
+         final LivingEntity victim, final float damage, final DamageSource source, final float totalArmor, final float armorToughness
+     ) {
++        // Selenium start - Legacy armor protection
++        float legacyRealArmor = damage * (25 - totalArmor);
++        float legacyArmorFraction = legacyRealArmor / 25.0F;
++        // Selenium end - Legacy armor protection
+         float toughness = 2.0F + armorToughness / 4.0F;
+         float realArmor = Mth.clamp(totalArmor - damage / toughness, totalArmor * 0.2F, 20.0F);
+         float armorFraction = realArmor / 25.0F;
+         ItemStack weaponItem = source.getWeaponItem();
+         float modifiedArmorFraction;
+         if (weaponItem != null && victim.level() instanceof ServerLevel level) {
+-            modifiedArmorFraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F);
++            modifiedArmorFraction = legacyArmorFraction + Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F); // Selenium
+         } else {
+-            modifiedArmorFraction = armorFraction;
++            modifiedArmorFraction = legacyArmorFraction;
+         }
++        if (true) return modifiedArmorFraction;
+ 
+         float damageMultiplier = 1.0F - modifiedArmorFraction;
+         return damage * damageMultiplier;
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index eb254627ec62ef1ecdd98384791a8f3d8d4b3028..c6d08bec8e16ddfd7a916a9cd4f835a8049cc06d 100644
+index 937a9e62d9f8939ddd8941de148f5ff29b0ac177..eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2351,7 +2351,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
