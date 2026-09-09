@@ -135,7 +135,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index a3ce3fd2e680c26dc66466e51d06960cf2e6e0f8..40c48aaaea7b4ddebdecbd9e7dd80b516084d5bf 100644
+index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..f95928181b0e54a67f7c842d9a17b28285443291 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -237,7 +237,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..5773d5a00700e27c828e89ac3fee42b1f65d8499 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff2872ff69 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1053,7 +1053,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -269,6 +269,15 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..5773d5a00700e27c828e89ac3fee42b1
                          );
                          if (sweepAttack) {
                              this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
+@@ -1120,7 +1130,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+             && !this.isMobilityRestricted()
+             && !this.isPassenger()
+             && entity instanceof LivingEntity
+-            && !this.isSprinting();
++            && (this.getBukkitEntity().getCombatProfile().canSprintCrit() || !this.isSprinting()); // Selenium - Combat Profiles
+     }
+ 
+     private boolean isSweepAttack(final boolean fullStrengthAttack, final boolean criticalAttack, final boolean knockbackAttack) {
 @@ -1211,6 +1221,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          final boolean comesFromEffect
      ) {

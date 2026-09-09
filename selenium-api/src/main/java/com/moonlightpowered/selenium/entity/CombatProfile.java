@@ -30,6 +30,8 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
 
     boolean canRegenerateOnSaturation();
 
+    boolean canSprintCrit();
+
     double getEntityInteractionRange();
 
     float getRegenerationExhaustion();

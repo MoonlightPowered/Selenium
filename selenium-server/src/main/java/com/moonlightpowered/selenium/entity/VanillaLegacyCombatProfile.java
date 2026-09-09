@@ -19,6 +19,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     private final boolean interruptsSprintOnHit;
     private final boolean canAttributeSwap;
     private final boolean canRegenerateOnSaturation;
+    private final boolean canSprintCrit;
 
     private final double entityInteractionRange;
     private final float regenerationExhaustion;
@@ -36,6 +37,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
             true,
             true,
             false,
+            true,
             3.1D,
             0.3F,
             1.5F,
@@ -53,6 +55,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
         final boolean canRegenerateOnSaturation,
+        final boolean canSprintCrit,
         final double entityInteractionRange,
         final float regenerationExhaustion,
         final float criticalMultiplier,
@@ -67,6 +70,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         this.interruptsSprintOnHit = interruptsSprintOnHit;
         this.canAttributeSwap = canAttributeSwap;
         this.canRegenerateOnSaturation = canRegenerateOnSaturation;
+        this.canSprintCrit = canSprintCrit;
         this.entityInteractionRange = entityInteractionRange;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
@@ -117,6 +121,11 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     @Override
     public boolean canRegenerateOnSaturation() {
         return this.canRegenerateOnSaturation;
+    }
+
+    @Override
+    public boolean canSprintCrit() {
+        return this.canSprintCrit;
     }
 
     @Override

@@ -75,6 +75,11 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
+    public boolean canSprintCrit() {
+        return this.pojo.global.canSprintCrit;
+    }
+
+    @Override
     public double getEntityInteractionRange() {
         return this.pojo.global.entityInteractionRange;
     }

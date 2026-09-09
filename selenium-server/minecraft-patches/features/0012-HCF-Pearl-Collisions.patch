@@ -19,7 +19,7 @@ At the time of writing this, I've been able to clip through the following blocks
 If turns out there's nothing to port besides the anvil, then this will get deleted.
 
 diff --git a/net/minecraft/world/level/BlockGetter.java b/net/minecraft/world/level/BlockGetter.java
-index 2a4c928281c7e455d6f210aeb599881855d328f8..83c159eba68da6279a5c82096fdc5513d9063ab1 100644
+index 2a4c928281c7e455d6f210aeb599881855d328f8..a9373f303ccef0357d409db623ee297f3adc951a 100644
 --- a/net/minecraft/world/level/BlockGetter.java
 +++ b/net/minecraft/world/level/BlockGetter.java
 @@ -82,6 +82,7 @@ public interface BlockGetter extends LevelHeightAccessor {
@@ -39,7 +39,7 @@ index 2a4c928281c7e455d6f210aeb599881855d328f8..83c159eba68da6279a5c82096fdc5513
          final Vec3 from, final Vec3 to, final BlockPos pos, final VoxelShape blockShape, final BlockState blockState
      ) {
 diff --git a/net/minecraft/world/level/CollisionGetter.java b/net/minecraft/world/level/CollisionGetter.java
-index b42f2a64be50b38e29ed7286ffa3984c800262e7..a0b45c2f2a3a7b04ec4e25eaddeef9d3a2cd8f03 100644
+index b42f2a64be50b38e29ed7286ffa3984c800262e7..f075a2df1ffbc284fa996fd867c0907bfba3c3be 100644
 --- a/net/minecraft/world/level/CollisionGetter.java
 +++ b/net/minecraft/world/level/CollisionGetter.java
 @@ -110,6 +110,7 @@ public interface CollisionGetter extends BlockGetter {
@@ -51,7 +51,7 @@ index b42f2a64be50b38e29ed7286ffa3984c800262e7..a0b45c2f2a3a7b04ec4e25eaddeef9d3
          BlockHitResult hitResult = this.clip(c);
          WorldBorder worldBorder = this.getWorldBorder();
 diff --git a/net/minecraft/world/phys/shapes/VoxelShape.java b/net/minecraft/world/phys/shapes/VoxelShape.java
-index ddc562fbdeb2070212019bb23962538795d05ff6..ab9b77291bb2d7de27536a20ec1ef49a86defeee 100644
+index ddc562fbdeb2070212019bb23962538795d05ff6..714f0d784e760b398eda989e9a7cadd7ba3c235e 100644
 --- a/net/minecraft/world/phys/shapes/VoxelShape.java
 +++ b/net/minecraft/world/phys/shapes/VoxelShape.java
 @@ -761,6 +761,7 @@ public abstract class VoxelShape implements ca.spottedleaf.moonrise.patches.coll
