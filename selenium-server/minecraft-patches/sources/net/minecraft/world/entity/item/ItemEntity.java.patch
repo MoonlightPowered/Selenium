@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/entity/item/ItemEntity.java
++++ b/net/minecraft/world/entity/item/ItemEntity.java
+@@ -162,9 +_,9 @@
+             this.yo = this.getY();
+             this.zo = this.getZ();
+             Vec3 oldMovement = this.getDeltaMovement();
+-            if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
++            if (com.moonlightpowered.selenium.SeleniumConfig.getInstance().entities.canItemsFloatInWater && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
+                 this.setUnderwaterMovement();
+-            } else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
++            } else if (com.moonlightpowered.selenium.SeleniumConfig.getInstance().entities.canItemsFloatInLava && this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
+                 this.setUnderLavaMovement();
+             } else {
+                 this.applyGravity();

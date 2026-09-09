@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium;
 
+import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
@@ -45,11 +46,13 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
     public Client client = new Client();
     public static class Client {
 
-        @Key("legacy-hitboxes")
-        public boolean legacyHitboxes;
+        @Key("enabled")
+        @Comment("Enables the use of the Selenium client mod in this server")
+        public boolean enabled = true;
 
-        @Key("push-players")
-        public boolean pushPlayers;
+        @Key("skip-miss-hit-penalty")
+        @Comment("Restores 1.7 hit registration by skipping the hit penalty when missing a hit")
+        public boolean skipMissHitPenalty = false;
 
     }
 
@@ -60,6 +63,12 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
         @Key("fallback-knockback")
         public String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
         public transient CombatProfile<?,?> fallbackCombat;
+
+        @Key("can-items-float-in-water")
+        public boolean canItemsFloatInWater = true;
+
+        @Key("can-items-float-in-lava")
+        public boolean canItemsFloatInLava = true;
 
     }
 
