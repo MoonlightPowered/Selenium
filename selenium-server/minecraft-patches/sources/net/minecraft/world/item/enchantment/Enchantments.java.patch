@@ -1,5 +1,14 @@
 --- a/net/minecraft/world/item/enchantment/Enchantments.java
 +++ b/net/minecraft/world/item/enchantment/Enchantments.java
+@@ -152,7 +_,7 @@
+                 .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
+                 .withEffect(
+                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
+-                    new AddValue(LevelBasedValue.perLevel(1.0F)),
++                    new AddValue(new LevelBasedValue.LevelsSquared(0.0F)), // Selenium
+                     DamageSourceCondition.hasDamageSource(
+                         DamageSourcePredicate.Builder.damageType().tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                     )
 @@ -603,7 +_,7 @@
                      )
                  )
