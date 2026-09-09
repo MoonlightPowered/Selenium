@@ -33,7 +33,7 @@ public class SwordItem extends Item {
         List.of(new BlocksAttacks.DamageReduction(360.0F, Optional.empty(), 0.0F, 0.5F)),
         new BlocksAttacks.ItemDamageFunction(Integer.MAX_VALUE, 0.0F, 1.0F),
         Optional.empty(),
-        Optional.of(SoundEvents.SPEAR_HIT),
+        Optional.empty(),
         Optional.empty()
     );
 
