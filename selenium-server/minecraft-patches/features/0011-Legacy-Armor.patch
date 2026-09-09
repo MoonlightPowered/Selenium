@@ -23,7 +23,7 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..75f1444467fa2b386610432f4ed88a4a
          float modifiedArmorFraction;
          if (weaponItem != null && victim.level() instanceof ServerLevel level) {
 -            modifiedArmorFraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F);
-+            modifiedArmorFraction = legacyArmorFraction * (1.0F + Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F)); // Selenium
++            modifiedArmorFraction = legacyArmorFraction * (1.0F + Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction) - armorFraction, 0.0F, 1.0F)); // Selenium
          } else {
 -            modifiedArmorFraction = armorFraction;
 +            modifiedArmorFraction = legacyArmorFraction;
