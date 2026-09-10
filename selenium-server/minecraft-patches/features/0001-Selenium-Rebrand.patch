@@ -5,7 +5,7 @@ Subject: [PATCH] Selenium Rebrand
 
 
 diff --git a/net/minecraft/CrashReport.java b/net/minecraft/CrashReport.java
-index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..b365a9b9f82e27681443a7688a5b90451b49e920 100644
+index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..2ddfb77b1b7966b5edf08b93db9a0d79301ef483 100644
 --- a/net/minecraft/CrashReport.java
 +++ b/net/minecraft/CrashReport.java
 @@ -30,7 +30,7 @@ public class CrashReport {
@@ -17,8 +17,32 @@ index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..b365a9b9f82e27681443a7688a5b9045
  
      public CrashReport(final String title, final Throwable t) {
          this.title = title;
+diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
+index 693ce1c23c7be6406eda22da57aa4a1b86a08f5f..e82f7fdd8d7da9ef5cd00b33c99a13ddeed26f9c 100644
+--- a/net/minecraft/server/Main.java
++++ b/net/minecraft/server/Main.java
+@@ -166,6 +166,19 @@ public class Main {
+                 return;
+             }
+ 
++            // Selenium start - ASCII arts!
++            java.util.stream.Stream.of(
++                "",
++                    "<color:#00E3C1>    ____       _                              </color>",
++                    "<color:#00E3C1>   / ___|  ___| | ___ _ __  _ _   _ _ __ ___  </color>",
++                    "<color:#00E3C1>   \\___ \\ / _ \\ |/ _ \\ '_ \\| | | | | '_ ` _ \\ </color>",
++                    "<color:#00E3C1>    ___) |  __/ |  __/ | | | | |_| | | | | | |</color>",
++                    "<color:#00E3C1>   |____/ \\___|_|\\___|_| |_|_|\\__,_|_| |_| |_|</color>",
++                    "<color:#7DFAFF>             Legacy combat on modern versions</color>",
++                    ""
++            ).map(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage()::deserialize)
++                .forEach(net.kyori.adventure.text.logger.slf4j.ComponentLogger.logger()::info);
++            // Selenium end - ASCII arts!
+             // Paper start - Detect headless JRE
+             String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
+             if (awtException != null) {
 diff --git a/net/minecraft/world/level/chunk/storage/RegionFileStorage.java b/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
-index 3c7f825c01553207f9618e16c157943a82c821cd..edfceb48aa2386e1d2528e378b944dd681bd1e3e 100644
+index 3c7f825c01553207f9618e16c157943a82c821cd..69c01465673ca331826f08a5f54b951878770f17 100644
 --- a/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
 +++ b/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
 @@ -309,7 +309,7 @@ public class RegionFileStorage implements AutoCloseable, ca.spottedleaf.moonrise
