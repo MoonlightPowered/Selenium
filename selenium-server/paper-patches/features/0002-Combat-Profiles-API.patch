@@ -5,16 +5,18 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..2e83a04b151019bc801c49b98ef9babcd5e63632 100644
+index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..6abf1074831547ec9095e9d9618d3641180568c7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2961,4 +2961,18 @@ public final class CraftServer implements Server {
+@@ -2961,4 +2961,20 @@ public final class CraftServer implements Server {
      public void allowPausing(final Plugin plugin, final boolean value) {
          this.console.addPluginAllowingSleep(plugin.getName(), value);
      }
 +    // Selenium start - Combat Profiles API
 +    @Override
 +    public void registerCombatProfileGenerator(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.entity.CombatProfile<?,?>> generator) {
++        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
++        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("selenium"), "Cannot register profiles under the Selenium namespace");
 +        com.moonlightpowered.selenium.service.CombatProfileService.registerProfileGenerator(key, generator);
 +    }
 +    @Override
