@@ -639,7 +639,7 @@ index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a
      @Override
      protected void onHit(final HitResult hitResult) {
 diff --git a/net/minecraft/world/food/FoodData.java b/net/minecraft/world/food/FoodData.java
-index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..39803e4a5672f2cd0fbab59b57e66929eed4d703 100644
+index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..aa40628dadfda4af4e3c9cfc0588eda0a039f678 100644
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
 @@ -66,7 +66,8 @@ public class FoodData {
@@ -647,7 +647,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..39803e4a5672f2cd0fbab59b57e66929
  
          boolean naturalRegen = level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
 -        if (naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) {
-+        final com.moonlightpowered.selenium.entity.CombatProfile profile = player.getBukkitEntity().getCombatProfile(); // Selenium
++        final com.moonlightpowered.selenium.entity.CombatProfile<?,?> profile = player.getBukkitEntity().getCombatProfile(); // Selenium
 +        if (profile.canRegenerateOnSaturation() && naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) { // Selenium - Toggle legacy regeneration
              this.tickTimer++;
              if (this.tickTimer >= this.saturatedRegenRate) { // CraftBukkit

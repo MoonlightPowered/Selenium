@@ -31,6 +31,6 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public interface CombatProfiles extends Registrar {
 
-    void registerCombatProfileGenerator(Key key, Supplier<CombatProfile<?, ?>> generator);
+    void registerCombatProfileGenerator(Key key, Supplier<CombatProfile<?,?>> generator);
 
 }
