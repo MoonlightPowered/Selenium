@@ -1,8 +1,13 @@
 package com.moonlightpowered.selenium.service;
 
+import com.google.common.base.Preconditions;
+import com.moonlightpowered.selenium.combat.SeleniumCombatProfiles;
 import com.moonlightpowered.selenium.entity.CombatProfile;
 import com.moonlightpowered.selenium.entity.VanillaLegacyCombatProfile;
 import com.moonlightpowered.selenium.entity.VanillaModernCombatProfile;
+import io.papermc.paper.plugin.bootstrap.BootstrapContext;
+import io.papermc.paper.plugin.lifecycle.event.LifecycleEventRunner;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 import java.util.Optional;
@@ -21,6 +26,15 @@ public class CombatProfileService {
         PROFILES.put(VanillaModernCombatProfile.DEFAULT_KEY, VanillaModernCombatProfile::new);
     }
 
+    public static void bootstrap() {
+        final SeleniumCombatProfiles registrar = new SeleniumCombatProfiles();
+        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES,
+            registrar,
+            BootstrapContext.class
+        );
+        PROFILES.putAll(registrar.profileGenerators);
+    }
+
     public static Set<Key> getCombatProfileKeys() {
         return PROFILES.keySet();
     }
@@ -35,10 +49,12 @@ public class CombatProfileService {
     }
 
     public static boolean registerProfileGenerator(final Key key, final Supplier<CombatProfile<?,?>> generator) {
+        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
         return PROFILES.put(key, generator) == null;
     }
 
     public static boolean unregisterProfileGenerator(final Key key) {
+        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot unregister profiles under the Minecraft namespace");
         return PROFILES.remove(key) != null;
     }
 

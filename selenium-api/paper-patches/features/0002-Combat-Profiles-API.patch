@@ -4,6 +4,23 @@ Date: Mon, 17 Aug 2026 22:07:18 -0500
 Subject: [PATCH] Combat Profiles API
 
 
+diff --git a/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java b/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
+index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f938512f2 100644
+--- a/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
++++ b/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
+@@ -24,6 +24,12 @@ public final class LifecycleEvents {
+      * @see Commands an example of a command being registered
+      */
+     public static final LifecycleEventType.Prioritizable<LifecycleEventOwner, ReloadableRegistrarEvent<Commands>> COMMANDS = prioritized("commands", LifecycleEventOwner.class);
++    /**
++     * This event is for registering combat profiles to Selenium's combat profile service. You can register a handler for these events
++     * only in {@link io.papermc.paper.plugin.bootstrap.PluginBootstrap#bootstrap(BootstrapContext)}.
++     * @see com.moonlightpowered.selenium.combat.CombatProfiles an example of a profile being registered
++     */
++    public static final LifecycleEventType.Prioritizable<BootstrapContext, RegistrarEvent<com.moonlightpowered.selenium.combat.CombatProfiles>> COMBAT_PROFILES = bootstrapPrioritized("combat_profiles");
+ 
+     /**
+      * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
 index a8e67888e63ae1d387e432827dc96590767b7b7f..83b74ebce27b60bdb4d5a3e2b693d3ac75740bfa 100644
 --- a/src/main/java/org/bukkit/Server.java

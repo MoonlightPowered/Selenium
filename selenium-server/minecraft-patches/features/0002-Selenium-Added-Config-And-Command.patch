@@ -5,19 +5,19 @@ Subject: [PATCH] Selenium Added Config And Command
 
 
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 693ce1c23c7be6406eda22da57aa4a1b86a08f5f..1c74295521446f5c282f647f7502b17fd08a2347 100644
+index e82f7fdd8d7da9ef5cd00b33c99a13ddeed26f9c..5643c0ff7ab0a641dbcff6af053687d5c811490a 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -110,6 +110,7 @@ public class Main {
-                 JvmProfiler.INSTANCE.start(Environment.SERVER);
-             }
- 
-+            // new com.moonlightpowered.selenium.SeleniumConfig().load(); // Selenium - Config and command
+@@ -113,6 +113,7 @@ public class Main {
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
++            com.moonlightpowered.selenium.service.CombatProfileService.bootstrap(); // Selenium
+             // Paper start - Perf: Init DataConverter asynchronously
+             // Init for both of these are fairly expensive class-loading wise. Both are called again below/in MinecraftServer.spin,
+             // so failure during class init will become visible there.
 diff --git a/net/minecraft/server/ReloadableServerResources.java b/net/minecraft/server/ReloadableServerResources.java
-index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..5708fc9a6c61999ab5cdc51b7f94f5afac22b421 100644
+index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..7258b06b27a0da4f88f5069a2a1424fa8bd88c91 100644
 --- a/net/minecraft/server/ReloadableServerResources.java
 +++ b/net/minecraft/server/ReloadableServerResources.java
 @@ -49,6 +49,7 @@ public class ReloadableServerResources {
@@ -29,7 +29,7 @@ index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..5708fc9a6c61999ab5cdc51b7f94f5af
          this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
      }
 diff --git a/net/minecraft/server/Services.java b/net/minecraft/server/Services.java
-index c3c23a152c098e4dddfe0d0d10676fc20a35f0e0..269f4610746a8bb2ecce32c3fca70bfbb1b7289e 100644
+index c3c23a152c098e4dddfe0d0d10676fc20a35f0e0..801f01bdb9b4db3cb831c0aa354e6faee173719d 100644
 --- a/net/minecraft/server/Services.java
 +++ b/net/minecraft/server/Services.java
 @@ -46,6 +46,7 @@ public record Services(
