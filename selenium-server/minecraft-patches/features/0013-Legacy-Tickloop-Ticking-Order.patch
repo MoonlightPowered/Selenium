@@ -17,9 +17,17 @@ To address these differences, the tracker has been moved to tick after ticking e
   Ticking the tracker later can cause issues long-term. See: https://github.com/PaperMC/Paper/pull/13094
   However, after looking into the code, it doesn't seem that it could cause issues by itself,
   although it will definitely cause issues with plugins that expect packets to be sent in a certain order.
-The player ticking has also been moved to the beginning of the tick, right after ticking packet tasks,
-  but before ticking the world. This means that changes to the login state, as well as counting login attempts
-  will also be handled at the beginning of the tick. Naturally, this is probably the greatest breaking change.
+The player ticking has also been moved to the current tick. In 1.8 the player tick was bound to the
+  movement packet (wtf why), which would schedule the ticking task to happen early on the tickloop
+  and the invulnerability duration to be perceived as 18 rather than the intended 20.
+  While I cannot make the player tick rely on the move packet again (that would be horrible even if it still works)
+  I can still move the player ticking logic to before the entity tick. Naturally, even with this approach, this
+  is still probably the greatest breaking change.
+
+Note:
+  Just lowering the invulnerability duration is a valid approach, but not viable in this case.
+  The modified duration is just a symptom of this change in the ticking behavior, ideally this project
+  aims to attack the root cause, resolving this symptom and other possible 1.8 parity issues that may arise.
 
 Additional references:
 1. Entity Tracker Tick in 1.8:
@@ -113,7 +121,7 @@ index e3beaa4fa4d9a0cfcbeb226cd3b3d50d52ce85ed..12529308f71c4f2689bfed9cefe8d9a1
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 135b2bec89b5255f3b3e354e74cfd75d66ffdc54..eca1fdb717a8517196115e0e1473278f9766a132 100644
+index 64add57f3ef0d33ef8ff9b722ed5c5524294a874..34b5c0b61ab98fefc577de6ab40b31dc1b72c0c9 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -917,6 +917,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
