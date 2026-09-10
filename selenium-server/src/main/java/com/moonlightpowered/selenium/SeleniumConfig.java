@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium;
 
+import com.moonlightpowered.selenium.entity.VanillaLegacyCombatProfile;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.PostInject;
@@ -8,6 +9,8 @@ import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
 import com.moonlightpowered.selenium.entity.CombatProfile;
 import com.moonlightpowered.selenium.service.CombatProfileService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 
@@ -15,6 +18,8 @@ import java.util.function.Supplier;
 public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
     private SeleniumConfig() {
     }
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(SeleniumConfig.class);
 
     @SuppressWarnings("NullAway.Init")
     private static SeleniumConfig INSTANCE;
@@ -98,9 +103,17 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
     @PostInject
     private void validate() {
         CombatProfileService.getProfileGeneratorByKey(this.combat.defaultCombatKeyString)
-            .ifPresent(profileGenerator -> this.combat.defaultCombatGenerator = profileGenerator);
+            .ifPresentOrElse(profileGenerator -> this.combat.defaultCombatGenerator = profileGenerator, () -> {
+                LOGGER.warn("Cannot use key '{}' for default profiles, make sure this profile exists", this.combat.defaultCombatKeyString);
+                LOGGER.warn("Using 'minecraft:legacy' for default profiles instead...");
+                this.combat.defaultCombatGenerator = VanillaLegacyCombatProfile::new;
+            });
         CombatProfileService.getProfileGeneratorByKey(this.combat.fallbackCombatKeyString)
-            .ifPresent(profileGenerator -> this.combat.fallbackCombat = profileGenerator.get());
+            .ifPresentOrElse(profileGenerator -> this.combat.fallbackCombat = profileGenerator.get(), () -> {
+                LOGGER.warn("Cannot use key '{}' for the fallback profile, make sure this profile exists", this.combat.fallbackCombatKeyString);
+                LOGGER.warn("Using 'minecraft:legacy' for the fallback profile instead...");
+                this.combat.fallbackCombat = new VanillaLegacyCombatProfile();
+            });
     }
 
 }
