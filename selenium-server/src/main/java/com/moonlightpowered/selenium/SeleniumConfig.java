@@ -31,7 +31,6 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
             .withComments()
             .load(SeleniumConfig::new);
         INSTANCE.save();
-
         INITIALIZED = true;
     }
 
