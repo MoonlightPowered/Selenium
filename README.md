@@ -75,6 +75,11 @@ with Selenium, as both do the same thing.
 3. Skywars
 4. HCF
 5. Factions
+6. Survival Games
+7. And any fast-phased combat minigame!
+
+You can even now, finally, create new ones that use modern mechanics, while retaining
+the speed and precision of 1.8 combat
 
 ## License
 All patches are licensed under the MIT license.
