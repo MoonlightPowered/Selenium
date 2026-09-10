@@ -39,7 +39,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             true,
             false,
             3.0D,
-            0.6F,
+            6.0F,
             1.5F,
             0.5F,
             20
