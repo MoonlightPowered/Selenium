@@ -135,7 +135,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..f95928181b0e54a67f7c842d9a17b28285443291 100644
+index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..c30029c3e44fa9aa8cf7335ab8ab49b8b0757992 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -150,14 +150,18 @@ index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..f95928181b0e54a67f7c842d9a17b282
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Saving entity NBT");
              CrashReportCategory category = report.addCategory("Entity being saved");
-@@ -2895,6 +2900,13 @@ public abstract class Entity
+@@ -2895,6 +2900,17 @@ public abstract class Entity
              }
              freezeLocked = input.getBooleanOr("Paper.FreezeLock", false);
              // Paper end
 +            // Selenium start - Persist Combat Profiles
 +            if (this instanceof LivingEntity living) {
-+                input.getString("Selenium.CombatProfile").flatMap(com.moonlightpowered.selenium.service.CombatProfileService::getProfileGeneratorByKey).ifPresent(profileGenerator -> {
-+                    living.getBukkitLivingEntity().setCombatProfile(profileGenerator.get());
++                input.getString("Selenium.CombatProfile").map(net.kyori.adventure.key.Key::key).ifPresent(key -> {
++                    try {
++                        living.getBukkitLivingEntity().assignCombatProfileByKey(key);
++                    } catch (IllegalStateException ignored) {
++                        LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile with key '{}'", living.getId(), key);
++                    }
 +                });
 +            }
 +            // Selenium end - Persist Combat Profiles

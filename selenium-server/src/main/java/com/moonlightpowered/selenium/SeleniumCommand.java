@@ -124,9 +124,8 @@ public class SeleniumCommand {
                                         return Command.SINGLE_SUCCESS;
                                     }
 
-                                    Supplier<CombatProfile<?,?>> generator = generatorOptional.get();
                                     for (Player player : players) {
-                                        player.setCombatProfile(generator.get());
+                                        player.assignCombatProfileByKey(key);
                                         ((CraftPlayer) player).getHandle().selenium$refreshDetails();
                                     }
 

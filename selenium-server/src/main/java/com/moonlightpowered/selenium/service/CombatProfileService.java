@@ -35,6 +35,10 @@ public class CombatProfileService {
         PROFILES.putAll(registrar.profileGenerators);
     }
 
+    public static boolean combatProfileExistsByKey(final Key key) {
+        return PROFILES.containsKey(key);
+    }
+
     public static Set<Key> getCombatProfileKeys() {
         return PROFILES.keySet();
     }
