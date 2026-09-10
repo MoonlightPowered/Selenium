@@ -5,26 +5,49 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index a8e67888e63ae1d387e432827dc96590767b7b7f..7229bbdaeba7b19c47c0006980d34cf78a09744c 100644
+index a8e67888e63ae1d387e432827dc96590767b7b7f..83b74ebce27b60bdb4d5a3e2b693d3ac75740bfa 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2774,4 +2774,7 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2774,4 +2774,31 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping
 +    // Selenium start - Combat Profiles API
-+    void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.entity.CombatProfile<?,?>> supplier);
++    /**
++     * Registers a combat profile generator into the server.
++     * Entities can use this generator to acquire their own profile instance.
++     *
++     * @param key The key used to identify this combat profile
++     * @param supplier The operation performed to generate this combat profile
++     */
++    default void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.entity.CombatProfile<?,?>> supplier) {
++    }
++    /**
++     * Gets an instance of the default combat profile defined in `selenium-global.yml`
++     *
++     * @return An instance of the default combat profile
++     */
++    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getDefaultCombatProfile() {
++        return null;
++    }
++    /**
++     * Gets an instance of the fallback combat profile defined in `selenium-global.yml`
++     *
++     * @return An instance of the fallback combat profile
++     */
++    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getFallbackCombatProfile() {
++        return null;
++    }
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index ab18c028fd800a7b2da91e5c32a4547beea1d92b..928788c4ac1282d91dc47675fb6d0f2afa3b9490 100644
+index ab18c028fd800a7b2da91e5c32a4547beea1d92b..899c95c6ee53d26b43714f0c486f32960ffd4763 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
-@@ -1559,4 +1559,23 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
+@@ -1559,4 +1559,21 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
       */
      @Nullable
      Color getWaypointColor();
-+
 +    // Selenium start - Combat Profiles API
 +    /**
 +     * Gets the entity combat profile
@@ -34,7 +57,6 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..928788c4ac1282d91dc47675fb6d0f2a
 +    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getCombatProfile() {
 +        return null;
 +    }
-+
 +    /**
 +     * Sets the entity combat profile
 +     *
