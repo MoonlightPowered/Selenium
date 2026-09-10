@@ -30,6 +30,8 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
         INSTANCE = ConfigurationLoader.from(configPath.resolve("selenium-global.yml"))
             .withComments()
             .load(SeleniumConfig::new);
+        INSTANCE.save();
+
         INITIALIZED = true;
     }
 

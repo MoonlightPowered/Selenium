@@ -84,6 +84,8 @@ public class ConfigHandlerService {
                             ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                                 .withComments()
                                 .load(ConfigLegacyCombatProfilePojo::new);
+                            pojo.save();
+
                             CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
                             CONFIGS.put(key, Pair.of(profilePath, pojo));
                         }
