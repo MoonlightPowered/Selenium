@@ -45,8 +45,6 @@ public class ConfigHandlerService {
 
     @SuppressWarnings("PatternValidation")
     public static void initialize(final Path configDir) {
-        SeleniumConfig.init(configDir);
-
         Path combatProfilesDir = configDir.resolve(COMBAT_PROFILES_DIR_STRING);
         COMBAT_PROFILES_DIR = combatProfilesDir;
         try {
@@ -96,6 +94,7 @@ public class ConfigHandlerService {
 
                 }
             }
+            SeleniumConfig.init(configDir);
 
         } catch (IOException e) {
             LOGGER.error("Failed to initialize combat profile configurations", e);

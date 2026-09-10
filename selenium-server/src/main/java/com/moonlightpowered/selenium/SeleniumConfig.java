@@ -9,6 +9,7 @@ import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
 import com.moonlightpowered.selenium.entity.CombatProfile;
 import com.moonlightpowered.selenium.service.CombatProfileService;
 import java.nio.file.Path;
+import java.util.function.Supplier;
 
 @SuppressWarnings({"unused", "FieldMayBeFinal", "FieldCanBeLocal"})
 public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
@@ -57,26 +58,49 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
 
     }
 
+    @Section("combat")
+    public Combat combat = new Combat();
+    public static class Combat {
+
+        @Key("default-profile")
+        @Comment({
+            "Combat profile that all entities will spawn with when no profile has yet been assigned to them",
+            "This does not apply to already existing entities"
+        })
+        private String defaultCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
+        public transient Supplier<CombatProfile<?,?>> defaultCombatGenerator;
+
+        @Key("fallback-profile")
+        @Comment({
+            "Combat profile that will be used when applying effects such as knockback",
+            "when the damage source is not an entity",
+            "For example: Arrows fired from a dispenser"
+        })
+        private String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
+        public transient CombatProfile<?,?> fallbackCombat;
+
+    }
+
     @Section("entities")
     public Entities entities = new Entities();
     public static class Entities {
 
-        @Key("fallback-knockback")
-        public String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
-        public transient CombatProfile<?,?> fallbackCombat;
-
         @Key("can-items-float-in-water")
+        @Comment("Should items float in water (introduced in 1.13)")
         public boolean canItemsFloatInWater = true;
 
         @Key("can-items-float-in-lava")
+        @Comment("Should items float in lava (introduced in 1.16)")
         public boolean canItemsFloatInLava = true;
 
     }
 
     @PostInject
     private void validate() {
-        CombatProfileService.getProfileGeneratorByKey(this.entities.fallbackCombatKeyString)
-            .ifPresent(profileGenerator -> this.entities.fallbackCombat = profileGenerator.get());
+        CombatProfileService.getProfileGeneratorByKey(this.combat.defaultCombatKeyString)
+            .ifPresent(profileGenerator -> this.combat.defaultCombatGenerator = profileGenerator);
+        CombatProfileService.getProfileGeneratorByKey(this.combat.fallbackCombatKeyString)
+            .ifPresent(profileGenerator -> this.combat.fallbackCombat = profileGenerator.get());
     }
 
 }

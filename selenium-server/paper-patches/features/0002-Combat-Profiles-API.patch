@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..de8655df6f8186763ac19183b829731e3f595c25 100644
+index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..319ef2b18df43d7464d07d812e2eb2d8adc06548 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 @@ -2961,4 +2961,10 @@ public final class CraftServer implements Server {
@@ -20,14 +20,14 @@ index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..de8655df6f8186763ac19183b829731e
 +    // Paper end - API to check if the server is sleeping
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 6b6b0051af4185de185d603d0b16a937efcdfb21..7a43c39b8eadf487fd1c3cf1bd5e9ead3afdacbd 100644
+index 6b6b0051af4185de185d603d0b16a937efcdfb21..498a13e8f5d101b0345ab628407987e90a2b5d1c 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -104,6 +104,7 @@ import org.jspecify.annotations.NonNull;
  public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      private CraftEntityEquipment equipment;
-+    private com.moonlightpowered.selenium.entity.CombatProfile<?,?> combatProfile = new com.moonlightpowered.selenium.entity.VanillaLegacyCombatProfile(); // Selenium - Combat Profiles
++    private com.moonlightpowered.selenium.entity.CombatProfile<?,?> combatProfile = com.moonlightpowered.selenium.SeleniumConfig.getInstance().combat.defaultCombatGenerator.get(); // Selenium - Combat Profiles
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);

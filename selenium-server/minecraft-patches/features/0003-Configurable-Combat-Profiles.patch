@@ -165,7 +165,7 @@ index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..f95928181b0e54a67f7c842d9a17b282
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..700d5106e1e77f0d630eea966beb72e0019cb894 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..1a3baeff7e87cdca5747bce70502263868a12d32 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -177,7 +177,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..700d5106e1e77f0d630eea966beb72e0
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(source);
-+            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.SeleniumConfig.getInstance().entities.fallbackCombat.getKnockback();
++            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.SeleniumConfig.getInstance().combat.fallbackCombat.getKnockback();
 +            final com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary summary = profile.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker != null ? attacker.getBukkitEntity() : null, eventCause);
 +            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
