@@ -25,7 +25,6 @@ import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.entity.CraftEntity;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -126,7 +125,6 @@ public class SeleniumCommand {
 
                                     for (Player player : players) {
                                         player.assignCombatProfileByKey(key);
-                                        ((CraftPlayer) player).getHandle().selenium$refreshDetails();
                                     }
 
                                     sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
