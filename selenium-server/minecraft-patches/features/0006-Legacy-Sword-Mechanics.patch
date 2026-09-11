@@ -23,7 +23,7 @@ index 1a3baeff7e87cdca5747bce70502263868a12d32..410e7236f295618198a446e21c3f6f9d
                  return false;
              }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index ecef0d657d6813dda8c7cd9db640cfc166faf9e2..79651a9bc896ebf723017b9eee7d3d36532cbcce 100644
+index 70a827fad41ff8d2bbf54330630b2f415c9f52aa..b156935839497240c31b09ec3736e9acd092e96c 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1983,6 +1983,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -34,7 +34,7 @@ index ecef0d657d6813dda8c7cd9db640cfc166faf9e2..79651a9bc896ebf723017b9eee7d3d36
          float requiredStrength = itemStack.getOrDefault(DataComponents.MINIMUM_ATTACK_CHARGE, 0.0F);
          float optimisticStrength = (this.attackStrengthTicker + tolerance) / this.getCurrentItemAttackStrengthDelay();
          return requiredStrength > 0.0F && optimisticStrength < requiredStrength;
-@@ -2234,6 +2235,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2243,6 +2244,16 @@ public abstract class Player extends Avatar implements ContainerUser {
      public boolean onClimbable() {
          return !this.abilities.flying && super.onClimbable();
      }
