@@ -17,7 +17,7 @@ index 328784ba08236553e49d62320b79f7222292412f..6680bbad957238a5db45c4725b4984be
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5990ccf7f 100644
+index 9a848431f86fccc284b3090a8285dd19a263b15e..8ac0d8cddefdaeb2707f473fd91addcbae27f0be 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1106,7 +1106,7 @@ public class ServerGamePacketListenerImpl
@@ -29,6 +29,15 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
          }
      }
  
+@@ -1960,7 +1960,7 @@ public class ServerGamePacketListenerImpl
+                         return;
+                     }
+                 case SWAP_ITEM_WITH_OFFHAND:
+-                    if (!this.player.isSpectator()) {
++                    if (!this.player.isSpectator() && this.getCraftPlayer().getCombatProfile().canUseOffhand()) { // Selenium
+                         ItemStack swap = this.player.getItemInHand(InteractionHand.OFF_HAND);
+                         // CraftBukkit start - inspiration taken from DispenserRegistry (See SpigotCraft#394)
+                         CraftItemStack mainHand = CraftItemStack.asCraftMirror(swap);
 @@ -1982,7 +1982,7 @@ public class ServerGamePacketListenerImpl
                          }
                          // CraftBukkit end
@@ -107,7 +116,19 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
          }
      }
  
-@@ -3377,7 +3377,7 @@ public class ServerGamePacketListenerImpl
+@@ -3343,6 +3343,11 @@ public class ServerGamePacketListenerImpl
+                             }
+                         }
+                         // Paper end - cartography item event
++                        // Selenium start - Combat Profiles
++                        if (!cancelled && !this.getCraftPlayer().getCombatProfile().canUseOffhand()) {
++                            cancelled = this.selenium$shouldCancelInventoryInteraction(event);
++                        }
++                        // Selenium end - Combat Profiles
+ 
+                         event.setCancelled(cancelled);
+                         net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
+@@ -3377,11 +3382,23 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -116,7 +137,23 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
                  }
              }
          }
-@@ -3470,7 +3470,7 @@ public class ServerGamePacketListenerImpl
+     }
++    // Selenium start - Combat Profiles
++    private boolean selenium$shouldCancelInventoryInteraction(final InventoryClickEvent event) {
++        if (event.getSlot() == Inventory.SLOT_OFFHAND || event.getClick() == ClickType.SWAP_OFFHAND) {
++            return true;
++        }
++        org.bukkit.inventory.ItemStack selenium$currentItem = event.getCurrentItem();
++        if (selenium$currentItem != null && selenium$currentItem.getType() == org.bukkit.Material.SHIELD && event.getClick() == org.bukkit.event.inventory.ClickType.SHIFT_LEFT) {
++            return true;
++        }
++        return false;
++    }
++    // Selenium end - Combat Profiles
+ 
+     @Override
+     public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
+@@ -3470,7 +3487,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -125,7 +162,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e8fa440b639d2940fbba5d0a43748dd5
              }
          }
      }
-@@ -3528,7 +3528,7 @@ public class ServerGamePacketListenerImpl
+@@ -3528,7 +3545,7 @@ public class ServerGamePacketListenerImpl
                  this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
