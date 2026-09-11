@@ -20,6 +20,8 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     private final boolean canAttributeSwap;
     private final boolean canRegenerateOnSaturation;
     private final boolean canSprintCrit;
+    private final boolean canHearAttackSounds;
+    private final boolean canUseOffhand;
 
     private final double entityInteractionRange;
     private final float regenerationExhaustion;
@@ -38,6 +40,8 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             true,
             true,
             false,
+            true,
+            true,
             3.0D,
             6.0F,
             1.5F,
@@ -56,6 +60,8 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final boolean canAttributeSwap,
         final boolean canRegenerateOnSaturation,
         final boolean canSprintCrit,
+        final boolean canHearAttackSounds,
+        final boolean canUseOffhand,
         final double entityInteractionRange,
         final float regenerationExhaustion,
         final float criticalMultiplier,
@@ -71,6 +77,8 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.canAttributeSwap = canAttributeSwap;
         this.canRegenerateOnSaturation = canRegenerateOnSaturation;
         this.canSprintCrit = canSprintCrit;
+        this.canHearAttackSounds = canHearAttackSounds;
+        this.canUseOffhand = canUseOffhand;
         this.entityInteractionRange = entityInteractionRange;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
@@ -126,6 +134,16 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public boolean canSprintCrit() {
         return this.canSprintCrit;
+    }
+
+    @Override
+    public boolean canHearAttackSounds() {
+        return this.canHearAttackSounds;
+    }
+
+    @Override
+    public boolean canUseOffhand() {
+        return this.canUseOffhand;
     }
 
     @Override

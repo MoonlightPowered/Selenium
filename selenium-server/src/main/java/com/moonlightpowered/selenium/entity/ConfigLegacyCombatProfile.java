@@ -80,6 +80,16 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
+    public boolean canHearAttackSounds() {
+        return this.pojo.global.canHearAttackSounds;
+    }
+
+    @Override
+    public boolean canUseOffhand() {
+        return this.pojo.global.canUseOffhand;
+    }
+
+    @Override
     public double getEntityInteractionRange() {
         return this.pojo.global.entityInteractionRange;
     }

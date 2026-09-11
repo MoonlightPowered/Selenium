@@ -36,6 +36,12 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
         @Key("can-sprint-crit")
         public boolean canSprintCrit = true;
 
+        @Key("can-hear-attack-sounds")
+        public boolean canHearAttackSounds = false;
+
+        @Key("can-use-offhand")
+        public boolean canUseOffhand = false;
+
         @Key("entity-interaction-range")
         public double entityInteractionRange = 3.0D;
 

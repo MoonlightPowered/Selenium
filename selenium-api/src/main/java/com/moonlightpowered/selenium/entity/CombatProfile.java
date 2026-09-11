@@ -32,6 +32,10 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
 
     boolean canSprintCrit();
 
+    boolean canHearAttackSounds();
+
+    boolean canUseOffhand();
+
     double getEntityInteractionRange();
 
     float getRegenerationExhaustion();
