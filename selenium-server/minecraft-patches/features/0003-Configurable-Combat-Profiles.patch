@@ -241,10 +241,18 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff2872ff69 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..ecef0d657d6813dda8c7cd9db640cfc166faf9e2 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1053,7 +1053,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1042,6 +1042,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+                     boolean fullStrengthAttack = attackStrengthScale > 0.9F;
+                     boolean knockbackAttack;
+                     if (this.isSprinting() && fullStrengthAttack) {
++                        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
+                         this.playServerSideSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
+                         knockbackAttack = true;
+                     } else {
+@@ -1053,7 +1054,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      criticalAttack = criticalAttack && !this.level().paperConfig().entities.behavior.disablePlayerCrits; // Paper - Toggleable player crits
                      if (criticalAttack) {
                          damageSource = damageSource.critical(); // Paper - critical damage API
@@ -253,7 +261,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff
                      }
  
                      float totalDamage = baseDamage + magicBoost;
-@@ -1066,8 +1066,18 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1066,8 +1067,18 @@ public abstract class Player extends Avatar implements ContainerUser {
                      Vec3 oldMovement = entity.getDeltaMovement();
                      boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
                      if (wasHurt) {
@@ -273,7 +281,23 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff
                          );
                          if (sweepAttack) {
                              this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
-@@ -1120,7 +1130,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1079,6 +1090,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+                         this.damageStatsAndHearts(entity, oldLivingEntityHealth);
+                         this.causeFoodExhaustion(this.level().spigotConfig.combatExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.ATTACK); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value
+                     } else {
++                        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
+                         this.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
+                     }
+                 }
+@@ -1105,6 +1117,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+             && entity instanceof Projectile projectile
+             && callEvent.getAsBoolean() // Paper - damage events
+             && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, EntityReference.of(this), true)) {
++            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
+             this.makeSound(SoundEvents.PLAYER_ATTACK_NODAMAGE); // Paper - Use makeSound to avoid duplicating client-side sound for source player
+             return true;
+         } else {
+@@ -1120,7 +1133,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && !this.isMobilityRestricted()
              && !this.isPassenger()
              && entity instanceof LivingEntity
@@ -282,7 +306,21 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff
      }
  
      private boolean isSweepAttack(final boolean fullStrengthAttack, final boolean criticalAttack, final boolean knockbackAttack) {
-@@ -1211,6 +1221,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1144,11 +1157,13 @@ public abstract class Player extends Avatar implements ContainerUser {
+         final float magicBoost
+     ) {
+         if (criticalAttack) {
++            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
+             this.playServerSideSound(SoundEvents.PLAYER_ATTACK_CRIT);
+             this.crit(entity);
+         }
+ 
+         if (!criticalAttack && !sweepAttack && !stabAttack) {
++            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
+             this.playServerSideSound(fullStrengthAttack ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
+         }
+ 
+@@ -1211,6 +1226,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          final boolean comesFromEffect
      ) {
          if (knockbackAmount > 0.0F) {
@@ -299,7 +337,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff
              if (entity instanceof LivingEntity livingTarget) {
                  livingTarget.knockback(
                      knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
-@@ -1225,6 +1245,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1225,6 +1250,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              this.setSprinting(false);
              }
              // Paper end - Configurable sprint interruption on attack
@@ -307,7 +345,15 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c9cc3991ed0122fdc61c13f834902bff
          }
  
          if (entity instanceof ServerPlayer serverPlayer && entity.hurtMarked) {
-@@ -1993,7 +2014,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1257,6 +1283,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+     }
+ 
+     private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {
++        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium - This shouldn't trigger
+         this.playServerSideSound(SoundEvents.PLAYER_ATTACK_SWEEP);
+         if (this.level() instanceof ServerLevel serverLevel) {
+             float var12 = 1.0F + (float)this.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * baseDamage;
+@@ -1993,7 +2020,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public void detectEquipmentUpdates() {
          super.detectEquipmentUpdates();
  
