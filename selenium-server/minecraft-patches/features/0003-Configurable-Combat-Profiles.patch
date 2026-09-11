@@ -128,7 +128,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..163d9ca91a8afee445b9d7870f38be4e
  
                          event.setCancelled(cancelled);
                          net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
-@@ -3377,11 +3382,26 @@ public class ServerGamePacketListenerImpl
+@@ -3377,11 +3382,19 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -141,13 +141,6 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..163d9ca91a8afee445b9d7870f38be4e
 +    // Selenium start - Combat Profiles
 +    private boolean selenium$shouldCancelInventoryInteraction(final InventoryClickEvent event) {
 +        if (event.getSlot() == Inventory.SLOT_OFFHAND || event.getClick() == ClickType.SWAP_OFFHAND) {
-+            return true;
-+        }
-+        if (event.getInventory().getType() != org.bukkit.event.inventory.InventoryType.PLAYER) {
-+            return false;
-+        }
-+        org.bukkit.inventory.ItemStack selenium$currentItem = event.getCurrentItem();
-+        if (selenium$currentItem != null && selenium$currentItem.getType() == org.bukkit.Material.SHIELD && event.getClick() == org.bukkit.event.inventory.ClickType.SHIFT_LEFT) {
 +            return true;
 +        }
 +        return false;
