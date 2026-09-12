@@ -7,7 +7,7 @@ import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import com.moonlightpowered.selenium.configuration.combat.LegacyKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.ProfileDetails;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
-import com.moonlightpowered.selenium.entity.combat.CombatType;
+import com.moonlightpowered.selenium.combat.CombatType;
 
 public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacyCombatProfilePojo> {
 

@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import de.bsommerfeld.jshepherd.annotation.Key;
-import com.moonlightpowered.selenium.entity.combat.CombatType;
+import com.moonlightpowered.selenium.combat.CombatType;
 
 public class ProfileDetails {
 

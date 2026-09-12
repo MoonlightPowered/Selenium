@@ -2,9 +2,9 @@ package com.moonlightpowered.selenium.service;
 
 import com.google.common.base.Preconditions;
 import com.moonlightpowered.selenium.combat.SeleniumCombatProfiles;
-import com.moonlightpowered.selenium.entity.CombatProfile;
-import com.moonlightpowered.selenium.entity.VanillaLegacyCombatProfile;
-import com.moonlightpowered.selenium.entity.VanillaModernCombatProfile;
+import com.moonlightpowered.selenium.combat.CombatProfile;
+import com.moonlightpowered.selenium.combat.impl.legacy.VanillaLegacyCombatProfile;
+import com.moonlightpowered.selenium.combat.impl.modern.VanillaModernCombatProfile;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventRunner;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;

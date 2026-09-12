@@ -29,14 +29,14 @@ index 64ad2e736ab1c4123d9a8e4bd56222e3e7ea3da8..cdd6bc9534bf7b0fcd7b09111bf95a0c
 +            // Selenium start - Legacy configurable knockback
 +            double magnitude = Math.sqrt(xd * xd + zd * zd);
 +            Vec3 motion = deltaMovement
-+                .multiply(com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.FRICTION_HORIZONTAL, com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.FRICTION_VERTICAL,com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.FRICTION_HORIZONTAL)
++                .multiply(com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.FRICTION_HORIZONTAL, com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.FRICTION_VERTICAL,com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.FRICTION_HORIZONTAL)
 +                .add(
-+                    -(xd / magnitude * com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.HORIZONTAL),
-+                    com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.VERTICAL,
-+                    -(zd / magnitude * com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.HORIZONTAL)
++                    -(xd / magnitude * com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.HORIZONTAL),
++                    com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.VERTICAL,
++                    -(zd / magnitude * com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.HORIZONTAL)
 +                );
-+            if (motion.y() > com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.VERTICAL_LIMIT) {
-+                motion = new Vec3(motion.x(), com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.VERTICAL_LIMIT, motion.z());
++            if (motion.y() > com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.VERTICAL_LIMIT) {
++                motion = new Vec3(motion.x(), com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.VERTICAL_LIMIT, motion.z());
 +            }
 +            if (false) {
 +            // Selenium end - Legacy configurable knockback
@@ -95,9 +95,9 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..00d73885502e7ca1051733a255b1d9da
          if (knockbackAmount > 0.0F) {
 +            // Selenium start - Legacy configurable knockback
 +            Vec3 motion = new Vec3(
-+                -(Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.EXTRA_HORIZONTAL),
-+                com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.EXTRA_VERTICAL,
-+                Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * com.moonlightpowered.selenium.SeleniumConfig.KNOCKBACK.EXTRA_HORIZONTAL
++                -(Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.EXTRA_HORIZONTAL),
++                com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.EXTRA_VERTICAL,
++                Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.KNOCKBACK.EXTRA_HORIZONTAL
 +            );
 +            entity.needsSync = true;
 +            entity.addDeltaMovement(motion);

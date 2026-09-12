@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.util;
 
-import com.moonlightpowered.selenium.entity.KnockbackProfile;
-import com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary;
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;

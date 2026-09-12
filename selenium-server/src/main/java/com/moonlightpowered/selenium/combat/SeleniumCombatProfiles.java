@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.combat;
 
 import com.google.common.base.Preconditions;
-import com.moonlightpowered.selenium.entity.CombatProfile;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.lifecycle.event.registrar.PaperRegistrar;
 import net.kyori.adventure.key.Key;

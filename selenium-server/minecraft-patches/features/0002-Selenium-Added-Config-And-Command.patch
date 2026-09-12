@@ -17,14 +17,14 @@ index e82f7fdd8d7da9ef5cd00b33c99a13ddeed26f9c..5643c0ff7ab0a641dbcff6af053687d5
              // Init for both of these are fairly expensive class-loading wise. Both are called again below/in MinecraftServer.spin,
              // so failure during class init will become visible there.
 diff --git a/net/minecraft/server/ReloadableServerResources.java b/net/minecraft/server/ReloadableServerResources.java
-index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..7258b06b27a0da4f88f5069a2a1424fa8bd88c91 100644
+index 6db3af5861a25cff70fc940d1cd467ea81d4c29f..1f122fbd40a5c530514c09aa0552c3a69e68817b 100644
 --- a/net/minecraft/server/ReloadableServerResources.java
 +++ b/net/minecraft/server/ReloadableServerResources.java
 @@ -49,6 +49,7 @@ public class ReloadableServerResources {
          io.papermc.paper.command.PaperCommands.registerCommands(); // Paper
          gg.pufferfish.pufferfish.PufferfishCommand.init(); // Pufferfish - Config and command
          gg.pufferfish.pufferfish.flare.FlareCommand.init(); // Pufferfish - Config and command
-+        com.moonlightpowered.selenium.SeleniumCommand.init(); // Selenium - Config and command
++        com.moonlightpowered.selenium.command.SeleniumCommand.init(); // Selenium - Config and command
          this.advancements = new ServerAdvancementManager(loadingContext);
          this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
      }

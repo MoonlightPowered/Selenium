@@ -1,0 +1,187 @@
+package com.moonlightpowered.selenium.combat.impl.legacy;
+
+import com.moonlightpowered.selenium.combat.CombatProfile;
+import com.moonlightpowered.selenium.combat.CombatType;
+import com.moonlightpowered.selenium.combat.impl.legacy.knockback.VanillaLegacyKnockbackProfile;
+import com.moonlightpowered.selenium.combat.common.pearl.VanillaPearlProfile;
+import com.moonlightpowered.selenium.combat.common.projectile.VanillaProjectileProfile;
+import net.kyori.adventure.key.Key;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKnockbackProfile, VanillaProjectileProfile, VanillaPearlProfile> {
+
+    public static final Key DEFAULT_KEY = Key.key("legacy");
+
+    private final Key key;
+    private final String displayName;
+
+    private final VanillaLegacyKnockbackProfile knockback;
+    private final VanillaProjectileProfile projectile;
+    private final VanillaPearlProfile pearl;
+
+    private final boolean projectilesInheritVelocity;
+    private final boolean interruptsSprintOnHit;
+    private final boolean canAttributeSwap;
+    private final boolean canRegenerateOnSaturation;
+    private final boolean canSprintCrit;
+    private final boolean canHearAttackSounds;
+    private final boolean canUseOffhand;
+
+    private final double entityInteractionRange;
+    private final float regenerationExhaustion;
+    private final float criticalMultiplier;
+    private final float knockbackExtraMultiplier;
+    private final int invulnerabilityTicks;
+
+    public VanillaLegacyCombatProfile() {
+        this(
+            DEFAULT_KEY,
+            "Vanilla Legacy",
+            new VanillaLegacyKnockbackProfile(),
+            new VanillaProjectileProfile(),
+            new VanillaPearlProfile(),
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            3.1D,
+            3.0F,
+            1.5F,
+            1.0F,
+            20
+        );
+    }
+
+    protected VanillaLegacyCombatProfile(
+        final Key key,
+        final String displayName,
+        final VanillaLegacyKnockbackProfile knockback,
+        final VanillaProjectileProfile projectile,
+        final VanillaPearlProfile pearl,
+        final boolean projectilesInheritVelocity,
+        final boolean interruptsSprintOnHit,
+        final boolean canAttributeSwap,
+        final boolean canRegenerateOnSaturation,
+        final boolean canSprintCrit,
+        final boolean canHearAttackSounds,
+        final boolean canUseOffhand,
+        final double entityInteractionRange,
+        final float regenerationExhaustion,
+        final float criticalMultiplier,
+        final float knockbackExtraMultiplier,
+        final int invulnerabilityTicks
+    ) {
+        this.key = key;
+        this.displayName = displayName;
+        this.knockback = knockback;
+        this.projectile = projectile;
+        this.pearl = pearl;
+        this.projectilesInheritVelocity = projectilesInheritVelocity;
+        this.interruptsSprintOnHit = interruptsSprintOnHit;
+        this.canAttributeSwap = canAttributeSwap;
+        this.canRegenerateOnSaturation = canRegenerateOnSaturation;
+        this.canSprintCrit = canSprintCrit;
+        this.canHearAttackSounds = canHearAttackSounds;
+        this.canUseOffhand = canUseOffhand;
+        this.entityInteractionRange = entityInteractionRange;
+        this.regenerationExhaustion = regenerationExhaustion;
+        this.criticalMultiplier = criticalMultiplier;
+        this.knockbackExtraMultiplier = knockbackExtraMultiplier;
+        this.invulnerabilityTicks = invulnerabilityTicks;
+    }
+
+    @Override
+    public Key getKey() {
+        return this.key;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return this.displayName;
+    }
+
+    @Override
+    public CombatType getCombatType() {
+        return CombatType.LEGACY;
+    }
+
+    @Override
+    public VanillaLegacyKnockbackProfile getKnockback() {
+        return this.knockback;
+    }
+
+    @Override
+    public VanillaProjectileProfile getProjectile() {
+        return this.projectile;
+    }
+
+    @Override
+    public VanillaPearlProfile getPearl() {
+        return this.pearl;
+    }
+
+    @Override
+    public boolean projectilesInheritVelocity() {
+        return this.projectilesInheritVelocity;
+    }
+
+    @Override
+    public boolean interruptsSprintOnHit() {
+        return this.interruptsSprintOnHit;
+    }
+
+    @Override
+    public boolean canAttributeSwap() {
+        return this.canAttributeSwap;
+    }
+
+    @Override
+    public boolean canRegenerateOnSaturation() {
+        return this.canRegenerateOnSaturation;
+    }
+
+    @Override
+    public boolean canSprintCrit() {
+        return this.canSprintCrit;
+    }
+
+    @Override
+    public boolean canHearAttackSounds() {
+        return this.canHearAttackSounds;
+    }
+
+    @Override
+    public boolean canUseOffhand() {
+        return this.canUseOffhand;
+    }
+
+    @Override
+    public double getEntityInteractionRange() {
+        return this.entityInteractionRange;
+    }
+
+    @Override
+    public float getRegenerationExhaustion() {
+        return this.regenerationExhaustion;
+    }
+
+    @Override
+    public float getCriticalMultiplier() {
+        return this.criticalMultiplier;
+    }
+
+    @Override
+    public float getKnockbackExtraMultiplier() {
+        return this.knockbackExtraMultiplier;
+    }
+
+    @Override
+    public int getInvulnerabilityTicks() {
+        return this.invulnerabilityTicks;
+    }
+
+}

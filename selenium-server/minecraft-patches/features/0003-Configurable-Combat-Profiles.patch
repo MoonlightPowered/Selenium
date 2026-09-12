@@ -202,7 +202,7 @@ index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..c30029c3e44fa9aa8cf7335ab8ab49b8
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..717f80653da94002560da5ba9cffa6a10a8d3911 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..6dfd87d57aa89b96c5f0136aa250e3edf2cbb6ca 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2067,9 +2067,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -213,8 +213,8 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..717f80653da94002560da5ba9cffa6a1
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
-+            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.SeleniumConfig.getInstance().combat.fallbackCombat.getKnockback();
-+            final com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary summary = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, profile, power, xd, zd, source, damage, comesFromEffect);
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombat.getKnockback();
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary summary = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, profile, power, xd, zd, source, damage, comesFromEffect);
 +            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
 +            if (false) {
@@ -273,7 +273,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c81c09e4061fdf0d9eb9f4017f683e62e7dbc552 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4f8e03c44 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1042,6 +1042,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -358,8 +358,8 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c81c09e4061fdf0d9eb9f4017f683e62
          if (knockbackAmount > 0.0F) {
 +            // Selenium start - Handle Knockback extra
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
-+            final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
-+            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> kbProfile = profile.getKnockback();
++            final com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> kbProfile = profile.getKnockback();
 +            com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackExtraProfile(entity, this, kbProfile, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
 +            if (profile.interruptsSprintOnHit()) {
 +                this.setSprinting(false);
@@ -449,7 +449,7 @@ index 62a073c3cf878b8ef7592f5157b729b969e32107..534e1735c4bd2e95c7efe754bbd87c49
      private void handleFirstTickBubbleColumn() {
          if (this.firstTick) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
-index 187cca14c69b2b472770d949cf61e4c0b7e098c6..8c42b822f28fd47682c56d6ac62ba032cf4d7d97 100644
+index 187cca14c69b2b472770d949cf61e4c0b7e098c6..9125ad6ed2d197ac00d57a9e46de642667772c5a 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 @@ -27,25 +27,56 @@ public abstract class AbstractThrownPotion extends ThrowableItemProjectile {
@@ -474,7 +474,7 @@ index 187cca14c69b2b472770d949cf61e4c0b7e098c6..8c42b822f28fd47682c56d6ac62ba032
      public AbstractThrownPotion(final EntityType<? extends AbstractThrownPotion> type, final Level level, final LivingEntity owner, final ItemStack itemStack) {
          super(type, owner, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = owner.getBukkitLivingEntity().getCombatProfile().getProjectile().getThrownPotion();
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = owner.getBukkitLivingEntity().getCombatProfile().getProjectile().getThrownPotion();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
@@ -511,7 +511,7 @@ index 187cca14c69b2b472770d949cf61e4c0b7e098c6..8c42b822f28fd47682c56d6ac62ba032
      @Override
      protected void onHitBlock(final BlockHitResult hitResult) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-index d183a75c87626c680b96016c535f31acdfbc710e..4ea5d434581130254599ec9882b59055bc914a5a 100644
+index d183a75c87626c680b96016c535f31acdfbc710e..1b862e57be84c599d8bd1bc98bd5068e53917370 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 @@ -18,17 +18,52 @@ import net.minecraft.world.phys.EntityHitResult;
@@ -535,7 +535,7 @@ index d183a75c87626c680b96016c535f31acdfbc710e..4ea5d434581130254599ec9882b59055
      public Snowball(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.SNOWBALL, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getSnowball();
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getSnowball();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
@@ -568,7 +568,7 @@ index d183a75c87626c680b96016c535f31acdfbc710e..4ea5d434581130254599ec9882b59055
      @Override
      protected Item getDefaultItem() {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
-index b844dee92b175ddef4506d96e513e5ca3d27750d..72394cea2f51e934f4aacb6b29f967f046ad0541 100644
+index b844dee92b175ddef4506d96e513e5ca3d27750d..9d22310f9431e4c72eb3d23a5991ce61ab487cb5 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 @@ -21,18 +21,53 @@ import net.minecraft.world.phys.HitResult;
@@ -593,7 +593,7 @@ index b844dee92b175ddef4506d96e513e5ca3d27750d..72394cea2f51e934f4aacb6b29f967f0
      public ThrownEgg(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.EGG, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getEgg();
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getEgg();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
@@ -626,7 +626,7 @@ index b844dee92b175ddef4506d96e513e5ca3d27750d..72394cea2f51e934f4aacb6b29f967f0
      @Override
      public void handleEntityEvent(final byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..fe9bd4f0d9f9992c68007acb495ffc0229c8f6aa 100644
+index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e96bf3bafca595471f28b4ba27a0d7bd270bb752 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -32,14 +32,55 @@ import org.jspecify.annotations.Nullable;
@@ -657,9 +657,9 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..fe9bd4f0d9f9992c68007acb495ffc02
      public ThrownEnderpearl(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.ENDER_PEARL, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = mob.getBukkitLivingEntity().getCombatProfile();
-+        final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = profile.getProjectile().getEnderpearl();
-+        final com.moonlightpowered.selenium.entity.PearlProfile pearlProfile = profile.getPearl();
++        final com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> profile = mob.getBukkitLivingEntity().getCombatProfile();
++        final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = profile.getProjectile().getEnderpearl();
++        final com.moonlightpowered.selenium.combat.pearl.PearlProfile pearlProfile = profile.getPearl();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
@@ -713,7 +713,7 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..fe9bd4f0d9f9992c68007acb495ffc02
  
                          this.playSound(level, teleportPos);
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
-index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a1e129caf 100644
+index 170642939ef25e22e775e75c0fddfed70f7e59b8..bf41b3235edb431616718d189c3e58d72e1290b5 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 @@ -15,16 +15,37 @@ import net.minecraft.world.phys.HitResult;
@@ -737,7 +737,7 @@ index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a
      public ThrownExperienceBottle(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.EXPERIENCE_BOTTLE, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getExperienceBottle();
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getExperienceBottle();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
@@ -775,7 +775,7 @@ index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a
      @Override
      protected void onHit(final HitResult hitResult) {
 diff --git a/net/minecraft/world/food/FoodData.java b/net/minecraft/world/food/FoodData.java
-index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..266a8ca9c00502ade3fa8ac99700b1c4d0692f3e 100644
+index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..04e3bb041d163f3ca3a624cf30c88d822d927a3c 100644
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
 @@ -66,7 +66,8 @@ public class FoodData {
@@ -783,7 +783,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..266a8ca9c00502ade3fa8ac99700b1c4
  
          boolean naturalRegen = level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
 -        if (naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) {
-+        final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = player.getBukkitEntity().getCombatProfile(); // Selenium
++        final com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> profile = player.getBukkitEntity().getCombatProfile(); // Selenium
 +        if (profile.canRegenerateOnSaturation() && naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) { // Selenium - Toggle legacy regeneration
              this.tickTimer++;
              if (this.tickTimer >= this.saturatedRegenRate) { // CraftBukkit
@@ -798,7 +798,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..266a8ca9c00502ade3fa8ac99700b1c4
              }
          } else if (this.foodLevel <= 0) {
 diff --git a/net/minecraft/world/item/EggItem.java b/net/minecraft/world/item/EggItem.java
-index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..12ad90cfb30a10c1126c61ae383be34b722ccd6e 100644
+index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..25e46b3ef6d1bf5faf87779b88821f421f85c717 100644
 --- a/net/minecraft/world/item/EggItem.java
 +++ b/net/minecraft/world/item/EggItem.java
 @@ -24,7 +24,10 @@ public class EggItem extends Item implements ProjectileItem {
@@ -807,14 +807,14 @@ index e79dd3f88d2369e07c3cfad5db6e6302dd44d7d6..12ad90cfb30a10c1126c61ae383be34b
          // Paper start
 -        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, 0.0F, EggItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +        // Selenium start - Projectile Profiles
-+        final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEgg();
++        final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEgg();
 +        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
 +        // Selenium end - Projectile Profiles
          com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownEgg.projectile().getBukkitEntity());
          if (event.callEvent() && thrownEgg.attemptSpawn()) {
              if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/EnderpearlItem.java b/net/minecraft/world/item/EnderpearlItem.java
-index 17a005321601b0fef71604e4468134f1e98cd974..cc1eff836a6d9d386cca4a883223b2831499791d 100644
+index 17a005321601b0fef71604e4468134f1e98cd974..e3270fa10c5d53b5795352ba266571e9dce1e288 100644
 --- a/net/minecraft/world/item/EnderpearlItem.java
 +++ b/net/minecraft/world/item/EnderpearlItem.java
 @@ -24,7 +24,10 @@ public class EnderpearlItem extends Item {
@@ -823,14 +823,14 @@ index 17a005321601b0fef71604e4468134f1e98cd974..cc1eff836a6d9d386cca4a883223b283
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, 0.0F, EnderpearlItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEnderpearl();
++            final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEnderpearl();
 +            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownEnderpearl.projectile().getBukkitEntity());
              if (event.callEvent() && thrownEnderpearl.attemptSpawn()) {
                  if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/ExperienceBottleItem.java b/net/minecraft/world/item/ExperienceBottleItem.java
-index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..c54d879b6cce932db4478b6c797d26686ac28373 100644
+index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..af3c94c9aae447c2458cddaf6ff08322a376336a 100644
 --- a/net/minecraft/world/item/ExperienceBottleItem.java
 +++ b/net/minecraft/world/item/ExperienceBottleItem.java
 @@ -24,7 +24,10 @@ public class ExperienceBottleItem extends Item implements ProjectileItem {
@@ -839,14 +839,14 @@ index 4efbc447d12fb95528da3ddca9d272e53b1ed17d..c54d879b6cce932db4478b6c797d2668
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, -20.0F, 0.7F, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getExperienceBottle();
++            final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getExperienceBottle();
 +            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownExperienceBottle.projectile().getBukkitEntity());
              if (event.callEvent() && thrownExperienceBottle.attemptSpawn()) {
                  if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/SnowballItem.java b/net/minecraft/world/item/SnowballItem.java
-index 101b259068875deb0cc8790d61664d9cd85e0667..1c56d8e23ab68b8346533ede905e9780db8ec0f8 100644
+index 101b259068875deb0cc8790d61664d9cd85e0667..ede8f74bfd7902690d29d59241917a198a653877 100644
 --- a/net/minecraft/world/item/SnowballItem.java
 +++ b/net/minecraft/world/item/SnowballItem.java
 @@ -26,7 +26,10 @@ public class SnowballItem extends Item implements ProjectileItem {
@@ -855,14 +855,14 @@ index 101b259068875deb0cc8790d61664d9cd85e0667..1c56d8e23ab68b8346533ede905e9780
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<Snowball> snowball = Projectile.spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, 0.0F, SnowballItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getSnowball();
++            final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getSnowball();
 +            final Projectile.Delayed<Snowball> snowball = Projectile.selenium$spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) snowball.projectile().getBukkitEntity());
              if (event.callEvent() && snowball.attemptSpawn()) {
                  player.awardStat(Stats.ITEM_USED.get(this));
 diff --git a/net/minecraft/world/item/ThrowablePotionItem.java b/net/minecraft/world/item/ThrowablePotionItem.java
-index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..332f80320c0d93d2322886116a9bb024ecf2ba0b 100644
+index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..b2a85851f0bc47cadc45383d1a1724a2b154faf9 100644
 --- a/net/minecraft/world/item/ThrowablePotionItem.java
 +++ b/net/minecraft/world/item/ThrowablePotionItem.java
 @@ -24,7 +24,10 @@ public abstract class ThrowablePotionItem extends PotionItem implements Projecti
@@ -871,7 +871,7 @@ index af7b078cb1b63d20e11481d7de6c5ebc15312bb2..332f80320c0d93d2322886116a9bb024
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, -20.0F, 0.5F, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++            final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
 +            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.selenium$spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, properties.getHorizontalOffset(), properties.getVerticalOffset(), properties.getPower(), properties.getUncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asCraftMirror(itemStack), (org.bukkit.entity.Projectile) thrownPotion.projectile().getBukkitEntity());

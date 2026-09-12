@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.combat;
 
-import com.moonlightpowered.selenium.entity.CombatProfile;
 import io.papermc.paper.plugin.lifecycle.event.registrar.Registrar;
 import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.ApiStatus;
