@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.entity;
 
-import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.entity.Arrow;
@@ -9,7 +8,6 @@ import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.entity.SpectralArrow;
 import org.bukkit.entity.Trident;
@@ -23,92 +21,99 @@ import org.jspecify.annotations.Nullable;
  * @param <T> Object containing knockback properties
  */
 @NullMarked
-public abstract class KnockbackProfile<T> {
+public interface KnockbackProfile<T> {
 
     /**
      * Knockback when attacking melee: with the player hands or holding an item
      *
      * @return Knockback properties
      */
-    protected abstract T getMelee();
+    T getMelee();
 
     /**
      * Knockback hitting another player with a {@link FishHook}
      *
      * @return Knockback properties
      */
-    protected abstract T getFishingHook();
+    T getFishingHook();
 
     /**
      * Knockback hitting another player with a {@link Snowball}
      *
      * @return Knockback properties
      */
-    protected abstract T getSnowball();
+    T getSnowball();
 
     /**
      * Knockback hitting another player with an {@link Egg}
      *
      * @return Knockback properties
      */
-    protected abstract T getEgg();
+    T getEgg();
 
     /**
      * Knockback hitting another player with an {@link EnderPearl}
      *
      * @return Knockback properties
      */
-    protected abstract T getEnderpearl();
+    T getEnderpearl();
 
     /**
      * Knockback hitting another player with an {@link Arrow}
      *
      * @return Knockback properties
      */
-    protected abstract T getArrow();
+    T getArrow();
 
     /**
      * Knockback hitting another player with a {@link SpectralArrow}
      *
      * @return Knockback properties
      */
-    protected abstract T getSpectralArrow();
+    T getSpectralArrow();
 
     /**
      * Knockback hitting another player with a {@link Trident}
      *
      * @return Knockback properties
      */
-    protected abstract T getTrident();
+    T getTrident();
 
     /**
      * Knockback hitting another player with via an unknown source
      *
      * @return Knockback properties
      */
-    protected abstract T getFallback();
-
-    public abstract KnockbackVelocitySummary handleKnockback(final LivingEntity victim, double power, final double xd, final double zd, final DamageSource source0, final float damage, final boolean comesFromEffect, final @Nullable Entity attacker, final EntityKnockbackEvent.Cause eventCause);
-
-    public abstract void handleExtraKnockback(final LivingEntity attacker, final Entity victim, final float knockbackAmount, final Vector oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect);
+    T getFallback();
 
     /**
-     * Gets the appropriate knockback property depending on the direct source of damage
+     * How the knockback will be handled.
      *
-     * @return Knockback properties
+     * @param victim entity that will be knocked back
+     * @param attacker entity that caused the knockback
+     * @param properties knockback properties to apply
+     * @param power knockback power
+     * @param xd x angle
+     * @param zd z angle
+     * @param source damage source
+     * @param damage damage
+     * @param comesFromEffect if the knockback was caused by an effect
+     * @return A summary of the changes in velocity caused by the knockback
      */
-    protected final T getPropertiesFromDamageSource(final DamageSource source) {
-        return switch (source.getDirectEntity()) {
-            case Player _ -> this.getMelee();
-            case FishHook _ -> this.getFishingHook();
-            case Snowball _ -> this.getSnowball();
-            case Egg _ -> this.getEgg();
-            case EnderPearl _ -> this.getEnderpearl();
-            case Arrow _ -> this.getArrow();
-            case SpectralArrow _ -> this.getSpectralArrow();
-            case Trident _ -> this.getTrident();
-            case null, default -> this.getFallback();
-        };
-    }
+    KnockbackVelocitySummary handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect);
+
+    /**
+     * How the extra knockback or sprint knockback will be handled
+     *
+     * @param victim entity that will be knocked back
+     * @param attacker entity that caused the knockback
+     * @param properties knockback properties to apply
+     * @param knockbackAmount how much it will be knocked back
+     * @param oldMovement velocity before knockback
+     * @param source damage source
+     * @param damage damage
+     * @param comesFromEffect if the knockback was caused by an effect
+     */
+    void handleExtraKnockback(final Entity victim, final LivingEntity attacker, final T properties, final float knockbackAmount, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect);
 
 }

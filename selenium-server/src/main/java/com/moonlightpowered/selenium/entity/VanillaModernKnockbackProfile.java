@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.entity;
 
-import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary;
 import com.moonlightpowered.selenium.entity.knockback.VanillaModernKnockbackProperties;
 import net.minecraft.util.Mth;
@@ -18,7 +17,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public class VanillaModernKnockbackProfile extends KnockbackProfile<VanillaModernKnockbackProperties> {
+public class VanillaModernKnockbackProfile implements KnockbackProfile<VanillaModernKnockbackProperties> {
 
     private final VanillaModernKnockbackProperties melee;
     private final VanillaModernKnockbackProperties fishingHook;
@@ -106,9 +105,8 @@ public class VanillaModernKnockbackProfile extends KnockbackProfile<VanillaModer
     }
 
     @Override
-    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause) {
-        LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        VanillaModernKnockbackProperties properties = this.getPropertiesFromDamageSource(source);
+    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, VanillaModernKnockbackProperties properties, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+        LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
 
         power *= 1.0 - thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         Vec3 deltaMovement = thiz.getDeltaMovement();
@@ -129,11 +127,10 @@ public class VanillaModernKnockbackProfile extends KnockbackProfile<VanillaModer
     }
 
     @Override
-    public void handleExtraKnockback(final org.bukkit.entity.LivingEntity self, final org.bukkit.entity.Entity entity0, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect) {
-        LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        Entity entity = ((CraftEntity) entity0).getHandle();
+    public void handleExtraKnockback(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, VanillaModernKnockbackProperties properties, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect) {
+        LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
+        Entity entity = ((CraftEntity) victim).getHandle();
         DamageSource damageSource = ((CraftDamageSource) damageSource0).getHandle();
-        VanillaModernKnockbackProperties properties = this.getPropertiesFromDamageSource(damageSource0);
 
         if (entity instanceof LivingEntity livingTarget) {
             livingTarget.knockback(

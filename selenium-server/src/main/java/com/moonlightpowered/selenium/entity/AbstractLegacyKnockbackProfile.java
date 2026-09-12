@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.entity;
 
-import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary;
 import com.moonlightpowered.selenium.entity.knockback.VanillaLegacyKnockbackProperties;
 import net.minecraft.util.Mth;
@@ -16,12 +15,11 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnockbackProperties> extends KnockbackProfile<T> {
+public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnockbackProperties> implements KnockbackProfile<T> {
 
     @Override
-    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity self, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source0, final float damage, final boolean comesFromEffect, final org.bukkit.entity.@Nullable Entity attacker0, final EntityKnockbackEvent.Cause eventCause) {
-        LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        T properties = this.getPropertiesFromDamageSource(source0);
+    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+        LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
 
         double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         double magnitude = Math.sqrt(xd * xd + zd * zd);
@@ -42,10 +40,9 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
     }
 
     @Override
-    public void handleExtraKnockback(final org.bukkit.entity.LivingEntity self, final org.bukkit.entity.Entity entity0, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect) {
-        LivingEntity thiz = ((CraftLivingEntity) self).getHandle();
-        Entity entity = ((CraftEntity) entity0).getHandle();
-        T properties = this.getPropertiesFromDamageSource(damageSource0);
+    public void handleExtraKnockback(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final T properties, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+        LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
+        Entity entity = ((CraftEntity) victim).getHandle();
 
         Vec3 motion = new Vec3(
             -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * properties.getHorizontalExtra()),

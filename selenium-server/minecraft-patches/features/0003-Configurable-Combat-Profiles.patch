@@ -202,10 +202,10 @@ index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..c30029c3e44fa9aa8cf7335ab8ab49b8
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 398e248f8916894030172d7e50ed5db832b4a03f..1a3baeff7e87cdca5747bce70502263868a12d32 100644
+index 398e248f8916894030172d7e50ed5db832b4a03f..717f80653da94002560da5ba9cffa6a10a8d3911 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2067,9 +2067,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2067,9 +2067,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -213,9 +213,8 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..1a3baeff7e87cdca5747bce705022638
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
-+            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(source);
 +            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitLivingEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.SeleniumConfig.getInstance().combat.fallbackCombat.getKnockback();
-+            final com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary summary = profile.handleKnockback(this.getBukkitLivingEntity(), power, xd, zd, craftDamageSource, damage, comesFromEffect, attacker != null ? attacker.getBukkitEntity() : null, eventCause);
++            final com.moonlightpowered.selenium.entity.knockback.KnockbackVelocitySummary summary = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, profile, power, xd, zd, source, damage, comesFromEffect);
 +            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
 +            if (false) {
@@ -223,7 +222,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..1a3baeff7e87cdca5747bce705022638
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2083,15 +2090,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2083,15 +2089,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -244,7 +243,7 @@ index 398e248f8916894030172d7e50ed5db832b4a03f..1a3baeff7e87cdca5747bce705022638
              // Paper end - knockback events
          }
      }
-@@ -4910,6 +4920,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4910,6 +4919,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -274,7 +273,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..7e7dbb58e6e89c3fe94536a05b3ac104dbf25f2e 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..c81c09e4061fdf0d9eb9f4017f683e62e7dbc552 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1042,6 +1042,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -361,7 +360,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..7e7dbb58e6e89c3fe94536a05b3ac104
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
 +            final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
 +            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> kbProfile = profile.getKnockback();
-+            kbProfile.handleExtraKnockback(this.getBukkitEntity(), entity.getBukkitEntity(), knockbackAmount, org.bukkit.craftbukkit.util.CraftVector.toBukkit(oldMovement), craftDamageSource, damage, comesFromEffect);
++            com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackExtraProfile(entity, this, kbProfile, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
 +            if (profile.interruptsSprintOnHit()) {
 +                this.setSprinting(false);
 +            }

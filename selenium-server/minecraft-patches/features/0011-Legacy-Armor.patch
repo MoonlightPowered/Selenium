@@ -5,7 +5,7 @@ Subject: [PATCH] Legacy Armor
 
 
 diff --git a/net/minecraft/world/damagesource/CombatRules.java b/net/minecraft/world/damagesource/CombatRules.java
-index 9cc810a308c9b9581ced90e31afc36f5f39bb950..75f1444467fa2b386610432f4ed88a4ad11f202b 100644
+index 9cc810a308c9b9581ced90e31afc36f5f39bb950..b04cc7a1988ef1cd1dd12bccd582598c46369430 100644
 --- a/net/minecraft/world/damagesource/CombatRules.java
 +++ b/net/minecraft/world/damagesource/CombatRules.java
 @@ -16,16 +16,21 @@ public class CombatRules {
@@ -33,10 +33,10 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..75f1444467fa2b386610432f4ed88a4a
          float damageMultiplier = 1.0F - modifiedArmorFraction;
          return damage * damageMultiplier;
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 937a9e62d9f8939ddd8941de148f5ff29b0ac177..eaa7caa2651e0c2b058dd7229fa6b4a224c0deb2 100644
+index 59170bb3014d8d9583b3fb86a133ea9bece0555b..8a297ffde47decf4db161c23b870b351032d3fd7 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2351,7 +2351,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2350,7 +2350,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
          if (!(damage <= 0.0F)) {
