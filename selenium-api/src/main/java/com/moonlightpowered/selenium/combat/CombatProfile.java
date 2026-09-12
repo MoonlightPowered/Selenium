@@ -6,43 +6,142 @@ import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Combat behaviors
+ *
+ * @param <KB> knockback profile
+ * @param <PJ> projectile profile
+ * @param <PR> pearl profile
+ */
 @NullMarked
 public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends ProjectileProfile<?>, PR extends PearlProfile> {
 
+    /**
+     * Unique key that identifies this combat profile
+     *
+     * @return key
+     */
     Key getKey();
 
+    /**
+     * Display name of this combat profile, used for UI elements
+     *
+     * @return display name
+     */
     String getDisplayName();
 
+    /**
+     * Type of combat
+     *
+     * @return type
+     */
     CombatType getCombatType();
 
+    /**
+     * Knockback behavior associated with this profile
+     *
+     * @return knockback profile
+     */
     KB getKnockback();
 
+    /**
+     * Projectile behavior associated with this profile
+     *
+     * @return projectile profile
+     */
     PJ getProjectile();
 
+    /**
+     * Enderpearl behavior associated with this profile
+     *
+     * @return pearl profile
+     */
     PR getPearl();
 
+    /**
+     * Should projectiles inherit the thrower's velocity
+     * <p>
+     * This makes it easier to bow boost
+     *
+     * @return boolean
+     */
     boolean projectilesInheritVelocity();
 
+    /**
+     * Should the owner stop sprinting after landing a hit
+     *
+     * @return boolean
+     */
     boolean interruptsSprintOnHit();
 
+    /**
+     * Should the owner be able to perform MC-28289
+     *
+     * @return boolean
+     */
     boolean canAttributeSwap();
 
+    /**
+     * Should the owner be able to regenerate health after eating
+     *
+     * @return boolean
+     */
     boolean canRegenerateOnSaturation();
 
+    /**
+     * Should the owner be able to land critical hits while sprinting
+     *
+     * @return boolean
+     */
     boolean canSprintCrit();
 
+    /**
+     * Should the owner emit attack sounds
+     *
+     * @return boolean
+     */
     boolean canHearAttackSounds();
 
+    /**
+     * Should the owner be able to use their offhand
+     *
+     * @return boolean
+     */
     boolean canUseOffhand();
 
+    /**
+     * Entity interaction range
+     *
+     * @return interaction range
+     */
     double getEntityInteractionRange();
 
+    /**
+     * Exhaustion caused by regenerating health
+     *
+     * @return exhaustion
+     */
     float getRegenerationExhaustion();
 
+    /**
+     * Damage multiplier when landing a critical hit
+     *
+     * @return multiplier
+     */
     float getCriticalMultiplier();
 
+    /**
+     * Knockback multiplier when landing a hit while sprinting
+     *
+     * @return multiplier
+     */
     float getKnockbackExtraMultiplier();
 
+    /**
+     * Invulnerability ticks
+     *
+     * @return ticks
+     */
     int getInvulnerabilityTicks();
 
 }
