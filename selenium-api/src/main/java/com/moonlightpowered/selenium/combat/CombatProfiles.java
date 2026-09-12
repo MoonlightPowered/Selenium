@@ -22,6 +22,7 @@ import java.util.function.Supplier;
  *             registrar.registerCombatProfileGenerator(Key.key("yourplugin", "your_profile"), YourPluginCombatProfile::new);
  *         });
  *     }
+ * }
  * }</pre>
  *
  * @see io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents#COMBAT_PROFILES
@@ -30,6 +31,12 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public interface CombatProfiles extends Registrar {
 
+    /**
+     * Registers a combat profile generator
+     *
+     * @param key unique key
+     * @param generator generator
+     */
     void registerCombatProfileGenerator(Key key, Supplier<CombatProfile<?,?,?>> generator);
 
 }
