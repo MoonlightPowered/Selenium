@@ -1,0 +1,13 @@
+--- a/src/test/java/org/bukkit/AnnotationTest.java
++++ b/src/test/java/org/bukkit/AnnotationTest.java
+@@ -36,6 +_,10 @@
+         "Lorg/checkerframework/checker/nullness/qual/Nullable;",
+         "Lorg/checkerframework/checker/nullness/qual/PolyNull;",
+         // Paper end
++        // Selenium start
++        "Lorg/jspecify/annotations/Nullable;",
++        "Lorg/jspecify/annotations/NonNull;",
++        // Selenium end
+     };
+ 
+     private static final String[] EXCLUDED_CLASSES = {
