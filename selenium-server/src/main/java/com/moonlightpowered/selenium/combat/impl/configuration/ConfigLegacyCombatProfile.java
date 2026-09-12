@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.combat.impl.configuration;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.configuration.ConfigLegacyCombatProfilePojo;
+import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.impl.configuration.knockback.ConfigLegacyKnockbackProfile;

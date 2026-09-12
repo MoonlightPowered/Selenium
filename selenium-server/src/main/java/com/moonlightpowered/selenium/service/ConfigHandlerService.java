@@ -4,7 +4,7 @@ import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
 import it.unimi.dsi.fastutil.Pair;
 import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
-import com.moonlightpowered.selenium.configuration.ConfigLegacyCombatProfilePojo;
+import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.combat.impl.configuration.ConfigLegacyCombatProfile;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.key.SeleniumKey;

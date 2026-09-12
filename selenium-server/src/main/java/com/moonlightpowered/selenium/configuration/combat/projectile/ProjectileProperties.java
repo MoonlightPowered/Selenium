@@ -1,4 +1,4 @@
-package com.moonlightpowered.selenium.configuration.combat;
+package com.moonlightpowered.selenium.configuration.combat.projectile;
 
 import de.bsommerfeld.jshepherd.annotation.Key;
 

@@ -1,4 +1,4 @@
-package com.moonlightpowered.selenium.configuration.combat;
+package com.moonlightpowered.selenium.configuration.combat.knockback;
 
 import de.bsommerfeld.jshepherd.annotation.Key;
 

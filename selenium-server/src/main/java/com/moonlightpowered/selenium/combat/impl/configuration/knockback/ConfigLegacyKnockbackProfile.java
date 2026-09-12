@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.combat.impl.configuration.knockback;
 
 import com.moonlightpowered.selenium.combat.impl.AbstractLegacyKnockbackProfile;
-import com.moonlightpowered.selenium.configuration.ConfigLegacyCombatProfilePojo;
+import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import org.jspecify.annotations.NullMarked;
 

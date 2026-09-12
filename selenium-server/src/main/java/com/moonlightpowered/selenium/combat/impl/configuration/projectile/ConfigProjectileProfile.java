@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.combat.impl.configuration.projectile;
 
 import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
-import com.moonlightpowered.selenium.configuration.ConfigLegacyCombatProfilePojo;
+import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import org.jspecify.annotations.NullMarked;
 

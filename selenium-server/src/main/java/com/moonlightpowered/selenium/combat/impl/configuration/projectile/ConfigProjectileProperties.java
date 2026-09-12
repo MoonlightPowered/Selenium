@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.combat.impl.configuration.projectile;
 
 import com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties;
-import com.moonlightpowered.selenium.configuration.combat.ProjectileProperties;
+import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 
 public class ConfigProjectileProperties extends VanillaProjectileProperties {
 

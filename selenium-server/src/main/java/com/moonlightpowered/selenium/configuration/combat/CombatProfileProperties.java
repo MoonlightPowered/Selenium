@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium.configuration.combat;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import com.moonlightpowered.selenium.combat.CombatType;
 
-public class ProfileDetails {
+public class CombatProfileProperties {
 
     @Key("display_name")
     private String displayName = "1.0";
@@ -11,10 +11,10 @@ public class ProfileDetails {
     @Key("type")
     private CombatType type = CombatType.LEGACY;
 
-    private ProfileDetails() {
+    private CombatProfileProperties() {
     }
 
-    public ProfileDetails(final String displayName, final CombatType type) {
+    public CombatProfileProperties(final String displayName, final CombatType type) {
         this.displayName = displayName;
         this.type = type;
     }

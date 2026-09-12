@@ -1,11 +1,10 @@
-package com.moonlightpowered.selenium.configuration;
+package com.moonlightpowered.selenium.configuration.combat;
 
-import com.moonlightpowered.selenium.configuration.combat.ProjectileProperties;
+import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackProperties;
+import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
-import com.moonlightpowered.selenium.configuration.combat.LegacyKnockbackProperties;
-import com.moonlightpowered.selenium.configuration.combat.ProfileDetails;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
 import com.moonlightpowered.selenium.combat.CombatType;
 
@@ -15,7 +14,7 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     public ConfigInfo info = new ConfigInfo("1.0");
 
     @Section("details")
-    public ProfileDetails details = new ProfileDetails("Vanilla", CombatType.LEGACY);
+    public CombatProfileProperties details = new CombatProfileProperties("Vanilla", CombatType.LEGACY);
 
     @Section("global")
     public Global global = new Global();
