@@ -168,7 +168,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..e23956fdb93a9fdedf9401c14a1a9b2f
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..c30029c3e44fa9aa8cf7335ab8ab49b8b0757992 100644
+index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..50af2188d4271c1c973e921676a0d627ecc2c536 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2776,6 +2776,11 @@ public abstract class Entity
@@ -191,7 +191,7 @@ index 74e01e217c1d85ba5c0e1d4a8422a21852e9bc05..c30029c3e44fa9aa8cf7335ab8ab49b8
 +            if (this instanceof LivingEntity living) {
 +                input.getString("Selenium.CombatProfile").map(net.kyori.adventure.key.Key::key).ifPresent(key -> {
 +                    try {
-+                        living.getBukkitLivingEntity().assignCombatProfileByKey(key);
++                        living.getBukkitLivingEntity().setCombatProfileByKey(key);
 +                    } catch (IllegalStateException ignored) {
 +                        LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile with key '{}'", living.getId(), key);
 +                    }

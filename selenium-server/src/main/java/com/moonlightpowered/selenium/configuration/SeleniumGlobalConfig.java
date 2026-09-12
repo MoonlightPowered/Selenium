@@ -73,6 +73,7 @@ public class SeleniumGlobalConfig extends ConfigurablePojo<SeleniumGlobalConfig>
             "This does not apply to already existing entities"
         })
         private String defaultCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
+        public transient net.kyori.adventure.key.Key defaultCombatKey;
         public transient Supplier<CombatProfile<?,?,?>> defaultCombatGenerator;
 
         @Key("fallback-profile")
@@ -82,6 +83,7 @@ public class SeleniumGlobalConfig extends ConfigurablePojo<SeleniumGlobalConfig>
             "For example: Arrows fired from a dispenser"
         })
         private String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
+        public transient net.kyori.adventure.key.Key fallbackCombatKey;
         public transient CombatProfile<?,?,?> fallbackCombat;
 
     }
@@ -102,13 +104,15 @@ public class SeleniumGlobalConfig extends ConfigurablePojo<SeleniumGlobalConfig>
 
     @PostInject
     private void validate() {
-        CombatProfileService.getProfileGeneratorByKey(this.combat.defaultCombatKeyString)
+        this.combat.defaultCombatKey = net.kyori.adventure.key.Key.key(this.combat.defaultCombatKeyString);
+        CombatProfileService.getProfileGeneratorByKey(this.combat.defaultCombatKey)
             .ifPresentOrElse(profileGenerator -> this.combat.defaultCombatGenerator = profileGenerator, () -> {
                 LOGGER.warn("Cannot use key '{}' for default profiles, make sure this profile exists", this.combat.defaultCombatKeyString);
                 LOGGER.warn("Using 'minecraft:legacy' for default profiles instead...");
                 this.combat.defaultCombatGenerator = VanillaLegacyCombatProfile::new;
             });
-        CombatProfileService.getProfileGeneratorByKey(this.combat.fallbackCombatKeyString)
+        this.combat.fallbackCombatKey = net.kyori.adventure.key.Key.key(this.combat.fallbackCombatKeyString);
+        CombatProfileService.getProfileGeneratorByKey(this.combat.fallbackCombatKey)
             .ifPresentOrElse(profileGenerator -> this.combat.fallbackCombat = profileGenerator.get(), () -> {
                 LOGGER.warn("Cannot use key '{}' for the fallback profile, make sure this profile exists", this.combat.fallbackCombatKeyString);
                 LOGGER.warn("Using 'minecraft:legacy' for the fallback profile instead...");

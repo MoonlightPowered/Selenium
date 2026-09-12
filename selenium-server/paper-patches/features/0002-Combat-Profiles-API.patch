@@ -5,10 +5,10 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..8fd2c6b11248639a2841c4e5d19b7a2c5e9d6226 100644
+index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..524aca652f771e3619fcce3ac8db5aad9e0ea1d7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2961,4 +2961,24 @@ public final class CraftServer implements Server {
+@@ -2961,4 +2961,32 @@ public final class CraftServer implements Server {
      public void allowPausing(final Plugin plugin, final boolean value) {
          this.console.addPluginAllowingSleep(plugin.getName(), value);
      }
@@ -24,8 +24,16 @@ index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..8fd2c6b11248639a2841c4e5d19b7a2c
 +        return com.moonlightpowered.selenium.service.CombatProfileService.combatProfileExistsByKey(key);
 +    }
 +    @Override
++    public net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key getDefaultCombatProfileKey() {
++        return com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.defaultCombatKey;
++    }
++    @Override
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getDefaultCombatProfile() {
 +        return com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.defaultCombatGenerator.get();
++    }
++    @Override
++    public net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key getFallbackCombatProfileKey() {
++        return com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombatKey;
 +    }
 +    @Override
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getFallbackCombatProfile() {
@@ -34,7 +42,7 @@ index 716c3b17dc07eb2417dfb0084fe75dbd270f031a..8fd2c6b11248639a2841c4e5d19b7a2c
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 6b6b0051af4185de185d603d0b16a937efcdfb21..618161c04daffbf8ed542d47b3b994f0274d80e4 100644
+index 6b6b0051af4185de185d603d0b16a937efcdfb21..0b3eaf37c71ae898305e8653c4d6251a1ebcd439 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -104,6 +104,7 @@ import org.jspecify.annotations.NonNull;
@@ -55,7 +63,7 @@ index 6b6b0051af4185de185d603d0b16a937efcdfb21..618161c04daffbf8ed542d47b3b994f0
 +        return this.combatProfile;
 +    }
 +    @Override
-+    public void assignCombatProfileByKey(@NonNull Key key) {
++    public void setCombatProfileByKey(@NonNull Key key) {
 +        com.moonlightpowered.selenium.service.CombatProfileService.getProfileGeneratorByKey(key)
 +            .ifPresentOrElse(generator -> this.combatProfile = generator.get(), () -> {
 +                throw new IllegalStateException("No combat profile exists with key '" + key.asString() + "'");

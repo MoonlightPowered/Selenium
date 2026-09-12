@@ -125,7 +125,7 @@ public class SeleniumCommand {
                                     }
 
                                     for (Player player : players) {
-                                        player.assignCombatProfileByKey(key);
+                                        player.setCombatProfileByKey(key);
                                     }
 
                                     sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
