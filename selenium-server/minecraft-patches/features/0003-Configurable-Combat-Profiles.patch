@@ -626,10 +626,10 @@ index b844dee92b175ddef4506d96e513e5ca3d27750d..72394cea2f51e934f4aacb6b29f967f0
      @Override
      public void handleEntityEvent(final byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e7f5baefd9dc97a73b469f6ff50e9bf29326edde 100644
+index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..fe9bd4f0d9f9992c68007acb495ffc0229c8f6aa 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -32,14 +32,44 @@ import org.jspecify.annotations.Nullable;
+@@ -32,14 +32,55 @@ import org.jspecify.annotations.Nullable;
  
  public class ThrownEnderpearl extends ThrowableItemProjectile {
      private long ticketTimer = 0L;
@@ -637,6 +637,9 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e7f5baefd9dc97a73b469f6ff50e9bf2
 +    private final double selenium$gravity;
 +    private final float selenium$waterDrag;
 +    private final float selenium$airDrag;
++    private final float selenium$ownerDamage;
++    private final float selenium$targetDamage;
++    private final boolean selenium$canSpawnEndermites;
 +    // Selenium end - Projectile Profiles
  
      public ThrownEnderpearl(final EntityType<? extends ThrownEnderpearl> type, final Level level) {
@@ -645,16 +648,24 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e7f5baefd9dc97a73b469f6ff50e9bf2
 +        this.selenium$gravity = 0.03;
 +        this.selenium$airDrag = 0.99F;
 +        this.selenium$waterDrag = 0.8F;
++        this.selenium$ownerDamage = 5.0F;
++        this.selenium$targetDamage = 0.0F;
++        this.selenium$canSpawnEndermites = true;
 +        // Selenium end - Projectile Profiles
      }
  
      public ThrownEnderpearl(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.ENDER_PEARL, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = mob.getBukkitLivingEntity().getCombatProfile().getProjectile().getEnderpearl();
++        final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = mob.getBukkitLivingEntity().getCombatProfile();
++        final com.moonlightpowered.selenium.entity.projectile.VanillaProjectileProperties properties = profile.getProjectile().getEnderpearl();
++        final com.moonlightpowered.selenium.entity.PearlProfile pearlProfile = profile.getPearl();
 +        this.selenium$gravity = properties.getGravity();
 +        this.selenium$airDrag = properties.getAirDrag();
 +        this.selenium$waterDrag = properties.getWaterDrag();
++        this.selenium$ownerDamage = pearlProfile.getOwnerDamage();
++        this.selenium$targetDamage = pearlProfile.getTargetDamage();
++        this.selenium$canSpawnEndermites = pearlProfile.canSpawnEndermite();
 +        // Selenium end - Projectile Profiles
      }
 +    // Selenium start - Projectile Profiles
@@ -674,6 +685,33 @@ index 8d3c6abd387acc4cec27a33b96bcd24255fd01ac..e7f5baefd9dc97a73b469f6ff50e9bf2
  
      @Override
      protected Item getDefaultItem() {
+@@ -78,7 +119,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+     @Override
+     protected void onHitEntity(final EntityHitResult hitResult) {
+         super.onHitEntity(hitResult);
+-        hitResult.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 0.0F);
++        hitResult.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), this.selenium$targetDamage); // Selenium
+     }
+ 
+     @Override
+@@ -115,7 +156,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+                             return;
+                         }
+                         // CraftBukkit end
+-                        if (this.random.nextFloat() < 0.05F && level.isSpawningMonsters() && level.getLevelData().getDifficulty() != Difficulty.PEACEFUL) {
++                        if (this.selenium$canSpawnEndermites && this.random.nextFloat() < 0.05F && level.isSpawningMonsters() && level.getLevelData().getDifficulty() != Difficulty.PEACEFUL) { // Selenium
+                             Endermite endermite = EntityTypes.ENDERMITE.create(level, EntitySpawnReason.TRIGGERED);
+                             if (endermite != null) {
+                                 endermite.snapTo(preTeleportX, preTeleportY, preTeleportZ, preTeleportYRot, preTeleportXRot); // Paper - spawn endermite at pre teleport position as teleport has been moved up
+@@ -137,7 +178,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+                         if (newOwner != null) {
+                             newOwner.resetFallDistance();
+                             newOwner.resetCurrentImpulseContext();
+-                            newOwner.hurtServer(player.level(), this.damageSources().enderPearl().eventEntityDamager(this), 5.0F); // CraftBukkit // Paper - fix DamageSource API
++                            newOwner.hurtServer(player.level(), this.damageSources().enderPearl().eventEntityDamager(this), this.selenium$ownerDamage); // CraftBukkit // Paper - fix DamageSource API // Selenium
+                         }
+ 
+                         this.playSound(level, teleportPos);
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a1e129caf 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
