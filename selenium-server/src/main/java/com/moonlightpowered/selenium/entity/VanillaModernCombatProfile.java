@@ -5,7 +5,7 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKnockbackProfile, VanillaProjectileProfile> {
+public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKnockbackProfile, VanillaProjectileProfile, VanillaPearlProfile> {
 
     public static final Key DEFAULT_KEY = Key.key("modern");
 
@@ -14,6 +14,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
 
     private final VanillaModernKnockbackProfile knockback;
     private final VanillaProjectileProfile projectile;
+    private final VanillaPearlProfile pearl;
 
     private final boolean projectilesInheritVelocity;
     private final boolean interruptsSprintOnHit;
@@ -35,6 +36,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             "Vanilla Modern",
             new VanillaModernKnockbackProfile(),
             new VanillaProjectileProfile(),
+            new VanillaPearlProfile(),
             true,
             true,
             true,
@@ -55,6 +57,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final String displayName,
         final VanillaModernKnockbackProfile knockback,
         final VanillaProjectileProfile projectile,
+        final VanillaPearlProfile pearl,
         final boolean projectilesInheritVelocity,
         final boolean interruptsSprintOnHit,
         final boolean canAttributeSwap,
@@ -72,6 +75,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.displayName = displayName;
         this.knockback = knockback;
         this.projectile = projectile;
+        this.pearl = pearl;
         this.projectilesInheritVelocity = projectilesInheritVelocity;
         this.interruptsSprintOnHit = interruptsSprintOnHit;
         this.canAttributeSwap = canAttributeSwap;
@@ -109,6 +113,11 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public VanillaProjectileProfile getProjectile() {
         return this.projectile;
+    }
+
+    @Override
+    public VanillaPearlProfile getPearl() {
+        return this.pearl;
     }
 
     @Override

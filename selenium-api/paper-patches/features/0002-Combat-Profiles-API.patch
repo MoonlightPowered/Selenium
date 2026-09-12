@@ -22,7 +22,7 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index a8e67888e63ae1d387e432827dc96590767b7b7f..726b199418145b67a302bbc88c4db948336f9acc 100644
+index a8e67888e63ae1d387e432827dc96590767b7b7f..f9793d52f6195edfd96ec8114cf781a0d6de3de7 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
 @@ -2774,4 +2774,39 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
@@ -37,7 +37,7 @@ index a8e67888e63ae1d387e432827dc96590767b7b7f..726b199418145b67a302bbc88c4db948
 +     * @param key The key used to identify this combat profile
 +     * @param supplier The operation performed to generate this combat profile
 +     */
-+    default void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.entity.CombatProfile<?,?>> supplier) {
++    default void registerCombatProfileGenerator(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.entity.CombatProfile<?,?,?>> supplier) {
 +    }
 +    /**
 +     * Checks whether a combat profile exists with the given key
@@ -52,7 +52,7 @@ index a8e67888e63ae1d387e432827dc96590767b7b7f..726b199418145b67a302bbc88c4db948
 +     *
 +     * @return An instance of the default combat profile
 +     */
-+    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getDefaultCombatProfile() {
++    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getDefaultCombatProfile() {
 +        return null;
 +    }
 +    /**
@@ -60,13 +60,13 @@ index a8e67888e63ae1d387e432827dc96590767b7b7f..726b199418145b67a302bbc88c4db948
 +     *
 +     * @return An instance of the fallback combat profile
 +     */
-+    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getFallbackCombatProfile() {
++    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getFallbackCombatProfile() {
 +        return null;
 +    }
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index ab18c028fd800a7b2da91e5c32a4547beea1d92b..6cf3f996ff17f05f80780148becadbb1d15eaef1 100644
+index ab18c028fd800a7b2da91e5c32a4547beea1d92b..2802f83842553c4fe3e6378e86713f6b7eccf69e 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
 @@ -1559,4 +1559,21 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
@@ -79,7 +79,7 @@ index ab18c028fd800a7b2da91e5c32a4547beea1d92b..6cf3f996ff17f05f80780148becadbb1
 +     *
 +     * @return combat profile
 +     */
-+    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?> getCombatProfile() {
++    default com.moonlightpowered.selenium.entity.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getCombatProfile() {
 +        return null;
 +    }
 +    /**

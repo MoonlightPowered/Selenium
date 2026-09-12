@@ -7,11 +7,12 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnockbackProfile, ConfigProjectileProfile>, IConfigReloadable {
+public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnockbackProfile, ConfigProjectileProfile, ConfigPearlProfile>, IConfigReloadable {
 
     private final ConfigLegacyCombatProfilePojo pojo;
     private final ConfigLegacyKnockbackProfile knockback;
     private final ConfigProjectileProfile projectile;
+    private final ConfigPearlProfile pearl;
 
     private final Key key;
 
@@ -21,12 +22,14 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
 
         this.knockback = new ConfigLegacyKnockbackProfile(this.pojo);
         this.projectile = new ConfigProjectileProfile(this.pojo);
+        this.pearl = new ConfigPearlProfile(this.pojo);
     }
 
     @Override
     public void reload() {
         this.knockback.reload();
         this.projectile.reload();
+        this.pearl.reload();
     }
 
     @Override
@@ -52,6 +55,11 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     @Override
     public ConfigProjectileProfile getProjectile() {
         return this.projectile;
+    }
+
+    @Override
+    public ConfigPearlProfile getPearl() {
+        return this.pearl;
     }
 
     @Override

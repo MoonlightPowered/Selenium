@@ -17,7 +17,7 @@ index 328784ba08236553e49d62320b79f7222292412f..6680bbad957238a5db45c4725b4984be
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9a848431f86fccc284b3090a8285dd19a263b15e..163d9ca91a8afee445b9d7870f38be4e15d63507 100644
+index 9a848431f86fccc284b3090a8285dd19a263b15e..e23956fdb93a9fdedf9401c14a1a9b2faad15505 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1106,7 +1106,7 @@ public class ServerGamePacketListenerImpl
@@ -149,7 +149,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..163d9ca91a8afee445b9d7870f38be4e
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
-@@ -3470,7 +3490,7 @@ public class ServerGamePacketListenerImpl
+@@ -3470,7 +3483,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -158,7 +158,7 @@ index 9a848431f86fccc284b3090a8285dd19a263b15e..163d9ca91a8afee445b9d7870f38be4e
              }
          }
      }
-@@ -3528,7 +3548,7 @@ public class ServerGamePacketListenerImpl
+@@ -3528,7 +3541,7 @@ public class ServerGamePacketListenerImpl
                  this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
@@ -274,7 +274,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..70a827fad41ff8d2bbf54330630b2f415c9f52aa 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..7e7dbb58e6e89c3fe94536a05b3ac104dbf25f2e 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1042,6 +1042,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -359,7 +359,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..70a827fad41ff8d2bbf54330630b2f41
          if (knockbackAmount > 0.0F) {
 +            // Selenium start - Handle Knockback extra
 +            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
-+            final com.moonlightpowered.selenium.entity.CombatProfile<?,?> profile = this.getBukkitEntity().getCombatProfile();
++            final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
 +            final com.moonlightpowered.selenium.entity.KnockbackProfile<?> kbProfile = profile.getKnockback();
 +            kbProfile.handleExtraKnockback(this.getBukkitEntity(), entity.getBukkitEntity(), knockbackAmount, org.bukkit.craftbukkit.util.CraftVector.toBukkit(oldMovement), craftDamageSource, damage, comesFromEffect);
 +            if (profile.interruptsSprintOnHit()) {
@@ -738,7 +738,7 @@ index 170642939ef25e22e775e75c0fddfed70f7e59b8..fbbd5a0dc04c5f540898fab3a5b3668a
      @Override
      protected void onHit(final HitResult hitResult) {
 diff --git a/net/minecraft/world/food/FoodData.java b/net/minecraft/world/food/FoodData.java
-index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..aa40628dadfda4af4e3c9cfc0588eda0a039f678 100644
+index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..266a8ca9c00502ade3fa8ac99700b1c4d0692f3e 100644
 --- a/net/minecraft/world/food/FoodData.java
 +++ b/net/minecraft/world/food/FoodData.java
 @@ -66,7 +66,8 @@ public class FoodData {
@@ -746,7 +746,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..aa40628dadfda4af4e3c9cfc0588eda0
  
          boolean naturalRegen = level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
 -        if (naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) {
-+        final com.moonlightpowered.selenium.entity.CombatProfile<?,?> profile = player.getBukkitEntity().getCombatProfile(); // Selenium
++        final com.moonlightpowered.selenium.entity.CombatProfile<?,?,?> profile = player.getBukkitEntity().getCombatProfile(); // Selenium
 +        if (profile.canRegenerateOnSaturation() && naturalRegen && this.saturationLevel > 0.0F && player.isHurt() && this.foodLevel >= FoodConstants.MAX_FOOD) { // Selenium - Toggle legacy regeneration
              this.tickTimer++;
              if (this.tickTimer >= this.saturatedRegenRate) { // CraftBukkit

@@ -113,6 +113,21 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
 
     }
 
+    @Section("pearl")
+    public Pearl pearl = new Pearl();
+    public static class Pearl {
+
+        @Key("can-spawn-endermite")
+        public boolean canSpawnEndermite = true;
+
+        @Key("owner-damage")
+        public float ownerDamage = 5.0F;
+
+        @Key("target-damage")
+        public float targetDamage = 0.0F;
+
+    }
+
 
 
 

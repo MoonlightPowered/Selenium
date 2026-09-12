@@ -2,9 +2,11 @@ package com.moonlightpowered.selenium.entity;
 
 public interface PearlProfile {
 
-    boolean spawnsEndermite();
+    boolean canSpawnEndermite();
 
-    double getDamage();
+    float getOwnerDamage();
+
+    float getTargetDamage();
 
 
 

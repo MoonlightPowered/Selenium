@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 @NullMarked
 public class CombatProfileService {
 
-    private static final ConcurrentMap<Key, Supplier<CombatProfile<?,?>>> PROFILES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, Supplier<CombatProfile<?,?,?>>> PROFILES = new ConcurrentHashMap<>();
 
     static {
         PROFILES.put(VanillaLegacyCombatProfile.DEFAULT_KEY, VanillaLegacyCombatProfile::new);
@@ -44,15 +44,15 @@ public class CombatProfileService {
     }
 
     @SuppressWarnings("PatternValidation")
-    public static Optional<Supplier<CombatProfile<?,?>>> getProfileGeneratorByKey(final String key) {
+    public static Optional<Supplier<CombatProfile<?,?,?>>> getProfileGeneratorByKey(final String key) {
         return CombatProfileService.getProfileGeneratorByKey(Key.key(key));
     }
 
-    public static Optional<Supplier<CombatProfile<?,?>>> getProfileGeneratorByKey(final Key key) {
+    public static Optional<Supplier<CombatProfile<?,?,?>>> getProfileGeneratorByKey(final Key key) {
         return Optional.ofNullable(PROFILES.get(key));
     }
 
-    public static boolean registerProfileGenerator(final Key key, final Supplier<CombatProfile<?,?>> generator) {
+    public static boolean registerProfileGenerator(final Key key, final Supplier<CombatProfile<?,?,?>> generator) {
         Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
         return PROFILES.put(key, generator) == null;
     }

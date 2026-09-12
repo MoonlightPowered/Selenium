@@ -73,7 +73,7 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
             "This does not apply to already existing entities"
         })
         private String defaultCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
-        public transient Supplier<CombatProfile<?,?>> defaultCombatGenerator;
+        public transient Supplier<CombatProfile<?,?,?>> defaultCombatGenerator;
 
         @Key("fallback-profile")
         @Comment({
@@ -82,7 +82,7 @@ public class SeleniumConfig extends ConfigurablePojo<SeleniumConfig> {
             "For example: Arrows fired from a dispenser"
         })
         private String fallbackCombatKeyString = net.kyori.adventure.key.Key.key("legacy").asString();
-        public transient CombatProfile<?,?> fallbackCombat;
+        public transient CombatProfile<?,?,?> fallbackCombat;
 
     }
 

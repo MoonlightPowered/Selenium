@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 @NullMarked
 public class SeleniumCombatProfiles implements PaperRegistrar<BootstrapContext>, CombatProfiles {
 
-    public final Map<Key, Supplier<CombatProfile<?,?>>> profileGenerators = new HashMap<>();
+    public final Map<Key, Supplier<CombatProfile<?,?,?>>> profileGenerators = new HashMap<>();
     private @Nullable BootstrapContext owner;
 
     @Override
@@ -23,7 +23,7 @@ public class SeleniumCombatProfiles implements PaperRegistrar<BootstrapContext>,
     }
 
     @Override
-    public void registerCombatProfileGenerator(final Key key, final Supplier<CombatProfile<?,?>> generator) {
+    public void registerCombatProfileGenerator(final Key key, final Supplier<CombatProfile<?,?,?>> generator) {
         Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
         Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("selenium"), "Cannot register profiles under the Selenium namespace");
         this.profileGenerators.put(key, generator);
