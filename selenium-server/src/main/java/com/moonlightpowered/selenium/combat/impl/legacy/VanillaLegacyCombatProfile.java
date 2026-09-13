@@ -25,7 +25,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     private final boolean canAttributeSwap;
     private final boolean canRegenerateOnSaturation;
     private final boolean canSprintCrit;
-    private final boolean canHearAttackSounds;
+    private final boolean canEmitAttackSounds;
     private final boolean canUseOffhand;
 
     private final double entityInteractionRange;
@@ -67,7 +67,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         final boolean canAttributeSwap,
         final boolean canRegenerateOnSaturation,
         final boolean canSprintCrit,
-        final boolean canHearAttackSounds,
+        final boolean canEmitAttackSounds,
         final boolean canUseOffhand,
         final double entityInteractionRange,
         final float regenerationExhaustion,
@@ -85,7 +85,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         this.canAttributeSwap = canAttributeSwap;
         this.canRegenerateOnSaturation = canRegenerateOnSaturation;
         this.canSprintCrit = canSprintCrit;
-        this.canHearAttackSounds = canHearAttackSounds;
+        this.canEmitAttackSounds = canEmitAttackSounds;
         this.canUseOffhand = canUseOffhand;
         this.entityInteractionRange = entityInteractionRange;
         this.regenerationExhaustion = regenerationExhaustion;
@@ -150,8 +150,8 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     }
 
     @Override
-    public boolean canHearAttackSounds() {
-        return this.canHearAttackSounds;
+    public boolean canEmitAttackSounds() {
+        return this.canEmitAttackSounds;
     }
 
     @Override

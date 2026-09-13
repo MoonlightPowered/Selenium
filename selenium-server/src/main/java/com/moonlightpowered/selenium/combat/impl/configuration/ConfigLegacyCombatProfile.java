@@ -92,8 +92,8 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
-    public boolean canHearAttackSounds() {
-        return this.pojo.global.canHearAttackSounds;
+    public boolean canEmitAttackSounds() {
+        return this.pojo.global.canEmitAttackSounds;
     }
 
     @Override

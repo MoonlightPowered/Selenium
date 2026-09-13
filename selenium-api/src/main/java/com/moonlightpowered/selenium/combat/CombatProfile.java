@@ -100,7 +100,7 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return boolean
      */
-    boolean canHearAttackSounds();
+    boolean canEmitAttackSounds();
 
     /**
      * Should the owner be able to use their offhand
