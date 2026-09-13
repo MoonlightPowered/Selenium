@@ -86,10 +86,11 @@ All patches are licensed under the MIT license.
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
-While the code and patches of this project is licensed under MIT, please take the following considerations:
+While the code and patches of this project are licensed under MIT, please take the following considerations:
 1. If you're taking code from Selenium, do not omit, relocate or rename the packages or classes of this project.
 2. If your project includes a significant part of Selenium, consider forking this project instead of just taking patches.
-3. If your project includes a significant part of Selenium, in line with (1), be sure to include your fork as brand-compatible `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
+3. If your project includes a significant part of Selenium, in line with (2), please consider forking or instead include all Selenium, 
+and in line with (1), be sure to include your fork as brand-compatible `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
 4. If your project includes a significant part of Selenium, in line with (1) and (3), do not omit the [SeleniumClient](https://github.com/MoonlightPowered/SeleniumClient) protocol.
 
 One of the goals of this project is to provide a standard for people that want to run 1.8 combat, but don't want
