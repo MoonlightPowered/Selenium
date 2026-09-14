@@ -273,14 +273,14 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4f8e03c44 100644
+index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..23b0a1ac21e97309b38baae1dd97d3d135c0fd72 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1042,6 +1042,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      boolean fullStrengthAttack = attackStrengthScale > 0.9F;
                      boolean knockbackAttack;
                      if (this.isSprinting() && fullStrengthAttack) {
-+                        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
++                        if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium
                          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
                          knockbackAttack = true;
                      } else {
@@ -317,7 +317,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4
                          this.damageStatsAndHearts(entity, oldLivingEntityHealth);
                          this.causeFoodExhaustion(this.level().spigotConfig.combatExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.ATTACK); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value
                      } else {
-+                        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
++                        if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium
                          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
                      }
                  }
@@ -325,7 +325,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4
              && entity instanceof Projectile projectile
              && callEvent.getAsBoolean() // Paper - damage events
              && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, EntityReference.of(this), true)) {
-+            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
++            if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium
              this.makeSound(SoundEvents.PLAYER_ATTACK_NODAMAGE); // Paper - Use makeSound to avoid duplicating client-side sound for source player
              return true;
          } else {
@@ -342,13 +342,13 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4
          final float magicBoost
      ) {
          if (criticalAttack) {
-+            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
++            if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium
              this.playServerSideSound(SoundEvents.PLAYER_ATTACK_CRIT);
              this.crit(entity);
          }
  
          if (!criticalAttack && !sweepAttack && !stabAttack) {
-+            if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium
++            if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium
              this.playServerSideSound(fullStrengthAttack ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
          }
  
@@ -381,7 +381,7 @@ index 2a71a2fa949b3a7fb8ff2c44ec3a3d8636237142..4f5471523de5ce8a69ba7877fd99a5e4
      }
  
      private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {
-+        if (this.getBukkitEntity().getCombatProfile().canHearAttackSounds()) // Selenium - This shouldn't trigger
++        if (this.getBukkitEntity().getCombatProfile().canEmitAttackSounds()) // Selenium - This shouldn't trigger
          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_SWEEP);
          if (this.level() instanceof ServerLevel serverLevel) {
              float var12 = 1.0F + (float)this.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * baseDamage;
