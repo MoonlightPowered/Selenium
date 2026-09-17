@@ -70,16 +70,20 @@ with Selenium, as both do the same thing.
   will also not restore legacy world generation, biomes or any non-combat related features.
 
 ## Use cases
+The main use cases for Selenium are game modes that require an exact replica of 1.8, modes such as:
 1. Practice
-2. Bedwars
-3. Skywars
-4. HCF
-5. Factions
-6. Survival Games
-7. And any fast-phased combat minigame!
+2. Survival Games
+3. HCF
 
-You can even now, finally, create new ones that use modern mechanics, while retaining
-the speed and precision of 1.8 combat
+However, it is also applicable to other modes that don't require such fidelity, such as:
+1. Bedwars
+2. Skywars
+3. HCF
+4. Factions
+5. Annihilate
+6. And any fast-phased combat minigame!
+
+You can also start creating new fast-phased combat minigames, without giving up on modern features!
 
 ## License
 All patches are licensed under the MIT license.
