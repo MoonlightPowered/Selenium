@@ -1,0 +1,25 @@
+package com.moonlightpowered.selenium.network.protocol;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public record ServerboundCombatAcknowledgePayload(boolean enabled) implements CustomPacketPayload {
+    public static final Identifier COMBAT_ACKNOWLEDGE_PAYLOAD_ID = Identifier.fromNamespaceAndPath("selenium", "combat_acknowledge");
+    public static final CustomPacketPayload.Type<ClientboundCombatSynchronizePayload> TYPE = new CustomPacketPayload.Type<>(COMBAT_ACKNOWLEDGE_PAYLOAD_ID);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundCombatAcknowledgePayload> CODEC = StreamCodec.composite(
+        ByteBufCodecs.BOOL,
+        ServerboundCombatAcknowledgePayload::enabled,
+        ServerboundCombatAcknowledgePayload::new
+    );
+
+    @Override
+    public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+}
