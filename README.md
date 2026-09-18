@@ -75,13 +75,12 @@ The main use cases for Selenium are game modes that require an exact replica of 
 2. Survival Games
 3. HCF
 
-However, it is also applicable to other modes that don't require such fidelity, such as:
+However, Selenium is also useful in other modes that don't require high fidelity, such as:
 1. Bedwars
 2. Skywars
-3. HCF
-4. Factions
-5. Annihilate
-6. And any fast-phased combat minigame!
+3. Factions
+4. Annihilate
+5. And other any fast-phased combat minigame!
 
 You can also start creating new fast-phased combat minigames, without giving up on modern features!
 
