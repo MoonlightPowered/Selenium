@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Wed, 12 Aug 2026 17:08:52 -0500
+Subject: [PATCH] Legacy Sword Mechanics
+
+==== WIP ====
+This patch restores the sword blocking mechanic using the block data component introduced in 1.21.5
+
+==== WIP ====
+At this moment, this only restores the mechanic, we still have to make the behavior match
+  how it used to work in 1.8
+
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index a766dbfe1419942e1e14be21f7545cc33224f20e..9bf387986f18a1c2f30fe9352962141847b883a4 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1493,6 +1493,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             // Paper end - only call damage event when actuallyHurt will be called - move call logic down
+ 
+             // CraftBukkit start
++            // Selenium - TODO: 1.8 does this in EntityLiving#damageEntity L739, check if handleEntityDamage takes care of it: if (!this.d(damagesource, f - this.lastDamage))
+             if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
+                 return false;
+             }
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 0b11c068dd13e8a7405a07c18c9b8a959e7d2029..aac9b85de7ae3804bf22c0ee591b8518c7c97ecf 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -1978,6 +1978,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+     }
+ 
+     public boolean cannotAttackWithItem(final ItemStack itemStack, final int tolerance) {
++        if (true) return false; // Selenium - Always let the player attack (otherwise we'll fallback to floating point magic)
+         float requiredStrength = itemStack.getOrDefault(DataComponents.MINIMUM_ATTACK_CHARGE, 0.0F);
+         float optimisticStrength = (this.attackStrengthTicker + tolerance) / this.getCurrentItemAttackStrengthDelay();
+         return requiredStrength > 0.0F && optimisticStrength < requiredStrength;
+@@ -2238,6 +2239,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+     public boolean onClimbable() {
+         return !this.abilities.flying && super.onClimbable();
+     }
++    // Selenium start - Legacy attack speed
++    @Override
++    public void selenium$refreshDetails() {
++        final net.minecraft.world.entity.ai.attributes.AttributeInstance attackSpeed = this.getAttributes().getInstance(Attributes.ATTACK_SPEED);
++        if (attackSpeed != null) {
++            attackSpeed.setBaseValue(80.0);
++        }
++        super.selenium$refreshDetails();
++    }
++    // Selenium end - Legacy attack speed
+ 
+     public String debugInfo() {
+         return MoreObjects.toStringHelper(this)
