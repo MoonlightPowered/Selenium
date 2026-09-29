@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -273,7 +_,7 @@
+@@ -274,7 +_,7 @@
      private ItemStack(final Holder<Item> item, final int count, final PatchedDataComponentMap components) {
          this.item = item;
          this.count = count;

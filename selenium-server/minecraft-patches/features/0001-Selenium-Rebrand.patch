@@ -18,7 +18,7 @@ index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..2ddfb77b1b7966b5edf08b93db9a0d79
      public CrashReport(final String title, final Throwable t) {
          this.title = title;
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 693ce1c23c7be6406eda22da57aa4a1b86a08f5f..e82f7fdd8d7da9ef5cd00b33c99a13ddeed26f9c 100644
+index aa7f2ba4d931f98ce15c52dc2b99f07504149582..213f53c7271036e51fc1120b561a281e054e057b 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -166,6 +166,19 @@ public class Main {
@@ -42,10 +42,10 @@ index 693ce1c23c7be6406eda22da57aa4a1b86a08f5f..e82f7fdd8d7da9ef5cd00b33c99a13dd
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
 diff --git a/net/minecraft/world/level/chunk/storage/RegionFileStorage.java b/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
-index 3c7f825c01553207f9618e16c157943a82c821cd..69c01465673ca331826f08a5f54b951878770f17 100644
+index a385d63608760b3746d0e9c4ed9fe0a4dd4bfcbe..4c46f6b7fbcac19a1e2dc7332c14f35445f9c229 100644
 --- a/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
 +++ b/net/minecraft/world/level/chunk/storage/RegionFileStorage.java
-@@ -309,7 +309,7 @@ public class RegionFileStorage implements AutoCloseable, ca.spottedleaf.moonrise
+@@ -297,7 +297,7 @@ public class RegionFileStorage implements AutoCloseable, ca.spottedleaf.moonrise
  
      // Paper start
      private static void printOversizedLog(String msg, Path file, int x, int z) {

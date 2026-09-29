@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/phys/Vec3.java
 +++ b/net/minecraft/world/phys/Vec3.java
-@@ -167,6 +_,16 @@
+@@ -171,6 +_,16 @@
          return new Vec3(this.x * xScale, this.y * yScale, this.z * zScale);
      }
  

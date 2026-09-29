@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
-@@ -162,9 +_,9 @@
+@@ -155,9 +_,9 @@
              this.yo = this.getY();
              this.zo = this.getZ();
              Vec3 oldMovement = this.getDeltaMovement();

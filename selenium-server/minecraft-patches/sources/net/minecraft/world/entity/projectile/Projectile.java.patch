@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -185,6 +_,17 @@
+@@ -216,6 +_,17 @@
          float xd = -Mth.sin(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
          float yd = -Mth.sin((xRot + yOffset) * Mth.DEG_TO_RAD);
          float zd = Mth.cos(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
@@ -18,7 +18,7 @@
          this.shoot(xd, yd, zd, pow, uncertainty);
          Vec3 sourceMovement = source.getKnownMovement();
          // Paper start - allow disabling relative velocity
-@@ -238,6 +_,24 @@
+@@ -277,6 +_,24 @@
              serverLevel,
              itemStack,
              projectile -> projectile.shootFromRotation(source, source.getXRot(), source.getYRot(), yOffset, pow, uncertainty)

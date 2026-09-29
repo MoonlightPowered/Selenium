@@ -1,4 +1,4 @@
-name: Build 26.2
+name: Build 26.3
 on:
   workflow_dispatch:
   push:
@@ -51,14 +51,14 @@ jobs:
       - name: Upload Selenium
         uses: actions/upload-artifact@main
         with:
-          name: Selenium 26.2
+          name: Selenium 26.3
           path: ./selenium-server/build/libs/selenium-paperclip-*.jar
 
       - name: Release Selenium
         uses: softprops/action-gh-release@master
         with:
-          name: "💎 Selenium 26.2 (Build ${{ env.BUILD_NUMBER }})"
-          tag_name: "ver-26.2"
+          name: "💎 Selenium 26.3 (Build ${{ env.BUILD_NUMBER }})"
+          tag_name: "ver-26.3"
           files: |
             ./selenium-server/build/libs/selenium-paperclip-*.jar
             ./selenium-api/build/libs/selenium-api-*.jar
@@ -74,4 +74,4 @@ jobs:
           url: https://version.serlith.net/api/v1/project/submit
           method: 'POST'
           customHeaders: '{"Content-Type": "application/json", "X-API-Token": "${{ secrets.VERSION_TOKEN }}"}'
-          data: '{ "software": "selenium", "version": "26.2", "build": ${{ env.BUILD_NUMBER }} }'
+          data: '{ "software": "selenium", "version": "26.3", "build": ${{ env.BUILD_NUMBER }} }'
