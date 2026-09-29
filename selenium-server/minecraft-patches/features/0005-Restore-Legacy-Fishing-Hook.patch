@@ -13,10 +13,10 @@ At this time, this patch only changes the position the fishing hook will spawn.
 It does not change the mechanics.
 
 diff --git a/net/minecraft/world/entity/EntityTypes.java b/net/minecraft/world/entity/EntityTypes.java
-index 95b2af33117400cbfa7c62ddbf46e44ab2b49360..5305acec90891482443ec9006ac40841b2bfd10d 100644
+index b1a2a8a474d5c8948b930cb237d886db64252962..d6d909aedd54eb15e7f3d418405167b1d8035a0a 100644
 --- a/net/minecraft/world/entity/EntityTypes.java
 +++ b/net/minecraft/world/entity/EntityTypes.java
-@@ -1177,7 +1177,7 @@ public class EntityTypes {
+@@ -1215,7 +1215,7 @@ public class EntityTypes {
              .noLootTable()
              .noSave()
              .noSummon()
@@ -26,10 +26,10 @@ index 95b2af33117400cbfa7c62ddbf46e44ab2b49360..5305acec90891482443ec9006ac40841
              .updateInterval(5)
      );
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index c0bb1b62dfcdebbd34a8e8423fa36eb4924a55e5..d9503c619ef06a5a67461f30fa84894502ba96bd 100644
+index b0794a77b44e922bb6c71a28560054656acae922..41fb4f98a26b7bd9957f315a605b7c0f1d328308 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -101,6 +101,22 @@ public class FishingHook extends Projectile {
+@@ -102,6 +102,22 @@ public class FishingHook extends Projectile {
          this.setOwner(player);
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
@@ -52,7 +52,7 @@ index c0bb1b62dfcdebbd34a8e8423fa36eb4924a55e5..d9503c619ef06a5a67461f30fa848945
          float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float ySin = Mth.sin(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float xCos = -Mth.cos(-xRot1 * Mth.DEG_TO_RAD);
-@@ -122,6 +138,21 @@ public class FishingHook extends Projectile {
+@@ -123,6 +139,21 @@ public class FishingHook extends Projectile {
          this.yRotO = this.getYRot();
          this.xRotO = this.getXRot();
      }
@@ -73,16 +73,7 @@ index c0bb1b62dfcdebbd34a8e8423fa36eb4924a55e5..d9503c619ef06a5a67461f30fa848945
 +    // Selenium end - Restore Legacy Fishing Hook
  
      @Override
-     public InterpolationHandler getInterpolation() {
-@@ -254,7 +285,7 @@ public class FishingHook extends Projectile {
-             }
- 
-             if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) {
--                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.03, 0.0));
-+                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.04, 0.0)); // Selenium - Restore gravity
-             }
- 
-             this.move(MoverType.SELF, this.getDeltaMovement());
+     protected InterpolationHandler createInterpolationHandler() {
 @@ -299,6 +330,7 @@ public class FishingHook extends Projectile {
      protected void onHitEntity(final EntityHitResult hitResult) {
          super.onHitEntity(hitResult);
@@ -91,10 +82,17 @@ index c0bb1b62dfcdebbd34a8e8423fa36eb4924a55e5..d9503c619ef06a5a67461f30fa848945
              this.setHookedEntity(hitResult.getEntity());
          }
      }
-@@ -594,6 +626,11 @@ public class FishingHook extends Projectile {
+@@ -593,12 +625,17 @@ public class FishingHook extends Projectile {
+ 
+     @Override
+     protected double getDefaultGravity() {
+-        return 0.03F;
++        return 0.04F; // Selenium - Restore gravity
+     }
+ 
      public void pullEntity(final Entity entity) {
          Entity owner = this.getOwner();
-         if (owner != null) {
+         if (owner != null && entity.canSimulateMovement()) {
 +            // Selenium start - Legacy fishing hook pull
 +            Vec3 difference = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ());
 +            entity.setDeltaMovement(entity.getDeltaMovement().add(difference.scale(0.1).add(0.0, Math.sqrt(difference.length()) * 0.08, 0.0)));

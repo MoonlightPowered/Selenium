@@ -5,7 +5,7 @@ Subject: [PATCH] Restore Legacy Consumables
 
 
 diff --git a/net/minecraft/world/effect/MobEffects.java b/net/minecraft/world/effect/MobEffects.java
-index 6ff87b95edad31dc3d1f548a58c72e32ca0e5614..42392ac8a78980714eaec799b5d99a04bf51a2fa 100644
+index 6ff87b95edad31dc3d1f548a58c72e32ca0e5614..3d9dbf2c33520c2e23482f95c84d778922b76683 100644
 --- a/net/minecraft/world/effect/MobEffects.java
 +++ b/net/minecraft/world/effect/MobEffects.java
 @@ -43,7 +43,7 @@ public class MobEffects {
@@ -27,7 +27,7 @@ index 6ff87b95edad31dc3d1f548a58c72e32ca0e5614..42392ac8a78980714eaec799b5d99a04
      public static final Holder<MobEffect> POISON = register("poison", new PoisonMobEffect(MobEffectCategory.HARMFUL, 8889187));
      public static final Holder<MobEffect> WITHER = register("wither", new WitherMobEffect(MobEffectCategory.HARMFUL, 7561558));
 diff --git a/net/minecraft/world/item/component/Consumables.java b/net/minecraft/world/item/component/Consumables.java
-index 402eef3ae39f113368741e7b521a156309a8275b..b5503d8011e539ef6f6280d3d833ccd667daed07 100644
+index 402eef3ae39f113368741e7b521a156309a8275b..56ec9470fe3b1acfa25af6df5c68df808c05a71a 100644
 --- a/net/minecraft/world/item/component/Consumables.java
 +++ b/net/minecraft/world/item/component/Consumables.java
 @@ -27,10 +27,10 @@ public class Consumables {
