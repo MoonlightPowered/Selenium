@@ -9,7 +9,7 @@ See:
 https://github.com/GrimAnticheat/Grim/blob/f803be6f7dd931f67753bf71954660bf0f2d25a6/common/src/main/java/ac/grim/grimac/checks/impl/combat/Reach.java#L152
 
 diff --git a/net/minecraft/world/entity/ai/attributes/Attributes.java b/net/minecraft/world/entity/ai/attributes/Attributes.java
-index 94fac0a450e286ed92396bc1af650d9b126ac0af..464e3f7a2438c00abece71149e90a2b46f24a73e 100644
+index 84fdaab4c0d3570c1891c33fd334eddb7e512b26..53aab2ec4a6f87900671882debf5f88c4e2dde2d 100644
 --- a/net/minecraft/world/entity/ai/attributes/Attributes.java
 +++ b/net/minecraft/world/entity/ai/attributes/Attributes.java
 @@ -39,6 +39,7 @@ public class Attributes {
@@ -21,7 +21,7 @@ index 94fac0a450e286ed92396bc1af650d9b126ac0af..464e3f7a2438c00abece71149e90a2b4
      );
      public static final Holder<Attribute> FALL_DAMAGE_MULTIPLIER = register(
 diff --git a/net/minecraft/world/item/component/AttackRange.java b/net/minecraft/world/item/component/AttackRange.java
-index 768cecee5f43beb1677c477fdd6dd42ba06c66ea..3c881043994d0587251ea2fcf03ea15b09d90640 100644
+index 768cecee5f43beb1677c477fdd6dd42ba06c66ea..8f8e4e336d2cf1c8deb92e8789c3282e6dc37c5a 100644
 --- a/net/minecraft/world/item/component/AttackRange.java
 +++ b/net/minecraft/world/item/component/AttackRange.java
 @@ -55,7 +55,7 @@ public record AttackRange(float minReach, float maxReach, float minCreativeReach
