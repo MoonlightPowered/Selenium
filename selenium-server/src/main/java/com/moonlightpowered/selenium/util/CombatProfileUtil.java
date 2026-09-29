@@ -2,7 +2,6 @@ package com.moonlightpowered.selenium.util;
 
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary;
-import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +37,7 @@ public class CombatProfileUtil {
         ) {
         final T properties = CombatProfileUtil.getPropertiesFromSource(knockback, source);
         return knockback.handleKnockback(
-            victim.getBukkitLivingEntity(),
+            victim.getBukkitEntity(),
             attacker == null ? null : attacker.getBukkitEntity(),
             properties,
             power,
@@ -63,7 +62,7 @@ public class CombatProfileUtil {
         final T properties = CombatProfileUtil.getPropertiesFromSource(knockback, source);
         knockback.handleExtraKnockback(
             victim.getBukkitEntity(),
-            attacker.getBukkitLivingEntity(),
+            attacker.getBukkitEntity(),
             properties,
             knockbackAmount,
             CraftVector.toBukkit(oldMovement),

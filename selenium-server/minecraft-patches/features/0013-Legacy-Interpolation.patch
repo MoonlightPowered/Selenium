@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Mon, 28 Sep 2026 22:01:29 -0500
+Subject: [PATCH] Legacy Interpolation
+
+
+diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
+index e46f95b19da1c14f240ec6697f22b5e220e0a835..7718e3ef0b0bc1abd4c981163e17c5562f37c7f8 100644
+--- a/net/minecraft/server/level/ServerEntity.java
++++ b/net/minecraft/server/level/ServerEntity.java
+@@ -173,11 +173,17 @@ public class ServerEntity {
+                 this.handleMinecartPosRot(newMinecartBehavior, yRotn, xRotn, shouldSendRotation);
+             } else {
+                 this.teleportDelay++;
++                // Selenium start - Restore 26.2 "deltaTooBig"
++                final long selenium$xa = this.positionCodec.encodeX(currentPosition);
++                final long selenium$ya = this.positionCodec.encodeY(currentPosition);
++                final long selenium$za = this.positionCodec.encodeZ(currentPosition);
++                final boolean selenium$deltaTooBig = selenium$xa < -32768L || selenium$xa > 32767L || selenium$ya < -32768L || selenium$ya > 32767L || selenium$za < -32768L || selenium$za > 32767L;
++                // Selenium end - Restore 26.2 "deltaTooBig"
+                 PositionPath position = this.interpolationTracker.getPositionPath(currentPosition);
+                 this.interpolationTracker.clear();
+                 MovementPacket<ClientGamePacketListener> packet;
+                 if (this.entity instanceof AbstractArrow) {
+-                    packet = this.createMovePacket(position, yRotn, xRotn, true, true);
++                    packet = this.selenium$createMovePacket(position, yRotn, xRotn, true, true, selenium$deltaTooBig); // Selenium - Restore 26.2 "deltaTooBig"
+                 } else {
+                     // Paper start - reduce allocation of Vec3 here
+                     Vec3 base = this.positionCodec.base;
+@@ -187,7 +193,7 @@ public class ServerEntity {
+                     boolean positionChanged = (dx * dx + dy * dy + dz * dz) >= 7.62939453125E-6D;
+                     // Paper end - reduce allocation of Vec3 here
+                     boolean shouldSendPosition = positionChanged || this.tickCount % 60 == 0;
+-                    packet = this.createMovePacket(position, yRotn, xRotn, shouldSendPosition, shouldSendRotation);
++                    packet = this.selenium$createMovePacket(position, yRotn, xRotn, shouldSendPosition, shouldSendRotation, selenium$deltaTooBig); // Selenium - Restore 26.2 "deltaTooBig"
+                 }
+ 
+                 if (this.entity.needsSync || this.trackDelta || this.entity instanceof LivingEntity livingEntity && livingEntity.isFallFlying()) {
+@@ -268,7 +274,14 @@ public class ServerEntity {
+     private @Nullable MovementPacket<ClientGamePacketListener> createMovePacket(
+         final PositionPath position, final byte yRotn, final byte xRotn, final boolean shouldSendPosition, final boolean shouldSendRotation
+     ) {
+-        if (this.forceStateResync || this.entity.getRequiresPrecisePosition() || this.teleportDelay > 400 || this.wasRiding || this.wasOnGround != this.entity.onGround()) { // Paper - fix desync when a player is added to the tracker
++        // Selenium start - Restore 26.2 "deltaTooBig"
++        return this.selenium$createMovePacket(position, yRotn, xRotn, shouldSendPosition, shouldSendRotation, false);
++    }
++    private @Nullable MovementPacket<ClientGamePacketListener> selenium$createMovePacket(
++        final PositionPath position, final byte yRotn, final byte xRotn, final boolean shouldSendPosition, final boolean shouldSendRotation, final boolean deltaTooBig
++    ) {
++        if (deltaTooBig || this.forceStateResync || this.entity.getRequiresPrecisePosition() || this.teleportDelay > 400 || this.wasRiding || this.wasOnGround != this.entity.onGround()) { // Paper - fix desync when a player is added to the tracker
++        // Selenium stop - Restore 26.2 "deltaTooBig"
+             this.wasOnGround = this.entity.onGround();
+             this.teleportDelay = 0;
+             return ClientboundEntityPositionSyncPacket.of(this.entity, position);
