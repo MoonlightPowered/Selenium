@@ -3,6 +3,7 @@ From: Biquaternions <biquaternions@serlith.net>
 Date: Mon, 28 Sep 2026 22:01:29 -0500
 Subject: [PATCH] Legacy Interpolation
 
+Already handled in VecDeltaCodec#tryEncode
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
 index e46f95b19da1c14f240ec6697f22b5e220e0a835..7718e3ef0b0bc1abd4c981163e17c5562f37c7f8 100644
