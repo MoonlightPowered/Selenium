@@ -12,10 +12,10 @@ At the time of writing this, this has successfully re-enabled bow boosting,
   however, it isn't as easy to trigger as it was in 1.8.
 
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 7ad40e15d33e6295e7c24ee05b1cea611199ea11..9a31441744b790d5e13339983150942fac1e793e 100644
+index 184cd13aaf417028a829e24479efbae8a774280c..bbf06bc4a95686ede1d6f7bbe4c591823bdd6c06 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -147,6 +147,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+@@ -178,6 +178,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
      }
  
      private boolean isOutsideOwnerCollisionRange() {
@@ -23,7 +23,7 @@ index 7ad40e15d33e6295e7c24ee05b1cea611199ea11..9a31441744b790d5e13339983150942f
          Entity owner = this.getOwner();
          if (owner != null) {
              AABB aabb = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0);
-@@ -159,6 +160,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+@@ -190,6 +191,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
          }
      }
  
@@ -32,14 +32,14 @@ index 7ad40e15d33e6295e7c24ee05b1cea611199ea11..9a31441744b790d5e13339983150942f
          return new Vec3(xd, yd, zd)
              .normalize()
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index d25d525bad6b8096d80da19f3f969c1be514b115..b7600be1b0984c125c32138e75ac38d4a4eccbfc 100644
+index 60948ea29099bf347c19f758f090105cc115bd32..1e6ee39ffa7d513c840ea046e9f42b56b99afeb5 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -630,6 +630,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -622,6 +622,7 @@ public abstract class AbstractArrow extends Projectile {
      }
  
      protected Collection<EntityHitResult> findHitEntities(final Vec3 from, final Vec3 to) {
 +        // Selenium - TODO: Check this, setting includeFromEntity to true makes arrows always hit you, maybe this is the time to restore bow boosting behavior
          return ProjectileUtil.getManyEntityHitResult(
-             this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, false
+             this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, false, false
          );
