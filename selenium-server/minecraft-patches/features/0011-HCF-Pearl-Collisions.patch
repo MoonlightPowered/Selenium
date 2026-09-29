@@ -51,7 +51,7 @@ index b42f2a64be50b38e29ed7286ffa3984c800262e7..f075a2df1ffbc284fa996fd867c0907b
          BlockHitResult hitResult = this.clip(c);
          WorldBorder worldBorder = this.getWorldBorder();
 diff --git a/net/minecraft/world/phys/shapes/VoxelShape.java b/net/minecraft/world/phys/shapes/VoxelShape.java
-index ddc562fbdeb2070212019bb23962538795d05ff6..714f0d784e760b398eda989e9a7cadd7ba3c235e 100644
+index cbf479b7337a78b9980926b8ba984c4546bf9c3d..1fe2dc4b270b89a8bc9475031709cf98e20cb9ab 100644
 --- a/net/minecraft/world/phys/shapes/VoxelShape.java
 +++ b/net/minecraft/world/phys/shapes/VoxelShape.java
 @@ -761,6 +761,7 @@ public abstract class VoxelShape implements ca.spottedleaf.moonrise.patches.coll

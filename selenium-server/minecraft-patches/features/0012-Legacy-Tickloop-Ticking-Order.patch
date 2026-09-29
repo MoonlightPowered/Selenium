@@ -39,10 +39,10 @@ Additional references:
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7555480c9 100644
+index 936200d7620e1fe83eb45ddbcff86b6b6ecaab8f..2f7b89c985edb461ad015f6fa35d523cdc42c527 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
-@@ -596,6 +596,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -607,6 +607,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
      private static int currTick; // Paper - Buffer joins to world
      public void tick() {
          this.flushQueue();
@@ -50,7 +50,7 @@ index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7
          // Paper start - Buffer joins to world
          if (Connection.currTick != net.minecraft.server.MinecraftServer.currentTick) {
              Connection.currTick = net.minecraft.server.MinecraftServer.currentTick;
-@@ -620,6 +621,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -631,6 +632,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
          if (!this.isConnected() && !this.disconnectionHandled) {
              this.handleDisconnection();
          }
@@ -58,7 +58,7 @@ index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7
  
          if (this.channel != null) {
              if (enableExplicitFlush) this.channel.eventLoop().execute(() -> this.channel.flush()); // Paper - Disable explicit connection flushing; we don't need to explicit flush here, but allow opt in incase issues are found to a better version
-@@ -633,6 +635,34 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
+@@ -644,6 +646,34 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
              this.bandwidthDebugMonitor.tick();
          }
      }
@@ -94,10 +94,10 @@ index 9fbc7e93712672dbab67f931e2aee447d803607b..b1954487090b9e7f0fbde7ac90a899d7
      protected void tickSecond() {
          this.averageSentPackets = Mth.lerp(0.75F, this.sentPackets, this.averageSentPackets);
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 48aee19db9513c86fad3b178d5fb158bf6cda14d..7a4d2f8dfbceac27ba67bdde469e1800b02a88dc 100644
+index 32e6edbaf5ed459c9d6fb6ceda1fc2423e0b145d..47e8868afb4a4ddaf04046733b2ee9f94a416dae 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1196,6 +1196,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1178,6 +1178,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // execute possibly latency sensitive chunk system tasks (see above)
              ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
          }
@@ -109,10 +109,10 @@ index 48aee19db9513c86fad3b178d5fb158bf6cda14d..7a4d2f8dfbceac27ba67bdde469e1800
          // Paper start - rewrite chunk system
          for (final ServerLevel world : this.getAllLevels()) {
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index e3beaa4fa4d9a0cfcbeb226cd3b3d50d52ce85ed..12529308f71c4f2689bfed9cefe8d9a110b20a04 100644
+index 36cad318ac0724420a75268741ae5aaa8ff49f9b..4e57553ad6b6b052c3d00b97daf284c55fd8d36c 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -493,7 +493,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -508,7 +508,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
          if (tickChunks) {
              ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.level).moonrise$getPlayerChunkLoader().tick(); // Paper - rewrite chunk system
              this.tickChunks();
@@ -121,10 +121,10 @@ index e3beaa4fa4d9a0cfcbeb226cd3b3d50d52ce85ed..12529308f71c4f2689bfed9cefe8d9a1
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 64add57f3ef0d33ef8ff9b722ed5c5524294a874..34b5c0b61ab98fefc577de6ab40b31dc1b72c0c9 100644
+index 5921fbf3c43de1f2f3b9123797e2fe57179ec4b8..75e1f344cf943fb117b528e3efb9b0513ed48ba5 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -917,6 +917,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -924,6 +924,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              this.spigotConfig.currentPrimedTnt = 0; // Spigot
          }
  
@@ -137,10 +137,10 @@ index 64add57f3ef0d33ef8ff9b722ed5c5524294a874..34b5c0b61ab98fefc577de6ab40b31dc
          // Paper - rewrite chunk system
          profiler.pop();
 diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
-index 8a2f1ebcf06bb0c1e8b352652de69b6c1d74daf3..2a54e9adb445a8f309f5650d7a76840f6d0df382 100644
+index 2f3b58491ef7be8cd2e081f2c44869cd1e50e6a6..04903e7cfbe59c2289f5beca0bd5682678a171a1 100644
 --- a/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/net/minecraft/server/network/ServerConnectionListener.java
-@@ -322,6 +322,34 @@ public class ServerConnectionListener {
+@@ -290,6 +290,34 @@ public class ServerConnectionListener {
              }
          }
      }
