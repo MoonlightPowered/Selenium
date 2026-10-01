@@ -411,7 +411,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
      @Override
      protected float getFlyingSpeed() {
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index ae7b72949750165aa2395edd4175b40d60138bb1..184cd13aaf417028a829e24479efbae8a774280c 100644
+index ad9d90637ee47dde8f81c77c439ffa166b20979e..928b3c6b54940934697b9797773eed452aa67770 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -233,7 +233,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
@@ -424,7 +424,7 @@ index ae7b72949750165aa2395edd4175b40d60138bb1..184cd13aaf417028a829e24479efbae8
          }
          // Paper end - allow disabling relative velocity
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-index 82358c4f98a2720da6adf8c63616a810c2117919..1f76d37801d21f6b6b5272283d510b4547a2d2ae 100644
+index 82358c4f98a2720da6adf8c63616a810c2117919..ea1bae392fa4461a9925b5a9036d04ce99f613ed 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 +++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 @@ -81,7 +81,7 @@ public abstract class ThrowableProjectile extends Projectile {
@@ -432,7 +432,7 @@ index 82358c4f98a2720da6adf8c63616a810c2117919..1f76d37801d21f6b6b5272283d510b45
              }
  
 -            inertia = 0.8F;
-+            inertia = this.getWaterDrag(); // Selenium - Projectile Profiles
++            inertia = this.selenium$getWaterInertia(); // Selenium - Projectile Profiles
          } else {
              inertia = this.getAirDrag();
          }
@@ -441,15 +441,193 @@ index 82358c4f98a2720da6adf8c63616a810c2117919..1f76d37801d21f6b6b5272283d510b45
          return 0.99F;
      }
 +    // Selenium start - Projectile Profiles
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return 0.8F;
 +    }
 +    // Selenium end - Projectile Profiles
  
      private void handleFirstTickBubbleColumn() {
          if (this.firstTick) {
+diff --git a/net/minecraft/world/entity/projectile/arrow/Arrow.java b/net/minecraft/world/entity/projectile/arrow/Arrow.java
+index 504472285bd8c173de2b406365d04e31870f85b8..bfd5e141dc4ab9dd7fd9c8583bad7cd5a7011973 100644
+--- a/net/minecraft/world/entity/projectile/arrow/Arrow.java
++++ b/net/minecraft/world/entity/projectile/arrow/Arrow.java
+@@ -23,19 +23,52 @@ public class Arrow extends AbstractArrow {
+     public static final int NO_EFFECT_COLOR = -1;
+     private static final EntityDataAccessor<Integer> ID_EFFECT_COLOR = SynchedEntityData.defineId(Arrow.class, EntityDataSerializers.INT);
+     private static final byte EVENT_POTION_PUFF = 0;
++    // Selenium start - Projectile Profiles
++    private final double selenium$gravity;
++    private final float selenium$waterDrag;
++    private final float selenium$airDrag;
++    // Selenium end - Projectile Profiles
+ 
+     public Arrow(final EntityType<? extends Arrow> type, final Level level) {
+         super(type, level);
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.6F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public Arrow(final Level level, final double x, final double y, final double z, final ItemStack pickupItemStack, final @Nullable ItemStack firedFromWeapon) {
+         super(EntityTypes.ARROW, x, y, z, level, pickupItemStack, firedFromWeapon);
+         this.updateColor();
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.6F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public Arrow(final Level level, final LivingEntity owner, final ItemStack pickupItemStack, final @Nullable ItemStack firedFromWeapon) {
+         super(EntityTypes.ARROW, owner, level, pickupItemStack, firedFromWeapon);
+         this.updateColor();
++        // Selenium start - Projectile Profiles
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        this.selenium$gravity = properties.getGravity();
++        this.selenium$airDrag = properties.getAirDrag();
++        this.selenium$waterDrag = properties.getWaterDrag();
++        // Selenium end - Projectile Profiles
++    }
++    @Override
++    public double getDefaultGravity() {
++        return this.selenium$gravity;
++    }
++    @Override
++    public float getAirDrag() {
++        return this.selenium$airDrag;
++    }
++    @Override
++    public float getWaterInertia() {
++        return this.selenium$waterDrag;
+     }
+ 
+     public PotionContents getPotionContents() {
+diff --git a/net/minecraft/world/entity/projectile/arrow/SpectralArrow.java b/net/minecraft/world/entity/projectile/arrow/SpectralArrow.java
+index ba218cef512fab903aac04ce5b2e649b2ea4d33c..f9b428e8a8076a67fda342810e1c2abd5ade182b 100644
+--- a/net/minecraft/world/entity/projectile/arrow/SpectralArrow.java
++++ b/net/minecraft/world/entity/projectile/arrow/SpectralArrow.java
+@@ -17,19 +17,52 @@ import org.jspecify.annotations.Nullable;
+ public class SpectralArrow extends AbstractArrow {
+     private static final int DEFAULT_DURATION = 200;
+     public int duration = 200;
++    // Selenium start - Projectile Profiles
++    private final double selenium$gravity;
++    private final float selenium$waterDrag;
++    private final float selenium$airDrag;
++    // Selenium end - Projectile Profiles
+ 
+     public SpectralArrow(final EntityType<? extends SpectralArrow> type, final Level level) {
+         super(type, level);
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.6F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public SpectralArrow(final Level level, final LivingEntity owner, final ItemStack pickupItemStack, final @Nullable ItemStack firedFromWeapon) {
+         super(EntityTypes.SPECTRAL_ARROW, owner, level, pickupItemStack, firedFromWeapon);
++        // Selenium start - Projectile Profiles
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        this.selenium$gravity = properties.getGravity();
++        this.selenium$airDrag = properties.getAirDrag();
++        this.selenium$waterDrag = properties.getWaterDrag();
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public SpectralArrow(
+         final Level level, final double x, final double y, final double z, final ItemStack pickupItemStack, final @Nullable ItemStack firedFromWeapon
+     ) {
+         super(EntityTypes.SPECTRAL_ARROW, x, y, z, level, pickupItemStack, firedFromWeapon);
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.6F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
++    }
++    @Override
++    public double getDefaultGravity() {
++        return this.selenium$gravity;
++    }
++    @Override
++    public float getAirDrag() {
++        return this.selenium$airDrag;
++    }
++    @Override
++    public float getWaterInertia() {
++        return this.selenium$waterDrag;
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/projectile/arrow/ThrownTrident.java b/net/minecraft/world/entity/projectile/arrow/ThrownTrident.java
+index 409fd5afe319cad4f1e92d9da080f000ff28c951..1ff784cdfb64b04e59756aee88ee961ecd53022e 100644
+--- a/net/minecraft/world/entity/projectile/arrow/ThrownTrident.java
++++ b/net/minecraft/world/entity/projectile/arrow/ThrownTrident.java
+@@ -35,21 +35,42 @@ public class ThrownTrident extends AbstractArrow {
+     private static final boolean DEFAULT_DEALT_DAMAGE = false;
+     public boolean dealtDamage = false;
+     public int clientSideReturnTridentTickCount;
++    // Selenium start - Projectile Profiles
++    private final double selenium$gravity;
++    private final float selenium$waterDrag;
++    private final float selenium$airDrag;
++    // Selenium end - Projectile Profiles
+ 
+     public ThrownTrident(final EntityType<? extends ThrownTrident> type, final Level level) {
+         super(type, level);
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.99F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public ThrownTrident(final Level level, final LivingEntity owner, final ItemStack tridentItem) {
+         super(EntityTypes.TRIDENT, owner, level, tridentItem, null);
+         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(tridentItem));
+         this.entityData.set(ID_FOIL, tridentItem.hasFoil());
++        // Selenium start - Projectile Profiles
++        com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        this.selenium$gravity = properties.getGravity();
++        this.selenium$airDrag = properties.getAirDrag();
++        this.selenium$waterDrag = properties.getWaterDrag();
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public ThrownTrident(final Level level, final double x, final double y, final double z, final ItemStack tridentItem) {
+         super(EntityTypes.TRIDENT, x, y, z, level, tridentItem, tridentItem);
+         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(tridentItem));
+         this.entityData.set(ID_FOIL, tridentItem.hasFoil());
++        // Selenium start - Projectile Profiles
++        this.selenium$gravity = 0.05;
++        this.selenium$airDrag = 0.99F;
++        this.selenium$waterDrag = 0.99F; // Se AbstractArrow
++        // Selenium end - Projectile Profiles
+     }
+ 
+     // Paper start - Allow trident custom damage
+@@ -238,7 +259,15 @@ public class ThrownTrident extends AbstractArrow {
+ 
+     @Override
+     protected float getWaterInertia() {
+-        return 0.99F;
++        return this.selenium$waterDrag; // Selenium
++    }
++    @Override
++    public double getDefaultGravity() {
++        return this.selenium$gravity;
++    }
++    @Override
++    public float getAirDrag() {
++        return this.selenium$airDrag;
+     }
+ 
+     @Override
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
-index e241312fd7484fa1d867b86828c785a466ff5d82..db459af049871f26f2ede50257a56b07ca4b7032 100644
+index e241312fd7484fa1d867b86828c785a466ff5d82..50b8e1fabec4cda9becf8cb0d54e71faf89cba68 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/AbstractThrownPotion.java
 @@ -27,25 +27,56 @@ public abstract class AbstractThrownPotion extends ThrowableItemProjectile {
@@ -503,7 +681,7 @@ index e241312fd7484fa1d867b86828c785a466ff5d82..db459af049871f26f2ede50257a56b07
 +        return this.selenium$airDrag;
 +    }
 +    @Override
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return this.selenium$waterDrag;
 +    }
 +    // Selenium end - Projectile Profiles
@@ -511,7 +689,7 @@ index e241312fd7484fa1d867b86828c785a466ff5d82..db459af049871f26f2ede50257a56b07
      @Override
      protected void onHitBlock(final BlockHitResult hitResult) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-index 1511c1cbde5897391f1bcb4af47a5cd12481494d..3725ffb09b0e13232ded48834e316cfb58f9b758 100644
+index 1511c1cbde5897391f1bcb4af47a5cd12481494d..16ea8289abe714d3ad1e46ff9ef584de3bfba672 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
 @@ -18,17 +18,52 @@ import net.minecraft.world.phys.EntityHitResult;
@@ -560,7 +738,7 @@ index 1511c1cbde5897391f1bcb4af47a5cd12481494d..3725ffb09b0e13232ded48834e316cfb
 +        return this.selenium$airDrag;
 +    }
 +    @Override
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return this.selenium$waterDrag;
 +    }
 +    // Selenium end - Projectile Profiles
@@ -568,7 +746,7 @@ index 1511c1cbde5897391f1bcb4af47a5cd12481494d..3725ffb09b0e13232ded48834e316cfb
      @Override
      protected Item getDefaultItem() {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
-index 1d5449090d0649cb03cf87a0175aebedded20132..3686a2f84bd86df0c6303eb2992fa628c457d0e4 100644
+index 1d5449090d0649cb03cf87a0175aebedded20132..a4feb1f8532a21db0c57f04649390369aeb360c7 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 @@ -21,18 +21,53 @@ import net.minecraft.world.phys.HitResult;
@@ -618,7 +796,7 @@ index 1d5449090d0649cb03cf87a0175aebedded20132..3686a2f84bd86df0c6303eb2992fa628
 +        return this.selenium$airDrag;
 +    }
 +    @Override
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return this.selenium$waterDrag;
 +    }
 +    // Selenium end - Projectile Profiles
@@ -626,7 +804,7 @@ index 1d5449090d0649cb03cf87a0175aebedded20132..3686a2f84bd86df0c6303eb2992fa628
      @Override
      public void handleEntityEvent(final @EntityEvent.Value byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..dbac7cd25cbc85c902a173f41e2ba7ff0fc29db2 100644
+index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..252d654038e3c7fef06576cec64bb8a1ef7f0cf3 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -32,14 +32,55 @@ import org.jspecify.annotations.Nullable;
@@ -678,7 +856,7 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..dbac7cd25cbc85c902a173f41e2ba7ff
 +        return this.selenium$airDrag;
 +    }
 +    @Override
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return this.selenium$waterDrag;
 +    }
 +    // Selenium end - Projectile Profiles
@@ -713,7 +891,7 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..dbac7cd25cbc85c902a173f41e2ba7ff
  
                          this.playSound(level, teleportPos);
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
-index 71fc54928b34a6d83434518c50085a15f9e3ecd9..57607f66ced93cab3df31f430bb1536c00fec151 100644
+index 71fc54928b34a6d83434518c50085a15f9e3ecd9..1ec3271dccd325543ce88694a483fb318bd1adac 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownExperienceBottle.java
 @@ -15,16 +15,37 @@ import net.minecraft.world.phys.HitResult;
@@ -767,7 +945,7 @@ index 71fc54928b34a6d83434518c50085a15f9e3ecd9..57607f66ced93cab3df31f430bb1536c
 +        return this.selenium$airDrag;
 +    }
 +    @Override
-+    protected float getWaterDrag() {
++    protected float selenium$getWaterInertia() {
 +        return this.selenium$waterDrag;
 +    }
 +    // Selenium end - Projectile Profiles
@@ -797,6 +975,36 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..04e3bb041d163f3ca3a624cf30c88d82
                  this.tickTimer = 0;
              }
          } else if (this.foodLevel <= 0) {
+diff --git a/net/minecraft/world/item/BowItem.java b/net/minecraft/world/item/BowItem.java
+index c79f895ebc95ebbee1cfdf371f9544d351333938..6ae346970a1dfafc0b45dd3f5f30edc0cb24251b 100644
+--- a/net/minecraft/world/item/BowItem.java
++++ b/net/minecraft/world/item/BowItem.java
+@@ -38,7 +38,11 @@ public class BowItem extends ProjectileWeaponItem {
+ 
+             List<ItemStack> firedProjectiles = draw(itemStack, projectile, player);
+             if (level instanceof ServerLevel serverLevel && !firedProjectiles.isEmpty()) {
+-                this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * 3.0F, 1.0F, pow == 1.0F, null, pow); // Paper - Pass draw strength
++                // Selenium start - Projectile Profiles
++                final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile<?> selenium$projectile = player.getBukkitEntity().getCombatProfile().getProjectile();
++                final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties selenium$properties = projectile.is(net.minecraft.world.item.Items.SPECTRAL_ARROW) ? selenium$projectile.getSpectralArrow() : selenium$projectile.getArrow();
++                this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * selenium$properties.getPower(), selenium$properties.getUncertainty(), pow == 1.0F, null, pow); // Paper - Pass draw strength
++                // Selenium end - Projectile Profiles
+             }
+ 
+             level.playSound(
+@@ -68,7 +72,11 @@ public class BowItem extends ProjectileWeaponItem {
+         final float angle,
+         final @Nullable LivingEntity targetOverrride
+     ) {
+-        projectileEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot() + angle, 0.0F, power, uncertainty);
++        // Selenium start - Projectile Profiles
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile<?> selenium$projectile = shooter.getBukkitEntity().getCombatProfile().getProjectile();
++        final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties selenium$properties = projectileEntity instanceof net.minecraft.world.entity.projectile.arrow.SpectralArrow ? selenium$projectile.getSpectralArrow() : selenium$projectile.getArrow();
++        projectileEntity.selenium$shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot() + angle, selenium$properties.getHorizontalOffset(), selenium$properties.getVerticalOffset(), power, uncertainty); // Selenium - Offset
++        // Selenium end - Projectile Profiles
+     }
+ 
+     public static float getPowerForTime(final int timeHeld) {
 diff --git a/net/minecraft/world/item/EggItem.java b/net/minecraft/world/item/EggItem.java
 index 763f61db9b7a823dc6c202d4a9f0d027a22e55e3..825b858a2bcb2c825964b1c34b137b30319ac4f7 100644
 --- a/net/minecraft/world/item/EggItem.java

@@ -5,6 +5,12 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface ProjectileProfile<T extends VanillaProjectileProperties> {
 
+    T getArrow();
+
+    T getSpectralArrow();
+
+    T getTrident();
+
     T getThrownPotion();
 
     T getSnowball();

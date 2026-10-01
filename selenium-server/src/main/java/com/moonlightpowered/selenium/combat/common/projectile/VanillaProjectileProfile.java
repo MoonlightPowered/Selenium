@@ -7,6 +7,9 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjectileProperties> {
 
+    private final VanillaProjectileProperties arrow;
+    private final VanillaProjectileProperties spectralArrow;
+    private final VanillaProjectileProperties trident;
     private final VanillaProjectileProperties thrownPotion;
     private final VanillaProjectileProperties snowball;
     private final VanillaProjectileProperties egg;
@@ -15,6 +18,9 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
 
     public VanillaProjectileProfile() {
         this(
+            new VanillaProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+            new VanillaProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+            new VanillaProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F),
             new VanillaProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
             new VanillaProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
             new VanillaProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
@@ -24,17 +30,38 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
     }
 
     private VanillaProjectileProfile(
+        final VanillaProjectileProperties arrow,
+        final VanillaProjectileProperties spectralArrow,
+        final VanillaProjectileProperties trident,
         final VanillaProjectileProperties thrownPotion,
         final VanillaProjectileProperties snowball,
         final VanillaProjectileProperties egg,
         final VanillaProjectileProperties enderpearl,
         final VanillaProjectileProperties experienceBottle
     ) {
+        this.arrow = arrow;
+        this.spectralArrow = spectralArrow;
+        this.trident = trident;
         this.thrownPotion = thrownPotion;
         this.snowball = snowball;
         this.egg = egg;
         this.enderpearl = enderpearl;
         this.experienceBottle = experienceBottle;
+    }
+
+    @Override
+    public VanillaProjectileProperties getArrow() {
+        return this.arrow;
+    }
+
+    @Override
+    public VanillaProjectileProperties getSpectralArrow() {
+        return this.spectralArrow;
+    }
+
+    @Override
+    public VanillaProjectileProperties getTrident() {
+        return this.trident;
     }
 
     @Override

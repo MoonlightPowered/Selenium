@@ -7,7 +7,7 @@
 +        // Selenium start - Horizontal Offset
 +        this.selenium$shootFromRotation(source, xd, yd, zd, pow, uncertainty);
 +    }
-+    public void shootFromRotation(final Entity source, final float xRot, final float yRot, final float xOffset, final float yOffset, final float pow, final float uncertainty) {
++    public void selenium$shootFromRotation(final Entity source, final float xRot, final float yRot, final float xOffset, final float yOffset, final float pow, final float uncertainty) {
 +        float xd = -Mth.sin((yRot + xOffset) * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
 +        float yd = -Mth.sin((xRot + yOffset) * Mth.DEG_TO_RAD);
 +        float zd = Mth.cos((yRot + xOffset) * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
@@ -18,12 +18,11 @@
          this.shoot(xd, yd, zd, pow, uncertainty);
          Vec3 sourceMovement = source.getKnownMovement();
          // Paper start - allow disabling relative velocity
-@@ -277,6 +_,24 @@
-             serverLevel,
-             itemStack,
+@@ -279,6 +_,26 @@
              projectile -> projectile.shootFromRotation(source, source.getXRot(), source.getYRot(), yOffset, pow, uncertainty)
-+        );
-+    }
+         );
+     }
++    // Selenium start - Horizontal Offset
 +    public static <T extends Projectile> Delayed<T> selenium$spawnProjectileFromRotationDelayed(
 +        final Projectile.ProjectileFactory<T> creator,
 +        final ServerLevel serverLevel,
@@ -39,7 +38,10 @@
 +            creator.create(serverLevel, source, itemStack),
 +            serverLevel,
 +            itemStack,
-+            projectile -> projectile.shootFromRotation(source, source.getXRot(), source.getYRot(), xOffset, yOffset, pow, uncertainty)
-         );
-     }
++            projectile -> projectile.selenium$shootFromRotation(source, source.getXRot(), source.getYRot(), xOffset, yOffset, pow, uncertainty)
++        );
++    }
++    // Selenium end - Horizontal Offset
  
+     public static <T extends Projectile> T spawnProjectileUsingShoot(
+         final Projectile.ProjectileFactory<T> creator,

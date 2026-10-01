@@ -10,6 +10,9 @@ public class ConfigProjectileProfile implements ProjectileProfile<ConfigProjecti
 
     private final ConfigLegacyCombatProfilePojo pojo;
 
+    private ConfigProjectileProperties arrow;
+    private ConfigProjectileProperties spectralArrow;
+    private ConfigProjectileProperties trident;
     private ConfigProjectileProperties thrownPotion;
     private ConfigProjectileProperties snowball;
     private ConfigProjectileProperties egg;
@@ -19,6 +22,9 @@ public class ConfigProjectileProfile implements ProjectileProfile<ConfigProjecti
     public ConfigProjectileProfile(final ConfigLegacyCombatProfilePojo pojo) {
         this.pojo = pojo;
 
+        this.arrow = new ConfigProjectileProperties(this.pojo.projectile.arrow);
+        this.spectralArrow = new ConfigProjectileProperties(this.pojo.projectile.spectralArrow);
+        this.trident = new ConfigProjectileProperties(this.pojo.projectile.trident);
         this.thrownPotion = new ConfigProjectileProperties(this.pojo.projectile.thrownPotion);
         this.snowball = new ConfigProjectileProperties(this.pojo.projectile.snowball);
         this.egg = new ConfigProjectileProperties(this.pojo.projectile.egg);
@@ -28,11 +34,29 @@ public class ConfigProjectileProfile implements ProjectileProfile<ConfigProjecti
 
     @Override
     public void reload() {
+        this.arrow = new ConfigProjectileProperties(this.pojo.projectile.arrow);
+        this.spectralArrow = new ConfigProjectileProperties(this.pojo.projectile.spectralArrow);
+        this.trident = new ConfigProjectileProperties(this.pojo.projectile.trident);
         this.thrownPotion = new ConfigProjectileProperties(this.pojo.projectile.thrownPotion);
         this.snowball = new ConfigProjectileProperties(this.pojo.projectile.snowball);
         this.egg = new ConfigProjectileProperties(this.pojo.projectile.egg);
         this.enderpearl = new ConfigProjectileProperties(this.pojo.projectile.enderpearl);
         this.experienceBottle = new ConfigProjectileProperties(this.pojo.projectile.experienceBottle);
+    }
+
+    @Override
+    public ConfigProjectileProperties getArrow() {
+        return this.arrow;
+    }
+
+    @Override
+    public ConfigProjectileProperties getSpectralArrow() {
+        return this.spectralArrow;
+    }
+
+    @Override
+    public ConfigProjectileProperties getTrident() {
+        return this.trident;
     }
 
     @Override

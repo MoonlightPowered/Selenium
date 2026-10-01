@@ -95,6 +95,15 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     public Projectile projectile = new Projectile();
     public static class Projectile {
 
+        @Section("arrow")
+        public ProjectileProperties arrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
+
+        @Section("spectral-arrow")
+        public ProjectileProperties spectralArrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
+
+        @Section("trident")
+        public ProjectileProperties trident = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F);
+
         @Section("thrown-potion")
         public ProjectileProperties thrownPotion = new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
 
