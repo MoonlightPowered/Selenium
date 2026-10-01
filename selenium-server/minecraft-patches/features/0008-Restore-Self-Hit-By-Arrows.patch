@@ -3,39 +3,78 @@ From: Biquaternions <biquaternions@serlith.net>
 Date: Thu, 13 Aug 2026 16:21:07 -0500
 Subject: [PATCH] Restore Self Hit By Arrows
 
-==== WIP ====
-This patch restores the possibility of players hitting themselves by arrows.
-This enables old mechanics like bow boosting.
+Notes:
+1. In BowItem#releaseUsing, the following line seems to differ from 1.8 in the value multiplied for pow:
+    ```java
+    this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * 3.0F, 1.0F, pow == 1.0F, null, pow);
+    ```
+    Compared to ItemBow#a L#31 it only multiplies 2.0F, however, inside the EntityArrow constructor it applies a 1.5F multiplication
+      just before actually using it, effectively making a 3.0F multiplication. No changes are needed there.
 
-==== WIP ====
-At the time of writing this, this has successfully re-enabled bow boosting,
-  however, it isn't as easy to trigger as it was in 1.8.
-
-diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index c00f769091ae963c9f0a947020bfbe710d1daf6e..c29587862bc52587b06d6ad333f24c6419bc06d0 100644
---- a/net/minecraft/world/entity/projectile/Projectile.java
-+++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -178,6 +178,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
-     }
- 
-     protected boolean isOutsideOwnerCollisionRange() {
-+        // if (!(this instanceof FishingHook) && this.getOwner() instanceof Player) return true; // Selenium - Restore self hit by arrows
-         Entity owner = this.getOwner();
-         if (owner != null) {
-             AABB aabb = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0);
-@@ -190,6 +191,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
-         }
-     }
- 
-+    // Selenium - TODO: Check if there's something to port here, see 1.8 EntityArrow#shoot
-     public Vec3 getMovementToShoot(final double xd, final double yd, final double zd, final float pow, final float uncertainty) {
-         return new Vec3(xd, yd, zd)
-             .normalize()
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 60948ea29099bf347c19f758f090105cc115bd32..39f1eac950ef84febb28194654506cdcbccabfbc 100644
+index 60948ea29099bf347c19f758f090105cc115bd32..8286e0eaee997bc169a6f1f71e910df13b022937 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -623,7 +623,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {
+     private @Nullable List<Entity> piercedAndKilledEntities;
+     private ItemStack pickupItemStack = this.getDefaultPickupItem();
+     public @Nullable ItemStack firedFromWeapon = null;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     protected AbstractArrow(final EntityType<? extends AbstractArrow> type, final Level level) {
+         super(type, level);
+@@ -107,6 +108,17 @@ public abstract class AbstractArrow extends Projectile {
+         }
+ 
+         this.setPos(x, y, z);
++        // Selenium end - Arrow spawn location
++        if (ownerEntity instanceof net.minecraft.world.entity.Avatar avatar) {
++            this.setRot(avatar.getYHeadRot(), avatar.getXRot());
++            this.setOldPosAndRot();
++            this.setPos(this.position().subtract(
++                Mth.cos(avatar.getYRot() * Mth.DEG_TO_RAD) * 0.16,
++                0.10000000149011612,
++                Mth.sin(avatar.getYRot() * Mth.DEG_TO_RAD) * 0.16
++            ));
++        }
++        // Selenium end - Arrow spawn location
+         if (firedFromWeapon != null && level instanceof ServerLevel serverLevel) {
+             if (firedFromWeapon.isEmpty()) {
+                 throw new IllegalArgumentException("Invalid weapon firing an arrow");
+@@ -127,7 +139,7 @@ public abstract class AbstractArrow extends Projectile {
+         final ItemStack pickupItemStack,
+         final @Nullable ItemStack firedFromWeapon
+     ) {
+-        this(type, mob.getX(), mob.getEyeY() - 0.1F, mob.getZ(), level, pickupItemStack, firedFromWeapon, mob); // CraftBukkit
++        this(type, mob.getX(), mob.getEyeY(), mob.getZ(), level, pickupItemStack, firedFromWeapon, mob); // CraftBukkit // Selenium - Use exact eye Y
+         // this.setOwner(mob); // SPIGOT-7744 - Moved to the above constructor
+     }
+ 
+@@ -231,6 +243,7 @@ public abstract class AbstractArrow extends Projectile {
+             final io.papermc.paper.configuration.type.number.IntOr.Disabled maxArrowDespawnInvulnerability = this.level().paperConfig().entities.spawning.maxArrowDespawnInvulnerability;
+             if (maxArrowDespawnInvulnerability.enabled() && this.tickCount > maxArrowDespawnInvulnerability.intValue()) this.tickDespawn();
+             // Paper end - tick life regardless after X seconds
++            ++this.selenium$leftOwnerTickCounter; // Selenium
+             this.inGroundTime = 0;
+             Vec3 originalPosition = this.position();
+             if (this.isInWater()) {
+@@ -317,6 +330,7 @@ public abstract class AbstractArrow extends Projectile {
+                 if (this.getPierceLevel() > 0 && deflection == ProjectileDeflection.NONE) {
+                     continue;
+                 }
++                this.selenium$leftOwnerTickCounter = 0; // Selenium
+                 break;
+             }
+         }
+@@ -387,6 +401,7 @@ public abstract class AbstractArrow extends Projectile {
+             this.life = 0;
+         }
+         // Paper end - Fix loophole for arrow immunity
++        this.selenium$leftOwnerTickCounter = 0; // Selenium
+     }
+ 
+     public boolean isInGround() {
+@@ -623,7 +638,7 @@ public abstract class AbstractArrow extends Projectile {
  
      protected Collection<EntityHitResult> findHitEntities(final Vec3 from, final Vec3 to) {
          return ProjectileUtil.getManyEntityHitResult(
@@ -44,3 +83,16 @@ index 60948ea29099bf347c19f758f090105cc115bd32..39f1eac950ef84febb28194654506cdc
          );
      }
  
+@@ -633,6 +648,12 @@ public abstract class AbstractArrow extends Projectile {
+             && super.canHitEntity(entity)
+             && (this.piercingIgnoreEntityIds == null || !this.piercingIgnoreEntityIds.contains(entity.getId()));
+     }
++    // Selenium start - Bow boosting
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end - Bow boosting
+ 
+     @Override
+     protected void addAdditionalSaveData(final ValueOutput output) {
