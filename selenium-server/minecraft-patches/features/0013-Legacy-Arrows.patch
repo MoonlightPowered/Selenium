@@ -12,10 +12,18 @@ Notes:
       just before actually using it, effectively making a 3.0F multiplication. No changes are needed there.
 
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 1e6ee39ffa7d513c840ea046e9f42b56b99afeb5..770eca71a599df48cf5632f7079d6ed23d71e987 100644
+index 39f1eac950ef84febb28194654506cdcbccabfbc..8286e0eaee997bc169a6f1f71e910df13b022937 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -107,6 +107,17 @@ public abstract class AbstractArrow extends Projectile {
+@@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {
+     private @Nullable List<Entity> piercedAndKilledEntities;
+     private ItemStack pickupItemStack = this.getDefaultPickupItem();
+     public @Nullable ItemStack firedFromWeapon = null;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     protected AbstractArrow(final EntityType<? extends AbstractArrow> type, final Level level) {
+         super(type, level);
+@@ -107,6 +108,17 @@ public abstract class AbstractArrow extends Projectile {
          }
  
          this.setPos(x, y, z);
@@ -33,7 +41,7 @@ index 1e6ee39ffa7d513c840ea046e9f42b56b99afeb5..770eca71a599df48cf5632f7079d6ed2
          if (firedFromWeapon != null && level instanceof ServerLevel serverLevel) {
              if (firedFromWeapon.isEmpty()) {
                  throw new IllegalArgumentException("Invalid weapon firing an arrow");
-@@ -127,7 +138,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -127,7 +139,7 @@ public abstract class AbstractArrow extends Projectile {
          final ItemStack pickupItemStack,
          final @Nullable ItemStack firedFromWeapon
      ) {
@@ -42,3 +50,40 @@ index 1e6ee39ffa7d513c840ea046e9f42b56b99afeb5..770eca71a599df48cf5632f7079d6ed2
          // this.setOwner(mob); // SPIGOT-7744 - Moved to the above constructor
      }
  
+@@ -231,6 +243,7 @@ public abstract class AbstractArrow extends Projectile {
+             final io.papermc.paper.configuration.type.number.IntOr.Disabled maxArrowDespawnInvulnerability = this.level().paperConfig().entities.spawning.maxArrowDespawnInvulnerability;
+             if (maxArrowDespawnInvulnerability.enabled() && this.tickCount > maxArrowDespawnInvulnerability.intValue()) this.tickDespawn();
+             // Paper end - tick life regardless after X seconds
++            ++this.selenium$leftOwnerTickCounter; // Selenium
+             this.inGroundTime = 0;
+             Vec3 originalPosition = this.position();
+             if (this.isInWater()) {
+@@ -317,6 +330,7 @@ public abstract class AbstractArrow extends Projectile {
+                 if (this.getPierceLevel() > 0 && deflection == ProjectileDeflection.NONE) {
+                     continue;
+                 }
++                this.selenium$leftOwnerTickCounter = 0; // Selenium
+                 break;
+             }
+         }
+@@ -387,6 +401,7 @@ public abstract class AbstractArrow extends Projectile {
+             this.life = 0;
+         }
+         // Paper end - Fix loophole for arrow immunity
++        this.selenium$leftOwnerTickCounter = 0; // Selenium
+     }
+ 
+     public boolean isInGround() {
+@@ -633,6 +648,12 @@ public abstract class AbstractArrow extends Projectile {
+             && super.canHitEntity(entity)
+             && (this.piercingIgnoreEntityIds == null || !this.piercingIgnoreEntityIds.contains(entity.getId()));
+     }
++    // Selenium start - Bow boosting
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end - Bow boosting
+ 
+     @Override
+     protected void addAdditionalSaveData(final ValueOutput output) {
