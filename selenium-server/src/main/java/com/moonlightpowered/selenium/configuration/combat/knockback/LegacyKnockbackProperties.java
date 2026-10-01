@@ -1,27 +1,35 @@
 package com.moonlightpowered.selenium.configuration.combat.knockback;
 
+import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 
 public class LegacyKnockbackProperties {
 
+    @Comment("Horizontal multiplier")
     @Key("horizontal")
     private double horizontal;
 
+    @Comment("Vertical multiplier")
     @Key("vertical")
     private double vertical;
 
+    @Comment("Vertical velocity limit")
     @Key("vertical-limit")
     private double verticalLimit;
 
+    @Comment("Extra horizontal multiplier while sprinting")
     @Key("horizontal-extra")
     private double horizontalExtra;
 
+    @Comment("Extra vertical multiplier while sprinting")
     @Key("vertical-extra")
     private double verticalExtra;
 
+    @Comment("Horizontal movement resistance, applied before multipliers")
     @Key("horizontal-friction")
     private double horizontalFriction;
 
+    @Comment("Vertical movement resistance, applied before multipliers")
     @Key("vertical-friction")
     private double verticalFriction;
 
