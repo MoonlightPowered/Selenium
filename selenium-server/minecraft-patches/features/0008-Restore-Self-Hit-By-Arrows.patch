@@ -10,9 +10,15 @@ Notes:
     ```
     Compared to ItemBow#a L#31 it only multiplies 2.0F, however, inside the EntityArrow constructor it applies a 1.5F multiplication
       just before actually using it, effectively making a 3.0F multiplication. No changes are needed there.
+2. In 1.8 entities to hit have a constant margin of 0.3 where modern gradually increments from 0.0 to 0.3 depending on the entity tick.
+    To avoid adding a new method, we instead use the method that the original ProjectileUtil#getManyEntityHitResult calls internally
+    and use a constant 0.3 margin.
+
+This patch relies on the following ATs:
+protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 60948ea29099bf347c19f758f090105cc115bd32..8286e0eaee997bc169a6f1f71e910df13b022937 100644
+index 60948ea29099bf347c19f758f090105cc115bd32..6b1e8eb3b549645e304550651ffc8243d80a8434 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 @@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {
@@ -79,7 +85,7 @@ index 60948ea29099bf347c19f758f090105cc115bd32..8286e0eaee997bc169a6f1f71e910df1
      protected Collection<EntityHitResult> findHitEntities(final Vec3 from, final Vec3 to) {
          return ProjectileUtil.getManyEntityHitResult(
 -            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, false, false
-+            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, 0.3F, net.minecraft.world.level.ClipContext.Block.COLLIDER, true, false // Selenium
++            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, 0.3F, net.minecraft.world.level.ClipContext.Block.COLLIDER, true, false // Selenium - Bow boosting
          );
      }
  
