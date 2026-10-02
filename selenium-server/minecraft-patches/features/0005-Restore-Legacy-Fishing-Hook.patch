@@ -26,7 +26,7 @@ index b1a2a8a474d5c8948b930cb237d886db64252962..d6d909aedd54eb15e7f3d418405167b1
              .updateInterval(5)
      );
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index b0794a77b44e922bb6c71a28560054656acae922..41fb4f98a26b7bd9957f315a605b7c0f1d328308 100644
+index b0794a77b44e922bb6c71a28560054656acae922..a0d70c1f2840658a1ca438e8d81fc30555ea9720 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -102,6 +102,22 @@ public class FishingHook extends Projectile {
@@ -52,17 +52,18 @@ index b0794a77b44e922bb6c71a28560054656acae922..41fb4f98a26b7bd9957f315a605b7c0f
          float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float ySin = Mth.sin(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float xCos = -Mth.cos(-xRot1 * Mth.DEG_TO_RAD);
-@@ -123,6 +139,21 @@ public class FishingHook extends Projectile {
+@@ -123,6 +139,22 @@ public class FishingHook extends Projectile {
          this.yRotO = this.getYRot();
          this.xRotO = this.getXRot();
      }
 +    // Selenium start - Restore Legacy Fishing Hook
 +    private void selenium$updateMomentum(final Vec3 momentum, final float f, final float f1) {
-+        Vec3 motion = momentum.normalize()
-+            .add(this.random.nextGaussian() * 0.007499999832361937D * f1)
++        double extra = 0.007499999832361937D * f1;
++        final Vec3 motion = momentum.normalize()
++            .add(this.random.nextGaussian() * extra, this.random.nextGaussian() * extra, this.random.nextGaussian() * extra)
 +            .multiply(f, f, f);
 +        this.setDeltaMovement(motion);
-+        double horizontal = motion.horizontalDistance();
++        final double horizontal = motion.horizontalDistance();
 +        this.setRot(
 +            (float) (Mth.atan2(motion.x(), motion.z()) * Mth.RAD_TO_DEG),
 +            (float) (Mth.atan2(motion.y(), horizontal) * Mth.RAD_TO_DEG)
@@ -74,7 +75,7 @@ index b0794a77b44e922bb6c71a28560054656acae922..41fb4f98a26b7bd9957f315a605b7c0f
  
      @Override
      protected InterpolationHandler createInterpolationHandler() {
-@@ -299,6 +330,7 @@ public class FishingHook extends Projectile {
+@@ -299,6 +331,7 @@ public class FishingHook extends Projectile {
      protected void onHitEntity(final EntityHitResult hitResult) {
          super.onHitEntity(hitResult);
          if (!this.level().isClientSide()) {
@@ -82,7 +83,7 @@ index b0794a77b44e922bb6c71a28560054656acae922..41fb4f98a26b7bd9957f315a605b7c0f
              this.setHookedEntity(hitResult.getEntity());
          }
      }
-@@ -593,12 +625,17 @@ public class FishingHook extends Projectile {
+@@ -593,12 +626,17 @@ public class FishingHook extends Projectile {
  
      @Override
      protected double getDefaultGravity() {

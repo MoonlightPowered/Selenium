@@ -16,6 +16,27 @@ index b629d587e73acfdca9a20e96ac9614259f43bf32..d2bff867947d353262d690ad504f0411
  
      protected LivingEntity(final EntityType<? extends LivingEntity> type, final Level level) {
          super(type, level);
+diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
+index 41fb4f98a26b7bd9957f315a605b7c0f1d328308..26759e03b2dcce4c0af47425afddbe1e8f01ee1a 100644
+--- a/net/minecraft/world/entity/projectile/FishingHook.java
++++ b/net/minecraft/world/entity/projectile/FishingHook.java
+@@ -142,7 +142,7 @@ public class FishingHook extends Projectile {
+     // Selenium start - Restore Legacy Fishing Hook
+     private void selenium$updateMomentum(final Vec3 momentum, final float f, final float f1) {
+         Vec3 motion = momentum.normalize()
+-            .add(this.random.nextGaussian() * 0.007499999832361937D * f1)
++            .add(1.0 * 0.007499999832361937D * f1)
+             .multiply(f, f, f);
+         this.setDeltaMovement(motion);
+         double horizontal = motion.horizontalDistance();
+@@ -196,6 +196,7 @@ public class FishingHook extends Projectile {
+ 
+     @Override
+     public void tick() {
++        if (!this.onGround()) LOGGER.warn("Position [{}]    -    Motion: [{}]", this.position(), this.getDeltaMovement());
+         this.syncronizedRandom.setSeed(this.getUUID().getLeastSignificantBits() ^ this.level().getGameTime());
+         super.tick();
+         Player owner = this.getPlayerOwner();
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
 index c00f769091ae963c9f0a947020bfbe710d1daf6e..052cfc9d54e70d21a64916d73ab591b261ecc4a4 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
