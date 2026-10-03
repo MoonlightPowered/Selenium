@@ -3,28 +3,14 @@ From: Biquaternions <biquaternions@serlith.net>
 Date: Wed, 12 Aug 2026 14:58:32 -0500
 Subject: [PATCH] Restore Legacy Fishing Hook
 
-==== WIP ====
-This event restores the old tick behavior on fishing hooks, dealing knockback instead
-  of hooking to an entity.
-For the most part, regular actual fishing behavior should not be affected.
+This patch restores the following behaviors:
+  1. Initial location and momentum.
+  2. 0.4 gravity.
+  3. Entity pull force.
+  4. Entity retrieval now matches AbstractArrow as it used to match in 1.8.
+  5. 0.3 retrieval margin.
+  6. 5 tick delay before hitting the owner (Might be rolled back, as it doesn't have uses and it might interfere when using elytras).
 
-==== WIP ====
-At this time, this patch only changes the position the fishing hook will spawn.
-It does not change the mechanics.
-
-diff --git a/net/minecraft/world/entity/EntityTypes.java b/net/minecraft/world/entity/EntityTypes.java
-index b1a2a8a474d5c8948b930cb237d886db64252962..d6d909aedd54eb15e7f3d418405167b1d8035a0a 100644
---- a/net/minecraft/world/entity/EntityTypes.java
-+++ b/net/minecraft/world/entity/EntityTypes.java
-@@ -1215,7 +1215,7 @@ public class EntityTypes {
-             .noLootTable()
-             .noSave()
-             .noSummon()
--            .sized(0.25F, 0.25F)
-+            .sized(0.25F, 0.25F) // Selenium - Fishing hook dimensions are created here
-             .clientTrackingRange(4)
-             .updateInterval(5)
-     );
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
 index b0794a77b44e922bb6c71a28560054656acae922..bd5948b7d76dcdeac21bd26fdafd876017510cdd 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
