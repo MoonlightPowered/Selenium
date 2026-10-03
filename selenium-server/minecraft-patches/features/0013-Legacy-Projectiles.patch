@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sat, 3 Oct 2026 10:28:47 -0500
+Subject: [PATCH] Legacy Projectiles
+
+
+diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+index ea1bae392fa4461a9925b5a9036d04ce99f613ed..3388efb5d4962e2712c1eac81127b59a6e06ebcb 100644
+--- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
++++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
+ 
+ public abstract class ThrowableProjectile extends Projectile {
+     private static final float MIN_CAMERA_DISTANCE_SQUARED = 12.25F;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     protected ThrowableProjectile(final EntityType<? extends ThrowableProjectile> type, final Level level) {
+         super(type, level);
+@@ -42,10 +43,11 @@ public abstract class ThrowableProjectile extends Projectile {
+ 
+     @Override
+     public void tick() {
++        ++this.selenium$leftOwnerTickCounter; // Selenium
+         this.handleFirstTickBubbleColumn();
+         this.applyGravity();
+         this.applyInertia();
+-        HitResult result = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
++        HitResult result = ProjectileUtil.selenium$getHitResultOnMoveVector(this, this::canHitEntity, 0.3F); // Selenium - Legacy Throwables
+         Vec3 newPosition;
+         if (result.getType() != HitResult.Type.MISS) {
+             newPosition = result.getLocation();
+@@ -59,8 +61,15 @@ public abstract class ThrowableProjectile extends Projectile {
+         super.tick();
+         if (result.getType() != HitResult.Type.MISS && this.isAlive()) {
+             this.preHitTargetOrDeflectSelf(result); // CraftBukkit - projectile hit event
++            this.selenium$leftOwnerTickCounter = 0; // Selenium
+         }
+     }
++    // Selenium start - Bow boosting
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end - Bow boosting
+ 
+     private void applyInertia() {
+         Vec3 movement = this.getDeltaMovement();
