@@ -102,6 +102,11 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
+    public boolean canIgnoreZeroDamage() {
+        return this.pojo.global.canIgnoreZeroDamage;
+    }
+
+    @Override
     public double getEntityInteractionRange() {
         return this.pojo.global.entityInteractionRange;
     }

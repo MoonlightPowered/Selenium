@@ -27,6 +27,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     private final boolean canSprintCrit;
     private final boolean canEmitAttackSounds;
     private final boolean canUseOffhand;
+    private final boolean canIgnoreZeroDamage;
 
     private final double entityInteractionRange;
     private final float regenerationExhaustion;
@@ -46,6 +47,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             true,
             true,
             false,
+            true,
             true,
             true,
             3.0D,
@@ -69,6 +71,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final boolean canSprintCrit,
         final boolean canEmitAttackSounds,
         final boolean canUseOffhand,
+        final boolean canIgnoreZeroDamage,
         final double entityInteractionRange,
         final float regenerationExhaustion,
         final float criticalMultiplier,
@@ -87,6 +90,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.canSprintCrit = canSprintCrit;
         this.canEmitAttackSounds = canEmitAttackSounds;
         this.canUseOffhand = canUseOffhand;
+        this.canIgnoreZeroDamage = canIgnoreZeroDamage;
         this.entityInteractionRange = entityInteractionRange;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
@@ -157,6 +161,11 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public boolean canUseOffhand() {
         return this.canUseOffhand;
+    }
+
+    @Override
+    public boolean canIgnoreZeroDamage() {
+        return this.canIgnoreZeroDamage;
     }
 
     @Override

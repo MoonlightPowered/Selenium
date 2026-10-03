@@ -110,6 +110,13 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
     boolean canUseOffhand();
 
     /**
+     * Should the owner be able to receive zero damage
+     *
+     * @return boolean
+     */
+    boolean canIgnoreZeroDamage();
+
+    /**
      * Entity interaction range
      *
      * @return interaction range

@@ -202,10 +202,28 @@ index 526d1ad8f34f50c896599cc21a2efa2932a693b6..c34021a7f833bfce0b60407f0f99c830
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index b1fd1f825bd44e59177feff861daca6e02754303..59ddabd85dd6be8e4ea85c68e5be9b2e06a58ff0 100644
+index 1ccfa1cad3f54d61d4501975d3f59331ae41fa2a..2ce8e54bd2856db469a0605959bca2c8bb9d2d23 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2077,9 +2077,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
+                 return false;
+             }
+-            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
++            if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().canIgnoreZeroDamage() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+             // CraftBukkit end
+             this.lastHurt = damage;
+             tookFullDamage = false;
+@@ -1509,7 +1509,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
+                 return false;
+             }
+-            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
++            if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().canIgnoreZeroDamage() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+             this.lastHurt = damage;
+             this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
+             // this.actuallyHurt(level, source, damage);
+@@ -2075,9 +2075,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -222,7 +240,7 @@ index b1fd1f825bd44e59177feff861daca6e02754303..59ddabd85dd6be8e4ea85c68e5be9b2e
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2093,15 +2099,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2091,15 +2097,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -243,7 +261,7 @@ index b1fd1f825bd44e59177feff861daca6e02754303..59ddabd85dd6be8e4ea85c68e5be9b2e
              // Paper end - knockback events
          }
      }
-@@ -4976,6 +4985,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4974,6 +4983,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }

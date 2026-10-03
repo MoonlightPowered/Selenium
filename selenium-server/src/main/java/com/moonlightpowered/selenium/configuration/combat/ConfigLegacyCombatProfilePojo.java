@@ -49,6 +49,10 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
         @Key("can-use-offhand")
         public boolean canUseOffhand = false;
 
+        @Comment("Should the player be able to ignore zero damage")
+        @Key("can-ignore-zero-damage")
+        public boolean canIgnoreZeroDamage = false;
+
         @Comment("Distance the player should be able to interact with other entities")
         @Key("entity-interaction-range")
         public double entityInteractionRange = 3.0D;
