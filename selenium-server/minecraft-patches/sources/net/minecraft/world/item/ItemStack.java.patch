@@ -5,7 +5,7 @@
          this.item = item;
          this.count = count;
 -        this.components = components;
-+        this.components = com.moonlightpowered.selenium.util.ItemDataComponentUtil.mergeItemComponents(this.getItem(), components);
++        this.components = this.getItem().selenium$mergeExtraComponents(components); // Selenium
      }
  
      private ItemStack(final @Nullable Void nullMarker) {

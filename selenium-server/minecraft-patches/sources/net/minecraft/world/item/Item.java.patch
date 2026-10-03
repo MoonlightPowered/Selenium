@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/item/Item.java
++++ b/net/minecraft/world/item/Item.java
+@@ -388,6 +_,11 @@
+     public boolean shouldPrintOpWarning(final ItemStack stack, final @Nullable Player player) {
+         return false;
+     }
++    // Selenium start
++    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
++        return components;
++    }
++    // Selenium end
+ 
+     public static class Properties {
+         private static final DependantName<Item, String> BLOCK_DESCRIPTION_ID = id -> Util.makeDescriptionId("block", id.identifier());

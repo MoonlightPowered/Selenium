@@ -1,0 +1,18 @@
+--- a/net/minecraft/world/item/EnderpearlItem.java
++++ b/net/minecraft/world/item/EnderpearlItem.java
+@@ -17,6 +_,15 @@
+     public EnderpearlItem(final Item.Properties properties) {
+         super(properties);
+     }
++    // Selenium start
++    @Override
++    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
++        if (!components.hasNonDefault(net.minecraft.core.component.DataComponents.USE_COOLDOWN)) {
++            components.set(net.minecraft.core.component.DataComponents.USE_COOLDOWN, new net.minecraft.world.item.component.UseCooldown(com.moonlightpowered.selenium.util.Constants.FLOAT_ZERO_POSITIVE));
++        }
++        return components;
++    }
++    // Selenium end
+ 
+     @Override
+     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {

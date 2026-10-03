@@ -11,6 +11,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.KineticWeapon;
+import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NullMarked;
@@ -86,6 +87,14 @@ public class SwordItem extends Item {
                 }
             }
         }
+    }
+
+    @Override
+    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
+        if (!components.hasNonDefault(DataComponents.BLOCKS_ATTACKS)) {
+            components.set(DataComponents.BLOCKS_ATTACKS, SwordItem.SWORD_BLOCKING_COMPONENT);
+        }
+        return super.selenium$mergeExtraComponents(components);
     }
 
 }
