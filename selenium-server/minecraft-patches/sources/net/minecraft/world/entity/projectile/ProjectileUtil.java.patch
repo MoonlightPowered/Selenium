@@ -1,0 +1,17 @@
+--- a/net/minecraft/world/entity/projectile/ProjectileUtil.java
++++ b/net/minecraft/world/entity/projectile/ProjectileUtil.java
+@@ -34,6 +_,14 @@
+         Vec3 from = source.position();
+         return getHitResult(from, source, matching, movement, level, computeMargin(source), ClipContext.Block.COLLIDER);
+     }
++    // Selenium start
++    public static HitResult selenium$getHitResultOnMoveVector(final Entity source, final Predicate<Entity> matching, final float margin) {
++        Vec3 movement = source.getDeltaMovement();
++        Level level = source.level();
++        Vec3 from = source.position();
++        return getHitResult(from, source, matching, movement, level, margin, ClipContext.Block.COLLIDER);
++    }
++    // Selenium end
+ 
+     public static Either<BlockHitResult, Collection<EntityHitResult>> getHitEntitiesAlong(
+         final Entity attacker, final AttackRange attackRange, final Predicate<Entity> matching, final ClipContext.Block blockClipType
