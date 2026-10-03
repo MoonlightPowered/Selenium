@@ -202,10 +202,10 @@ index 526d1ad8f34f50c896599cc21a2efa2932a693b6..c34021a7f833bfce0b60407f0f99c830
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 1ccfa1cad3f54d61d4501975d3f59331ae41fa2a..a766dbfe1419942e1e14be21f7545cc33224f20e 100644
+index b1fd1f825bd44e59177feff861daca6e02754303..59ddabd85dd6be8e4ea85c68e5be9b2e06a58ff0 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2075,9 +2075,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2077,9 +2077,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -222,7 +222,7 @@ index 1ccfa1cad3f54d61d4501975d3f59331ae41fa2a..a766dbfe1419942e1e14be21f7545cc3
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2091,15 +2097,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2093,15 +2099,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -243,7 +243,7 @@ index 1ccfa1cad3f54d61d4501975d3f59331ae41fa2a..a766dbfe1419942e1e14be21f7545cc3
              // Paper end - knockback events
          }
      }
-@@ -4974,6 +4983,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4976,6 +4985,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -411,7 +411,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
      @Override
      protected float getFlyingSpeed() {
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index ad9d90637ee47dde8f81c77c439ffa166b20979e..928b3c6b54940934697b9797773eed452aa67770 100644
+index 44bcc43f6c13437779bd433a90fefbe360c12754..c00f769091ae963c9f0a947020bfbe710d1daf6e 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -233,7 +233,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {

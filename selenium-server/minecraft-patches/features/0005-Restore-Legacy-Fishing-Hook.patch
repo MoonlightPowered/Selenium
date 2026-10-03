@@ -26,10 +26,18 @@ index b1a2a8a474d5c8948b930cb237d886db64252962..d6d909aedd54eb15e7f3d418405167b1
              .updateInterval(5)
      );
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index b0794a77b44e922bb6c71a28560054656acae922..a0d70c1f2840658a1ca438e8d81fc30555ea9720 100644
+index b0794a77b44e922bb6c71a28560054656acae922..bd5948b7d76dcdeac21bd26fdafd876017510cdd 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -102,6 +102,22 @@ public class FishingHook extends Projectile {
+@@ -70,6 +70,7 @@ public class FishingHook extends Projectile {
+     public FishingHook.FishHookState currentState = FishingHook.FishHookState.FLYING;
+     private final int luck;
+     private final int lureSpeed;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     // CraftBukkit start - Extra variables to enable modification of fishing wait time, values are minecraft defaults
+     public int minWaitTime = 100;
+@@ -102,6 +103,22 @@ public class FishingHook extends Projectile {
          this.setOwner(player);
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
@@ -52,7 +60,7 @@ index b0794a77b44e922bb6c71a28560054656acae922..a0d70c1f2840658a1ca438e8d81fc305
          float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float ySin = Mth.sin(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float xCos = -Mth.cos(-xRot1 * Mth.DEG_TO_RAD);
-@@ -123,6 +139,22 @@ public class FishingHook extends Projectile {
+@@ -123,6 +140,22 @@ public class FishingHook extends Projectile {
          this.yRotO = this.getYRot();
          this.xRotO = this.getXRot();
      }
@@ -75,15 +83,62 @@ index b0794a77b44e922bb6c71a28560054656acae922..a0d70c1f2840658a1ca438e8d81fc305
  
      @Override
      protected InterpolationHandler createInterpolationHandler() {
-@@ -299,6 +331,7 @@ public class FishingHook extends Projectile {
+@@ -204,8 +237,10 @@ public class FishingHook extends Projectile {
+                     return;
+                 }
+ 
++                ++this.selenium$leftOwnerTickCounter; // Selenium
+                 this.checkCollision();
+             } else {
++                this.selenium$leftOwnerTickCounter = 0; // Selenium
+                 if (this.currentState == FishingHook.FishHookState.HOOKED_IN_ENTITY) {
+                     if (this.hookedIn != null) {
+                         if (!this.hookedIn.isRemoved() && this.hookedIn.canInteractWithLevel() && this.hookedIn.level().dimension() == this.level().dimension()
+@@ -286,19 +321,42 @@ public class FishingHook extends Projectile {
+     }
+ 
+     private void checkCollision() {
++        // Selenium start - Copied from AbstractArrow#stepMoveAndHit as 1.8 fishing rods shared the same logic as arrows when checking for collisions
++        final Vec3 initialPosition = this.position();
++        final Vec3 movement = this.getDeltaMovement();
++        java.util.ArrayList<EntityHitResult> entitiesHit = new java.util.ArrayList<>(this.selenium$findHitEntities(initialPosition, initialPosition.add(movement)));
++        entitiesHit.sort(java.util.Comparator.comparingDouble(c -> initialPosition.distanceToSqr(c.getEntity().position())));
++        if (!entitiesHit.isEmpty() && this.currentState == FishingHook.FishHookState.FLYING && !this.noPhysics) {
++            this.preHitTargetOrDeflectSelf(entitiesHit.getFirst());
++            this.selenium$leftOwnerTickCounter = 0;
++        }
++        if (true) return;
++        // Selenium end - Copied from AbstractArrow#stepMoveAndHit as 1.8 fishing rods shared the same logic as arrows when checking for collisions
+         HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+         this.preHitTargetOrDeflectSelf(hitResult);
+     }
++    // Selenium start - Copied from AbstractArrow#stepMoveAndHit
++    private java.util.Collection<EntityHitResult> selenium$findHitEntities(final Vec3 from, final Vec3 to) {
++        return ProjectileUtil.getManyEntityHitResult(
++            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, 0.3F, net.minecraft.world.level.ClipContext.Block.COLLIDER, true, false // Selenium - Legacy bows
++        );
++    }
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end - Copied from AbstractArrow#stepMoveAndHit
+ 
+     @Override
+     protected boolean canHitEntity(final Entity entity) {
+-        return super.canHitEntity(entity) || entity.isAlive() && entity instanceof ItemEntity;
++        return (!(entity instanceof Player playerEntity && this.getOwner() instanceof Player player && !player.canHarmPlayer(playerEntity)) && super.canHitEntity(entity)) || entity.isAlive() && entity instanceof ItemEntity; // Selenium
+     }
+ 
+     @Override
      protected void onHitEntity(final EntityHitResult hitResult) {
          super.onHitEntity(hitResult);
          if (!this.level().isClientSide()) {
-+            hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().mobProjectile(this, this.getPlayerOwner()), 0.0F); // Selenium - Fishing rod knockback
++            hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getPlayerOwner()), 0.0F); // Selenium - Fishing rod knockback
              this.setHookedEntity(hitResult.getEntity());
          }
      }
-@@ -593,12 +626,17 @@ public class FishingHook extends Projectile {
+@@ -593,12 +651,17 @@ public class FishingHook extends Projectile {
  
      @Override
      protected double getDefaultGravity() {
