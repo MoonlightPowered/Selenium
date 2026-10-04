@@ -8,7 +8,7 @@
 +    @Override
 +    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
 +        if (!components.hasNonDefault(net.minecraft.core.component.DataComponents.USE_COOLDOWN)) {
-+            components.set(net.minecraft.core.component.DataComponents.USE_COOLDOWN, new net.minecraft.world.item.component.UseCooldown(com.moonlightpowered.selenium.util.Constants.FLOAT_ZERO_POSITIVE));
++            components.set(net.minecraft.core.component.DataComponents.USE_COOLDOWN, new net.minecraft.world.item.component.UseCooldown(Float.MIN_VALUE));
 +        }
 +        return components;
 +    }

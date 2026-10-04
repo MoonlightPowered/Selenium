@@ -3,6 +3,9 @@ From: Biquaternions <biquaternions@serlith.net>
 Date: Tue, 18 Aug 2026 19:35:14 -0500
 Subject: [PATCH] Legacy Interaction Ranges
 
+=== REMOVAL NOTE ===
+ViaVersion handles this
+
 Hitboxes were inflated in legacy versions.
 To keep compatibility with anti-cheats, we can make use of the attack range data component.
 See:

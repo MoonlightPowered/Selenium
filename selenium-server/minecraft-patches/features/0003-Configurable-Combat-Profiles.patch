@@ -202,7 +202,7 @@ index 526d1ad8f34f50c896599cc21a2efa2932a693b6..c34021a7f833bfce0b60407f0f99c830
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 1ccfa1cad3f54d61d4501975d3f59331ae41fa2a..2ce8e54bd2856db469a0605959bca2c8bb9d2d23 100644
+index 7eb559c46d894faa794384fa274ee497120aacf6..33f84d7ef132a8949ab91b18799b1346c982f045 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -1040,10 +1040,10 @@ index 763f61db9b7a823dc6c202d4a9f0d027a22e55e3..825b858a2bcb2c825964b1c34b137b30
          if (event.callEvent() && thrownEgg.attemptSpawn()) {
              if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/EnderpearlItem.java b/net/minecraft/world/item/EnderpearlItem.java
-index 98001b04d9c7b252fb9fac803ff9cdfafb838d58..6f142dc66a42c4640cfe2d904175cc1f40156e43 100644
+index e432461cce728123be0df93d8947addd6748c2c0..c6fa5072d63a283e5674b5e6cf4c140b51ee43cc 100644
 --- a/net/minecraft/world/item/EnderpearlItem.java
 +++ b/net/minecraft/world/item/EnderpearlItem.java
-@@ -24,7 +24,10 @@ public class EnderpearlItem extends Item {
+@@ -33,7 +33,10 @@ public class EnderpearlItem extends Item {
          if (level instanceof ServerLevel serverLevel) {
              // CraftBukkit start
              // Paper start - PlayerLaunchProjectileEvent
