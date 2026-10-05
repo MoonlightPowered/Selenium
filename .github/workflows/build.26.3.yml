@@ -75,3 +75,11 @@ jobs:
           method: 'POST'
           customHeaders: '{"Content-Type": "application/json", "X-API-Token": "${{ secrets.VERSION_TOKEN }}"}'
           data: '{ "software": "selenium", "version": "26.3", "build": ${{ env.BUILD_NUMBER }} }'
+
+      - name: Publish API
+        continue-on-error: true
+        run: |
+          ./gradlew :selenium-api:publish
+        env:
+          REPOSITORY_USERNAME: ${{ secrets.REPOSITORY_USERNAME }}
+          REPOSITORY_PASSWORD: ${{ secrets.REPOSITORY_PASSWORD }}

@@ -7,6 +7,7 @@ plugins {
 }
 
 val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
+val moonlightMavenPublicUrl = "https://repo.moonlightpowered.com/releases"
 
 paperweight {
     upstreams.register("pufferfish") {
@@ -71,6 +72,18 @@ subprojects {
     tasks.withType<AbstractArchiveTask>().configureEach {
         isPreserveFileTimestamps = false
         isReproducibleFileOrder = true
+    }
+
+    extensions.configure<PublishingExtension> {
+        repositories {
+            maven(moonlightMavenPublicUrl) {
+                name = "moonlight"
+                credentials {
+                    username = System.getenv("REPOSITORY_USERNAME")
+                    password = System.getenv("REPOSITORY_PASSWORD")
+                }
+            }
+        }
     }
 
     repositories {
