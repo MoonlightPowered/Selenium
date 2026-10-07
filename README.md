@@ -5,7 +5,7 @@
 </a>
 
 ## 💎 Selenium 💎
-Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork designed to restore legacy 1.8 combat.
+Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish/) fork that restores legacy 1.8 combat in modern versions.
 
 
 </div>
@@ -33,7 +33,8 @@ Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://git
 > to other software. Selenium has no reliable way to undo these changes for migration.
 >
 
-## Design
+Design
+------
 Given Minecraft is headed to be fully data-driven and is already very customizable, anything that can be achieved via
 data components, will only have the default values changed to match legacy combat.
 
@@ -43,7 +44,8 @@ whenever possible.
 This project can be considered a pseudo-fork of [PandaSpigot](https://github.com/hpfxd/pandaspigot). Selenium doesn't take patches
 directly from PandaSpigot, but I use their setup to have access to 1.8 source code.
 
-## Limitations
+Limitations
+------
 Legacy combat will not be toggleable for the foreseeable future. This means all players will experience legacy combat
 when playing in servers running Selenium with no way to use modern combat.
 
@@ -52,7 +54,8 @@ players attack, how the default knockback is going to be, etc. \
 I also expect plugins that attempt to mimic legacy combat, such as OldCombatMechanics, will be fundamentally incompatible
 with Selenium, as both do the same thing.
 
-## Goals and Non-goals
+Goals and Non-goals
+------
 ### Goals
 1. Selenium will restore al the required server-side changes for players to experience 1.8 combat
   in modern versions. This means players running 1.8 clients will experience 1:1 1.8 combat when the server
@@ -69,7 +72,8 @@ with Selenium, as both do the same thing.
 3. Selenium will not provide optimizations or features from other forks such as Purpur, Leaf, Canvas, etc. It
   will also not restore legacy world generation, biomes or any non-combat related features.
 
-## Use cases
+Use cases
+------
 The main use cases for Selenium are game modes that require an exact replica of 1.8, modes such as:
 1. Practice
 2. Survival Games
@@ -84,7 +88,8 @@ However, Selenium is also useful in other modes that don't require high fidelity
 
 You can also start creating new fast-phased combat minigames, without giving up on modern features!
 
-## License
+License
+------
 All patches are licensed under the MIT license.
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
@@ -100,33 +105,57 @@ One of the goals of this project is to provide a standard for people that want t
 to be limited by +10-year-old features. \
 For this to be possible, the API and features have to be standardized across all platforms that implement Selenium.
 
-## Building and setting up
+How To (Plugin Developers)
+------
+* See our API [here](selenium-api)
+##### Gradle
+```kotlin
+repositories {
+    maven {
+        url = uri("https://repo.moonlightpowered.com/releases/")
+    }
+}
 
-#### Initial setup
-First, <u>clone</u> this repository. Do not download it.
+dependencies {
+    compileOnly("com.moonlightpowered.selenium:selenium-api:26.3.build.+")
+}
 
-Then run the following command in the root directory:
-
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
 ```
-./gradlew applyAllPatches
+##### Maven
+
+```xml
+<repository>
+    <id>papermc</id>
+    <url>https://repo.moonlightpowered.com/releases/</url>
+</repository>
 ```
 
-The project is now ready for use in your IDE.
+```xml
+<dependency>
+    <groupId>com.moonlightpowered.selenium</groupId>
+    <artifactId>selenium-api</artifactId>
+    <version>[26.3.build,)</version>
+    <scope>provided</scope>
+</dependency>
+```
 
-#### Creating a patch
+How To (Compiling Jar From Source)
+------
+To compile Paper, you need JDK 25 and an internet connection.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Clone this repo, run `./gradlew applyPatches`, then `./gradlew createPaperclipJar` from your terminal. You can find the compiled jar in the `paper-server/build/libs` directory.
 
-#### Compiling
+To get a full list of tasks, run `./gradlew tasks`.
 
-Use the command `./gradlew build` to build the API and server. Compiled JARs
-will be placed under `selenium-api/build/libs` and `selenium-server/build/libs`.
-**These JARs are not used to start a server.**
+How To (Pull Request)
+------
+See [Contributing](CONTRIBUTING.md)
 
-To compile a server-ready paperclip jar, run `./gradlew createBundlerJar`.
-To install the `selenium-api` and `selenium` dependencies to your local Maven repo, run `./gradlew publishToMavenLocal`. The compiled paperclip jar will be in `selenium-server/build/libs`.
-
-# Credits:
+Credits
+------
 
 1. PaperMC Team.
 2. Pufferfish Host.
