@@ -83,7 +83,7 @@ However, Selenium is also useful in other modes that don't require high fidelity
 1. Bedwars
 2. Skywars
 3. Factions
-4. Annihilate
+4. Annihilation
 5. And other any fast-phased combat minigame!
 
 You can also start creating new fast-phased combat minigames, without giving up on modern features!
@@ -128,7 +128,7 @@ java {
 
 ```xml
 <repository>
-    <id>papermc</id>
+    <id>moonlight</id>
     <url>https://repo.moonlightpowered.com/releases/</url>
 </repository>
 ```
@@ -146,7 +146,7 @@ How To (Compiling Jar From Source)
 ------
 To compile Paper, you need JDK 25 and an internet connection.
 
-Clone this repo, run `./gradlew applyPatches`, then `./gradlew createPaperclipJar` from your terminal. You can find the compiled jar in the `paper-server/build/libs` directory.
+Clone this repo, run `./gradlew applyAllPatches`, then `./gradlew createPaperclipJar` from your terminal. You can find the compiled jar in the `paper-server/build/libs` directory.
 
 To get a full list of tasks, run `./gradlew tasks`.
 

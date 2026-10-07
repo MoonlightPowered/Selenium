@@ -4,30 +4,31 @@
 - [ ] Decide what to do with the shields
 - [ ] Decide what to do with enchantments like sweeping edge
 - [ ] Decide what to do with axes (damage-wise and mechanic-wise like disabling shields)
-- [ ] Disable spin attack logic
-- [ ] Disable cooldown logic
+- [X] Disable spin attack logic
+- [X] Disable cooldown logic
 - [ ] Disable attack indicator (check how ViaVersion handles it)
-- [ ] Restore 1.8 invincibility frames
+- [X] Restore 1.8 invincibility frames
 - [ ] Restore 1.8 sword blocking
 - [X] Restore 1.8 potion effects (e.g. strength)
 - [X] Restore 1.8 golden apple effects
 - [ ] Disable attack indicator when switching tools
 - [X] Disable sweeping attack
 - [ ] Fix swords got from creative not visually blocking until an update
-- [ ] Restore 1.8 bow boosting (basically being self-hit by arrows)
-- [ ] Restore 1.8 fishing rod gravity
-- [ ] Restore 1.8 fishing rod physics trajectory
-- [ ] Restore 1.8 fishing rod knockback
-- [ ] Restore 1.8 armor durability and strength (See net.minecraft.world.damagesource.CombatRules)
-- [ ] Restore 1.8 critical hits while sprinting
-- [ ] Restore 1.8 sharpness behavior (See https://minecraft.wiki/w/Sharpness#History)
-- [ ] Restore 1.8 melee attack ranges (See https://minecraft.wiki/w/Melee_attack#History)
+- [X] Restore 1.8 bow boosting (basically being self-hit by arrows)
+- [X] Restore 1.8 fishing rod gravity
+- [X] Restore 1.8 fishing rod physics trajectory
+- [X] Restore 1.8 fishing rod knockback
+- [X] Restore 1.8 armor durability and strength (See net.minecraft.world.damagesource.CombatRules)
+- [X] Restore 1.8 critical hits while sprinting
+- [X] Restore 1.8 sharpness behavior (See https://minecraft.wiki/w/Sharpness#History)
+- [X] Restore 1.8 melee attack ranges (See https://minecraft.wiki/w/Melee_attack#History)
 - [ ] Add some 1.8 fork features: Per-player combat features (kb, sprinting, cooldowns)
 - [ ] Add some 1.8 fork features: Pearl features for HCF and similar
 - [X] Restore 1.8 regeneration
 - [ ] Use data components to disable cooldowns instead, so the client still shows the item cooldown animation properly
 - [ ] Check of ServerPlayer#hurServer L1300 should be changed from AbstractArrow to Projectile now that fishing hooks deal knockback again
-- [ ] Restore getting self-hit by potions
+- [X] Restore getting self-hit by potions
 - [ ] Make fishing hook pull configurable in the combat profile API
 - [ ] Merge all combat profile API patches into one once the API is more mature
 - [ ] Disable collisions per combat profile
+- [ ] Movement feels weird, check if there have been changes in movement
