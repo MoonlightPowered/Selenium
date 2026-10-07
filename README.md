@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://moonlightpowered.com">
-  <img src="assets/moon_banner.png" alt="Selenium">
+  <img src="assets/selenium_banner.png" alt="Selenium">
 </a>
 
 ## 💎 Selenium 💎

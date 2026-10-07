@@ -1,31 +1,400 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <path d="M43.147,212.853L12.089,159.058L48.831,149.213L70.044,185.956L43.147,212.853Z" style="fill:url(#_Linear1);"/>
-    <path d="M96.942,243.911L43.147,212.853L70.044,185.956L106.787,207.169L96.942,243.911Z" style="fill:rgb(159,159,159);"/>
-    <path d="M159.058,243.911L96.942,243.911L106.787,207.169L149.213,207.169L159.058,243.911Z" style="fill:rgb(137,137,137);"/>
-    <path d="M212.853,212.853L159.058,243.911L149.213,207.169L185.956,185.956L212.853,212.853Z" style="fill:rgb(115,115,115);"/>
-    <path d="M149.213,48.831L96.942,12.089L159.058,12.089L149.213,48.831Z" style="fill:rgb(226,226,226);"/>
-    <path d="M159.058,12.089L212.853,43.147L185.956,70.044L149.213,48.831L159.058,12.089Z" style="fill:url(#_Linear2);"/>
-    <path d="M212.853,43.147L243.911,96.942L207.169,106.787L185.956,70.044L212.853,43.147Z" style="fill:rgb(159,159,159);"/>
-    <path d="M243.911,159.058L212.853,212.853L185.956,185.956L207.169,149.213L243.911,159.058Z" style="fill:rgb(115,115,115);"/>
-    <path d="M207.169,149.213L207.169,106.787L243.911,96.942L243.911,159.058L207.169,149.213Z" style="fill:rgb(137,137,137);"/>
-    <path d="M12.089,159.058L12.089,96.942L48.831,149.213L12.089,159.058Z" style="fill:rgb(226,226,226);"/>
-    <path d="M70.044,185.956L48.831,149.213L96.915,159.085L70.044,185.956Z" style="fill:url(#_Linear3);"/>
-    <path d="M106.787,207.169L70.044,185.956L96.915,159.085L116.622,170.464L106.787,207.169Z" style="fill:rgb(191,191,191);"/>
-    <path d="M159.085,96.915L149.213,48.831L185.956,70.044L159.085,96.915Z" style="fill:url(#_Linear4);"/>
-    <path d="M185.956,70.044L207.169,106.787L170.464,116.622L159.085,96.915L185.956,70.044Z" style="fill:rgb(191,191,191);"/>
-    <path d="M207.169,106.787L207.169,149.213L170.464,139.378L170.464,116.622L207.169,106.787Z" style="fill:rgb(159,159,159);"/>
-    <path d="M207.169,149.213L185.956,185.956L159.085,159.085L170.464,139.378L207.169,149.213Z" style="fill:rgb(137,137,137);"/>
-    <path d="M185.956,185.956L149.213,207.169L139.378,170.464L159.085,159.085L185.956,185.956Z" style="fill:rgb(137,137,137);"/>
-    <path d="M149.213,207.169L106.787,207.169L116.622,170.464L139.378,170.464L149.213,207.169Z" style="fill:rgb(159,159,159);"/>
-    <path d="M148.247,133.425L159.085,96.915L170.464,116.622L170.464,139.378L148.247,133.425Z" style="fill:rgb(226,226,226);"/>
-    <path d="M170.464,139.378L159.085,159.085L139.378,170.464L133.425,148.247L148.247,133.425L170.464,139.378Z" style="fill:rgb(208,208,208);"/>
-    <path d="M139.378,170.464L116.622,170.464L96.915,159.085L133.425,148.247L139.378,170.464Z" style="fill:rgb(226,226,226);"/>
-    <defs>
-        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,36.742346,-36.742346,0,48.831247,149.213203)"><stop offset="0" style="stop-color:rgb(226,226,226);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(177,177,177);stop-opacity:1"/></linearGradient>
-        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(36.742346,0,0,36.742346,149.213203,48.831247)"><stop offset="0" style="stop-color:rgb(226,226,226);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(177,177,177);stop-opacity:1"/></linearGradient>
-        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,14.015752,-14.015752,0,70.04445,153.568625)"><stop offset="0" style="stop-color:rgb(226,226,226);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(191,191,191);stop-opacity:1"/></linearGradient>
-        <linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(13.958279,0,0,13.958279,153.626097,70.324372)"><stop offset="0" style="stop-color:rgb(226,226,226);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(191,191,191);stop-opacity:1"/></linearGradient>
-    </defs>
+<svg width="100%" height="100%" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g>
+        <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        <g transform="matrix(1,0,0,1,16,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,112)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,-64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,-64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,0,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,0,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,0,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,0,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(41,70,72);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(47,66,67);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,240,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,240,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,240,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,240,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,112)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,112)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(42,62,65);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(85,111,113);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(134,165,167);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,96)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,80)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,64)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(103,136,139);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,-48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(128,152,154);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,224,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,208,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(45,80,83);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,48)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,112,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,144,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,192,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,160,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,176,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:rgb(200,219,221);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,16,16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,32,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,48,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,64,0)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,80,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,96,-16)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,128,-32)">
+            <rect x="0" y="96" width="16" height="16" style="fill:white;"/>
+        </g>
+    </g>
 </svg>
