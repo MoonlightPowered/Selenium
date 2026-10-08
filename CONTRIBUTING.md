@@ -44,6 +44,8 @@ of Selenium.
 
 ## Design Philosophy
 
+### Porting Legacy Code
+
 Selenium's goal is not to blindly copy 1.8 code to modern Minecraft.
 When contributing, you're expected to have read and <u>understood</u>
 the code.
@@ -58,20 +60,30 @@ This means:
 For reference, see [the bow bossting patch](selenium-server/minecraft-patches/features/0008-Restore-Self-Hit-By-Arrows.patch):
 
 In 1.8 the entire logic for bows happened inside the Arrow tick method, while in modern Minecraft the logic
-is spread across AbstractArrow, Projectile and ProjectileUtil.
+is spread across `AbstractArrow`, `Projectile` and `ProjectileUtil`.
 We restored the features that made bow boosting possible by:
 
-1. Restoring the legacy check used to determine if a projectile left the owner (Projectile#isOutsideOwnerCollisionRange).
-2. Including the entity source when finding hit results and restore the fixed 0.3 margin (AbstractArrow#findHitEntities).
-3. Restoring the arrow relative spawn location (both AbstractArrow constructors)
+1. Restoring the legacy check used to determine if a projectile left the owner (`Projectile#isOutsideOwnerCollisionRange`).
+2. Including the entity source when finding hit results and restore the fixed 0.3 margin (`AbstractArrow#findHitEntities`).
+3. Restoring the arrow relative spawn location (both `AbstractArrow` constructors)
 
 Do note that:
 
 1. We handle positions and motion via Vec3 instead of individual variables for each component like 1.8 did.
-2. At no point we copied the entire 1.8 EntityArrow#t_ code into AbstractArrow#tick.
+2. At no point we copied the entire 1.8 `EntityArrow#t_` code into `AbstractArrow#tick`.
 
 
+### Using Data Components
 
+Every new versions makes it easier to re-create legacy combat without modifying the server
+(See 1.21.5's `BLOCKS_ATTACKS` component or 26.4's `KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE`). \
+While most of this project can be re-created with datapacks or plugins, we cannot ship a half-baked
+software that requires a plugin to enable block-hitting, but requires this fork to restore
+the entity tracking order.
+
+As such, all features that can be restored with data components, will be restored with data components.
+This also ensures the client can behave accordingly to what the data components define (like blocking with
+swords).
 
 
 
