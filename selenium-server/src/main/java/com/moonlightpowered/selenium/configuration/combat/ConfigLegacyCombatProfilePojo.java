@@ -55,7 +55,11 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
 
         @Comment("Distance the player should be able to interact with other entities")
         @Key("entity-interaction-range")
-        public double entityInteractionRange = 3.0D;
+        public double entityInteractionRange = 3.1D;
+
+        @Comment("Multiplier to apply to an entity's speed when it lands a hit while sprinting")
+        @Key("sprint-hit-speed-multiplier")
+        public double sprintHitSpeedMultiplier = 0.6D;
 
         @Comment("Exhaustion the player should experience when naturally regenerating health")
         @Key("regeneration-exhaustion")

@@ -124,6 +124,13 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
     double getEntityInteractionRange();
 
     /**
+     * Multiplier to apply to an entity's speed when it lands a hit while sprinting
+     *
+     * @return multiplier
+     */
+    double getSprintHitSpeedMultiplier();
+
+    /**
      * Exhaustion caused by regenerating health
      *
      * @return exhaustion

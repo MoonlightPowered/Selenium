@@ -30,6 +30,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     private final boolean canIgnoreZeroDamage;
 
     private final double entityInteractionRange;
+    private final double sprintHitSpeedMultiplier;
     private final float regenerationExhaustion;
     private final float criticalMultiplier;
     private final float knockbackExtraMultiplier;
@@ -51,6 +52,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
             true,
             true,
             3.0D,
+            0.6D,
             6.0F,
             1.5F,
             0.5F,
@@ -73,6 +75,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         final boolean canUseOffhand,
         final boolean canIgnoreZeroDamage,
         final double entityInteractionRange,
+        final double sprintHitSpeedMultiplier,
         final float regenerationExhaustion,
         final float criticalMultiplier,
         final float knockbackExtraMultiplier,
@@ -92,6 +95,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
         this.canUseOffhand = canUseOffhand;
         this.canIgnoreZeroDamage = canIgnoreZeroDamage;
         this.entityInteractionRange = entityInteractionRange;
+        this.sprintHitSpeedMultiplier = sprintHitSpeedMultiplier;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
         this.knockbackExtraMultiplier = knockbackExtraMultiplier;
@@ -171,6 +175,11 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public double getEntityInteractionRange() {
         return this.entityInteractionRange;
+    }
+
+    @Override
+    public double getSprintHitSpeedMultiplier() {
+        return this.sprintHitSpeedMultiplier;
     }
 
     @Override

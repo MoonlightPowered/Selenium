@@ -112,6 +112,11 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
+    public double getSprintHitSpeedMultiplier() {
+        return this.pojo.global.sprintHitSpeedMultiplier;
+    }
+
+    @Override
     public float getRegenerationExhaustion() {
         return this.pojo.global.regenerationExhaustion;
     }

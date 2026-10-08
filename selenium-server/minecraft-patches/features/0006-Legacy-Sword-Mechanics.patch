@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index a766dbfe1419942e1e14be21f7545cc33224f20e..9bf387986f18a1c2f30fe9352962141847b883a4 100644
+index 33f84d7ef132a8949ab91b18799b1346c982f045..1a4a5aaabc49f3af2ca34eb610934f42116d8ac2 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1493,6 +1493,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -23,10 +23,10 @@ index a766dbfe1419942e1e14be21f7545cc33224f20e..9bf387986f18a1c2f30fe93529621418
                  return false;
              }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 0b11c068dd13e8a7405a07c18c9b8a959e7d2029..aac9b85de7ae3804bf22c0ee591b8518c7c97ecf 100644
+index f0e13a35a84c2cbe2455e0e7290750275c28e51e..f528b128534ff68b715faa6a7a4cdbbb2a1ec383 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1978,6 +1978,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1979,6 +1979,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      public boolean cannotAttackWithItem(final ItemStack itemStack, final int tolerance) {
@@ -34,7 +34,7 @@ index 0b11c068dd13e8a7405a07c18c9b8a959e7d2029..aac9b85de7ae3804bf22c0ee591b8518
          float requiredStrength = itemStack.getOrDefault(DataComponents.MINIMUM_ATTACK_CHARGE, 0.0F);
          float optimisticStrength = (this.attackStrengthTicker + tolerance) / this.getCurrentItemAttackStrengthDelay();
          return requiredStrength > 0.0F && optimisticStrength < requiredStrength;
-@@ -2238,6 +2239,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2239,6 +2240,16 @@ public abstract class Player extends Avatar implements ContainerUser {
      public boolean onClimbable() {
          return !this.abilities.flying && super.onClimbable();
      }

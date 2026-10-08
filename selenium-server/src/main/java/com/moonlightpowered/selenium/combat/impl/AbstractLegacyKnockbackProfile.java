@@ -51,9 +51,7 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
             Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * properties.getHorizontalExtra()
         );
 
-        entity.needsSync = true;
         entity.addDeltaMovement(motion);
-        thiz.setDeltaMovement(thiz.getDeltaMovement().multiply(0.6, 1.0, 0.6));
     }
 
 }

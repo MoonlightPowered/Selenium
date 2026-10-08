@@ -5,7 +5,7 @@ Subject: [PATCH] Disable Dynamic Attack Strength
 
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index aac9b85de7ae3804bf22c0ee591b8518c7c97ecf..132fe48f2f5de6fc21f9d4a3abcf782f4d5846b7 100644
+index f528b128534ff68b715faa6a7a4cdbbb2a1ec383..489c2852eb7ed610f6fc53bf87cf283a4230f950 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1136,6 +1136,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -16,7 +16,7 @@ index aac9b85de7ae3804bf22c0ee591b8518c7c97ecf..132fe48f2f5de6fc21f9d4a3abcf782f
          if (fullStrengthAttack && !criticalAttack && !knockbackAttack && this.onGround()) {
              double approximateSpeedSq = this.getKnownMovement().horizontalDistanceSqr();
              double maxSpeedForSweepAttack = this.getSpeed() * 2.5;
-@@ -1974,6 +1975,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1975,6 +1976,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      public float getCurrentItemAttackStrengthDelay() {
@@ -24,7 +24,7 @@ index aac9b85de7ae3804bf22c0ee591b8518c7c97ecf..132fe48f2f5de6fc21f9d4a3abcf782f
          return (float)(1.0 / this.getAttributeValue(Attributes.ATTACK_SPEED) * 20.0);
      }
  
-@@ -1985,6 +1987,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1986,6 +1988,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      public float getAttackStrengthScale(final float a) {

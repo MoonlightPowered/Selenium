@@ -291,7 +291,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a959e7d2029 100644
+index 4068dc1cea4edca196dc0c58b4804e94dd07881e..f0e13a35a84c2cbe2455e0e7290750275c28e51e 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1041,6 +1041,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -370,15 +370,16 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
              this.playServerSideSound(fullStrengthAttack ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
          }
  
-@@ -1210,6 +1225,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1210,6 +1225,17 @@ public abstract class Player extends Avatar implements ContainerUser {
          final boolean comesFromEffect
      ) {
          if (knockbackAmount > 0.0F) {
 +            // Selenium start - Handle Knockback extra
-+            final org.bukkit.craftbukkit.damage.CraftDamageSource craftDamageSource = new org.bukkit.craftbukkit.damage.CraftDamageSource(damageSource);
 +            final com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> kbProfile = profile.getKnockback();
 +            com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackExtraProfile(entity, this, kbProfile, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
++            this.setDeltaMovement(this.getDeltaMovement().multiply(profile.getSprintHitSpeedMultiplier(), 1.0, profile.getSprintHitSpeedMultiplier()));
++            entity.needsSync = true;
 +            if (profile.interruptsSprintOnHit()) {
 +                this.setSprinting(false);
 +            }
@@ -387,7 +388,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
              if (entity instanceof LivingEntity livingTarget) {
                  livingTarget.knockback(
                      knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
-@@ -1224,6 +1249,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1224,6 +1250,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              this.setSprinting(false);
              }
              // Paper end - Configurable sprint interruption on attack
@@ -395,7 +396,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
          }
  
          if (entity instanceof ServerPlayer serverPlayer && entity.syncVelocity) {
-@@ -1256,6 +1282,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1256,6 +1283,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {
@@ -403,7 +404,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_SWEEP);
          if (this.level() instanceof ServerLevel serverLevel) {
              float var12 = 1.0F + (float)this.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * baseDamage;
-@@ -1988,7 +2015,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1988,7 +2016,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public void detectEquipmentUpdates() {
          super.detectEquipmentUpdates();
  
@@ -412,7 +413,7 @@ index 4068dc1cea4edca196dc0c58b4804e94dd07881e..0b11c068dd13e8a7405a07c18c9b8a95
              return;
          }
  
-@@ -2147,6 +2174,15 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2147,6 +2175,15 @@ public abstract class Player extends Avatar implements ContainerUser {
      public boolean canSprint() {
          return true;
      }
