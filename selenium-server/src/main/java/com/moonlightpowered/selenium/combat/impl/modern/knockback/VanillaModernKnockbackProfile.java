@@ -116,11 +116,15 @@ public class VanillaModernKnockbackProfile implements KnockbackProfile<VanillaMo
             zd = (thiz.getRandom().nextDouble() - thiz.getRandom().nextDouble()) * 0.01;
         }
 
-        Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().scale(power);
+        Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().multiply(
+            power * properties.getHorizontalMultiplier(),
+            power * properties.getVerticalMultiplier(),
+            power * properties.getHorizontalMultiplier()
+        );
         Vec3 targetMovement = new Vec3( // Paper - knockback events
-            deltaMovement.x / 2.0 - deltaVector.x,
-            thiz.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
-            deltaMovement.z / 2.0 - deltaVector.z
+            deltaMovement.x / properties.getHorizontalFriction() - deltaVector.x,
+            thiz.onGround() ? Math.min(properties.getVerticalLimit(), deltaMovement.y / properties.getVerticalFriction() + power) : deltaMovement.y,
+            deltaMovement.z / properties.getHorizontalFriction() - deltaVector.z
         );
 
         return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement), true);
@@ -130,14 +134,33 @@ public class VanillaModernKnockbackProfile implements KnockbackProfile<VanillaMo
     public void handleExtraKnockback(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, VanillaModernKnockbackProperties properties, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource damageSource0, final float damage, final boolean comesFromEffect) {
         LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
         Entity entity = ((CraftEntity) victim).getHandle();
-        DamageSource damageSource = ((CraftDamageSource) damageSource0).getHandle();
 
         if (entity instanceof LivingEntity livingTarget) {
-            livingTarget.knockback(
-                knockbackAmount, Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, thiz, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
+            // Copied from LivingEntity#knockback
+            double xd = Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD);
+            double zd = -Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD);
+            double power = knockbackAmount * (1.0 - livingTarget.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+            Vec3 deltaMovement = livingTarget.getDeltaMovement();
+
+            while (xd * xd + zd * zd < 1.0E-5F) {
+                xd = (livingTarget.getRandom().nextDouble() - livingTarget.getRandom().nextDouble()) * 0.01;
+                zd = (livingTarget.getRandom().nextDouble() - livingTarget.getRandom().nextDouble()) * 0.01;
+            }
+
+            Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().multiply(
+                power * properties.getHorizontalMultiplierExtra(),
+                power * properties.getVerticalMultiplierExtra(),
+                power * properties.getHorizontalMultiplierExtra()
             );
+            Vec3 targetMovement = new Vec3(
+                deltaMovement.x / properties.getHorizontalFrictionExtra() - deltaVector.x,
+                livingTarget.onGround() ? Math.min(properties.getVerticalLimitExtra(), deltaMovement.y / properties.getVerticalFrictionExtra() + power) : deltaMovement.y,
+                deltaMovement.z / properties.getHorizontalFrictionExtra() - deltaVector.z
+            );
+            livingTarget.needsSync = true;
+            livingTarget.setDeltaMovement(targetMovement);
         } else {
-            entity.push(-Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, thiz); // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
+            entity.push(-Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, thiz);
         }
 
         thiz.setDeltaMovement(thiz.getDeltaMovement().multiply(0.6, 1.0, 0.6));
