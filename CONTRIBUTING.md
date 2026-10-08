@@ -86,12 +86,26 @@ This also ensures the client can behave accordingly to what the data components 
 swords).
 
 
+### Client workarounds
+
+The changes in 1.8 combat come both from the server and the client. Given Selenium is a <u>server</u> software,
+we do not have ways to reliably modify client behavior. This includes:
+
+1. Client-side modern entity push logic.
+2. Client-side modern fishing rod pull.
+3. Client-side legacy 0.1 pick margin (hitboxes being inflated).
+4. Client-side slowdown.
+
+Taking the pick margin as a reference, trying to handle this server-side would involve one of the following:
+1. Tricking the client with a virtual hitbox that is inflated by 0.1.
+2. Translating the animation packet into an attack packet if the entity is within a 0.1 margin.
+3. An installable client-side mod that increases the pick margin.
 
 
+All these cases are not really an issue if the player connects to the server using a 1.8 client, so
+features like this can be moved to the following projects instead:
 
-
-
-
-
+1. [MoonlightPowered/SeleniumClient](https://github.com/MoonlightPowered/SeleniumClient) a client-side mod.
+2. [MoonlightPowered/SeleniumExtras](https://github.com/MoonlightPowered/SeleniumExtras) a Paper plugin.
 
 
