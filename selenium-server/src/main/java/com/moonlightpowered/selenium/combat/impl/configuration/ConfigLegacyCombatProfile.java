@@ -5,18 +5,18 @@ import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProf
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.impl.configuration.knockback.ConfigLegacyKnockbackProfile;
-import com.moonlightpowered.selenium.combat.impl.configuration.pearl.ConfigPearlProfile;
-import com.moonlightpowered.selenium.combat.impl.configuration.projectile.ConfigProjectileProfile;
+import com.moonlightpowered.selenium.combat.impl.configuration.pearl.ConfigLegacyPearlProfile;
+import com.moonlightpowered.selenium.combat.impl.configuration.projectile.ConfigLegacyProjectileProfile;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnockbackProfile, ConfigProjectileProfile, ConfigPearlProfile>, IConfigReloadable {
+public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnockbackProfile, ConfigLegacyProjectileProfile, ConfigLegacyPearlProfile>, IConfigReloadable {
 
     private final ConfigLegacyCombatProfilePojo pojo;
     private final ConfigLegacyKnockbackProfile knockback;
-    private final ConfigProjectileProfile projectile;
-    private final ConfigPearlProfile pearl;
+    private final ConfigLegacyProjectileProfile projectile;
+    private final ConfigLegacyPearlProfile pearl;
 
     private final Key key;
 
@@ -25,8 +25,8 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
         this.pojo = pojo;
 
         this.knockback = new ConfigLegacyKnockbackProfile(this.pojo);
-        this.projectile = new ConfigProjectileProfile(this.pojo);
-        this.pearl = new ConfigPearlProfile(this.pojo);
+        this.projectile = new ConfigLegacyProjectileProfile(this.pojo);
+        this.pearl = new ConfigLegacyPearlProfile(this.pojo);
     }
 
     @Override
@@ -57,12 +57,12 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
-    public ConfigProjectileProfile getProjectile() {
+    public ConfigLegacyProjectileProfile getProjectile() {
         return this.projectile;
     }
 
     @Override
-    public ConfigPearlProfile getPearl() {
+    public ConfigLegacyPearlProfile getPearl() {
         return this.pearl;
     }
 

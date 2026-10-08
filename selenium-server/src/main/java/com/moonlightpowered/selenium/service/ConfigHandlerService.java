@@ -1,5 +1,7 @@
 package com.moonlightpowered.selenium.service;
 
+import com.moonlightpowered.selenium.combat.impl.configuration.ConfigModernCombatProfile;
+import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
 import it.unimi.dsi.fastutil.Pair;
@@ -38,9 +40,6 @@ public class ConfigHandlerService {
     private static final String COMBAT_PROFILES_DIR_STRING = "combat-profiles";
     private static final ConcurrentMap<Key, Pair<Path, ConfigurablePojo<?>>> CONFIGS = new ConcurrentHashMap<>();
 
-    private static final String KEY_NAMESPACE_SEPARATOR = ":";
-    private static final String FILE_NAMESPACE_SEPARATOR = "$";
-
     private static @Nullable Path COMBAT_PROFILES_DIR = null;
 
     @SuppressWarnings("PatternValidation")
@@ -65,27 +64,37 @@ public class ConfigHandlerService {
                             continue;
                         }
 
+                        // Get the key back from the file name
+                        String relativePathString = combatProfilesDir.relativize(profilePath).toString();
+                        String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
+
+                        final Pattern pattern = Pattern.compile(KeyPattern.VALUE_PATTERN);
+                        final Matcher matcher = pattern.matcher(name);
+                        if (!matcher.matches()) {
+                            LOGGER.warn("Invalid filename for '{}' combat profile, skipping...", relativePathString);
+                            continue;
+                        }
+
+                        Key key = SeleniumKey.key(name);
                         CombatType type = CombatType.valueOf(configType);
-                        if (type == CombatType.LEGACY) {
-                            // Get the key back from the file name
-                            String relativePathString = combatProfilesDir.relativize(profilePath).toString();
-                            String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
-
-                            final Pattern pattern = Pattern.compile(KeyPattern.VALUE_PATTERN);
-                            final Matcher matcher = pattern.matcher(name);
-                            if (!matcher.matches()) {
-                                LOGGER.warn("Invalid filename for '{}' combat profile, skipping...", relativePathString);
-                                continue;
+                        switch (type) {
+                            case LEGACY -> {
+                                ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                                    .withComments()
+                                    .load(ConfigLegacyCombatProfilePojo::new);
+                                pojo.save();
+                                CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
+                                CONFIGS.put(key, Pair.of(profilePath, pojo));
                             }
-
-                            Key key = SeleniumKey.key(name);
-                            ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
-                                .withComments()
-                                .load(ConfigLegacyCombatProfilePojo::new);
-                            pojo.save();
-
-                            CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
-                            CONFIGS.put(key, Pair.of(profilePath, pojo));
+                            case MODERN -> {
+                                ConfigModernCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                                    .withComments()
+                                    .load(ConfigModernCombatProfilePojo::new);
+                                pojo.save();
+                                CombatProfileService.registerProfileGenerator(key, () -> new ConfigModernCombatProfile(key, pojo));
+                                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                            }
+                            default -> LOGGER.error("Config '{}' of type '{}' is not supported", key, type);
                         }
 
                     } catch (IllegalArgumentException | ClassCastException e) {
@@ -121,13 +130,24 @@ public class ConfigHandlerService {
         }
 
         final Path profilePath = combatProfilesDir.resolve(String.format("%s.yml", key.value()));
-        if (type == CombatType.LEGACY) {
-            ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
-                .withComments()
-                .load(ConfigLegacyCombatProfilePojo::new);
-            CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
-            CONFIGS.put(key, Pair.of(profilePath, pojo));
-            return true;
+        switch (type) {
+            case LEGACY -> {
+                ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                    .withComments()
+                    .load(ConfigLegacyCombatProfilePojo::new);
+                CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
+                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                return true;
+            }
+            case MODERN -> {
+                ConfigModernCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                    .withComments()
+                    .load(ConfigModernCombatProfilePojo::new);
+                CombatProfileService.registerProfileGenerator(key, () -> new ConfigModernCombatProfile(key, pojo));
+                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                return true;
+            }
+            default -> {}
         }
 
         return false;

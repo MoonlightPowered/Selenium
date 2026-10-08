@@ -172,7 +172,7 @@ public class SeleniumCommand {
                                     return Command.SINGLE_SUCCESS;
                                 }
 
-                                sender.sendMessage(PREFIX.append(Component.text("Combat profile already exists", NamedTextColor.RED)));
+                                sender.sendMessage(PREFIX.append(Component.text("Failed to create combat profile", NamedTextColor.RED)));
                                 return Command.SINGLE_SUCCESS;
                             })
                         )
