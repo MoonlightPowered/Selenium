@@ -16,7 +16,6 @@ Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://git
 >
 
 > [!CAUTION]
-> This project breaks plugin expectations about the software. \
 > Any plugin that expects modern combat mechanics is considered incompatible. \
 > Any plugin that attempts to restore 1.8 behavior is also considered fundamentally incompatible,
 > as it does the exact same thing this project attempts to achieve. \
