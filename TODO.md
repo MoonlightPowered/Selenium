@@ -32,3 +32,5 @@
 - [ ] Merge all combat profile API patches into one once the API is more mature
 - [ ] Disable collisions per combat profile
 - [ ] Movement feels weird, check if there have been changes in movement
+- [ ] Measure attack rate, speed and damage per hit
+- [ ] Make in-game GUI combat profile editor
