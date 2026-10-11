@@ -22,10 +22,10 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index ef0069ed4c1d0d0c961ffdcd3159fe5508396bc9..2c61f69ae9901df3db71eda307f92911f2ab4e34 100644
+index f456e99da44063f8a5c23472e58da24e1385fc22..59786faac36e0812818b0be6aaba3b78dcbe8c79 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2786,4 +2786,55 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2815,4 +2815,55 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping

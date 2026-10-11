@@ -11,7 +11,7 @@ This patch restores the following behaviors:
   5. 0.3 retrieval margin.
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index b0794a77b44e922bb6c71a28560054656acae922..ba7cee4a72283ffc309d2bb34358c921d3ae2f16 100644
+index adc1017a4f35e0457c780c100bba3326c17a7de9..49dc20637146d78e6f38e645d889af15f327d404 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -102,6 +102,22 @@ public class FishingHook extends Projectile {
@@ -86,7 +86,7 @@ index b0794a77b44e922bb6c71a28560054656acae922..ba7cee4a72283ffc309d2bb34358c921
 @@ -593,12 +626,17 @@ public class FishingHook extends Projectile {
  
      @Override
-     protected double getDefaultGravity() {
+     public double getDefaultGravity() {
 -        return 0.03F;
 +        return 0.04F; // Selenium - Restore gravity
      }

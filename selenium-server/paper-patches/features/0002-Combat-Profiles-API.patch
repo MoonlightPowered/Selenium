@@ -5,10 +5,10 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 478f4461ab3fb21b288aa2f6079860f23832e622..a1600f355d71bbd73e0b7d0efe307d97aa6b6524 100644
+index 5f33ba98facf68a185263d4e6cff96207426aa79..b76bd98a1f565e1530564cb653874dd688b8eae7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2953,4 +2953,32 @@ public final class CraftServer implements Server {
+@@ -2951,4 +2951,32 @@ public final class CraftServer implements Server {
      public void allowPausing(final Plugin plugin, final boolean value) {
          this.console.addPluginAllowingSleep(plugin.getName(), value);
      }
