@@ -34,3 +34,5 @@
 - [ ] Movement feels weird, check if there have been changes in movement
 - [ ] Measure attack rate, speed and damage per hit
 - [ ] Make in-game GUI combat profile editor
+- [ ] Make fire extinguish chance configurable (1.9 change) https://minecraft.wiki/w/Fire
+- [ ] Add 1.7 configurable knockback (reduced knockback when facing the opposite direction)
