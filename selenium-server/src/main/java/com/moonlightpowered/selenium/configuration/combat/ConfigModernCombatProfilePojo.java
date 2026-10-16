@@ -53,6 +53,10 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
         @Key("can-ignore-zero-damage")
         public boolean canIgnoreZeroDamage = false;
 
+        @Comment("Should jumping be able to trim vertical movement")
+        @Key("can-jump-trim-movement")
+        public boolean canJumpTrimMovement = false;
+
         @Comment("Distance the player should be able to interact with other entities")
         @Key("entity-interaction-range")
         public double entityInteractionRange = 3.0D;
@@ -60,6 +64,10 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
         @Comment("Multiplier to apply to an entity's speed when it lands a hit while sprinting")
         @Key("sprint-hit-speed-multiplier")
         public double sprintHitSpeedMultiplier = 0.6D;
+
+        @Comment("Per axis movement below which it will be considered negligible")
+        @Key("movement-sensitivity")
+        public double movementSensitivity = 0.003D;
 
         @Comment("Exhaustion the player should experience when naturally regenerating health")
         @Key("regeneration-exhaustion")
@@ -76,6 +84,10 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
         @Comment("Ticks the player should be invulnerable after being hit")
         @Key("invulnerability-ticks")
         public int invulnerabilityTicks = 20;
+
+        @Comment("Fire ticks that will be added when in contact with fire, randomly between 1 and this value")
+        @Key("fire-ticks-increment")
+        public int fireTicksIncrement = 3;
 
     }
 

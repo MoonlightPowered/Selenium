@@ -117,6 +117,13 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
     boolean canIgnoreZeroDamage();
 
     /**
+     * Should jumping from the ground be able to trim vertical movement
+     *
+     * @return boolean
+     */
+    boolean canJumpTrimMovement();
+
+    /**
      * Entity interaction range
      *
      * @return interaction range
@@ -129,6 +136,13 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      * @return multiplier
      */
     double getSprintHitSpeedMultiplier();
+
+    /**
+     * Delta movement per-axis below which movement will be considered negligible
+     *
+     * @return sensitivity
+     */
+    double getMovementSensitivity();
 
     /**
      * Exhaustion caused by regenerating health
@@ -157,5 +171,14 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      * @return ticks
      */
     int getInvulnerabilityTicks();
+
+    /**
+     * Maximum number of fire ticks to add when in contact with fire
+     * <br>
+     * The number of ticks will be a random number between 1 and the return value of this method
+     *
+     * @return ticks
+     */
+    int getFireTicksIncrement();
 
 }

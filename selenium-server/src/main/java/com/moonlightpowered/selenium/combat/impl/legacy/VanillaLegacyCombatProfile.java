@@ -28,13 +28,18 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     private final boolean canEmitAttackSounds;
     private final boolean canUseOffhand;
     private final boolean canIgnoreZeroDamage;
+    private final boolean canJumpTrimMovement;
 
     private final double entityInteractionRange;
     private final double sprintHitSpeedMultiplier;
+    private final double movementSensitivity;
+
     private final float regenerationExhaustion;
     private final float criticalMultiplier;
     private final float knockbackExtraMultiplier;
+
     private final int invulnerabilityTicks;
+    private final int fireTicksIncrement;
 
     public VanillaLegacyCombatProfile() {
         this(
@@ -51,12 +56,15 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
             false,
             false,
             false,
+            true,
             3.1D,
             0.6D,
+            0.005D,
             3.0F,
             1.5F,
             1.0F,
-            20
+            20,
+            1
         );
     }
 
@@ -74,12 +82,15 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         final boolean canEmitAttackSounds,
         final boolean canUseOffhand,
         final boolean canIgnoreZeroDamage,
+        final boolean canJumpTrimMovement,
         final double entityInteractionRange,
         final double sprintHitSpeedMultiplier,
+        final double movementSensitivity,
         final float regenerationExhaustion,
         final float criticalMultiplier,
         final float knockbackExtraMultiplier,
-        final int invulnerabilityTicks
+        final int invulnerabilityTicks,
+        final int fireTicksIncrement
     ) {
         this.key = key;
         this.displayName = displayName;
@@ -94,12 +105,15 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
         this.canEmitAttackSounds = canEmitAttackSounds;
         this.canUseOffhand = canUseOffhand;
         this.canIgnoreZeroDamage = canIgnoreZeroDamage;
+        this.canJumpTrimMovement = canJumpTrimMovement;
         this.entityInteractionRange = entityInteractionRange;
         this.sprintHitSpeedMultiplier = sprintHitSpeedMultiplier;
+        this.movementSensitivity = movementSensitivity;
         this.regenerationExhaustion = regenerationExhaustion;
         this.criticalMultiplier = criticalMultiplier;
         this.knockbackExtraMultiplier = knockbackExtraMultiplier;
         this.invulnerabilityTicks = invulnerabilityTicks;
+        this.fireTicksIncrement = fireTicksIncrement;
     }
 
     @Override
@@ -173,6 +187,11 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     }
 
     @Override
+    public boolean canJumpTrimMovement() {
+        return this.canJumpTrimMovement;
+    }
+
+    @Override
     public double getEntityInteractionRange() {
         return this.entityInteractionRange;
     }
@@ -180,6 +199,11 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     @Override
     public double getSprintHitSpeedMultiplier() {
         return this.sprintHitSpeedMultiplier;
+    }
+
+    @Override
+    public double getMovementSensitivity() {
+        return this.movementSensitivity;
     }
 
     @Override
@@ -200,6 +224,11 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     @Override
     public int getInvulnerabilityTicks() {
         return this.invulnerabilityTicks;
+    }
+
+    @Override
+    public int getFireTicksIncrement() {
+        return this.fireTicksIncrement;
     }
 
 }

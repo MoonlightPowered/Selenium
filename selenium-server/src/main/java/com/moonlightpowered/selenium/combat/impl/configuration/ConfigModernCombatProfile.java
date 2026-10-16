@@ -107,6 +107,11 @@ public class ConfigModernCombatProfile implements CombatProfile<ConfigModernKnoc
     }
 
     @Override
+    public boolean canJumpTrimMovement() {
+        return this.pojo.global.canJumpTrimMovement;
+    }
+
+    @Override
     public double getEntityInteractionRange() {
         return this.pojo.global.entityInteractionRange;
     }
@@ -114,6 +119,11 @@ public class ConfigModernCombatProfile implements CombatProfile<ConfigModernKnoc
     @Override
     public double getSprintHitSpeedMultiplier() {
         return this.pojo.global.sprintHitSpeedMultiplier;
+    }
+
+    @Override
+    public double getMovementSensitivity() {
+        return this.pojo.global.movementSensitivity;
     }
 
     @Override
@@ -134,6 +144,11 @@ public class ConfigModernCombatProfile implements CombatProfile<ConfigModernKnoc
     @Override
     public int getInvulnerabilityTicks() {
         return this.pojo.global.invulnerabilityTicks;
+    }
+
+    @Override
+    public int getFireTicksIncrement() {
+        return this.pojo.global.fireTicksIncrement;
     }
 
 }
