@@ -1,0 +1,31 @@
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -3017,7 +_,7 @@
+                 }
+             }
+             // Paper end - Prevent excessive velocity through repeated crits
+-            this.setDeltaMovement(movement.x, Math.max(jumpPower, movement.y), movement.z);
++            this.setDeltaMovement(movement.x, jumpPower, movement.z); // Selenium
+             if (this.isSprinting()) {
+                 float angle = this.getYRot() * Mth.DEG_TO_RAD;
+                 if (canCrit) // Paper - Prevent excessive velocity through repeated crits
+@@ -3712,16 +_,16 @@
+                 dz = 0.0;
+             }
+         } else {
+-            if (Math.abs(movement.x) < 0.003) {
++            if (Math.abs(movement.x) < 0.005) { // Selenium
+                 dx = 0.0;
+             }
+ 
+-            if (Math.abs(movement.z) < 0.003) {
++            if (Math.abs(movement.z) < 0.005) { // Selenium
+                 dz = 0.0;
+             }
+         }
+ 
+-        if (Math.abs(movement.y) < 0.003) {
++        if (Math.abs(movement.y) < 0.005) { // Selenium
+             dy = 0.0;
+         }
+ 

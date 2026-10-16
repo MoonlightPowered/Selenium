@@ -16,7 +16,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public abstract class AbstractModernCombatProfile<T extends VanillaModernKnockbackProperties> implements KnockbackProfile<T> {
+public abstract class AbstractModernKnockbackProfile<T extends VanillaModernKnockbackProperties> implements KnockbackProfile<T> {
 
     @Override
     public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, VanillaModernKnockbackProperties properties, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {

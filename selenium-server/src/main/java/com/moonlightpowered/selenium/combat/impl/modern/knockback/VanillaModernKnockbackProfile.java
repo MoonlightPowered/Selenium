@@ -1,10 +1,10 @@
 package com.moonlightpowered.selenium.combat.impl.modern.knockback;
 
-import com.moonlightpowered.selenium.combat.impl.AbstractModernCombatProfile;
+import com.moonlightpowered.selenium.combat.impl.AbstractModernKnockbackProfile;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class VanillaModernKnockbackProfile extends AbstractModernCombatProfile<VanillaModernKnockbackProperties> {
+public class VanillaModernKnockbackProfile extends AbstractModernKnockbackProfile<VanillaModernKnockbackProperties> {
 
     private final VanillaModernKnockbackProperties melee;
     private final VanillaModernKnockbackProperties fishingHook;

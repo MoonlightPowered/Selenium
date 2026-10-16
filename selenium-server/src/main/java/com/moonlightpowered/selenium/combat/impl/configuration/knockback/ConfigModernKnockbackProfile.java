@@ -1,12 +1,12 @@
 package com.moonlightpowered.selenium.combat.impl.configuration.knockback;
 
-import com.moonlightpowered.selenium.combat.impl.AbstractModernCombatProfile;
+import com.moonlightpowered.selenium.combat.impl.AbstractModernKnockbackProfile;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfigModernKnockbackProfile extends AbstractModernCombatProfile<ConfigModernKnockbackProperties> implements IConfigReloadable {
+public class ConfigModernKnockbackProfile extends AbstractModernKnockbackProfile<ConfigModernKnockbackProperties> implements IConfigReloadable {
 
     private final ConfigModernCombatProfilePojo pojo;
 
