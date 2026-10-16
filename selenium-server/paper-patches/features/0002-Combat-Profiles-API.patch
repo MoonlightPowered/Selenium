@@ -42,7 +42,7 @@ index 5f33ba98facf68a185263d4e6cff96207426aa79..b76bd98a1f565e1530564cb653874dd6
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 8cdec4f9721b0a4959e13e340d35a7b95fbdf3e5..1dc3ade3ce4096199cee7925d39c34de10fc2705 100644
+index e708c17dda72a6e13b57403871a8db6f6109c186..43b5348d51d6d259b9bb97c19cbf73ea777a34ab 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
@@ -53,7 +53,7 @@ index 8cdec4f9721b0a4959e13e340d35a7b95fbdf3e5..1dc3ade3ce4096199cee7925d39c34de
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
-@@ -1156,4 +1157,18 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -1157,4 +1158,18 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
          manager.untrackWaypoint(getHandle());
          manager.trackWaypoint(getHandle());
      }

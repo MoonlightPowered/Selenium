@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5620,6 +_,7 @@
+@@ -5616,6 +_,7 @@
              return this.save;
          }
      }

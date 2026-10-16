@@ -94,7 +94,7 @@ index 936200d7620e1fe83eb45ddbcff86b6b6ecaab8f..2f7b89c985edb461ad015f6fa35d523c
      protected void tickSecond() {
          this.averageSentPackets = Mth.lerp(0.75F, this.sentPackets, this.averageSentPackets);
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 32e6edbaf5ed459c9d6fb6ceda1fc2423e0b145d..47e8868afb4a4ddaf04046733b2ee9f94a416dae 100644
+index 4e62e16a76cc8b5f096f7533a372b68daa3cf898..3fb21c21acc56b994ec8d3398c48003df1710af6 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1178,6 +1178,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -121,7 +121,7 @@ index 36cad318ac0724420a75268741ae5aaa8ff49f9b..4e57553ad6b6b052c3d00b97daf284c5
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 5921fbf3c43de1f2f3b9123797e2fe57179ec4b8..75e1f344cf943fb117b528e3efb9b0513ed48ba5 100644
+index 6458b360d8b8cd6f3e35b0b229a71c42567f9226..d11a0c06018658526a83e1eb8f4727a837546c36 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -924,6 +924,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -137,10 +137,10 @@ index 5921fbf3c43de1f2f3b9123797e2fe57179ec4b8..75e1f344cf943fb117b528e3efb9b051
          // Paper - rewrite chunk system
          profiler.pop();
 diff --git a/net/minecraft/server/network/ServerConnectionListener.java b/net/minecraft/server/network/ServerConnectionListener.java
-index 2f3b58491ef7be8cd2e081f2c44869cd1e50e6a6..04903e7cfbe59c2289f5beca0bd5682678a171a1 100644
+index 42408dede2808447281b49f4006c1d8b03c10bf4..cdbb83543bd5bf003e8b3d1022716491c5048abb 100644
 --- a/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/net/minecraft/server/network/ServerConnectionListener.java
-@@ -290,6 +290,34 @@ public class ServerConnectionListener {
+@@ -291,6 +291,34 @@ public class ServerConnectionListener {
              }
          }
      }
