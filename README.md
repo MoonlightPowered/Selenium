@@ -89,20 +89,25 @@ You can also start creating new fast-phased combat minigames, without giving up 
 
 License
 ------
-All patches are licensed under the MIT license.
+All patches are licensed under the MIT license. \
+All code specific to Selenium is also licensed under the MIT license. \
+As a fork of [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://github.com/pufferfish-gg/Pufferfish), 
+the upstream code and patches follow [Paper's License](https://github.com/PaperMC/Paper/blob/main/LICENSE.md) and [Pufferfish's License](https://github.com/pufferfish-gg/Pufferfish).
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
-While the code and patches of this project are licensed under MIT, please take the following considerations:
-1. If you're taking code from Selenium, do not omit, relocate or rename the packages or classes of this project.
-2. If your project includes a significant part of Selenium, consider forking this project instead of just taking patches.
-3. If your project includes a significant part of Selenium, in line with (2), please consider forking or instead include all Selenium, 
-and in line with (1), be sure to include your fork as brand-compatible `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
-4. If your project includes a significant part of Selenium, in line with (1) and (3), do not omit the [SeleniumClient](https://github.com/MoonlightPowered/SeleniumClient) protocol.
+When contributing to Selenium, code and patches will be considered as released under the MIT license. \
+When forking Selenium, you get all the freedom granted by the MIT license. \
+When taking substantial code or patches from Selenium (without forking), we do ask the following: 
 
-One of the goals of this project is to provide a standard for people that want to run 1.8 combat, but don't want
-to be limited by +10-year-old features. \
-For this to be possible, the API and features have to be standardized across all platforms that implement Selenium.
+1. Do not omit, relocate or rename the packages or classes of this project.
+2. If your project includes a grand part of Selenium, consider forking instead.
+3. If your project has included the entirety of Selenium, be sure to include your fork as brand-compatible with `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
+
+The goal of Selenium is to give server owners that are stuck in 1.8 an alternative Bukkit/Paper sub-ecosystem to migrate to, while preserving
+the server-side changes that make 1.8 PvP possible, without sacrificing modern features for modern players. \
+For this to be possible, plugins made with 1.8 combat in mind need a standard to follow, a consistent API that can
+work in any platform that implements these server-side combat changes and features.
 
 How To (Plugin Developers)
 ------
