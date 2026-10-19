@@ -1,0 +1,14 @@
+--- a/ca/spottedleaf/moonrise/patches/collisions/CollisionUtil.java
++++ b/ca/spottedleaf/moonrise/patches/collisions/CollisionUtil.java
+@@ -1828,6 +_,11 @@
+             }
+         }
+ 
++        // Selenium - Legacy versions did not perform collisions depending on the velocity
++        // The order was always Y -> X -> Z
++        // See: https://www.mcpk.wiki/wiki/Version_Differences
++        // See: https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/Entity#L1130 (collide)
++        // This will not be restored for now as it doesn't seem to affect combat, and it might mess up other modern mechanics
+         final boolean xSmaller = Math.abs(x) < Math.abs(z);
+ 
+         if (xSmaller && z != 0.0) {
