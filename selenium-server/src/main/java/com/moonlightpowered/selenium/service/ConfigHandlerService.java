@@ -2,9 +2,8 @@ package com.moonlightpowered.selenium.service;
 
 import com.moonlightpowered.selenium.combat.impl.configuration.ConfigModernCombatProfile;
 import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
-import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
+import com.moonlightpowered.selenium.configuration.misc.LocatableConfigContainer;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
-import it.unimi.dsi.fastutil.Pair;
 import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
 import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.combat.impl.configuration.ConfigLegacyCombatProfile;
@@ -22,6 +21,7 @@ import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -38,7 +38,7 @@ public class ConfigHandlerService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigHandlerService.class);
 
     private static final String COMBAT_PROFILES_DIR_STRING = "combat-profiles";
-    private static final ConcurrentMap<Key, Pair<Path, ConfigurablePojo<?>>> CONFIGS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, LocatableConfigContainer<?>> CONFIGS = new ConcurrentHashMap<>();
 
     private static @Nullable Path COMBAT_PROFILES_DIR = null;
 
@@ -84,7 +84,7 @@ public class ConfigHandlerService {
                                     .load(ConfigLegacyCombatProfilePojo::new);
                                 pojo.save();
                                 CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
-                                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                                CONFIGS.put(key, new LocatableConfigContainer<>(profilePath, pojo));
                             }
                             case MODERN -> {
                                 ConfigModernCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
@@ -92,7 +92,7 @@ public class ConfigHandlerService {
                                     .load(ConfigModernCombatProfilePojo::new);
                                 pojo.save();
                                 CombatProfileService.registerProfileGenerator(key, () -> new ConfigModernCombatProfile(key, pojo));
-                                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                                CONFIGS.put(key, new LocatableConfigContainer<>(profilePath, pojo));
                             }
                             default -> LOGGER.error("Config '{}' of type '{}' is not supported", key, type);
                         }
@@ -116,7 +116,7 @@ public class ConfigHandlerService {
     }
 
     public static void reloadAllConfigs() {
-        CONFIGS.values().forEach(pair -> pair.second().reload());
+        CONFIGS.values().forEach(container -> container.config().reload());
     }
 
     public static boolean createCombatProfile(final Key key, final CombatType type) {
@@ -136,7 +136,7 @@ public class ConfigHandlerService {
                     .withComments()
                     .load(ConfigLegacyCombatProfilePojo::new);
                 CombatProfileService.registerProfileGenerator(key, () -> new ConfigLegacyCombatProfile(key, pojo));
-                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                CONFIGS.put(key, new LocatableConfigContainer<>(profilePath, pojo));
                 return true;
             }
             case MODERN -> {
@@ -144,7 +144,7 @@ public class ConfigHandlerService {
                     .withComments()
                     .load(ConfigModernCombatProfilePojo::new);
                 CombatProfileService.registerProfileGenerator(key, () -> new ConfigModernCombatProfile(key, pojo));
-                CONFIGS.put(key, Pair.of(profilePath, pojo));
+                CONFIGS.put(key, new LocatableConfigContainer<>(profilePath, pojo));
                 return true;
             }
             default -> {}
@@ -153,9 +153,13 @@ public class ConfigHandlerService {
         return false;
     }
 
+    public static Optional<LocatableConfigContainer<?>> getCombatProfile(final Key key) {
+        return Optional.ofNullable(CONFIGS.get(key));
+    }
+
     public static boolean deleteCombatProfile(final Key key) {
-        final Pair<Path, ConfigurablePojo<?>> pojo = CONFIGS.remove(key);
-        if (pojo == null) {
+        final LocatableConfigContainer<?> container = CONFIGS.remove(key);
+        if (container == null) {
             return false;
         }
 
@@ -165,7 +169,7 @@ public class ConfigHandlerService {
         }
 
         try {
-            Files.deleteIfExists(pojo.first());
+            Files.deleteIfExists(container.location());
         } catch (IOException e) {
             LOGGER.error("Failed to delete combat profile {}", key, e);
         }

@@ -3,7 +3,11 @@ package com.moonlightpowered.selenium.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
+import com.moonlightpowered.selenium.command.argument.CombatProfileConfigArgument;
+import com.moonlightpowered.selenium.configuration.IDialogEditable;
 import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
+import com.moonlightpowered.selenium.configuration.misc.LocatableConfigContainer;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.PaperCommands;
@@ -17,10 +21,15 @@ import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import com.moonlightpowered.selenium.service.CombatProfileService;
 import com.moonlightpowered.selenium.service.ConfigHandlerService;
+import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.registry.data.dialog.ActionButton;
+import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.registry.data.dialog.type.DialogType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
@@ -102,53 +111,6 @@ public class SeleniumCommand {
                     return Command.SINGLE_SUCCESS;
                 })
             )
-            .then(Commands.literal("player")
-                    .then(Commands.argument("players", ArgumentTypes.players())
-                        .then(Commands.literal("set-profile")
-                            .then(Commands.argument("key", ArgumentTypes.key())
-                                .suggests((ctx, builder) -> {
-                                    for (Key key : CombatProfileService.getCombatProfileKeys()) {
-                                        builder.suggest(key.asString());
-                                    }
-                                    return builder.buildFuture();
-                                })
-                                .executes(ctx -> {
-                                    final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
-                                    final List<Player> players = resolver.resolve(ctx.getSource());
-                                    final Key key = ctx.getArgument("key", Key.class);
-                                    final CommandSender sender = ctx.getSource().getSender();
-
-                                    Optional<Supplier<CombatProfile<?,?,?>>> generatorOptional = CombatProfileService.getProfileGeneratorByKey(key);
-                                    if (generatorOptional.isEmpty()) {
-                                        sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
-                                        return Command.SINGLE_SUCCESS;
-                                    }
-
-                                    for (Player player : players) {
-                                        player.setCombatProfileByKey(key);
-                                    }
-
-                                    sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
-                                    return Command.SINGLE_SUCCESS;
-                                })
-                            )
-                        )
-                        .then(Commands.literal("view-profile")
-                            .executes(ctx -> {
-                                final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
-                                final List<Player> players = resolver.resolve(ctx.getSource());
-                                final CommandSender sender = ctx.getSource().getSender();
-
-                                for (Player player : players) {
-                                    sender.sendMessage(PREFIX.append(Component.text(String.format("%s is using %s combat profile", player.getName(), player.getCombatProfile().getKey().asString()))));
-                                }
-
-                                return Command.SINGLE_SUCCESS;
-                            })
-                        )
-                    )
-                // TODO: Implement command to assign combat profiles
-            )
             .then(Commands.literal("combat-profile")
                 .then(Commands.literal("create")
                     .then(Commands.argument("name", StringArgumentType.word())
@@ -179,16 +141,36 @@ public class SeleniumCommand {
                     )
                 )
                 .then(Commands.literal("edit")
-                    // TODO: Implement command to edit combat profiles via dialogs
+                    .requires(s -> s.getSender() instanceof Player)
+                    .then(Commands.argument("profile", new CombatProfileConfigArgument())
+                        .executes(ctx -> {
+                            final Player player = (Player) ctx.getSource().getSender();
+                            final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
+                            if (!(container.config() instanceof IDialogEditable editable)) {
+                                throw new IllegalStateException("Configs should be editable via dialogs");
+                            }
+
+                            player.showDialog(
+                                Dialog.create(builder -> builder.empty().base(editable.getEditDialogPrompt()).type(
+                                    DialogType.confirmation(
+                                        ActionButton.builder(Component.text("Confirm", TextColor.color(0x34C75A)))
+                                            .tooltip(Component.text("The profile will be saved"))
+                                            .action(DialogAction.customClick(editable.getEditDialogConfirmationKey(), null))
+                                            .build(),
+                                        ActionButton.builder(Component.text("Cancel", TextColor.color(0xFF5252)))
+                                            .tooltip(Component.text("No changes will be made"))
+                                            .action(DialogAction.customClick(editable.getEditDialogCancellationKey(), null))
+                                            .build()
+                                    )
+                                ))
+                            );
+
+                            return Command.SINGLE_SUCCESS;
+                        })
+                    )
                 )
                 .then(Commands.literal("delete")
-                    .then(Commands.argument("key", ArgumentTypes.key())
-                        .suggests((ctx, builder) -> {
-                            for (Key key : ConfigHandlerService.getCombatProfileKeys()) {
-                                builder.suggest(key.asString());
-                            }
-                            return builder.buildFuture();
-                        })
+                    .then(Commands.argument("key", new CombatProfileArgument())
                         .executes(ctx -> {
                             final Key key = ctx.getArgument("key", Key.class);
                             final CommandSender sender = ctx.getSource().getSender();
@@ -201,6 +183,46 @@ public class SeleniumCommand {
                             sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
                             return Command.SINGLE_SUCCESS;
                         })
+                    )
+                )
+                .then(Commands.literal("player")
+                    .then(Commands.argument("players", ArgumentTypes.players())
+                        .then(Commands.literal("set")
+                            .then(Commands.argument("key", new CombatProfileArgument())
+                                .executes(ctx -> {
+                                    final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
+                                    final List<Player> players = resolver.resolve(ctx.getSource());
+                                    final Key key = ctx.getArgument("key", Key.class);
+                                    final CommandSender sender = ctx.getSource().getSender();
+
+                                    Optional<Supplier<CombatProfile<?,?,?>>> generatorOptional = CombatProfileService.getProfileGeneratorByKey(key);
+                                    if (generatorOptional.isEmpty()) {
+                                        sender.sendMessage(PREFIX.append(Component.text("Combat profile doesn't exist", NamedTextColor.RED)));
+                                        return Command.SINGLE_SUCCESS;
+                                    }
+
+                                    for (Player player : players) {
+                                        player.setCombatProfileByKey(key);
+                                    }
+
+                                    sender.sendMessage(PREFIX.append(Component.text(String.format("Combat profile assigned to %d players", players.size()), NamedTextColor.GREEN)));
+                                    return Command.SINGLE_SUCCESS;
+                                })
+                            )
+                        )
+                        .then(Commands.literal("view")
+                            .executes(ctx -> {
+                                final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
+                                final List<Player> players = resolver.resolve(ctx.getSource());
+                                final CommandSender sender = ctx.getSource().getSender();
+
+                                for (Player player : players) {
+                                    sender.sendMessage(PREFIX.append(Component.text(String.format("%s is using %s combat profile", player.getName(), player.getCombatProfile().getKey().asString()))));
+                                }
+
+                                return Command.SINGLE_SUCCESS;
+                            })
+                        )
                     )
                 )
             )

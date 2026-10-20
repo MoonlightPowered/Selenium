@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
+import com.moonlightpowered.selenium.configuration.IDialogEditable;
 import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import de.bsommerfeld.jshepherd.annotation.Comment;
@@ -8,8 +9,14 @@ import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
 import com.moonlightpowered.selenium.combat.CombatType;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import net.kyori.adventure.text.Component;
+import net.minecraft.nbt.CompoundTag;
+import org.jspecify.annotations.NullMarked;
+import java.util.List;
 
-public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacyCombatProfilePojo> {
+@NullMarked
+public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacyCombatProfilePojo> implements IDialogEditable {
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");
@@ -173,6 +180,30 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     }
 
 
+
+
+    @Override
+    public DialogBase getEditDialogPrompt() {
+        return DialogBase.builder(Component.text(""))
+            .body(List.of())
+            .inputs(List.of())
+            .canCloseWithEscape(true)
+            .build();
+    }
+
+    @Override
+    public void setFromEditDialogPayload(final CompoundTag tag) {
+    }
+
+    @Override
+    public net.kyori.adventure.key.Key getEditDialogConfirmationKey() {
+        return net.kyori.adventure.key.Key.key("moonlight", "profile_legacy/edit/confirm");
+    }
+
+    @Override
+    public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
+        return net.kyori.adventure.key.Key.key("moonlight", "profile_legacy/edit/cancel");
+    }
 
 
 }

@@ -1,6 +1,7 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.combat.CombatType;
+import com.moonlightpowered.selenium.configuration.IDialogEditable;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
@@ -8,8 +9,14 @@ import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import net.kyori.adventure.text.Component;
+import net.minecraft.nbt.CompoundTag;
+import org.jspecify.annotations.NullMarked;
+import java.util.List;
 
-public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModernCombatProfilePojo> {
+@NullMarked
+public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModernCombatProfilePojo> implements IDialogEditable {
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");
@@ -170,6 +177,32 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
         @Key("target-damage")
         public float targetDamage = 0.0F;
 
+    }
+
+
+
+
+    @Override
+    public DialogBase getEditDialogPrompt() {
+        return DialogBase.builder(Component.text(""))
+            .body(List.of())
+            .inputs(List.of())
+            .canCloseWithEscape(true)
+            .build();
+    }
+
+    @Override
+    public void setFromEditDialogPayload(final CompoundTag tag) {
+    }
+
+    @Override
+    public net.kyori.adventure.key.Key getEditDialogConfirmationKey() {
+        return net.kyori.adventure.key.Key.key("moonlight", "profile_modern/edit/confirm");
+    }
+
+    @Override
+    public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
+        return net.kyori.adventure.key.Key.key("moonlight", "profile_modern/edit/cancel");
     }
 
 }
