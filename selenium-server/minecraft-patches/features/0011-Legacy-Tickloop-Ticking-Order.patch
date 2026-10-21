@@ -39,7 +39,7 @@ Additional references:
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 936200d7620e1fe83eb45ddbcff86b6b6ecaab8f..2f7b89c985edb461ad015f6fa35d523cdc42c527 100644
+index 76596e87945f0b95af8032338a64817a8faed4d0..dac2b4639f79780df4059c3362b076581f4a0f1c 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
 @@ -607,6 +607,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
@@ -94,10 +94,10 @@ index 936200d7620e1fe83eb45ddbcff86b6b6ecaab8f..2f7b89c985edb461ad015f6fa35d523c
      protected void tickSecond() {
          this.averageSentPackets = Mth.lerp(0.75F, this.sentPackets, this.averageSentPackets);
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 4e62e16a76cc8b5f096f7533a372b68daa3cf898..3fb21c21acc56b994ec8d3398c48003df1710af6 100644
+index f9d91cfabfc59a811f05d2e1c1242c453e58d37f..7be53585c770c5f2eeaee916e0a33fa76682fe5f 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1178,6 +1178,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1179,6 +1179,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // execute possibly latency sensitive chunk system tasks (see above)
              ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
          }
@@ -109,7 +109,7 @@ index 4e62e16a76cc8b5f096f7533a372b68daa3cf898..3fb21c21acc56b994ec8d3398c48003d
          // Paper start - rewrite chunk system
          for (final ServerLevel world : this.getAllLevels()) {
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index 36cad318ac0724420a75268741ae5aaa8ff49f9b..4e57553ad6b6b052c3d00b97daf284c55fd8d36c 100644
+index 25df7d80ed972839855d5cb572f5422a6b73db75..a25588dca2e8b7c905b280e067d5c2603c9e7c7f 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
 @@ -508,7 +508,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
