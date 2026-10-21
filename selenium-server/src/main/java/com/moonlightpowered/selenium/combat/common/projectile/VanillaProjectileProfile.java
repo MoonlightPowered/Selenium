@@ -15,6 +15,7 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
     private final VanillaProjectileProperties egg;
     private final VanillaProjectileProperties enderpearl;
     private final VanillaProjectileProperties experienceBottle;
+    private final VanillaProjectileProperties fishingHook;
 
     public VanillaProjectileProfile() {
         this(
@@ -25,7 +26,8 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
             new VanillaProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
             new VanillaProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
             new VanillaProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
-            new VanillaProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F)
+            new VanillaProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
+            new VanillaProjectileProperties(1.5F, 0.04, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F)
         );
     }
 
@@ -37,7 +39,8 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
         final VanillaProjectileProperties snowball,
         final VanillaProjectileProperties egg,
         final VanillaProjectileProperties enderpearl,
-        final VanillaProjectileProperties experienceBottle
+        final VanillaProjectileProperties experienceBottle,
+        final VanillaProjectileProperties fishingHook
     ) {
         this.arrow = arrow;
         this.spectralArrow = spectralArrow;
@@ -47,6 +50,7 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
         this.egg = egg;
         this.enderpearl = enderpearl;
         this.experienceBottle = experienceBottle;
+        this.fishingHook = fishingHook;
     }
 
     @Override
@@ -87,6 +91,11 @@ public class VanillaProjectileProfile implements ProjectileProfile<VanillaProjec
     @Override
     public VanillaProjectileProperties getExperienceBottle() {
         return this.experienceBottle;
+    }
+
+    @Override
+    public VanillaProjectileProperties getFishingHook() {
+        return this.fishingHook;
     }
 
 }
