@@ -8,6 +8,7 @@ import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
+import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import io.papermc.paper.registry.data.dialog.DialogBase;
 import net.kyori.adventure.text.Component;
@@ -203,6 +204,11 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
     @Override
     public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
         return SeleniumKey.key("profile_modern/edit/cancel");
+    }
+
+    @PostInject
+    private void convert() {
+        this.details.convert();
     }
 
 }

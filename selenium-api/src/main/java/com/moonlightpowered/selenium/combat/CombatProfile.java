@@ -4,6 +4,7 @@ import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -28,7 +29,7 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return display name
      */
-    String getDisplayName();
+    Component getDisplayName();
 
     /**
      * Type of combat

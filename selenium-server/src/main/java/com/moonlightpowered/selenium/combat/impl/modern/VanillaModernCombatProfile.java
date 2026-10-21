@@ -6,6 +6,7 @@ import com.moonlightpowered.selenium.combat.impl.modern.knockback.VanillaModernK
 import com.moonlightpowered.selenium.combat.common.pearl.VanillaPearlProfile;
 import com.moonlightpowered.selenium.combat.common.projectile.VanillaProjectileProfile;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
@@ -14,7 +15,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     public static final Key DEFAULT_KEY = Key.key("modern");
 
     private final Key key;
-    private final String displayName;
+    private final Component displayName;
 
     private final VanillaModernKnockbackProfile knockback;
     private final VanillaProjectileProfile projectile;
@@ -44,7 +45,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     public VanillaModernCombatProfile() {
         this(
             DEFAULT_KEY,
-            "Vanilla Modern",
+            Component.text("Vanilla Modern"),
             new VanillaModernKnockbackProfile(),
             new VanillaProjectileProfile(),
             new VanillaPearlProfile(),
@@ -70,7 +71,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
 
     protected VanillaModernCombatProfile(
         final Key key,
-        final String displayName,
+        final Component displayName,
         final VanillaModernKnockbackProfile knockback,
         final VanillaProjectileProfile projectile,
         final VanillaPearlProfile pearl,
@@ -122,7 +123,7 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     }
 
     @Override
-    public String getDisplayName() {
+    public Component getDisplayName() {
         return this.displayName;
     }
 

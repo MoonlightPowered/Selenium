@@ -6,10 +6,13 @@ import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileP
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
+import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
 import com.moonlightpowered.selenium.combat.CombatType;
 import io.papermc.paper.registry.data.dialog.DialogBase;
+import io.papermc.paper.registry.data.dialog.body.DialogBody;
+import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import net.kyori.adventure.text.Component;
 import net.minecraft.nbt.CompoundTag;
 import org.jspecify.annotations.NullMarked;
@@ -184,9 +187,28 @@ public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePoj
 
     @Override
     public DialogBase getEditDialogPrompt() {
-        return DialogBase.builder(Component.text(""))
-            .body(List.of())
-            .inputs(List.of())
+        return DialogBase.builder(this.details.getDisplayName())
+            .body(List.of(
+                DialogBody.plainMessage(Component.text("Global"))
+            ))
+            .inputs(List.of(
+                DialogInput.bool("projectiles-inherit-velocity", Component.text("Projectiles Inherit Velocity")).initial(this.global.projectilesInheritVelocity).build(),
+                DialogInput.bool("interrupts-sprint-on-hit", Component.text("Interrupts Sprint On Hit")).initial(this.global.interruptsSprintOnHit).build(),
+                DialogInput.bool("can-regenerate-on-saturation", Component.text("Can Regenerate On Saturation")).initial(this.global.canRegenerateOnSaturation).build(),
+                DialogInput.bool("can-sprint-crit", Component.text("Can Sprint Crit")).initial(this.global.canSprintCrit).build(),
+                DialogInput.bool("can-emit-attack-sounds", Component.text("Can Emit Attack Sounds")).initial(this.global.canEmitAttackSounds).build(),
+                DialogInput.bool("can-use-offhand", Component.text("Can Use Offhand")).initial(this.global.canUseOffhand).build(),
+                DialogInput.bool("can-ignore-zero-damage", Component.text("Can Ignore Zero Damage")).initial(this.global.canIgnoreZeroDamage).build(),
+                DialogInput.bool("can-jump-trim-movement", Component.text("Can Jump Trim Movement")).initial(this.global.canJumpTrimMovement).build(),
+                DialogInput.text("entity-interaction-range", Component.text("Entity Interaction Range")).initial(Double.toString(this.global.entityInteractionRange)).build(),
+                DialogInput.text("sprint-hit-speed-multiplier", Component.text("Sprint Hit Speed Multiplier")).initial(Double.toString(this.global.sprintHitSpeedMultiplier)).build(),
+                DialogInput.text("movement-sensitivity", Component.text("Movement Sensitivity")).initial(Double.toString(this.global.movementSensitivity)).build(),
+                DialogInput.text("regeneration-exhaustion", Component.text("Regeneration Exhaustion")).initial(Double.toString(this.global.regenerationExhaustion)).build(),
+                DialogInput.text("critical-multiplier", Component.text("Critical Multiplier")).initial(Double.toString(this.global.criticalMultiplier)).build(),
+                DialogInput.text("knockback-extra-multiplier", Component.text("Knockback Extra Multiplier")).initial(Double.toString(this.global.knockbackExtraMultiplier)).build(),
+                DialogInput.text("invulnerability-ticks", Component.text("Invulnerability Ticks")).initial(Double.toString(this.global.invulnerabilityTicks)).build(),
+                DialogInput.text("fire-ticks-increment", Component.text("Fire Ticks Increment")).initial(Double.toString(this.global.fireTicksIncrement)).build()
+            ))
             .canCloseWithEscape(true)
             .build();
     }
@@ -205,5 +227,9 @@ public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePoj
         return SeleniumKey.key("profile_legacy/edit/cancel");
     }
 
+    @PostInject
+    private void convert() {
+        this.details.convert();
+    }
 
 }

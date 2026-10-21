@@ -8,6 +8,7 @@ import com.moonlightpowered.selenium.combat.impl.configuration.projectile.Config
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
@@ -42,7 +43,7 @@ public class ConfigModernCombatProfile implements CombatProfile<ConfigModernKnoc
     }
 
     @Override
-    public String getDisplayName() {
+    public Component getDisplayName() {
         return this.pojo.details.getDisplayName();
     }
 

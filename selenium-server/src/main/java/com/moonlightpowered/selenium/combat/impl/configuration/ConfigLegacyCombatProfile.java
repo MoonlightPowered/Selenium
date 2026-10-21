@@ -8,6 +8,7 @@ import com.moonlightpowered.selenium.combat.impl.configuration.knockback.ConfigL
 import com.moonlightpowered.selenium.combat.impl.configuration.pearl.ConfigLegacyPearlProfile;
 import com.moonlightpowered.selenium.combat.impl.configuration.projectile.ConfigLegacyProjectileProfile;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
@@ -42,7 +43,7 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     }
 
     @Override
-    public String getDisplayName() {
+    public Component getDisplayName() {
         return this.pojo.details.getDisplayName();
     }
 

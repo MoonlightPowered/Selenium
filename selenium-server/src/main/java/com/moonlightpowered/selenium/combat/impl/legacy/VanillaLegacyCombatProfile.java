@@ -6,6 +6,7 @@ import com.moonlightpowered.selenium.combat.impl.legacy.knockback.VanillaLegacyK
 import com.moonlightpowered.selenium.combat.common.pearl.VanillaPearlProfile;
 import com.moonlightpowered.selenium.combat.common.projectile.VanillaProjectileProfile;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
@@ -14,7 +15,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     public static final Key DEFAULT_KEY = Key.key("legacy");
 
     private final Key key;
-    private final String displayName;
+    private final Component displayName;
 
     private final VanillaLegacyKnockbackProfile knockback;
     private final VanillaProjectileProfile projectile;
@@ -44,7 +45,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     public VanillaLegacyCombatProfile() {
         this(
             DEFAULT_KEY,
-            "Vanilla Legacy",
+            Component.text("Vanilla Legacy"),
             new VanillaLegacyKnockbackProfile(),
             new VanillaProjectileProfile(),
             new VanillaPearlProfile(),
@@ -70,7 +71,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
 
     protected VanillaLegacyCombatProfile(
         final Key key,
-        final String displayName,
+        final Component displayName,
         final VanillaLegacyKnockbackProfile knockback,
         final VanillaProjectileProfile projectile,
         final VanillaPearlProfile pearl,
@@ -122,7 +123,7 @@ public class VanillaLegacyCombatProfile implements CombatProfile<VanillaLegacyKn
     }
 
     @Override
-    public String getDisplayName() {
+    public Component getDisplayName() {
         return this.displayName;
     }
 
