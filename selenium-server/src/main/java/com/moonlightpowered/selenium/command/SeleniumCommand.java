@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
 import com.moonlightpowered.selenium.command.argument.CombatProfileConfigArgument;
-import com.moonlightpowered.selenium.configuration.IDialogEditable;
 import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
 import com.moonlightpowered.selenium.configuration.misc.LocatableConfigContainer;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -146,20 +145,17 @@ public class SeleniumCommand {
                         .executes(ctx -> {
                             final Player player = (Player) ctx.getSource().getSender();
                             final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
-                            if (!(container.config() instanceof IDialogEditable editable)) {
-                                throw new IllegalStateException("Configs should be editable via dialogs");
-                            }
 
                             player.showDialog(
-                                Dialog.create(builder -> builder.empty().base(editable.getEditDialogPrompt()).type(
+                                Dialog.create(builder -> builder.empty().base(container.config().getEditDialogPrompt()).type(
                                     DialogType.confirmation(
                                         ActionButton.builder(Component.text("Confirm", TextColor.color(0x34C75A)))
                                             .tooltip(Component.text("The profile will be saved"))
-                                            .action(DialogAction.customClick(editable.getEditDialogConfirmationKey(), null))
+                                            .action(DialogAction.customClick(container.config().getEditDialogConfirmationKey(), null))
                                             .build(),
                                         ActionButton.builder(Component.text("Cancel", TextColor.color(0xFF5252)))
                                             .tooltip(Component.text("No changes will be made"))
-                                            .action(DialogAction.customClick(editable.getEditDialogCancellationKey(), null))
+                                            .action(DialogAction.customClick(container.config().getEditDialogCancellationKey(), null))
                                             .build()
                                     )
                                 ))

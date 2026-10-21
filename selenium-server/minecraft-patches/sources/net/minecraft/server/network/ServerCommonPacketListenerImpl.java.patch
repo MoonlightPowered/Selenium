@@ -1,0 +1,10 @@
+--- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
+@@ -211,6 +_,7 @@
+     @Override
+     public void handleCustomClickAction(final ServerboundCustomClickActionPacket packet) {
+         PacketUtils.ensureRunningOnSameThread(packet, this, this.server.packetProcessor());
++        if (com.moonlightpowered.selenium.service.DialogHandlerService.handleInternalCustomClickAction(this, packet)) return; // Selenium
+         this.server.handleCustomClickAction(packet.id(), packet.payload());
+         // Paper start - Implement click callbacks with custom click action
+         final io.papermc.paper.event.player.PaperPlayerCustomClickEvent event = new io.papermc.paper.event.player.PaperPlayerCustomClickEvent(io.papermc.paper.adventure.PaperAdventure.asAdventure(packet.id()), this.getApiConnection(), packet.payload().orElse(null));

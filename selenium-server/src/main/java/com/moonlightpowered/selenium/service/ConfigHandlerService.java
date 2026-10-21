@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 @NullMarked
-public class ConfigHandlerService {
+public final class ConfigHandlerService {
     private ConfigHandlerService() {
         throw new RuntimeException();
     }

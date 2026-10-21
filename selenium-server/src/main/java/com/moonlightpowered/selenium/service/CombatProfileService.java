@@ -17,7 +17,10 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.Supplier;
 
 @NullMarked
-public class CombatProfileService {
+public final class CombatProfileService {
+    private CombatProfileService() {
+        throw new RuntimeException();
+    }
 
     private static final ConcurrentMap<Key, Supplier<CombatProfile<?,?,?>>> PROFILES = new ConcurrentHashMap<>();
 

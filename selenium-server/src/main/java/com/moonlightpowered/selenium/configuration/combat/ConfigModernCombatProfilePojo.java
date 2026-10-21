@@ -1,14 +1,14 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.configuration.IDialogEditable;
+import com.moonlightpowered.selenium.configuration.AbstractDialogConfigurablePojo;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
+import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
-import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import io.papermc.paper.registry.data.dialog.DialogBase;
 import net.kyori.adventure.text.Component;
 import net.minecraft.nbt.CompoundTag;
@@ -16,7 +16,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.List;
 
 @NullMarked
-public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModernCombatProfilePojo> implements IDialogEditable {
+public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePojo<ConfigModernCombatProfilePojo> {
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");
@@ -197,12 +197,12 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
 
     @Override
     public net.kyori.adventure.key.Key getEditDialogConfirmationKey() {
-        return net.kyori.adventure.key.Key.key("moonlight", "profile_modern/edit/confirm");
+        return SeleniumKey.key("profile_modern/edit/confirm");
     }
 
     @Override
     public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
-        return net.kyori.adventure.key.Key.key("moonlight", "profile_modern/edit/cancel");
+        return SeleniumKey.key("profile_modern/edit/cancel");
     }
 
 }
