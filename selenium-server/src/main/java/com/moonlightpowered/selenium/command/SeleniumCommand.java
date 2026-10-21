@@ -206,19 +206,17 @@ public class SeleniumCommand {
                                 })
                             )
                         )
-                        .then(Commands.literal("view")
-                            .executes(ctx -> {
-                                final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
-                                final List<Player> players = resolver.resolve(ctx.getSource());
-                                final CommandSender sender = ctx.getSource().getSender();
+                        .executes(ctx -> {
+                            final PlayerSelectorArgumentResolver resolver = ctx.getArgument("players", PlayerSelectorArgumentResolver.class);
+                            final List<Player> players = resolver.resolve(ctx.getSource());
+                            final CommandSender sender = ctx.getSource().getSender();
 
-                                for (Player player : players) {
-                                    sender.sendMessage(PREFIX.append(Component.text(String.format("%s is using %s combat profile", player.getName(), player.getCombatProfile().getKey().asString()))));
-                                }
+                            for (Player player : players) {
+                                sender.sendMessage(PREFIX.append(Component.text(String.format("%s is using %s combat profile", player.getName(), player.getCombatProfile().getKey().asString()))));
+                            }
 
-                                return Command.SINGLE_SUCCESS;
-                            })
-                        )
+                            return Command.SINGLE_SUCCESS;
+                        })
                     )
                 )
             )
