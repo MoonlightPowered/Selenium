@@ -15,6 +15,7 @@ public abstract class AbstractConfigProjectileProfile implements ProjectileProfi
     private ConfigProjectileProperties egg;
     private ConfigProjectileProperties enderpearl;
     private ConfigProjectileProperties experienceBottle;
+    private ConfigProjectileProperties fishingHook;
 
     public AbstractConfigProjectileProfile(
         final ConfigProjectileProperties arrow,
@@ -24,7 +25,8 @@ public abstract class AbstractConfigProjectileProfile implements ProjectileProfi
         final ConfigProjectileProperties snowball,
         final ConfigProjectileProperties egg,
         final ConfigProjectileProperties enderpearl,
-        final ConfigProjectileProperties experienceBottle
+        final ConfigProjectileProperties experienceBottle,
+        final ConfigProjectileProperties fishingHook
     ) {
         this.arrow = arrow;
         this.spectralArrow = spectralArrow;
@@ -34,6 +36,7 @@ public abstract class AbstractConfigProjectileProfile implements ProjectileProfi
         this.egg = egg;
         this.enderpearl = enderpearl;
         this.experienceBottle = experienceBottle;
+        this.fishingHook = fishingHook;
     }
 
     @Override
@@ -76,36 +79,45 @@ public abstract class AbstractConfigProjectileProfile implements ProjectileProfi
         return this.experienceBottle;
     }
 
-    protected void setArrow(final ConfigProjectileProperties arrow) {
+    @Override
+    public ConfigProjectileProperties getFishingHook() {
+        return this.fishingHook;
+    }
+
+    protected final void setArrow(final ConfigProjectileProperties arrow) {
         this.arrow = arrow;
     }
 
-    protected void setSpectralArrow(final ConfigProjectileProperties spectralArrow) {
+    protected final void setSpectralArrow(final ConfigProjectileProperties spectralArrow) {
         this.spectralArrow = spectralArrow;
     }
 
-    protected void setTrident(final ConfigProjectileProperties trident) {
+    protected final void setTrident(final ConfigProjectileProperties trident) {
         this.trident = trident;
     }
 
-    protected void setThrownPotion(final ConfigProjectileProperties thrownPotion) {
+    protected final void setThrownPotion(final ConfigProjectileProperties thrownPotion) {
         this.thrownPotion = thrownPotion;
     }
 
-    protected void setSnowball(final ConfigProjectileProperties snowball) {
+    protected final void setSnowball(final ConfigProjectileProperties snowball) {
         this.snowball = snowball;
     }
 
-    protected void setEgg(final ConfigProjectileProperties egg) {
+    protected final void setEgg(final ConfigProjectileProperties egg) {
         this.egg = egg;
     }
 
-    protected void setEnderpearl(final ConfigProjectileProperties enderpearl) {
+    protected final void setEnderpearl(final ConfigProjectileProperties enderpearl) {
         this.enderpearl = enderpearl;
     }
 
-    protected void setExperienceBottle(final ConfigProjectileProperties experienceBottle) {
+    protected final void setExperienceBottle(final ConfigProjectileProperties experienceBottle) {
         this.experienceBottle = experienceBottle;
+    }
+
+    protected final void setFishingHook(final ConfigProjectileProperties fishingHook) {
+        this.fishingHook = fishingHook;
     }
 
 }

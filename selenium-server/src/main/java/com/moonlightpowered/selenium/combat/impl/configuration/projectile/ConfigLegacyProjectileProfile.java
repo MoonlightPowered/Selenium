@@ -17,7 +17,8 @@ public class ConfigLegacyProjectileProfile extends AbstractConfigProjectileProfi
             new ConfigProjectileProperties(pojo.projectile.snowball),
             new ConfigProjectileProperties(pojo.projectile.egg),
             new ConfigProjectileProperties(pojo.projectile.enderpearl),
-            new ConfigProjectileProperties(pojo.projectile.experienceBottle)
+            new ConfigProjectileProperties(pojo.projectile.experienceBottle),
+            new ConfigProjectileProperties(pojo.projectile.fishingHook)
         );
         this.pojo = pojo;
     }
@@ -32,6 +33,7 @@ public class ConfigLegacyProjectileProfile extends AbstractConfigProjectileProfi
         this.setEgg(new ConfigProjectileProperties(this.pojo.projectile.egg));
         this.setEnderpearl(new ConfigProjectileProperties(this.pojo.projectile.enderpearl));
         this.setExperienceBottle(new ConfigProjectileProperties(this.pojo.projectile.experienceBottle));
+        this.setFishingHook(new ConfigProjectileProperties(this.pojo.projectile.fishingHook));
     }
 
 }

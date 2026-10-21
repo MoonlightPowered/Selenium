@@ -160,6 +160,9 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
         @Section("experience-bottle")
         public ProjectileProperties experienceBottle = new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
 
+        @Section("fishing-hook")
+        public ProjectileProperties fishingHook = new ProjectileProperties(1.5F, 0.03, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F);
+
     }
 
     @Section("pearl")
@@ -207,6 +210,7 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
     }
 
     @PostInject
+    @SuppressWarnings("unused")
     private void convert() {
         this.details.convert();
     }

@@ -11,19 +11,35 @@ This patch restores the following behaviors:
   5. 0.3 retrieval margin.
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index adc1017a4f35e0457c780c100bba3326c17a7de9..49dc20637146d78e6f38e645d889af15f327d404 100644
+index adc1017a4f35e0457c780c100bba3326c17a7de9..8f4759d2d806ba6c5c030490fbedefee26a61ed0 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -102,6 +102,22 @@ public class FishingHook extends Projectile {
+@@ -82,6 +82,11 @@ public class FishingHook extends Projectile {
+     public boolean rainInfluenced = true;
+     public boolean skyInfluenced = true;
+     // CraftBukkit end
++    // Selenium start - Projectile Profiles
++    private double selenium$gravity = 0.04;
++    private float selenium$waterDrag = 0.3F;
++    private float selenium$airDrag = 0.98F;
++    // Selenium end - Projectile Profiles
+ 
+     private FishingHook(final EntityType<? extends FishingHook> type, final Level level, final int luck, final int lureSpeed) {
+         super(type, level);
+@@ -102,6 +107,26 @@ public class FishingHook extends Projectile {
          this.setOwner(player);
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
 +        // Selenium start - Restore Legacy Fishing Hook
++        final com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties properties = player.getBukkitEntity().getCombatProfile().getProjectile().getFishingHook();
++        this.selenium$gravity = properties.getGravity();
++        this.selenium$waterDrag = properties.getWaterDrag();
++        this.selenium$airDrag = properties.getAirDrag();
 +        this.snapTo(player.getX(), player.getEyeY(), player.getZ(), yRot1, xRot1);
 +        Vec3 legacyPosition = new Vec3(
-+            this.position().x() - (Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * 0.16F),
-+            this.position().y() - 0.10000000149011612D,
-+            this.position().z() - (Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * 0.16F)
++            this.position().x() - (Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * properties.getHorizontalOffset()),
++            this.position().y() - properties.getVerticalOffset(),
++            this.position().z() - (Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * properties.getHorizontalOffset())
 +        );
 +        this.setPos(legacyPosition);
 +        Vec3 legacyRotation = new Vec3(
@@ -31,13 +47,13 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..49dc20637146d78e6f38e645d889af15
 +            -(Mth.sin(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F),
 +            Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * Mth.cos(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F
 +        );
-+        this.selenium$updateMomentum(legacyRotation, 1.5F, 1.0F);
++        this.selenium$updateMomentum(legacyRotation, properties.getPower(), properties.getUncertainty());
 +        if (true) return;
 +        // Selenium end - Restore Legacy Fishing Hook
          float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float ySin = Mth.sin(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);
          float xCos = -Mth.cos(-xRot1 * Mth.DEG_TO_RAD);
-@@ -123,6 +139,22 @@ public class FishingHook extends Projectile {
+@@ -123,6 +148,22 @@ public class FishingHook extends Projectile {
          this.yRotO = this.getYRot();
          this.xRotO = this.getXRot();
      }
@@ -60,7 +76,16 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..49dc20637146d78e6f38e645d889af15
  
      @Override
      protected InterpolationHandler createInterpolationHandler() {
-@@ -286,19 +318,20 @@ public class FishingHook extends Projectile {
+@@ -198,7 +239,7 @@ public class FishingHook extends Projectile {
+                 }
+ 
+                 if (isInWater) {
+-                    this.setDeltaMovement(this.getDeltaMovement().multiply(0.3, 0.2, 0.3));
++                    this.setDeltaMovement(this.getDeltaMovement().multiply(this.selenium$waterDrag, 0.2, this.selenium$waterDrag)); // Selenium
+                     new io.papermc.paper.event.entity.FishHookStateChangeEvent((org.bukkit.entity.FishHook) getBukkitEntity(), org.bukkit.entity.FishHook.HookState.BOBBING).callEvent(); // Paper - Add FishHookStateChangeEvent. #BOBBING
+                     this.currentState = FishingHook.FishHookState.BOBBING;
+                     return;
+@@ -286,19 +327,20 @@ public class FishingHook extends Projectile {
      }
  
      private void checkCollision() {
@@ -83,12 +108,16 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..49dc20637146d78e6f38e645d889af15
              this.setHookedEntity(hitResult.getEntity());
          }
      }
-@@ -593,12 +626,17 @@ public class FishingHook extends Projectile {
+@@ -593,12 +635,21 @@ public class FishingHook extends Projectile {
  
      @Override
      public double getDefaultGravity() {
 -        return 0.03F;
-+        return 0.04F; // Selenium - Restore gravity
++        return this.selenium$gravity; // Selenium - Restore gravity
++    }
++    @Override
++    public float getAirDrag() {
++        return this.selenium$airDrag;
      }
  
      public void pullEntity(final Entity entity) {
