@@ -110,7 +110,7 @@ public class SeleniumCommand {
                     return Command.SINGLE_SUCCESS;
                 })
             )
-            .then(Commands.literal("combat-profile")
+            .then(Commands.literal("combat")
                 .then(Commands.literal("create")
                     .then(Commands.argument("name", StringArgumentType.word())
                         .then(Commands.argument("type", new CombatTypeArgument())
