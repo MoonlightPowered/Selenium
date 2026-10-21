@@ -41,7 +41,7 @@ public final class DialogHandlerService {
 
 
 
-        return true;
+        return false;
     }
 
 }
