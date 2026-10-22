@@ -2,9 +2,13 @@ package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.configuration.AbstractDialogConfigurablePojo;
+import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
+import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
+import com.moonlightpowered.selenium.configuration.misc.KnockbackSource;
+import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
@@ -100,70 +104,30 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
     }
 
     @Section("knockback")
-    public Knockback knockback = new Knockback();
-    public static class Knockback {
-
-        @Section("melee")
-        public ModernKnockbackProperties melee = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("fishing-hook")
-        public ModernKnockbackProperties fishingHook = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("snowball")
-        public ModernKnockbackProperties snowball = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("egg")
-        public ModernKnockbackProperties egg = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("enderpearl")
-        public ModernKnockbackProperties enderpearl = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("arrow")
-        public ModernKnockbackProperties arrow = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("spectral-arrow")
-        public ModernKnockbackProperties spectralArrow = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("trident")
-        public ModernKnockbackProperties trident = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-        @Section("fallback")
-        public ModernKnockbackProperties fallback = new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0);
-
-    }
+    public KnockbackConfiguration<ModernKnockbackProperties> knockback = new KnockbackConfiguration<>(
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
+        new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0)
+    );
 
     @Section("projectile")
-    public Projectile projectile = new Projectile();
-    public static class Projectile {
-
-        @Section("arrow")
-        public ProjectileProperties arrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
-
-        @Section("spectral-arrow")
-        public ProjectileProperties spectralArrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
-
-        @Section("trident")
-        public ProjectileProperties trident = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F);
-
-        @Section("thrown-potion")
-        public ProjectileProperties thrownPotion = new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
-
-        @Section("snowball")
-        public ProjectileProperties snowball = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("egg")
-        public ProjectileProperties egg = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("enderpearl")
-        public ProjectileProperties enderpearl = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("experience-bottle")
-        public ProjectileProperties experienceBottle = new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
-
-        @Section("fishing-hook")
-        public ProjectileProperties fishingHook = new ProjectileProperties(1.5F, 0.03, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F);
-
-    }
+    public ProjectileConfiguration<ProjectileProperties> projectile = new ProjectileConfiguration<>(
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F)
+    );
 
     @Section("pearl")
     public Pearl pearl = new Pearl();
@@ -187,12 +151,27 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
 
 
     @Override
-    public DialogBase getEditDialogPrompt() {
+    public DialogBase getEditDialogPromptGlobal() {
         return DialogBase.builder(Component.text(""))
             .body(List.of())
             .inputs(List.of())
             .canCloseWithEscape(true)
             .build();
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptKnockback(final KnockbackSource source) {
+        return null;
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptProjectile(final ProjectileSource source) {
+        return null;
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptPearl() {
+        return null;
     }
 
     @Override

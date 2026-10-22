@@ -1,8 +1,12 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.configuration.AbstractDialogConfigurablePojo;
+import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackProperties;
+import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
+import com.moonlightpowered.selenium.configuration.misc.KnockbackSource;
+import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
@@ -102,70 +106,30 @@ public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePoj
     }
 
     @Section("knockback")
-    public Knockback knockback = new Knockback();
-    public static class Knockback {
-
-        @Section("melee")
-        public LegacyKnockbackProperties melee = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("fishing-hook")
-        public LegacyKnockbackProperties fishingHook = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("snowball")
-        public LegacyKnockbackProperties snowball = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("egg")
-        public LegacyKnockbackProperties egg = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("enderpearl")
-        public LegacyKnockbackProperties enderpearl = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("arrow")
-        public LegacyKnockbackProperties arrow = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("spectral-arrow")
-        public LegacyKnockbackProperties spectralArrow = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("trident")
-        public LegacyKnockbackProperties trident = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-        @Section("fallback")
-        public LegacyKnockbackProperties fallback = new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0);
-
-    }
+    public KnockbackConfiguration<LegacyKnockbackProperties> knockback = new KnockbackConfiguration<>(
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
+        new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0)
+    );
 
     @Section("projectile")
-    public Projectile projectile = new Projectile();
-    public static class Projectile {
-
-        @Section("arrow")
-        public ProjectileProperties arrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
-
-        @Section("spectral-arrow")
-        public ProjectileProperties spectralArrow = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F);
-
-        @Section("trident")
-        public ProjectileProperties trident = new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F);
-
-        @Section("thrown-potion")
-        public ProjectileProperties thrownPotion = new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
-
-        @Section("snowball")
-        public ProjectileProperties snowball = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("egg")
-        public ProjectileProperties egg = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("enderpearl")
-        public ProjectileProperties enderpearl = new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F);
-
-        @Section("experience-bottle")
-        public ProjectileProperties experienceBottle = new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F);
-
-        @Section("fishing-hook")
-        public ProjectileProperties fishingHook = new ProjectileProperties(1.5F, 0.04, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F);
-
-    }
+    public ProjectileConfiguration<ProjectileProperties> projectile = new ProjectileConfiguration<>(
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(0.5F, 0.05, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.03, 0.99F, 0.8F, 0.0F, 0.0F, 1.0F),
+        new ProjectileProperties(0.7F, 0.07, 0.99F, 0.8F, 0.0F, -20.0F, 1.0F),
+        new ProjectileProperties(1.5F, 0.04, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F)
+    );
 
     @Section("pearl")
     public Pearl pearl = new Pearl();
@@ -189,28 +153,67 @@ public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePoj
 
 
     @Override
-    public DialogBase getEditDialogPrompt() {
+    public DialogBase getEditDialogPromptGlobal() {
         return DialogBase.builder(this.details.getDisplayName())
             .body(List.of(
                 DialogBody.plainMessage(Component.text("Global"))
             ))
             .inputs(List.of(
-                DialogInput.bool("projectiles-inherit-velocity", Component.text("Projectiles Inherit Velocity")).initial(this.global.projectilesInheritVelocity).build(),
-                DialogInput.bool("interrupts-sprint-on-hit", Component.text("Interrupts Sprint On Hit")).initial(this.global.interruptsSprintOnHit).build(),
-                DialogInput.bool("can-regenerate-on-saturation", Component.text("Can Regenerate On Saturation")).initial(this.global.canRegenerateOnSaturation).build(),
-                DialogInput.bool("can-sprint-crit", Component.text("Can Sprint Crit")).initial(this.global.canSprintCrit).build(),
-                DialogInput.bool("can-emit-attack-sounds", Component.text("Can Emit Attack Sounds")).initial(this.global.canEmitAttackSounds).build(),
-                DialogInput.bool("can-use-offhand", Component.text("Can Use Offhand")).initial(this.global.canUseOffhand).build(),
-                DialogInput.bool("can-ignore-zero-damage", Component.text("Can Ignore Zero Damage")).initial(this.global.canIgnoreZeroDamage).build(),
-                DialogInput.bool("can-jump-trim-movement", Component.text("Can Jump Trim Movement")).initial(this.global.canJumpTrimMovement).build(),
-                DialogInput.text("entity-interaction-range", Component.text("Entity Interaction Range")).initial(Double.toString(this.global.entityInteractionRange)).build(),
-                DialogInput.text("sprint-hit-speed-multiplier", Component.text("Sprint Hit Speed Multiplier")).initial(Double.toString(this.global.sprintHitSpeedMultiplier)).build(),
-                DialogInput.text("movement-sensitivity", Component.text("Movement Sensitivity")).initial(Double.toString(this.global.movementSensitivity)).build(),
-                DialogInput.text("regeneration-exhaustion", Component.text("Regeneration Exhaustion")).initial(Double.toString(this.global.regenerationExhaustion)).build(),
-                DialogInput.text("critical-multiplier", Component.text("Critical Multiplier")).initial(Double.toString(this.global.criticalMultiplier)).build(),
-                DialogInput.text("knockback-extra-multiplier", Component.text("Knockback Extra Multiplier")).initial(Double.toString(this.global.knockbackExtraMultiplier)).build(),
-                DialogInput.text("invulnerability-ticks", Component.text("Invulnerability Ticks")).initial(Double.toString(this.global.invulnerabilityTicks)).build(),
-                DialogInput.text("fire-ticks-increment", Component.text("Fire Ticks Increment")).initial(Double.toString(this.global.fireTicksIncrement)).build()
+                DialogInput.text("details__display_name", Component.text("Display Name")).initial(this.details.getDisplayNameString()).build(),
+                DialogInput.bool("global__projectiles_inherit_velocity", Component.text("Projectiles Inherit Velocity")).initial(this.global.projectilesInheritVelocity).build(),
+                DialogInput.bool("global__interrupts_sprint_on_hit", Component.text("Interrupts Sprint On Hit")).initial(this.global.interruptsSprintOnHit).build(),
+                DialogInput.bool("global__can_regenerate_on_saturation", Component.text("Can Regenerate On Saturation")).initial(this.global.canRegenerateOnSaturation).build(),
+                DialogInput.bool("global__can_sprint_crit", Component.text("Can Sprint Crit")).initial(this.global.canSprintCrit).build(),
+                DialogInput.bool("global__can_emit_attack_sounds", Component.text("Can Emit Attack Sounds")).initial(this.global.canEmitAttackSounds).build(),
+                DialogInput.bool("global__can_use_offhand", Component.text("Can Use Offhand")).initial(this.global.canUseOffhand).build(),
+                DialogInput.bool("global__can_ignore_zero_damage", Component.text("Can Ignore Zero Damage")).initial(this.global.canIgnoreZeroDamage).build(),
+                DialogInput.bool("global__can_jump_trim_movement", Component.text("Can Jump Trim Movement")).initial(this.global.canJumpTrimMovement).build(),
+                DialogInput.text("global__entity_interaction_range", Component.text("Entity Interaction Range")).initial(Double.toString(this.global.entityInteractionRange)).build(),
+                DialogInput.text("global__sprint_hit_speed_multiplier", Component.text("Sprint Hit Speed Multiplier")).initial(Double.toString(this.global.sprintHitSpeedMultiplier)).build(),
+                DialogInput.text("global__movement_sensitivity", Component.text("Movement Sensitivity")).initial(Double.toString(this.global.movementSensitivity)).build(),
+                DialogInput.text("global__regeneration_exhaustion", Component.text("Regeneration Exhaustion")).initial(Double.toString(this.global.regenerationExhaustion)).build(),
+                DialogInput.text("global__critical_multiplier", Component.text("Critical Multiplier")).initial(Double.toString(this.global.criticalMultiplier)).build(),
+                DialogInput.text("global__knockback_extra_multiplier", Component.text("Knockback Extra Multiplier")).initial(Double.toString(this.global.knockbackExtraMultiplier)).build(),
+                DialogInput.text("global__invulnerability_ticks", Component.text("Invulnerability Ticks")).initial(Double.toString(this.global.invulnerabilityTicks)).build(),
+                DialogInput.text("global__fire_ticks_increment", Component.text("Fire Ticks Increment")).initial(Double.toString(this.global.fireTicksIncrement)).build()
+            ))
+            .canCloseWithEscape(true)
+            .build();
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptKnockback(final KnockbackSource source) {
+        final LegacyKnockbackProperties properties = this.knockback.fromSource(source);
+        return DialogBase.builder(this.details.getDisplayName())
+            .body(List.of(
+                DialogBody.plainMessage(source.getDisplay())
+            ))
+            .inputs(List.of(
+            ))
+            .canCloseWithEscape(true)
+            .build();
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptProjectile(final ProjectileSource source) {
+        final ProjectileProperties properties = this.projectile.fromSource(source);
+        return DialogBase.builder(this.details.getDisplayName())
+            .body(List.of(
+                DialogBody.plainMessage(source.getDisplay())
+            ))
+            .inputs(List.of(
+            ))
+            .canCloseWithEscape(true)
+            .build();
+    }
+
+    @Override
+    public DialogBase getEditDialogPromptPearl() {
+        return DialogBase.builder(this.details.getDisplayName())
+            .body(List.of(
+                DialogBody.plainMessage(Component.text("Pearl Behavior"))
+            ))
+            .inputs(List.of(
             ))
             .canCloseWithEscape(true)
             .build();
