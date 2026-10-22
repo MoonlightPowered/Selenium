@@ -1,27 +1,20 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.configuration.AbstractDialogConfigurablePojo;
 import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
-import com.moonlightpowered.selenium.configuration.misc.KnockbackSource;
-import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
-import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import net.kyori.adventure.text.Component;
-import net.minecraft.nbt.CompoundTag;
+import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import org.jspecify.annotations.NullMarked;
-import java.util.List;
 
 @NullMarked
-public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePojo<ConfigModernCombatProfilePojo> {
+public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModernCombatProfilePojo> {
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");
@@ -145,47 +138,6 @@ public class ConfigModernCombatProfilePojo extends AbstractDialogConfigurablePoj
         @Key("target-damage")
         public float targetDamage = 0.0F;
 
-    }
-
-
-
-
-    @Override
-    public DialogBase getEditDialogPromptGlobal() {
-        return DialogBase.builder(Component.text(""))
-            .body(List.of())
-            .inputs(List.of())
-            .canCloseWithEscape(true)
-            .build();
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptKnockback(final KnockbackSource source) {
-        return null;
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptProjectile(final ProjectileSource source) {
-        return null;
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptPearl() {
-        return null;
-    }
-
-    @Override
-    public void setFromEditDialogPayload(final CompoundTag tag) {
-    }
-
-    @Override
-    public net.kyori.adventure.key.Key getEditDialogConfirmationKey() {
-        return SeleniumKey.key("profile_modern/edit/confirm");
-    }
-
-    @Override
-    public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
-        return SeleniumKey.key("profile_modern/edit/cancel");
     }
 
     @PostInject

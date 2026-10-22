@@ -4,12 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
-import com.moonlightpowered.selenium.command.argument.CombatProfileConfigArgument;
-import com.moonlightpowered.selenium.command.argument.EnumTypeArgument;
 import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
-import com.moonlightpowered.selenium.configuration.misc.KnockbackSource;
-import com.moonlightpowered.selenium.configuration.misc.LocatableConfigContainer;
-import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.PaperCommands;
@@ -23,16 +18,10 @@ import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import com.moonlightpowered.selenium.service.CombatProfileService;
 import com.moonlightpowered.selenium.service.ConfigHandlerService;
-import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
@@ -143,47 +132,6 @@ public class SeleniumCommand {
                         )
                     )
                 )
-                .then(Commands.literal("edit")
-                    .requires(s -> s.getSender() instanceof Player)
-                    .then(Commands.argument("profile", new CombatProfileConfigArgument())
-                        .then(Commands.literal("knockback")
-                            .then(Commands.argument("source", new EnumTypeArgument<>(KnockbackSource.class))
-                                .executes(ctx -> {
-                                    final Player player = (Player) ctx.getSource().getSender();
-                                    final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
-                                    final KnockbackSource source = ctx.getArgument("source", KnockbackSource.class);
-                                    SeleniumCommand.showRemoteConfigurationDialog(player, container, container.config().getEditDialogPromptKnockback(source));
-                                    return Command.SINGLE_SUCCESS;
-                                })
-                            )
-                        )
-                        .then(Commands.literal("projectile")
-                            .then(Commands.argument("source", new EnumTypeArgument<>(ProjectileSource.class))
-                                .executes(ctx -> {
-                                    final Player player = (Player) ctx.getSource().getSender();
-                                    final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
-                                    final ProjectileSource source = ctx.getArgument("source", ProjectileSource.class);
-                                    SeleniumCommand.showRemoteConfigurationDialog(player, container, container.config().getEditDialogPromptProjectile(source));
-                                    return Command.SINGLE_SUCCESS;
-                                })
-                            )
-                        )
-                        .then(Commands.literal("pearl")
-                            .executes(ctx -> {
-                                final Player player = (Player) ctx.getSource().getSender();
-                                final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
-                                SeleniumCommand.showRemoteConfigurationDialog(player, container, container.config().getEditDialogPromptPearl());
-                                return Command.SINGLE_SUCCESS;
-                            })
-                        )
-                        .executes(ctx -> {
-                            final Player player = (Player) ctx.getSource().getSender();
-                            final LocatableConfigContainer<?> container = ctx.getArgument("profile", LocatableConfigContainer.class);
-                            SeleniumCommand.showRemoteConfigurationDialog(player, container, container.config().getEditDialogPromptGlobal());
-                            return Command.SINGLE_SUCCESS;
-                        })
-                    )
-                )
                 .then(Commands.literal("delete")
                     .then(Commands.argument("key", new CombatProfileArgument())
                         .executes(ctx -> {
@@ -243,23 +191,6 @@ public class SeleniumCommand {
 
         PaperCommands.INSTANCE.registerWithFlagsInternal(null, "pufferfish", "Selenium", command, "Selenium related commands", List.of(), Set.of());
 
-    }
-
-    private static void showRemoteConfigurationDialog(final Player player, final LocatableConfigContainer<?> container, final DialogBase dialog) {
-        player.showDialog(
-            Dialog.create(builder -> builder.empty().base(dialog).type(
-                DialogType.confirmation(
-                    ActionButton.builder(Component.text("Confirm", TextColor.color(0x34C75A)))
-                        .tooltip(Component.text("The profile will be saved"))
-                        .action(DialogAction.customClick(container.config().getEditDialogConfirmationKey(), null))
-                        .build(),
-                    ActionButton.builder(Component.text("Cancel", TextColor.color(0xFF5252)))
-                        .tooltip(Component.text("No changes will be made"))
-                        .action(DialogAction.customClick(container.config().getEditDialogCancellationKey(), null))
-                        .build()
-                )
-            ))
-        );
     }
 
 }

@@ -1,29 +1,20 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
-import com.moonlightpowered.selenium.configuration.AbstractDialogConfigurablePojo;
 import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
-import com.moonlightpowered.selenium.configuration.misc.KnockbackSource;
-import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
-import com.moonlightpowered.selenium.key.SeleniumKey;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
 import com.moonlightpowered.selenium.combat.CombatType;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import net.kyori.adventure.text.Component;
-import net.minecraft.nbt.CompoundTag;
+import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import org.jspecify.annotations.NullMarked;
-import java.util.List;
 
 @NullMarked
-public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePojo<ConfigLegacyCombatProfilePojo> {
+public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacyCombatProfilePojo> {
 
     @Section("info")
     public ConfigInfo info = new ConfigInfo("1.0");
@@ -147,90 +138,6 @@ public class ConfigLegacyCombatProfilePojo extends AbstractDialogConfigurablePoj
         @Key("target-damage")
         public float targetDamage = 0.0F;
 
-    }
-
-
-
-
-    @Override
-    public DialogBase getEditDialogPromptGlobal() {
-        return DialogBase.builder(this.details.getDisplayName())
-            .body(List.of(
-                DialogBody.plainMessage(Component.text("Global"))
-            ))
-            .inputs(List.of(
-                DialogInput.text("details__display_name", Component.text("Display Name")).initial(this.details.getDisplayNameString()).build(),
-                DialogInput.bool("global__projectiles_inherit_velocity", Component.text("Projectiles Inherit Velocity")).initial(this.global.projectilesInheritVelocity).build(),
-                DialogInput.bool("global__interrupts_sprint_on_hit", Component.text("Interrupts Sprint On Hit")).initial(this.global.interruptsSprintOnHit).build(),
-                DialogInput.bool("global__can_regenerate_on_saturation", Component.text("Can Regenerate On Saturation")).initial(this.global.canRegenerateOnSaturation).build(),
-                DialogInput.bool("global__can_sprint_crit", Component.text("Can Sprint Crit")).initial(this.global.canSprintCrit).build(),
-                DialogInput.bool("global__can_emit_attack_sounds", Component.text("Can Emit Attack Sounds")).initial(this.global.canEmitAttackSounds).build(),
-                DialogInput.bool("global__can_use_offhand", Component.text("Can Use Offhand")).initial(this.global.canUseOffhand).build(),
-                DialogInput.bool("global__can_ignore_zero_damage", Component.text("Can Ignore Zero Damage")).initial(this.global.canIgnoreZeroDamage).build(),
-                DialogInput.bool("global__can_jump_trim_movement", Component.text("Can Jump Trim Movement")).initial(this.global.canJumpTrimMovement).build(),
-                DialogInput.text("global__entity_interaction_range", Component.text("Entity Interaction Range")).initial(Double.toString(this.global.entityInteractionRange)).build(),
-                DialogInput.text("global__sprint_hit_speed_multiplier", Component.text("Sprint Hit Speed Multiplier")).initial(Double.toString(this.global.sprintHitSpeedMultiplier)).build(),
-                DialogInput.text("global__movement_sensitivity", Component.text("Movement Sensitivity")).initial(Double.toString(this.global.movementSensitivity)).build(),
-                DialogInput.text("global__regeneration_exhaustion", Component.text("Regeneration Exhaustion")).initial(Double.toString(this.global.regenerationExhaustion)).build(),
-                DialogInput.text("global__critical_multiplier", Component.text("Critical Multiplier")).initial(Double.toString(this.global.criticalMultiplier)).build(),
-                DialogInput.text("global__knockback_extra_multiplier", Component.text("Knockback Extra Multiplier")).initial(Double.toString(this.global.knockbackExtraMultiplier)).build(),
-                DialogInput.text("global__invulnerability_ticks", Component.text("Invulnerability Ticks")).initial(Double.toString(this.global.invulnerabilityTicks)).build(),
-                DialogInput.text("global__fire_ticks_increment", Component.text("Fire Ticks Increment")).initial(Double.toString(this.global.fireTicksIncrement)).build()
-            ))
-            .canCloseWithEscape(true)
-            .build();
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptKnockback(final KnockbackSource source) {
-        final LegacyKnockbackProperties properties = this.knockback.fromSource(source);
-        return DialogBase.builder(this.details.getDisplayName())
-            .body(List.of(
-                DialogBody.plainMessage(source.getDisplay())
-            ))
-            .inputs(List.of(
-            ))
-            .canCloseWithEscape(true)
-            .build();
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptProjectile(final ProjectileSource source) {
-        final ProjectileProperties properties = this.projectile.fromSource(source);
-        return DialogBase.builder(this.details.getDisplayName())
-            .body(List.of(
-                DialogBody.plainMessage(source.getDisplay())
-            ))
-            .inputs(List.of(
-            ))
-            .canCloseWithEscape(true)
-            .build();
-    }
-
-    @Override
-    public DialogBase getEditDialogPromptPearl() {
-        return DialogBase.builder(this.details.getDisplayName())
-            .body(List.of(
-                DialogBody.plainMessage(Component.text("Pearl Behavior"))
-            ))
-            .inputs(List.of(
-            ))
-            .canCloseWithEscape(true)
-            .build();
-    }
-
-    @Override
-    public void setFromEditDialogPayload(final CompoundTag tag) {
-    }
-
-    @Override
-    public net.kyori.adventure.key.Key getEditDialogConfirmationKey() {
-        return SeleniumKey.key("profile_legacy/edit/confirm");
-    }
-
-    @Override
-    public net.kyori.adventure.key.Key getEditDialogCancellationKey() {
-        return SeleniumKey.key("profile_legacy/edit/cancel");
     }
 
     @PostInject
