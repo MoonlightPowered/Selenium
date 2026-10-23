@@ -4,5 +4,5 @@ import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public record KnockbackVelocitySummary(Vector originalVelocity, Vector resultingVelocity, boolean shouldKnockback) {
+public record KnockbackVelocitySummary(Vector resultingVelocity, boolean shouldKnockback) {
 }

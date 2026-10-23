@@ -41,7 +41,7 @@ public abstract class AbstractModernKnockbackProfile<T extends VanillaModernKnoc
             deltaMovement.z / properties.getHorizontalFriction() - deltaVector.z
         );
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement), true);
+        return new KnockbackVelocitySummary(CraftVector.toBukkit(targetMovement), true);
     }
 
     @Override

@@ -37,7 +37,7 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
             targetMovement = new Vec3(targetMovement.x(), properties.getVerticalLimit(), targetMovement.z());
         }
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(deltaMovement), CraftVector.toBukkit(targetMovement), thiz.getRandom().nextDouble() >= resistanceChance);
+        return new KnockbackVelocitySummary(CraftVector.toBukkit(targetMovement), thiz.getRandom().nextDouble() >= resistanceChance);
     }
 
     @Override

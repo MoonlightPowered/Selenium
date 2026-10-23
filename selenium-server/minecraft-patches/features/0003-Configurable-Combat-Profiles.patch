@@ -5,7 +5,7 @@ Subject: [PATCH] Configurable Combat Profiles
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
-index 328784ba08236553e49d62320b79f7222292412f..6680bbad957238a5db45c4725b4984be4f77556f 100644
+index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c22216291ffe80c9 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 @@ -449,6 +449,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
@@ -168,7 +168,7 @@ index 9e770b69ac71c57d2e33795d4565b55f08e3751a..47ae8156003bc352e3ffe06b11d233d6
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 3d223e64ea6569be8ad9a4abba73215e5f40b6c5..b0d2235597b6e233cc26ba70f61905d87a56a271 100644
+index 3b3c979e5998ea80e842ace872e9cbf0cfcfaf08..bc4f69105e5984dde6253f7c7c41876b5649a1c6 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2834,6 +2834,11 @@ public abstract class Entity
@@ -202,7 +202,7 @@ index 3d223e64ea6569be8ad9a4abba73215e5f40b6c5..b0d2235597b6e233cc26ba70f61905d8
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..44b4764bca639ab56aad42da2899e0790d6d9403 100644
+index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..dd8b846e0d40e412fbe4595e22f110dc410fdac4 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -231,9 +231,9 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..44b4764bca639ab56aad42da2899e079
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
++            final Vec3 originalVelocity = this.getDeltaMovement();
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombat.getKnockback();
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary summary = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, profile, power, xd, zd, source, damage, comesFromEffect);
-+            final Vec3 originalVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.originalVelocity());
 +            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
 +            if (false) {
 +            // Selenium end - Knockback Profiles
@@ -327,7 +327,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 4068dc1cea4edca196dc0c58b4804e94dd07881e..f0e13a35a84c2cbe2455e0e7290750275c28e51e 100644
+index 4ba3fb85b0473b4e7aa237701034d25f84e955cd..850e9e3be6b883016bacb3fdbd732af32aa89bed 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1041,6 +1041,7 @@ public abstract class Player extends Avatar implements ContainerUser {
