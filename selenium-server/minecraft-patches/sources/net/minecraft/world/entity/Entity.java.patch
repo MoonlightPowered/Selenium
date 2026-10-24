@@ -1,10 +1,23 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5616,6 +_,7 @@
+@@ -5616,6 +_,20 @@
              return this.save;
          }
      }
-+    public void selenium$refreshDetails() {} // Selenium
++    // Selenium start - Entity Utilities
++    public Vec3 selenium$getDirection() {
++        final double rotX = this.getXRot();
++        final double rotY = this.getYRot();
++        final double xz = Math.cos(Math.toRadians(rotY));
++        return new Vec3(
++            -xz * Math.sin(Math.toRadians(rotX)),
++            -Math.sin(Math.toRadians(rotY)),
++            xz * Math.cos(Math.toRadians(rotX))
++        );
++    }
++    public void selenium$refreshDetails() {
++    }
++    // Selenium end - Entity Utilities
  
      // Paper start
      public boolean isTicking() {

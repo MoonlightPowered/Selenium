@@ -1,13 +1,20 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
+import org.bukkit.block.BlockType;
+import java.util.List;
+
 public interface PearlProfile {
 
     boolean canSpawnEndermite();
+
+    boolean canClipInsideBlocks();
 
     float getOwnerDamage();
 
     float getTargetDamage();
 
+    int getTeleportLeniency();
 
+    List<BlockType> getSkipInteractionOnUse();
 
 }

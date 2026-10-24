@@ -3,6 +3,7 @@ package com.moonlightpowered.selenium.configuration.combat;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
+import com.moonlightpowered.selenium.configuration.combat.pearl.PearlConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileProperties;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
@@ -123,27 +124,13 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
     );
 
     @Section("pearl")
-    public Pearl pearl = new Pearl();
-    public static class Pearl {
-
-        @Comment("Should pearls spawn endermites when landing")
-        @Key("can-spawn-endermite")
-        public boolean canSpawnEndermite = true;
-
-        @Comment("Damage to deal to the owner when landing")
-        @Key("owner-damage")
-        public float ownerDamage = 5.0F;
-
-        @Comment("Damage to deal to the entity it hits")
-        @Key("target-damage")
-        public float targetDamage = 0.0F;
-
-    }
+    public PearlConfiguration pearl = new PearlConfiguration();
 
     @PostInject
     @SuppressWarnings("unused")
     private void convert() {
         this.details.convert();
+        this.pearl.convert();
     }
 
 }

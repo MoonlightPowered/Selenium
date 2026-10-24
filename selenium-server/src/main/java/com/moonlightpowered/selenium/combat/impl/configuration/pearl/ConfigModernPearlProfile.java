@@ -3,7 +3,9 @@ package com.moonlightpowered.selenium.combat.impl.configuration.pearl;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
+import org.bukkit.block.BlockType;
 import org.jspecify.annotations.NullMarked;
+import java.util.List;
 
 @NullMarked
 public class ConfigModernPearlProfile implements PearlProfile, IConfigReloadable {
@@ -24,6 +26,11 @@ public class ConfigModernPearlProfile implements PearlProfile, IConfigReloadable
     }
 
     @Override
+    public boolean canClipInsideBlocks() {
+        return this.pojo.pearl.canClipInsideBlocks;
+    }
+
+    @Override
     public float getOwnerDamage() {
         return this.pojo.pearl.ownerDamage;
     }
@@ -31,6 +38,16 @@ public class ConfigModernPearlProfile implements PearlProfile, IConfigReloadable
     @Override
     public float getTargetDamage() {
         return this.pojo.pearl.targetDamage;
+    }
+
+    @Override
+    public int getTeleportLeniency() {
+        return this.pojo.pearl.teleportLeniency;
+    }
+
+    @Override
+    public List<BlockType> getSkipInteractionOnUse() {
+        return this.pojo.pearl.skipInteractionOnUse;
     }
 
 }

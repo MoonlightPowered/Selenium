@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/level/block/state/BlockBehaviour.java
++++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
+@@ -325,6 +_,11 @@
+         return 0;
+     }
+ 
++    // Selenium start
++    public VoxelShape selenium$getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
++        return this.getShape(state, level, pos, context);
++    }
++    // Selenium end
+     protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+         return Shapes.block();
+     }

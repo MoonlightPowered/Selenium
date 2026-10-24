@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Wed, 21 Oct 2026 22:49:52 -0500
+Subject: [PATCH] Pearls 1
+
+
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a917a7d3b5e53365023605a373995cdb08aec898 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+@@ -145,6 +145,27 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+                 Vec3 teleportPos = this.oldPosition();
+                 if (owner instanceof ServerPlayer player) {
+                     if (player.connection.isAcceptingMessages()) {
++                        // Selenium start
++                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
++                            final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
++                            final BlockPos selenium$blockPos = selenium$blockHitResult.getBlockPos();
++                            final BlockState selenium$blockState = level.getBlockState(selenium$blockPos);
++                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
++                                // FIXME: This assumes full blocks, it won't work for smaller voxel shapes
++                                teleportPos = new Vec3(
++                                    ((int) teleportPos.x()) + 0.5,
++                                    teleportPos.y(),
++                                    ((int) teleportPos.z()) + 0.5
++                                );
++                            }
++                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
++                                if (!selenium$blockState.getBlock().selenium$getShape(selenium$blockState, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty()).moonrise$isFullBlock()) {
++                                    teleportPos = this.selenium$applyLeniency(player, level, teleportPos, this.selenium$getDirection())
++                                        .orElse(teleportPos);
++                                }
++                            }
++                        }
++                        // Selenium end
+                         // CraftBukkit start
+                         // Store pre teleportation position as the teleport has been moved up.
+                         final double preTeleportX = player.getX(), preTeleportY = player.getY(), preTeleportZ = player.getZ();
+@@ -202,6 +223,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+             }
+         }
+     }
++    // Selenium start
++    private java.util.Optional<Vec3> selenium$applyLeniency(final ServerPlayer owner, final ServerLevel level, final Vec3 position, final Vec3 direction) {
++        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = owner.getBukkitEntity().getCombatProfile().getPearl();
++        for (int i = 0; i < selenium$pearlProfile.getTeleportLeniency(); ++i) {
++            final Vec3 pos = position.add(direction.scale(i));
++            if (!level.getBlockState(BlockPos.containing(pos)).isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) {
++                return java.util.Optional.of(pos.add(direction));
++            }
++        }
++        return java.util.Optional.empty();
++    }
++    // Selenium end
+ 
+     private static boolean isAllowedToTeleportOwner(final Entity owner, final Level newLevel) {
+         if (owner.level().dimension() == newLevel.dimension()) {
