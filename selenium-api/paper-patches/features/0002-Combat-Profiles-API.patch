@@ -22,10 +22,10 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index f456e99da44063f8a5c23472e58da24e1385fc22..59786faac36e0812818b0be6aaba3b78dcbe8c79 100644
+index d30cccedeb467567d95849ca945689e4b9cbba4f..562702d46c948fe3f11782fabe4508b47d12ec35 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2815,4 +2815,55 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2850,4 +2850,55 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping
@@ -82,10 +82,10 @@ index f456e99da44063f8a5c23472e58da24e1385fc22..59786faac36e0812818b0be6aaba3b78
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index ab18c028fd800a7b2da91e5c32a4547beea1d92b..dc30098bda2e5adba7d2a0e8f147c176434f8788 100644
+index fd75de933c11d336b14d7063227d4846102bbe80..42dbd16e177af907bf51353819b50b5f44a9f8c6 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
-@@ -1559,4 +1559,21 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
+@@ -1574,4 +1574,21 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
       */
      @Nullable
      Color getWaypointColor();
