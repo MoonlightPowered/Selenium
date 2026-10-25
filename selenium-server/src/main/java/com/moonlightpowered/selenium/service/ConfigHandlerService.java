@@ -116,7 +116,10 @@ public final class ConfigHandlerService {
     }
 
     public static void reloadAllConfigs() {
-        CONFIGS.values().forEach(container -> container.config().reload());
+        CONFIGS.values().forEach(container -> {
+            container.config().reload();
+            container.config().save();
+        });
     }
 
     public static boolean createCombatProfile(final Key key, final CombatType type) {
