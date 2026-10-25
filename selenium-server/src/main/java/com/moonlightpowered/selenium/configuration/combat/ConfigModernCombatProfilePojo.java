@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
+import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.pearl.PearlConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
@@ -98,7 +98,7 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
     }
 
     @Section("knockback")
-    public KnockbackConfiguration<ModernKnockbackProperties> knockback = new KnockbackConfiguration<>(
+    public ModernKnockbackConfiguration knockback = new ModernKnockbackConfiguration(
         new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
         new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
         new ModernKnockbackProperties(1.0, 1.0, 0.4, 2.0, 2.0, 1.0, 1.0, 0.4, 2.0, 2.0),
@@ -111,7 +111,7 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
     );
 
     @Section("projectile")
-    public ProjectileConfiguration<ProjectileProperties> projectile = new ProjectileConfiguration<>(
+    public ProjectileConfiguration projectile = new ProjectileConfiguration(
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F),

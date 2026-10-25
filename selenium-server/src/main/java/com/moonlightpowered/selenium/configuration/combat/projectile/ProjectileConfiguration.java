@@ -1,42 +1,40 @@
 package com.moonlightpowered.selenium.configuration.combat.projectile;
 
-import com.moonlightpowered.selenium.configuration.misc.ProjectileSource;
 import de.bsommerfeld.jshepherd.annotation.Section;
-import org.jspecify.annotations.NonNull;
 
-public class ProjectileConfiguration<T> {
+public class ProjectileConfiguration {
 
     @Section("arrow")
-    public T arrow;
+    public ProjectileProperties arrow;
 
     @Section("spectral-arrow")
-    public T spectralArrow;
+    public ProjectileProperties spectralArrow;
 
     @Section("trident")
-    public T trident;
+    public ProjectileProperties trident;
 
     @Section("thrown-potion")
-    public T thrownPotion;
+    public ProjectileProperties thrownPotion;
 
     @Section("snowball")
-    public T snowball;
+    public ProjectileProperties snowball;
 
     @Section("egg")
-    public T egg;
+    public ProjectileProperties egg;
 
     @Section("enderpearl")
-    public T enderpearl;
+    public ProjectileProperties enderpearl;
 
     @Section("experience-bottle")
-    public T experienceBottle;
+    public ProjectileProperties experienceBottle;
 
     @Section("fishing-hook")
-    public T fishingHook;
+    public ProjectileProperties fishingHook;
 
     private ProjectileConfiguration() {
     }
 
-    public ProjectileConfiguration(final T arrow, final T spectralArrow, final T trident, final T thrownPotion, final T snowball, final T egg, final T enderpearl, final T experienceBottle, final T fishingHook) {
+    public ProjectileConfiguration(final ProjectileProperties arrow, final ProjectileProperties spectralArrow, final ProjectileProperties trident, final ProjectileProperties thrownPotion, final ProjectileProperties snowball, final ProjectileProperties egg, final ProjectileProperties enderpearl, final ProjectileProperties experienceBottle, final ProjectileProperties fishingHook) {
         this.arrow = arrow;
         this.spectralArrow = spectralArrow;
         this.trident = trident;
@@ -46,20 +44,6 @@ public class ProjectileConfiguration<T> {
         this.enderpearl = enderpearl;
         this.experienceBottle = experienceBottle;
         this.fishingHook = fishingHook;
-    }
-
-    public T fromSource(final @NonNull ProjectileSource source) {
-        return switch (source) {
-            case ARROW -> this.arrow;
-            case SPECTRAL_ARROW -> this.spectralArrow;
-            case TRIDENT -> this.trident;
-            case THROWN_POTION -> this.thrownPotion;
-            case SNOWBALL -> this.snowball;
-            case EGG -> this.egg;
-            case ENDERPEARL -> this.enderpearl;
-            case EXPERIENCE_BOTTLE -> this.experienceBottle;
-            case FISHING_HOOK -> this.fishingHook;
-        };
     }
 
 }

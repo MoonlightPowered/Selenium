@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
-import com.moonlightpowered.selenium.configuration.combat.knockback.KnockbackConfiguration;
+import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.LegacyKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.pearl.PearlConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.projectile.ProjectileConfiguration;
@@ -98,7 +98,7 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     }
 
     @Section("knockback")
-    public KnockbackConfiguration<LegacyKnockbackProperties> knockback = new KnockbackConfiguration<>(
+    public LegacyKnockbackConfiguration knockback = new LegacyKnockbackConfiguration(
         new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
         new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
         new LegacyKnockbackProperties(0.4, 0.4, 0.4000000059604645, 0.5, 0.1, 2.0, 2.0),
@@ -111,7 +111,7 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     );
 
     @Section("projectile")
-    public ProjectileConfiguration<ProjectileProperties> projectile = new ProjectileConfiguration<>(
+    public ProjectileConfiguration projectile = new ProjectileConfiguration(
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.6F, 0.0F, 0.0F, 1.0F),
         new ProjectileProperties(3.0F, 0.05, 0.99F, 0.99F, 0.0F, 0.0F, 1.0F),
