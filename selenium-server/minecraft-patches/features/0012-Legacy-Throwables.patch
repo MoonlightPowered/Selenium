@@ -5,7 +5,7 @@ Subject: [PATCH] Legacy Throwables
 
 
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-index ea1bae392fa4461a9925b5a9036d04ce99f613ed..3388efb5d4962e2712c1eac81127b59a6e06ebcb 100644
+index 6e3159849f30171e3828fa9301f3703786f6966b..ee39d47b66e32cdc26d96bf8dca97afb49b07585 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 +++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 @@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
@@ -25,23 +25,26 @@ index ea1bae392fa4461a9925b5a9036d04ce99f613ed..3388efb5d4962e2712c1eac81127b59a
          this.applyGravity();
          this.applyInertia();
 -        HitResult result = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-+        HitResult result = ProjectileUtil.selenium$getHitResultOnMoveVector(this, this::canHitEntity, 0.3F); // Selenium - Legacy Throwables
++        HitResult result = this.selenium$getHitResultOnMoveVector(this::canHitEntity); // Selenium - Legacy Throwables
          Vec3 newPosition;
          if (result.getType() != HitResult.Type.MISS) {
              newPosition = result.getLocation();
-@@ -59,8 +61,15 @@ public abstract class ThrowableProjectile extends Projectile {
+@@ -59,8 +61,18 @@ public abstract class ThrowableProjectile extends Projectile {
          super.tick();
          if (result.getType() != HitResult.Type.MISS && this.isAlive()) {
              this.preHitTargetOrDeflectSelf(result); // CraftBukkit - projectile hit event
 +            this.selenium$leftOwnerTickCounter = 0; // Selenium
          }
      }
-+    // Selenium start - Bow boosting
++    // Selenium start - Legacy Throwables
 +    @Override
 +    protected boolean isOutsideOwnerCollisionRange() {
-+        return this.selenium$leftOwnerTickCounter >= 5;
++        return this.selenium$leftOwnerTickCounter >= 5; // Bow boosting
 +    }
-+    // Selenium end - Bow boosting
++    protected HitResult selenium$getHitResultOnMoveVector(final java.util.function.Predicate<net.minecraft.world.entity.Entity> matching) {
++        return ProjectileUtil.selenium$getHitResultOnMoveVector(this, matching, 0.3F);
++    }
++    // Selenium end - Legacy Throwables
  
      private void applyInertia() {
          Vec3 movement = this.getDeltaMovement();
