@@ -5,10 +5,10 @@ Subject: [PATCH] Pearls 1
 
 
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a917a7d3b5e53365023605a373995cdb08aec898 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..56cb87bb26486a98de8737003c20cd005505aaf5 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,6 +145,27 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,6 +145,56 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
@@ -18,12 +18,41 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a917a7d3b5e53365023605a373995cdb
 +                            final BlockPos selenium$blockPos = selenium$blockHitResult.getBlockPos();
 +                            final BlockState selenium$blockState = level.getBlockState(selenium$blockPos);
 +                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
-+                                // FIXME: This assumes full blocks, it won't work for smaller voxel shapes
-+                                teleportPos = new Vec3(
-+                                    ((int) teleportPos.x()) + 0.5,
-+                                    teleportPos.y(),
-+                                    ((int) teleportPos.z()) + 0.5
-+                                );
++                                final net.minecraft.core.Direction selenium$direction = selenium$blockHitResult.getDirection();
++                                final net.minecraft.core.Direction selenium$opposite = selenium$direction.getOpposite();
++                                if (selenium$direction.get3DDataValue() > 1) { // Ignores UP (0) and DOWN (1)
++                                    teleportPos = new Vec3(
++                                        Math.floor(teleportPos.x()) + (((double) selenium$opposite.getStepX()) / 2.0),
++                                        teleportPos.y(),
++                                        Math.floor(teleportPos.z()) + (((double) selenium$opposite.getStepY()) / 2.0)
++                                    );
++                                } else {
++                                    final BlockPos selenium$verticalAdjacentBlockPos = new BlockPos(
++                                        selenium$blockPos.getX(),
++                                        selenium$blockPos.getY() + selenium$opposite.getStepY(),
++                                        selenium$blockPos.getZ()
++                                    );
++                                    final BlockState selenium$verticalAdjacent = level.getBlockState(selenium$verticalAdjacentBlockPos);
++                                    final net.minecraft.world.phys.shapes.VoxelShape selenium$shape = selenium$verticalAdjacent.getBlock().selenium$getShape(selenium$verticalAdjacent, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty());
++                                    if (!selenium$shape.moonrise$isFullBlock()) {
++                                        final Vec3 selenium$oldPos = this.oldPosition();
++                                        final net.minecraft.world.phys.AABB selenium$aabb = selenium$shape.bounds();
++                                        final double selenium$left = selenium$oldPos.x() - selenium$aabb.minX;
++                                        final double selenium$right = selenium$aabb.maxX - selenium$oldPos.x();
++                                        final double selenium$back = selenium$oldPos.z() - selenium$aabb.minZ;
++                                        final double selenium$front = selenium$aabb.maxZ - selenium$oldPos.z();
++                                        final double selenium$min = Math.min(Math.min(selenium$left, selenium$right), Math.min(selenium$back, selenium$front));
++                                        if (selenium$min == selenium$left) {
++                                            teleportPos = new Vec3(selenium$oldPos.x() - 0.5, selenium$oldPos.y(), selenium$oldPos.z());
++                                        } else if (selenium$min == selenium$right) {
++                                            teleportPos = new Vec3(selenium$oldPos.x() + 0.5, selenium$oldPos.y(), selenium$oldPos.z());
++                                        } else if (selenium$min == selenium$back) {
++                                            teleportPos = new Vec3(selenium$oldPos.x(), selenium$oldPos.y(), selenium$oldPos.z() - 0.5);
++                                        } else {
++                                            teleportPos = new Vec3(selenium$oldPos.x(), selenium$oldPos.y(), selenium$oldPos.z() + 0.5);
++                                        }
++                                    }
++                                }
 +                            }
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
 +                                if (!selenium$blockState.getBlock().selenium$getShape(selenium$blockState, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty()).moonrise$isFullBlock()) {
@@ -36,7 +65,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a917a7d3b5e53365023605a373995cdb
                          // CraftBukkit start
                          // Store pre teleportation position as the teleport has been moved up.
                          final double preTeleportX = player.getX(), preTeleportY = player.getY(), preTeleportZ = player.getZ();
-@@ -202,6 +223,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -202,6 +252,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              }
          }
      }
