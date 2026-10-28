@@ -17,7 +17,7 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9e770b69ac71c57d2e33795d4565b55f08e3751a..47ae8156003bc352e3ffe06b11d233d6d2fb1193 100644
+index 3530aebbbb8e65ae9b9137c5dced21b6d8a1ea1b..d599661bcd63151f9b219e1e9ca593b8af0fe548 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1112,7 +1112,7 @@ public class ServerGamePacketListenerImpl
@@ -168,10 +168,10 @@ index 9e770b69ac71c57d2e33795d4565b55f08e3751a..47ae8156003bc352e3ffe06b11d233d6
                  if (this.dropSpamThrottler.isUnderThreshold()) {
                      this.dropSpamThrottler.increment();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 3b3c979e5998ea80e842ace872e9cbf0cfcfaf08..bc4f69105e5984dde6253f7c7c41876b5649a1c6 100644
+index 91b74a46dc0be5123458f51d8efa5322cba997b6..0e1beb1ba903c8c2442da1dbbf2e2be8f59d7976 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -2834,6 +2834,11 @@ public abstract class Entity
+@@ -2835,6 +2835,11 @@ public abstract class Entity
                  output.putBoolean("Paper.FreezeLock", true);
              }
              // Paper end
@@ -183,7 +183,7 @@ index 3b3c979e5998ea80e842ace872e9cbf0cfcfaf08..bc4f69105e5984dde6253f7c7c41876b
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Saving entity NBT");
              CrashReportCategory category = report.addCategory("Entity being saved");
-@@ -2963,6 +2968,17 @@ public abstract class Entity
+@@ -2964,6 +2969,17 @@ public abstract class Entity
              }
              freezeLocked = input.getBooleanOr("Paper.FreezeLock", false);
              // Paper end
