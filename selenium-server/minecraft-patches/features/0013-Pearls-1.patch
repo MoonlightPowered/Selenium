@@ -5,10 +5,10 @@ Subject: [PATCH] Pearls 1
 
 
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a6ebdaf7de5f8c00d785fc39568799368157adfe 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..f26730fb64691935dcc4ffdc7c167813bb98d4dc 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,6 +145,54 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,6 +145,60 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
@@ -19,8 +19,8 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a6ebdaf7de5f8c00d785fc3956879936
 +                            final BlockState selenium$blockState = level.getBlockState(selenium$blockPos);
 +                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
 +                                final net.minecraft.core.Direction selenium$direction = selenium$blockHitResult.getDirection();
++                                final net.minecraft.world.phys.Vec3 selenium$oldPos = this.oldPosition();
 +                                if (selenium$direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
-+                                    final Vec3 selenium$oldPos = this.oldPosition();
 +                                    final BlockPos selenium$verticalAdjacentBlockPos = new BlockPos(
 +                                        selenium$blockPos.getX(),
 +                                        selenium$blockPos.getY() + selenium$direction.getStepY(),
@@ -50,6 +50,12 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a6ebdaf7de5f8c00d785fc3956879936
 +                                            teleportPos = new Vec3(selenium$oldPos.x(), selenium$oldPos.y(), selenium$oldPos.z() + 0.5);
 +                                        }
 +                                    }
++                                } else {
++                                    teleportPos = new Vec3(
++                                        selenium$oldPos.x() + ((double) selenium$direction.getStepX() / 2.0),
++                                        selenium$oldPos.y(),
++                                        selenium$oldPos.z() + ((double) selenium$direction.getStepZ() / 2.0)
++                                    );
 +                                }
 +                            }
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
@@ -63,7 +69,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a6ebdaf7de5f8c00d785fc3956879936
                          // CraftBukkit start
                          // Store pre teleportation position as the teleport has been moved up.
                          final double preTeleportX = player.getX(), preTeleportY = player.getY(), preTeleportZ = player.getZ();
-@@ -202,6 +250,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -202,6 +256,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              }
          }
      }
