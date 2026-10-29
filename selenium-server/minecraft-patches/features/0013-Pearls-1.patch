@@ -5,10 +5,10 @@ Subject: [PATCH] Pearls 1
 
 
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..2e5170de774cebe61000bc8680879ce680101936 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..a6ebdaf7de5f8c00d785fc39568799368157adfe 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,6 +145,57 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,6 +145,54 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
@@ -19,29 +19,26 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..2e5170de774cebe61000bc8680879ce6
 +                            final BlockState selenium$blockState = level.getBlockState(selenium$blockPos);
 +                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
 +                                final net.minecraft.core.Direction selenium$direction = selenium$blockHitResult.getDirection();
-+                                final net.minecraft.core.Direction selenium$opposite = selenium$direction.getOpposite();
-+                                if (selenium$direction.get3DDataValue() > 1) { // Ignores UP (0) and DOWN (1)
-+                                    teleportPos = new Vec3(
-+                                        Math.floor(teleportPos.x()) + (((double) selenium$opposite.getStepX()) / 2.0),
-+                                        teleportPos.y(),
-+                                        Math.floor(teleportPos.z()) + (((double) selenium$opposite.getStepY()) / 2.0)
-+                                    );
-+                                } else {
++                                if (selenium$direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
 +                                    final Vec3 selenium$oldPos = this.oldPosition();
 +                                    final BlockPos selenium$verticalAdjacentBlockPos = new BlockPos(
 +                                        selenium$blockPos.getX(),
-+                                        selenium$blockPos.getY() + selenium$opposite.getStepY(),
++                                        selenium$blockPos.getY() + selenium$direction.getStepY(),
 +                                        selenium$blockPos.getZ()
 +                                    );
-+                                    final BlockState selenium$verticalAdjacent = level.getBlockState(  selenium$verticalAdjacentBlockPos);
++                                    final BlockState selenium$verticalAdjacent = level.getBlockState(selenium$verticalAdjacentBlockPos);
 +                                    final net.minecraft.world.phys.shapes.VoxelShape selenium$shape = net.minecraft.world.level.ClipContext.Block.COLLIDER.get(selenium$verticalAdjacent, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty());
 +                                    teleportPos = new Vec3(Math.floor(selenium$oldPos.x()) + 0.5, selenium$oldPos.y(), Math.floor(selenium$oldPos.z()) + 0.5);
-+                                    if (!selenium$shape.isEmpty()) {
++                                    if (!selenium$shape.isEmpty() && !selenium$shape.moonrise$isFullBlock()) {
 +                                        final net.minecraft.world.phys.AABB selenium$aabb = selenium$shape.bounds();
-+                                        final double selenium$left = selenium$oldPos.x() - selenium$aabb.minX;
-+                                        final double selenium$right = selenium$aabb.maxX - selenium$oldPos.x();
-+                                        final double selenium$back = selenium$oldPos.z() - selenium$aabb.minZ;
-+                                        final double selenium$front = selenium$aabb.maxZ - selenium$oldPos.z();
++                                        final double selenium$minX = (double) selenium$verticalAdjacentBlockPos.getX() + selenium$aabb.minX;
++                                        final double selenium$maxX = (double) selenium$verticalAdjacentBlockPos.getX() + selenium$aabb.maxX;
++                                        final double selenium$minZ = (double) selenium$verticalAdjacentBlockPos.getZ() + selenium$aabb.minZ;
++                                        final double selenium$maxZ = (double) selenium$verticalAdjacentBlockPos.getZ() + selenium$aabb.maxZ;
++                                        final double selenium$left = selenium$oldPos.x() - selenium$minX;
++                                        final double selenium$right = selenium$maxX - selenium$oldPos.x();
++                                        final double selenium$back = selenium$oldPos.z() - selenium$minZ;
++                                        final double selenium$front = selenium$maxZ - selenium$oldPos.z();
 +                                        final double selenium$min = Math.min(Math.min(selenium$left, selenium$right), Math.min(selenium$back, selenium$front));
 +                                        if (selenium$min == selenium$left) {
 +                                            teleportPos = new Vec3(selenium$oldPos.x() - 0.5, selenium$oldPos.y(), selenium$oldPos.z());
@@ -56,7 +53,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..2e5170de774cebe61000bc8680879ce6
 +                                }
 +                            }
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
-+                                if (!net.minecraft.world.level.ClipContext.Block.COLLIDER.get(selenium$blockState, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty()).isEmpty()) {
++                                if (!net.minecraft.world.level.ClipContext.Block.COLLIDER.get(selenium$blockState, level, selenium$blockPos, net.minecraft.world.phys.shapes.CollisionContext.empty()).moonrise$isFullBlock()) {
 +                                    teleportPos = this.selenium$applyLeniency(player, level, teleportPos, this.selenium$getDirection())
 +                                        .orElse(teleportPos);
 +                                }
@@ -66,7 +63,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..2e5170de774cebe61000bc8680879ce6
                          // CraftBukkit start
                          // Store pre teleportation position as the teleport has been moved up.
                          final double preTeleportX = player.getX(), preTeleportY = player.getY(), preTeleportZ = player.getZ();
-@@ -202,6 +253,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -202,6 +250,18 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              }
          }
      }
