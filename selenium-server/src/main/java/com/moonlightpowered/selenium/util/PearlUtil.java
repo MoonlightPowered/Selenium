@@ -122,8 +122,23 @@ public final class PearlUtil {
                 continue;
             }
             if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
+                pos = PearlUtil.locateBelowStandingBlock(level, position, leniency, i)
+                    .orElse(pos);
                 return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
             }
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<BlockPos> locateBelowStandingBlock(final ServerLevel level, final BlockPos position, final int leniency, final int used) {
+        BlockPos pos = position;
+        for (int i = used; i < leniency; ++i) {
+            final BlockPos below = pos.below();
+            final BlockState state = level.getBlockState(below);
+            if (!ClipContext.Block.COLLIDER.get(state, level, below, CollisionContext.empty()).isEmpty()) {
+                return Optional.of(pos);
+            }
+            pos = below;
         }
         return Optional.empty();
     }
