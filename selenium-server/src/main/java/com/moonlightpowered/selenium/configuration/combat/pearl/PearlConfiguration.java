@@ -5,14 +5,8 @@ import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import org.bukkit.Registry;
-import org.bukkit.block.BlockType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.List;
@@ -30,6 +24,10 @@ public class PearlConfiguration {
     @Key("can-clip-inside-blocks")
     public boolean canClipInsideBlocks = true;
 
+    @Comment("Should players preserve their velocity after being teleported")
+    @Key("can-preserve-velocity")
+    public boolean canPreserveVelocity = false;
+
     @Comment("Damage to deal to the owner when landing")
     @Key("owner-damage")
     public float ownerDamage = 5.0F;
@@ -41,11 +39,6 @@ public class PearlConfiguration {
     @Comment("Max distance allowed to teleport when hitting an assisted block")
     @Key("teleport-leniency")
     public int teleportLeniency = 0;
-
-    @Comment("Blocks that will not be interactable when holding a pearl")
-    @Key("skip-interaction-on-use")
-    private List<String> skipInteractionOnUseStrings = List.of();
-    public transient List<BlockType> skipInteractionOnUse;
 
     @Comment("Blocks candidate to be teleport-assisted")
     @Key("assisted-blocks")
@@ -75,7 +68,6 @@ public class PearlConfiguration {
     }
 
     public void convert() {
-        this.skipInteractionOnUse = this.skipInteractionOnUseStrings.stream().map(net.kyori.adventure.key.Key::key).map(Registry.BLOCK::getOrThrow).toList();
         this.assistedBlocks = this.assistedBlocksConfigs.stream().map(assisted -> {
             final Identifier identifier = Identifier.tryParse(assisted.key);
             if (identifier == null) {

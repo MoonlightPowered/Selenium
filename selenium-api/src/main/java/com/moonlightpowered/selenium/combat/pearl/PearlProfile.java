@@ -9,7 +9,9 @@ public interface PearlProfile {
 
     boolean canClipInsideBlocks();
 
-    // Can preserve velocity on teleport
+    boolean canPreserveVelocity();
+
+    // Can diagonal pearls clip
 
     float getOwnerDamage();
 
@@ -18,7 +20,5 @@ public interface PearlProfile {
     int getTeleportLeniency();
 
     List<PearlAssistedBlock> getAssistedBlocks();
-
-    List<BlockType> getSkipInteractionOnUse();
 
 }

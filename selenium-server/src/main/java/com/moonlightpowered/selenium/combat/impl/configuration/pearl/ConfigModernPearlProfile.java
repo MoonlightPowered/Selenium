@@ -4,7 +4,6 @@ import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
 import com.moonlightpowered.selenium.configuration.combat.ConfigModernCombatProfilePojo;
-import org.bukkit.block.BlockType;
 import org.jspecify.annotations.NullMarked;
 import java.util.List;
 
@@ -32,6 +31,11 @@ public class ConfigModernPearlProfile implements PearlProfile, IConfigReloadable
     }
 
     @Override
+    public boolean canPreserveVelocity() {
+        return this.pojo.pearl.canPreserveVelocity;
+    }
+
+    @Override
     public float getOwnerDamage() {
         return this.pojo.pearl.ownerDamage;
     }
@@ -49,11 +53,6 @@ public class ConfigModernPearlProfile implements PearlProfile, IConfigReloadable
     @Override
     public List<PearlAssistedBlock> getAssistedBlocks() {
         return this.pojo.pearl.assistedBlocks;
-    }
-
-    @Override
-    public List<BlockType> getSkipInteractionOnUse() {
-        return this.pojo.pearl.skipInteractionOnUse;
     }
 
 }
