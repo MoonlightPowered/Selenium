@@ -21,14 +21,14 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
     public Vector handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
 
+        Vec3 deltaMovement = thiz.getDeltaMovement();
         double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         if (thiz.getRandom().nextDouble() >= resistanceChance) {
-            return CraftVector.toBukkit(Vec3.ZERO);
+            return CraftVector.toBukkit(deltaMovement);
         }
 
         double magnitude = Math.sqrt(xd * xd + zd * zd);
 
-        Vec3 deltaMovement = thiz.getDeltaMovement();
         Vec3 targetMovement = deltaMovement
             .divide(properties.getHorizontalFriction(), properties.getVerticalFriction(), properties.getHorizontalFriction())
             .add(

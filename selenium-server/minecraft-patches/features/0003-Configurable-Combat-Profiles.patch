@@ -202,7 +202,7 @@ index 91b74a46dc0be5123458f51d8efa5322cba997b6..0e1beb1ba903c8c2442da1dbbf2e2be8
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada702ad7cd3f 100644
+index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e69c96589b 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -240,7 +240,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada70
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2091,15 +2097,18 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2091,15 +2097,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -253,15 +253,13 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada70
                  return;
              }
  
-+            if (!selenium$velocity.equals(Vec3.ZERO)) { // Selenium - Turn resistance scale back into chance
              this.needsSync = true;
 -            this.setDeltaMovement(deltaMovement.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ()));
 +            this.setDeltaMovement(selenium$originalVelocity.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ())); // Selenium
-+            } // Selenium
              // Paper end - knockback events
          }
      }
-@@ -3017,7 +3026,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3017,7 +3024,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  }
              }
              // Paper end - Prevent excessive velocity through repeated crits
@@ -270,7 +268,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada70
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3706,22 +3715,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3706,22 +3713,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -297,7 +295,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada70
              dy = 0.0;
          }
  
-@@ -4974,6 +4984,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4974,6 +4982,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
