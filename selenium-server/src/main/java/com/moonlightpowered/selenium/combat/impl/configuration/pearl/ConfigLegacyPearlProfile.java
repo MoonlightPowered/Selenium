@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat.impl.configuration.pearl;
 
+import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
@@ -43,6 +44,11 @@ public class ConfigLegacyPearlProfile implements PearlProfile, IConfigReloadable
     @Override
     public int getTeleportLeniency() {
         return this.pojo.pearl.teleportLeniency;
+    }
+
+    @Override
+    public List<PearlAssistedBlock> getAssistedBlocks() {
+        return this.pojo.pearl.assistedBlocks;
     }
 
     @Override

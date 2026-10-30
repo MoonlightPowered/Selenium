@@ -1,6 +1,7 @@
 package com.moonlightpowered.selenium.combat.common.pearl;
 
 import com.google.common.collect.ImmutableList;
+import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import org.bukkit.block.BlockType;
 import java.util.List;
@@ -12,6 +13,7 @@ public class VanillaPearlProfile implements PearlProfile {
     private final float ownerDamage;
     private final float targetDamage;
     private final int teleportLeniency;
+    private final List<PearlAssistedBlock> assistedBlocks;
     private final List<BlockType> skipInteractionOnUse;
 
     public VanillaPearlProfile() {
@@ -21,6 +23,7 @@ public class VanillaPearlProfile implements PearlProfile {
             5.0F,
             0.0F,
             0,
+            List.of(),
             List.of()
         );
     }
@@ -31,6 +34,7 @@ public class VanillaPearlProfile implements PearlProfile {
         final float ownerDamage,
         final float targetDamage,
         final int teleportLeniency,
+        final List<PearlAssistedBlock> assistedBlocks,
         final List<BlockType> skipInteractionOnUse
     ) {
         this.canSpawnEndermite = canSpawnEndermite;
@@ -38,6 +42,7 @@ public class VanillaPearlProfile implements PearlProfile {
         this.ownerDamage = ownerDamage;
         this.targetDamage = targetDamage;
         this.teleportLeniency = teleportLeniency;
+        this.assistedBlocks = ImmutableList.copyOf(assistedBlocks);
         this.skipInteractionOnUse = ImmutableList.copyOf(skipInteractionOnUse);
     }
 
@@ -64,6 +69,11 @@ public class VanillaPearlProfile implements PearlProfile {
     @Override
     public int getTeleportLeniency() {
         return this.teleportLeniency;
+    }
+
+    @Override
+    public List<PearlAssistedBlock> getAssistedBlocks() {
+        return this.assistedBlocks;
     }
 
     @Override

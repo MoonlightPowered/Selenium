@@ -15,6 +15,8 @@ public interface PearlProfile {
 
     int getTeleportLeniency();
 
+    List<PearlAssistedBlock> getAssistedBlocks();
+
     List<BlockType> getSkipInteractionOnUse();
 
 }
