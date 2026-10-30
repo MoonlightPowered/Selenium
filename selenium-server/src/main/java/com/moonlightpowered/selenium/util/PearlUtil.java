@@ -122,7 +122,7 @@ public final class PearlUtil {
                 continue;
             }
             if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
-                pos = PearlUtil.locateBelowStandingBlock(level, position, leniency, i)
+                pos = PearlUtil.locateBelowStandingBlock(level, pos, leniency, i)
                     .orElse(pos);
                 return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
             }
