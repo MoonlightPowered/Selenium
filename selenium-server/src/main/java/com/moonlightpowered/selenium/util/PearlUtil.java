@@ -42,7 +42,7 @@ public final class PearlUtil {
             );
             final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
             final VoxelShape shape = ClipContext.Block.COLLIDER.get(adjacentBlockState, level, hitBlockPos, CollisionContext.empty());
-            teleportPos = new Vec3(Math.floor(originalTeleport.x()) + 0.5, originalTeleport.y(), Math.floor(originalTeleport.z()) + 0.5);
+            teleportPos = new Vec3(Math.floor(originalTeleport.x()) + 0.5, originalTeleport.y(), Math.floor(originalTeleport.z()) + 0.5); // Center
             if (!shape.isEmpty() && !shape.moonrise$isFullBlock()) {
                 final AABB aabb = shape.bounds();
 
@@ -58,20 +58,20 @@ public final class PearlUtil {
 
                 final double minimum = Math.min(Math.min(east, west), Math.min(north, south));
                 if (minimum == east) {
-                    teleportPos = new Vec3(originalTeleport.x() - 0.5, originalTeleport.y(), originalTeleport.z());
+                    teleportPos = new Vec3(originalTeleport.x() - CLIPPING_SETBACK, originalTeleport.y(), originalTeleport.z());
                 } else if (minimum == west) {
-                    teleportPos = new Vec3(originalTeleport.x() + 0.5, originalTeleport.y(), originalTeleport.z());
+                    teleportPos = new Vec3(originalTeleport.x() + CLIPPING_SETBACK, originalTeleport.y(), originalTeleport.z());
                 } else if (minimum == north) {
-                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() - 0.5);
+                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() - CLIPPING_SETBACK);
                 } else {
-                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() + 0.5);
+                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() + CLIPPING_SETBACK);
                 }
             }
         } else {
             teleportPos = new Vec3(
-                originalTeleport.x() + ((double) direction.getStepX() / 2.0),
+                originalTeleport.x() + ((double) direction.getStepX() * CLIPPING_SETBACK),
                 originalTeleport.y(),
-                originalTeleport.z() + ((double) direction.getStepZ() / 2.0)
+                originalTeleport.z() + ((double) direction.getStepZ() * CLIPPING_SETBACK)
             );
         }
         return teleportPos;
