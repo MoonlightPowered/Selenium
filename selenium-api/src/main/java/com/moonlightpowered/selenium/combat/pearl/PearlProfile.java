@@ -9,6 +9,8 @@ public interface PearlProfile {
 
     boolean canClipInsideBlocks();
 
+    // Can preserve velocity on teleport
+
     float getOwnerDamage();
 
     float getTargetDamage();

@@ -82,42 +82,47 @@ public final class PearlUtil {
             .stream()
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
+        final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
         final boolean isHitBlockStateAssisted = PearlUtil.isAny(hitBlockState, assisted);
 
         Vec3 teleportPos = originalTeleport;
-        if (hitResult.getDirection().get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
+        if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlUtil.applyLeniency(profile, level, teleportPos, pearl.selenium$getDirection())
+                teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
                     hitBlockPos.getX(),
-                    hitBlockPos.getY() + hitResult.getDirection().getStepY(),
+                    hitBlockPos.getY() + direction.getStepY(),
                     hitBlockPos.getZ()
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
                 if (PearlUtil.isAny(adjacentBlockState, assisted)) {
-                    teleportPos = PearlUtil.applyLeniency(profile, level, teleportPos, pearl.selenium$getDirection())
+                    teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
                         .orElse(teleportPos);
                 }
             }
         } else if (isHitBlockStateAssisted){
-            teleportPos = PearlUtil.applyLeniency(profile, level, teleportPos, pearl.selenium$getDirection())
+            teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, direction.getOpposite(), profile.getTeleportLeniency())
                 .orElse(teleportPos);
         }
 
         return teleportPos;
     }
 
-    private static Optional<Vec3> applyLeniency(final PearlProfile profile, final ServerLevel level, final Vec3 position, final Vec3 direction) {
-        for (int i = 0; i < profile.getTeleportLeniency(); ++i) {
-            final Vec3 pos = position.add(direction.scale(i));
-            final BlockPos blockPos = BlockPos.containing(pos);
-            if (ClipContext.Block.COLLIDER.get(level.getBlockState(blockPos), level, blockPos, CollisionContext.empty()).isEmpty()) {
-                return Optional.of(pos.add(direction));
+    private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
+        BlockPos pos = position;
+        for (int i = 0; i < leniency; ++i) {
+            pos = pos.relative(direction);
+            final BlockState state = level.getBlockState(pos);
+            if (PearlUtil.isAny(state, assistedBlocks)) {
+                continue;
+            }
+            if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
+                return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
             }
         }
         return Optional.empty();
