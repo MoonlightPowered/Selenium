@@ -202,7 +202,7 @@ index 91b74a46dc0be5123458f51d8efa5322cba997b6..0e1beb1ba903c8c2442da1dbbf2e2be8
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..dd8b846e0d40e412fbe4595e22f110dc410fdac4 100644
+index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..512f8b9c04b26b3191cd9bd5319ada702ad7cd3f 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -231,10 +231,10 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..dd8b846e0d40e412fbe4595e22f110dc
          if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
-+            final Vec3 originalVelocity = this.getDeltaMovement();
-+            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombat.getKnockback();
-+            final com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary summary = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, profile, power, xd, zd, source, damage, comesFromEffect);
-+            final Vec3 resultingVelocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(summary.resultingVelocity());
++            final Vec3 selenium$originalVelocity = this.getDeltaMovement();
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> selenium$profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombat.getKnockback();
++            final org.bukkit.util.Vector selenium$vector = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, selenium$profile, power, xd, zd, source, damage, comesFromEffect);
++            final Vec3 selenium$velocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(selenium$vector);
 +            if (false) {
 +            // Selenium end - Knockback Profiles
              Vec3 deltaMovement = this.getDeltaMovement();
@@ -247,16 +247,16 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..dd8b846e0d40e412fbe4595e22f110dc
 +            } // Selenium
              // Paper start - knockback events
 -            Vec3 knockback = targetMovement.subtract(deltaMovement);
-+            Vec3 knockback = resultingVelocity.subtract(originalVelocity); // Selenium
++            Vec3 knockback = selenium$velocity.subtract(selenium$originalVelocity); // Selenium
              io.papermc.paper.event.entity.EntityKnockbackEvent event = CraftEventFactory.callEntityKnockbackEvent(this.getBukkitEntity(), attacker, attacker, eventCause, power, knockback);
              if (event.isCancelled()) {
                  return;
              }
  
-+            if (summary.shouldKnockback()) { // Selenium - Turn resistance scale back into chance
++            if (!selenium$velocity.equals(Vec3.ZERO)) { // Selenium - Turn resistance scale back into chance
              this.needsSync = true;
 -            this.setDeltaMovement(deltaMovement.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ()));
-+            this.setDeltaMovement(originalVelocity.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ())); // Selenium
++            this.setDeltaMovement(selenium$originalVelocity.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ())); // Selenium
 +            } // Selenium
              // Paper end - knockback events
          }

@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.util;
 
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,6 +14,7 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.craftbukkit.util.CraftVector;
+import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -24,7 +24,7 @@ public class CombatProfileUtil {
         throw new IllegalStateException();
     }
 
-    public static <T> KnockbackVelocitySummary handleKnockbackProfile(
+    public static <T> Vector handleKnockbackProfile(
         final LivingEntity victim,
         final @Nullable Entity attacker,
         final KnockbackProfile<T> knockback,

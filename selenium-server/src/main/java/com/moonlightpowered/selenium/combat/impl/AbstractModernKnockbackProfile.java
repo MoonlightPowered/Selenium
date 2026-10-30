@@ -2,7 +2,6 @@ package com.moonlightpowered.selenium.combat.impl;
 
 import com.moonlightpowered.selenium.combat.impl.modern.knockback.VanillaModernKnockbackProperties;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public abstract class AbstractModernKnockbackProfile<T extends VanillaModernKnockbackProperties> implements KnockbackProfile<T> {
 
     @Override
-    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, VanillaModernKnockbackProperties properties, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public Vector handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, VanillaModernKnockbackProperties properties, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
 
         power *= 1.0 - thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
@@ -41,7 +40,7 @@ public abstract class AbstractModernKnockbackProfile<T extends VanillaModernKnoc
             deltaMovement.z / properties.getHorizontalFriction() - deltaVector.z
         );
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(targetMovement), true);
+        return CraftVector.toBukkit(targetMovement);
     }
 
     @Override

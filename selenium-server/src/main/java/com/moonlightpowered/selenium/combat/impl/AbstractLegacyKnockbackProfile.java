@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.combat.impl;
 
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackVelocitySummary;
 import com.moonlightpowered.selenium.combat.impl.legacy.knockback.VanillaLegacyKnockbackProperties;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -19,10 +18,14 @@ import org.jspecify.annotations.Nullable;
 public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnockbackProperties> implements KnockbackProfile<T> {
 
     @Override
-    public KnockbackVelocitySummary handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public Vector handleKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
 
         double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
+        if (thiz.getRandom().nextDouble() >= resistanceChance) {
+            return CraftVector.toBukkit(Vec3.ZERO);
+        }
+
         double magnitude = Math.sqrt(xd * xd + zd * zd);
 
         Vec3 deltaMovement = thiz.getDeltaMovement();
@@ -37,7 +40,7 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
             targetMovement = new Vec3(targetMovement.x(), properties.getVerticalLimit(), targetMovement.z());
         }
 
-        return new KnockbackVelocitySummary(CraftVector.toBukkit(targetMovement), thiz.getRandom().nextDouble() >= resistanceChance);
+        return CraftVector.toBukkit(targetMovement);
     }
 
     @Override

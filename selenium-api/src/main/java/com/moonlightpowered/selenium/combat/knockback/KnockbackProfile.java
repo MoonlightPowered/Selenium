@@ -99,7 +99,7 @@ public interface KnockbackProfile<T> {
      * @param comesFromEffect if the knockback was caused by an effect
      * @return A summary of the changes in velocity caused by the knockback
      */
-    KnockbackVelocitySummary handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect);
+    Vector handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect);
 
     /**
      * How the extra knockback or sprint knockback will be handled
