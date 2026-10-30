@@ -5,23 +5,21 @@ Subject: [PATCH] Pearls 1
 
 
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..fdba0ab4e22c1b83cb1804e68bc75a043a4ee9fc 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..6db5f84154cc67b3b5cc157d9b67d8594af24ad7 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,6 +145,19 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,6 +145,17 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
 +                        // Selenium start
 +                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
 +                            final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
-+                            final BlockPos selenium$blockPos = selenium$blockHitResult.getBlockPos();
-+                            final BlockState selenium$blockState = level.getBlockState(selenium$blockPos);
 +                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performClippingPrevention(level, teleportPos, selenium$blockHitResult);
 +                            }
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
-+                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, teleportPos, selenium$blockHitResult, selenium$blockState);
++                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, teleportPos, selenium$blockHitResult);
 +                            }
 +                        }
 +                        // Selenium end

@@ -77,12 +77,13 @@ public final class PearlUtil {
         return teleportPos;
     }
 
-    public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult, final BlockState hitBlockState) {
+    public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final List<ResourceKey<Block>> assisted = profile.getAssistedBlocks()
             .stream()
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
+        final BlockState hitBlockState = level.getBlockState(hitBlockPos);
         final boolean isHitBlockStateAssisted = PearlUtil.isAny(hitBlockState, assisted);
 
         Vec3 teleportPos = originalTeleport;
