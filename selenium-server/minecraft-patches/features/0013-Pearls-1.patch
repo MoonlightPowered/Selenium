@@ -38,19 +38,21 @@ index d599661bcd63151f9b219e1e9ca593b8af0fe548..b1c8176643b9a2429b7f55affca5b803
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..69751d8bbb0a4f2ca550b7fc6ac8e5ad3580a759 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..cd144828a013353ba16580b300d5ee104e5e1624 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,12 +145,29 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,12 +145,31 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
 +                        // Selenium start
 +                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance selenium$assistance = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.NONE;
++                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.ALLOWED;
 +                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
 +                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
 +                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performClippingPrevention(level, teleportPos, selenium$blockHitResult);
++                                selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.PREVENTED;
 +                            }
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
 +                                final Vec3 selenium$preAssistance = teleportPos;
@@ -68,7 +70,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..69751d8bbb0a4f2ca550b7fc6ac8e5ad
 +                        // Selenium start
 +                        final Vec3 selenium$velocity = selenium$pearlProfile.canPreserveVelocity() ? player.getDeltaMovement() : Vec3.ZERO;
 +                        ServerPlayer newOwner = player.selenium$teleport(new TeleportTransition(
-+                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), selenium$assistance, this.oldPosition());
++                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$assistance, selenium$clipping);
 +                        // Selenium end
                          if (newOwner == null) {
                              this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);

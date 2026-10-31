@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
-import org.bukkit.block.BlockType;
 import java.util.List;
 
 public interface PearlProfile {
@@ -11,8 +10,6 @@ public interface PearlProfile {
 
     boolean canPreserveVelocity();
 
-    // Can diagonal pearls clip
-
     float getOwnerDamage();
 
     float getTargetDamage();
@@ -20,5 +17,7 @@ public interface PearlProfile {
     int getTeleportLeniency();
 
     List<PearlAssistedBlock> getAssistedBlocks();
+
+    List<PearlAssistedBlock> getDiagonalClipAssistedBlocks();
 
 }

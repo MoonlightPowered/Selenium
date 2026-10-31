@@ -17,12 +17,14 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
 
     private final Location originalDestination;
     private final Assistance assistance;
+    private final Clipping clipping;
 
     @ApiStatus.Internal
-    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final Assistance assistance) {
+    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final Assistance assistance, final Clipping clipping) {
         super(player, from, to, TeleportCause.ENDER_PEARL);
         this.originalDestination = originalDestination;
         this.assistance = assistance;
+        this.clipping = clipping;
     }
 
     /**
@@ -43,6 +45,15 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         return this.assistance;
     }
 
+    /**
+     * Gets the block clipping result
+     *
+     * @return clipping result
+     */
+    public Clipping getClipping() {
+        return this.clipping;
+    }
+
     @Override
     public HandlerList getHandlers() {
         return HANDLER_LIST;
@@ -56,6 +67,12 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         NONE,
         SUCCESSFUL,
         FAILED,
+    }
+
+    public enum Clipping {
+        ALLOWED,
+        PREVENTED,
+        DIAGONAL,
     }
 
 }

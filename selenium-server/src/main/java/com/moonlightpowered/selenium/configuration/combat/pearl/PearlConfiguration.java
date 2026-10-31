@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,6 +48,14 @@ public class PearlConfiguration {
     );
     public transient List<PearlAssistedBlock> assistedBlocks;
 
+    @Comment("Blocks that will allow clipping when hit diagonally")
+    @Key("diagonal-clip-assisted-blocks")
+    private List<AssistedBlock> diagonalClipAssistedBlocksConfigs = List.of(
+        new AssistedBlock("minecraft:enchanting_table", true),
+        new AssistedBlock("minecraft:glass", true)
+    );
+    public transient List<PearlAssistedBlock> diagonalClipAssistedBlocks;
+
     public static class AssistedBlock {
 
         @Comment("Block namespaced key")
@@ -68,22 +77,27 @@ public class PearlConfiguration {
     }
 
     public void convert() {
-        this.assistedBlocks = this.assistedBlocksConfigs.stream().map(assisted -> {
-            final Identifier identifier = Identifier.tryParse(assisted.key);
-            if (identifier == null) {
-                LOGGER.error("The key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", assisted.key);
-                return Optional.empty();
-            }
-            final Optional<Block> optionalBlock = BuiltInRegistries.BLOCK.getOptional(identifier);
-            if (optionalBlock.isEmpty()) {
-                LOGGER.warn("No block exists under the key '{}'", assisted.key);
-                return Optional.empty();
-            }
-            return Optional.of(PearlAssistedBlock.of(
-                PaperAdventure.asAdventure(identifier),
-                assisted.canInteract
-            ));
-        }).filter(Optional::isPresent)
+        this.assistedBlocks = this.parseBlockAssistedConfigs(this.assistedBlocksConfigs);
+        this.diagonalClipAssistedBlocks = this.parseBlockAssistedConfigs(this.diagonalClipAssistedBlocksConfigs);
+    }
+
+    private List<PearlAssistedBlock> parseBlockAssistedConfigs(final Collection<AssistedBlock> assistedConfigs) {
+        return assistedConfigs.stream().map(assisted -> {
+                final Identifier identifier = Identifier.tryParse(assisted.key);
+                if (identifier == null) {
+                    LOGGER.error("The key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", assisted.key);
+                    return Optional.empty();
+                }
+                final Optional<Block> optionalBlock = BuiltInRegistries.BLOCK.getOptional(identifier);
+                if (optionalBlock.isEmpty()) {
+                    LOGGER.warn("No block exists under the key '{}'", assisted.key);
+                    return Optional.empty();
+                }
+                return Optional.of(PearlAssistedBlock.of(
+                    PaperAdventure.asAdventure(identifier),
+                    assisted.canInteract
+                ));
+            }).filter(Optional::isPresent)
             .map(Optional::get)
             .map(PearlAssistedBlock.class::cast)
             .toList();
