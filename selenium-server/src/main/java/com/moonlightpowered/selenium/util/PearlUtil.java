@@ -156,9 +156,7 @@ public final class PearlUtil {
             return originalTeleport;
         }
 
-        int clippedX = (adjacentX.getX() + adjacentZ.getX()) / 2;
-        int clippedZ = (adjacentX.getZ() + adjacentZ.getZ()) / 2;
-        return new Vec3(clippedX, ownerBlockPos.getY(), clippedZ);
+        return pearl.oldPosition();
     }
 
     private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
