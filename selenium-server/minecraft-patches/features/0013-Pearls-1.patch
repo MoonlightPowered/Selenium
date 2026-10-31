@@ -4,6 +4,39 @@ Date: Wed, 21 Oct 2026 22:49:52 -0500
 Subject: [PATCH] Pearls 1
 
 
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index d599661bcd63151f9b219e1e9ca593b8af0fe548..6e24498b4c0e684c8b4676db8e590f669b2eb15c 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -2186,12 +2186,19 @@ public class ServerGamePacketListenerImpl
+                         } else {
+                             SwingAnimation swingAnimation = itemStack.getInteractAnimation();
+                             // Paper start - Allow using signs inside spawn protection
+-                            final boolean passthroughSignInteraction = (level.paperConfig().spawn.allowUsingSignsInsideSpawnProtection && level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.SignBlock);
++                            final BlockState selenium$blockState = level.getBlockState(pos); // Selenium
++                            final boolean passthroughSignInteraction = (level.paperConfig().spawn.allowUsingSignsInsideSpawnProtection && selenium$blockState.getBlock() instanceof net.minecraft.world.level.block.SignBlock);
+                             if (!passthroughSignInteraction && this.server.isUnderSpawnProtection(level, pos, this.player)) {
+                                 this.player.sendSpawnProtectionMessage(pos);
+                             } else if (this.awaitingPositionFromClient == null && (level.mayInteract(this.player, pos) || passthroughSignInteraction)) {
+                                 // Paper end - Allow using signs inside spawn protection
+                                 this.player.stopUsingItem(); // CraftBukkit - SPIGOT-4706
++                                // Selenium start
++                                final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = this.getCraftPlayer().getCombatProfile().getPearl();
++                                if (itemStack.is(net.minecraft.world.item.Items.ENDER_PEARL) && !com.moonlightpowered.selenium.util.PearlUtil.canInteractWithBlockState(selenium$pearlProfile, selenium$blockState)) {
++                                    this.handleUseItem(new ServerboundUseItemPacket(hand, packet.sequence(), player.getYHeadRot(), player.getXRot(), packet.timestamp())); // Workaround, but ensures all the checks are the same and the events are triggered properly
++                                } else {
++                                // Selenium end
+                                 InteractionResult interactionResult = this.player.gameMode.useItemOn(this.player, level, itemStack, hand, blockHit);
+                                 if (interactionResult.consumesAction()) {
+                                     CriteriaTriggers.ANY_BLOCK_USE.trigger(this.player, blockHit.getBlockPos(), itemStack);
+@@ -2217,6 +2224,7 @@ public class ServerGamePacketListenerImpl
+                                     this.player
+                                         .swingAndResetAttackStrength(hand, swingAnimation, success.swingSource() != InteractionResult.SwingSource.PREDICTED);
+                                 }
++                                } // Selenium
+                             // Paper start - Fix inventory desync; MC-99075
+                             // From level.mayInteract(this.player, pos)
+                             } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5abdcaa29cd196f173e3c7d8058065136fa95b1f 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java

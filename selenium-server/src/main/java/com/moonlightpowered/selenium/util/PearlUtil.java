@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.util;
 
+import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.BlockPos;
@@ -150,6 +151,16 @@ public final class PearlUtil {
             }
         }
         return false;
+    }
+
+    public static boolean canInteractWithBlockState(final PearlProfile profile, final BlockState state) {
+        for (final PearlAssistedBlock assisted : profile.getAssistedBlocks()) {
+            final ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(assisted.key()));
+            if (state.is(key)) {
+                return assisted.canInteract();
+            }
+        }
+        return true;
     }
 
 }
