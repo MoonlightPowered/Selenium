@@ -38,10 +38,10 @@ index d599661bcd63151f9b219e1e9ca593b8af0fe548..b1c8176643b9a2429b7f55affca5b803
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..cd144828a013353ba16580b300d5ee104e5e1624 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..c6de61e15c56ee97fa9b9c27a4b0b34cf06932ba 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -145,12 +145,31 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -145,12 +145,38 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
@@ -58,6 +58,13 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..cd144828a013353ba16580b300d5ee10
 +                                final Vec3 selenium$preAssistance = teleportPos;
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
 +                                selenium$assistance = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.FAILED;
++                            }
++                            if (!selenium$pearlProfile.getDiagonalClipAssistedBlocks().isEmpty() && selenium$assistance != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL) {
++                                final Vec3 selenium$preAssistance = teleportPos;
++                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performDiagonalClipping(this, player, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
++                                if (teleportPos != selenium$preAssistance) {
++                                    selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.DIAGONAL;
++                                }
 +                            }
 +                        }
 +                        // Selenium end

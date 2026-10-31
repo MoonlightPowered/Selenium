@@ -5,9 +5,12 @@ import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +32,13 @@ public final class PearlUtil {
     }
 
     private static final double CLIPPING_SETBACK = 0.5D;
+
+    private static final double ANGLE_45 = 45.0;
+    private static final double ANGLE_135 = 135.0;
+    private static final double ANGLE_225 = 225.0;
+    private static final double ANGLE_315 = 315.0;
+
+    private static final double ANGLE_TOLERANCE = 15.0;
 
     public static Vec3 performClippingPrevention(final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final Direction direction = hitResult.getDirection();
@@ -112,6 +122,44 @@ public final class PearlUtil {
         }
 
         return teleportPos;
+    }
+
+    public static Vec3 performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+        final Vec3 ownerPosition = owner.position();
+        final BlockPos ownerBlockPos = BlockPos.containing(ownerPosition);
+        if (hitResult.getBlockPos().distManhattan(new Vec3i(ownerBlockPos.getX(), ownerBlockPos.getY(), ownerBlockPos.getZ())) > 1) { // Only lower adjacent blocks can trigger this
+            return originalTeleport;
+        }
+
+        final Vec3 pearlVelocity = pearl.getDeltaMovement();
+        double angle = Mth.wrapDegrees(Mth.atan2(pearlVelocity.z(), pearlVelocity.x()) * Mth.RAD_TO_DEG);
+        if (Math.abs(ANGLE_45 - angle) >= ANGLE_TOLERANCE
+            || Math.abs(ANGLE_135 - angle) >= ANGLE_TOLERANCE
+            || Math.abs(ANGLE_225 - angle) >= ANGLE_TOLERANCE
+            || Math.abs(ANGLE_315 - angle) >= ANGLE_TOLERANCE
+        ) {
+            return originalTeleport;
+        }
+
+        final Vec3 pearlUnitVelocity = pearlVelocity.normalize();
+        final int data3DX = (int) (pearlUnitVelocity.x() > 0 ? Math.ceil(pearlUnitVelocity.x()) : Math.floor(pearlUnitVelocity.x()));
+        final int data3DZ = (int) (pearlUnitVelocity.z() > 0 ? Math.ceil(pearlUnitVelocity.z()) : Math.floor(pearlUnitVelocity.z()));
+        final BlockPos adjacentX = ownerBlockPos.offset(data3DX, 0 , 0);
+        final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
+        final List<ResourceKey<Block>> assisted = profile.getAssistedBlocks()
+            .stream()
+            .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
+            .toList();
+
+        final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
+        final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
+        if (!PearlUtil.isAny(adjacentXBlockState, assisted) || !PearlUtil.isAny(adjacentZBlockState, assisted)) {
+            return originalTeleport;
+        }
+
+        int clippedX = (adjacentX.getX() + adjacentZ.getX()) / 2;
+        int clippedZ = (adjacentX.getZ() + adjacentZ.getZ()) / 2;
+        return new Vec3(clippedX, ownerBlockPos.getY(), clippedZ);
     }
 
     private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
