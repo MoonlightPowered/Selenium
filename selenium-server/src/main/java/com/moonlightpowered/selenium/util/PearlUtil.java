@@ -131,11 +131,11 @@ public final class PearlUtil {
         }
 
         final Vec3 pearlVelocity = pearl.getDeltaMovement();
-        double angle = Mth.wrapDegrees(Mth.atan2(pearlVelocity.z(), pearlVelocity.x()) * Mth.RAD_TO_DEG);
-        if (Math.abs(ANGLE_45 - angle) >= ANGLE_TOLERANCE
-            || Math.abs(ANGLE_135 - angle) >= ANGLE_TOLERANCE
-            || Math.abs(ANGLE_225 - angle) >= ANGLE_TOLERANCE
-            || Math.abs(ANGLE_315 - angle) >= ANGLE_TOLERANCE
+        double angle = Math.abs(Mth.wrapDegrees(Mth.atan2(pearlVelocity.z(), pearlVelocity.x()) * Mth.RAD_TO_DEG));
+        if ((ANGLE_45 - ANGLE_TOLERANCE > angle || angle > ANGLE_45 + ANGLE_TOLERANCE)
+            && (ANGLE_135 - ANGLE_TOLERANCE > angle || angle > ANGLE_135 + ANGLE_TOLERANCE)
+            && (ANGLE_225 - ANGLE_TOLERANCE > angle || angle > ANGLE_225 + ANGLE_TOLERANCE)
+            && (ANGLE_315 - ANGLE_TOLERANCE > angle || angle > ANGLE_315 + ANGLE_TOLERANCE)
         ) {
             return originalTeleport;
         }
@@ -145,7 +145,7 @@ public final class PearlUtil {
         final int data3DZ = (int) (pearlUnitVelocity.z() > 0 ? Math.ceil(pearlUnitVelocity.z()) : Math.floor(pearlUnitVelocity.z()));
         final BlockPos adjacentX = ownerBlockPos.offset(data3DX, 0 , 0);
         final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
-        final List<ResourceKey<Block>> assisted = profile.getAssistedBlocks()
+        final List<ResourceKey<Block>> assisted = profile.getDiagonalClipAssistedBlocks()
             .stream()
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
