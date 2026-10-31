@@ -21,7 +21,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NullMarked;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -96,7 +95,7 @@ public final class PearlUtil {
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
-        final boolean isHitBlockStateAssisted = PearlUtil.isAny(hitBlockState, assisted);
+        final boolean isHitBlockStateAssisted = hitBlockState.selenium$isAny(assisted);
 
         Vec3 teleportPos = originalTeleport;
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
@@ -111,7 +110,7 @@ public final class PearlUtil {
                     hitBlockPos.getZ()
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-                if (PearlUtil.isAny(adjacentBlockState, assisted)) {
+                if (adjacentBlockState.selenium$isAny(assisted)) {
                     teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
                         .orElse(teleportPos);
                 }
@@ -153,7 +152,7 @@ public final class PearlUtil {
 
         final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
         final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
-        if (!PearlUtil.isAny(adjacentXBlockState, assisted) || !PearlUtil.isAny(adjacentZBlockState, assisted)) {
+        if (!adjacentXBlockState.selenium$isAny(assisted) || !adjacentZBlockState.selenium$isAny(assisted)) {
             return originalTeleport;
         }
 
@@ -167,7 +166,7 @@ public final class PearlUtil {
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
-            if (PearlUtil.isAny(state, assistedBlocks)) {
+            if (state.selenium$isAny(assistedBlocks)) {
                 continue;
             }
             if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
@@ -190,15 +189,6 @@ public final class PearlUtil {
             pos = below;
         }
         return Optional.empty();
-    }
-
-    private static boolean isAny(final BlockState state, final Collection<ResourceKey<Block>> resourceKeys) {
-        for (final ResourceKey<Block> resourceKey : resourceKeys) {
-            if (state.is(resourceKey)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public static boolean canInteractWithBlockState(final PearlProfile profile, final BlockState state) {

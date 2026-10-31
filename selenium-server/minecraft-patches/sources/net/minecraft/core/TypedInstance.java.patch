@@ -1,0 +1,19 @@
+--- a/net/minecraft/core/TypedInstance.java
++++ b/net/minecraft/core/TypedInstance.java
+@@ -11,6 +_,16 @@
+         return this.typeHolder().tags();
+     }
+ 
++    // Selenium start
++    default boolean selenium$isAny(final Iterable<ResourceKey<T>> types) {
++        for (final ResourceKey<T> type : types) {
++            if (this.is(type)) {
++                return true;
++            }
++        }
++        return false;
++    }
++    // Selenium end
+     default boolean is(final TagKey<T> tag) {
+         return this.typeHolder().is(tag);
+     }
