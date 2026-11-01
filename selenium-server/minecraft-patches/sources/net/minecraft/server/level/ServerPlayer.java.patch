@@ -5,9 +5,9 @@
      @Override
      public @Nullable ServerPlayer teleport(TeleportTransition transition) { // Paper - make non-final
 +        // Selenium start
-+        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.ALLOWED);
++        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.ALLOWED);
 +    }
-+    public @Nullable ServerPlayer selenium$teleport(TeleportTransition transition, final Vec3 selenium$originalTo, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance selenium$assistance, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping selenium$clipping) {
++    public @Nullable ServerPlayer selenium$teleport(TeleportTransition transition, final Vec3 selenium$originalTo, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining selenium$chaining, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping selenium$clipping) {
 +        // Selenium end
          if (this.isSleeping()) return null; // CraftBukkit - SPIGOT-3154
          if (this.isRemoved()) {
@@ -21,7 +21,7 @@
 +            tpEvent = new com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent(
 +                this.getBukkitEntity(), enter, exit.clone(),
 +                org.bukkit.craftbukkit.util.CraftLocation.toBukkit(selenium$originalTo, newLevel, absolutePosition.yRot(), absolutePosition.xRot()),
-+                selenium$assistance, selenium$clipping
++                selenium$chaining, selenium$clipping
 +            );
 +            // Selenium end
          } else {

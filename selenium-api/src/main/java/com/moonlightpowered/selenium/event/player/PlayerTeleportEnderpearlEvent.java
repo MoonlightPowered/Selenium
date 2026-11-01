@@ -16,14 +16,14 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Location originalDestination;
-    private final Assistance assistance;
+    private final Chaining chaining;
     private final Clipping clipping;
 
     @ApiStatus.Internal
-    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final Assistance assistance, final Clipping clipping) {
+    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final Chaining chaining, final Clipping clipping) {
         super(player, from, to, TeleportCause.ENDER_PEARL);
         this.originalDestination = originalDestination;
-        this.assistance = assistance;
+        this.chaining = chaining;
         this.clipping = clipping;
     }
 
@@ -37,12 +37,12 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     }
 
     /**
-     * Gets the teleport assistance result
+     * Gets the teleport chaining result
      *
-     * @return assistance result
+     * @return chaining result
      */
-    public Assistance getAssistance() {
-        return this.assistance;
+    public Chaining getChaining() {
+        return this.chaining;
     }
 
     /**
@@ -63,7 +63,7 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         return HANDLER_LIST;
     }
 
-    public enum Assistance {
+    public enum Chaining {
         NONE,
         SUCCESSFUL,
         FAILED,

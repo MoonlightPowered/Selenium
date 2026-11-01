@@ -38,7 +38,7 @@ index d599661bcd63151f9b219e1e9ca593b8af0fe548..b1c8176643b9a2429b7f55affca5b803
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5215cdeb316dfa483ae4aec4a98ae30a100aab79 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..e09ff423af30f9af881490a0ab79119226b85eca 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -145,12 +145,38 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
@@ -46,7 +46,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5215cdeb316dfa483ae4aec4a98ae30a
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
 +                        // Selenium start
-+                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance selenium$assistance = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.NONE;
++                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining selenium$chaining = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.NONE;
 +                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.ALLOWED;
 +                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
 +                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
@@ -57,9 +57,9 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5215cdeb316dfa483ae4aec4a98ae30a
 +                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
 +                                final Vec3 selenium$preAssistance = teleportPos;
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
-+                                selenium$assistance = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL;
++                                selenium$chaining = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.SUCCESSFUL;
 +                            }
-+                            if (selenium$assistance != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL) {
++                            if (selenium$chaining != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.SUCCESSFUL) {
 +                                final Vec3 selenium$preAssistance = teleportPos;
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performDiagonalClipping(this, player, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
 +                                if (teleportPos != selenium$preAssistance) {
@@ -77,7 +77,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5215cdeb316dfa483ae4aec4a98ae30a
 +                        // Selenium start
 +                        final Vec3 selenium$velocity = selenium$pearlProfile.canPreserveVelocity() ? player.getDeltaMovement() : Vec3.ZERO;
 +                        ServerPlayer newOwner = player.selenium$teleport(new TeleportTransition(
-+                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$assistance, selenium$clipping);
++                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$chaining, selenium$clipping);
 +                        // Selenium end
                          if (newOwner == null) {
                              this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);
