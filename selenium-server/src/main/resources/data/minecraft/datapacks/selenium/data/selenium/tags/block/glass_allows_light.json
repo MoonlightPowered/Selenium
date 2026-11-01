@@ -1,0 +1,7 @@
+{
+    "replace": true,
+    "values": [
+        "#selenium:glass_stained",
+        "minecraft:glass"
+    ]
+}

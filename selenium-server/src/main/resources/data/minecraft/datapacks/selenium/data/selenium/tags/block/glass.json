@@ -1,0 +1,7 @@
+{
+    "replace": true,
+    "values": [
+        "#selenium:glass_allows_light",
+        "#selenium:glass_occludes_light"
+    ]
+}
