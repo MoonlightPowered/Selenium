@@ -32,10 +32,10 @@ index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..ba59ce0eacb707b01dcc98cfa0ac3a70
                  metrics.addCustomChart(new Metrics.DrilldownPie("java_version", () -> {
                      Map<String, Map<String, Integer>> map = new HashMap<>();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 6f51bf5fd79f2f136c6985eff4d2a8a44295d1b9..630a7f0fc3b0adfb238de9a193e24f02c2abadf8 100644
+index 7aef35f6ff608696966abc2364263a70bc899cf5..63a571be534779e898d9519614456e0a5ac11a47 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -21,7 +21,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
+@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
      @Override
      protected LineReader buildReader(LineReaderBuilder builder) {
          builder
