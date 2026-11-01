@@ -42,12 +42,19 @@ public final class ConfigHandlerService {
 
     private static @Nullable Path COMBAT_PROFILES_DIR = null;
 
-    @SuppressWarnings("PatternValidation")
     public static void initialize(final Path configDir) {
-        Path combatProfilesDir = configDir.resolve(COMBAT_PROFILES_DIR_STRING);
-        COMBAT_PROFILES_DIR = combatProfilesDir;
-        try {
+        COMBAT_PROFILES_DIR = configDir.resolve(COMBAT_PROFILES_DIR_STRING);
+        SeleniumGlobalConfig.init(configDir); // FIXME: Probably should move to initializeProfiles for the defaultKey and fallbackKey to detect the config profiles
+    }
 
+    @SuppressWarnings("PatternValidation")
+    public static void initializeProfiles() {
+        final Path combatProfilesDir = COMBAT_PROFILES_DIR;
+        if (combatProfilesDir == null) {
+            throw new IllegalStateException("Combat Profiles Directory not initialized");
+        }
+
+        try {
             Files.createDirectories(combatProfilesDir);
             try (Stream<Path> paths = Files.walk(combatProfilesDir)) {
                 List<Path> profilesPaths = paths
@@ -103,8 +110,6 @@ public final class ConfigHandlerService {
 
                 }
             }
-            SeleniumGlobalConfig.init(configDir);
-
         } catch (IOException e) {
             LOGGER.error("Failed to initialize combat profile configurations", e);
         }

@@ -10,6 +10,7 @@ public class SeleniumBlockTags {
         throw new RuntimeException();
     }
 
+    // FIXME: Handle this with a built-in datapack instead
     public static final TagKey<Block> GLASS = create("glass");
     public static final TagKey<Block> GLASS_STAINED = create("glass_stained");
     public static final TagKey<Block> GLASS_ALLOWS_LIGHT = create("glass_allows_light");

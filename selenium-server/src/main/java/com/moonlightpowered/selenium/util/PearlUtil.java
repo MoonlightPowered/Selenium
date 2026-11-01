@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.util;
 
-import com.mojang.datafixers.util.Pair;
 import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import io.papermc.paper.adventure.PaperAdventure;
@@ -170,7 +169,7 @@ public final class PearlUtil {
             return originalTeleport;
         }
 
-        return pearl.oldPosition();
+        return pearl.position();
     }
 
     private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final List<TagKey<Block>> assistedTags, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
