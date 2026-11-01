@@ -1,0 +1,14 @@
+--- a/net/minecraft/server/packs/repository/ServerPacksSource.java
++++ b/net/minecraft/server/packs/repository/ServerPacksSource.java
+@@ -71,6 +_,11 @@
+         if ("paper".equals(id)) {
+             info = new PackLocationInfo(id, name, PackSource.BUILT_IN, Optional.empty());
+             packConfig = new PackSelectionConfig(true, Pack.Position.TOP, true);
++            // Selenium start
++        } else if ("selenium".equals(id)){
++            info = new PackLocationInfo(id, name, PackSource.BUILT_IN, Optional.empty());
++            packConfig = new PackSelectionConfig(true, Pack.Position.TOP, true);
++            // Selenium end
+         } else {
+             info = createBuiltInPackLocation(id, name);
+             packConfig = FEATURE_SELECTION_CONFIG;
