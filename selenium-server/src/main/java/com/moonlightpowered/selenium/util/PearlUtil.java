@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.util;
 
+import com.mojang.datafixers.util.Pair;
 import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import io.papermc.paper.adventure.PaperAdventure;
@@ -91,11 +92,13 @@ public final class PearlUtil {
     public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final List<ResourceKey<Block>> assistedBlocks = profile.getAssistedBlocks()
             .stream()
+            .filter(PearlAssistedBlock::canChainTeleport)
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
         final List<TagKey<Block>> assistedTags = profile.getAssistedTags()
             .stream()
-            .map(block -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
+            .filter(PearlAssistedBlock::canChainTeleport)
+            .map(tag -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(tag.key())))
             .toList();
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
@@ -150,14 +153,20 @@ public final class PearlUtil {
         final int data3DZ = (int) (pearlUnitVelocity.z() > 0 ? Math.ceil(pearlUnitVelocity.z()) : Math.floor(pearlUnitVelocity.z()));
         final BlockPos adjacentX = ownerBlockPos.offset(data3DX, 0 , 0);
         final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
-        final List<ResourceKey<Block>> assisted = profile.getDiagonalClipAssistedBlocks()
+        final List<ResourceKey<Block>> assistedBlocks = profile.getAssistedBlocks()
             .stream()
+            .filter(PearlAssistedBlock::canClipDiagonally)
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
+            .toList();
+        final List<TagKey<Block>> assistedTags = profile.getAssistedTags()
+            .stream()
+            .filter(PearlAssistedBlock::canClipDiagonally)
+            .map(block -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
 
         final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
         final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
-        if (!adjacentXBlockState.selenium$isAny(assisted) || !adjacentZBlockState.selenium$isAny(assisted)) {
+        if (!adjacentXBlockState.selenium$isAny(assistedBlocks, assistedTags) || !adjacentZBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
             return originalTeleport;
         }
 

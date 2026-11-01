@@ -15,7 +15,6 @@ public class VanillaPearlProfile implements PearlProfile {
     private final int teleportLeniency;
     private final List<PearlAssistedBlock> assistedBlocks;
     private final List<PearlAssistedBlock> assistedTags;
-    private final List<PearlAssistedBlock> diagonalClipAssistedBlocks;
 
     public VanillaPearlProfile() {
         this(
@@ -25,7 +24,6 @@ public class VanillaPearlProfile implements PearlProfile {
             5.0F,
             0.0F,
             0,
-            List.of(),
             List.of(),
             List.of()
         );
@@ -39,8 +37,7 @@ public class VanillaPearlProfile implements PearlProfile {
         final float targetDamage,
         final int teleportLeniency,
         final List<PearlAssistedBlock> assistedBlocks,
-        final List<PearlAssistedBlock> assistedTags,
-        final List<PearlAssistedBlock> diagonalClipAssistedBlocks
+        final List<PearlAssistedBlock> assistedTags
     ) {
         this.canSpawnEndermite = canSpawnEndermite;
         this.canClipInsideBlocks = canClipInsideBlocks;
@@ -50,7 +47,6 @@ public class VanillaPearlProfile implements PearlProfile {
         this.teleportLeniency = teleportLeniency;
         this.assistedBlocks = ImmutableList.copyOf(assistedBlocks);
         this.assistedTags = ImmutableList.copyOf(assistedTags);
-        this.diagonalClipAssistedBlocks = ImmutableList.copyOf(diagonalClipAssistedBlocks);
     }
 
     @Override
@@ -91,11 +87,6 @@ public class VanillaPearlProfile implements PearlProfile {
     @Override
     public List<PearlAssistedBlock> getAssistedTags() {
         return this.assistedTags;
-    }
-
-    @Override
-    public List<PearlAssistedBlock> getDiagonalClipAssistedBlocks() {
-        return this.diagonalClipAssistedBlocks;
     }
 
 }

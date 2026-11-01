@@ -38,7 +38,7 @@ index d599661bcd63151f9b219e1e9ca593b8af0fe548..b1c8176643b9a2429b7f55affca5b803
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..6ead8c737e8a1a04ba3ef0000ceff14c50ff1291 100644
+index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..5215cdeb316dfa483ae4aec4a98ae30a100aab79 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -145,12 +145,38 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
@@ -59,7 +59,7 @@ index 2a3d690c858aa19cb5221dd09b3bd08e25880f35..6ead8c737e8a1a04ba3ef0000ceff14c
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
 +                                selenium$assistance = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL;
 +                            }
-+                            if (!selenium$pearlProfile.getDiagonalClipAssistedBlocks().isEmpty() && selenium$assistance != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL) {
++                            if (selenium$assistance != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Assistance.SUCCESSFUL) {
 +                                final Vec3 selenium$preAssistance = teleportPos;
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performDiagonalClipping(this, player, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
 +                                if (teleportPos != selenium$preAssistance) {

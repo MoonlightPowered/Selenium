@@ -60,9 +60,4 @@ public class ConfigLegacyPearlProfile implements PearlProfile, IConfigReloadable
         return this.pojo.pearl.assistedTags;
     }
 
-    @Override
-    public List<PearlAssistedBlock> getDiagonalClipAssistedBlocks() {
-        return this.pojo.pearl.diagonalClipAssistedBlocks;
-    }
-
 }

@@ -5,7 +5,6 @@ import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import io.papermc.paper.adventure.PaperAdventure;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -15,9 +14,7 @@ import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 
 public class PearlConfiguration {
 
@@ -43,25 +40,17 @@ public class PearlConfiguration {
     @Key("target-damage")
     public float targetDamage = 0.0F;
 
-    @Comment("Max distance allowed to teleport when hitting an assisted block")
+    @Comment("Max distance allowed to chain teleport when hitting an assisted block")
     @Key("teleport-leniency")
     public int teleportLeniency = 0;
 
     @Comment("Blocks candidate to be teleport-assisted")
     @Key("assisted-blocks")
     private List<AssistedBlock> assistedBlocksConfigs = List.of(
-        new AssistedBlock("minecraft:enchanting_table", true)
+        new AssistedBlock("minecraft:enchanting_table", true, false, true)
     );
     public transient List<PearlAssistedBlock> assistedBlocks;
     public transient List<PearlAssistedBlock> assistedTags;
-
-    @Comment("Blocks that will allow clipping when hit diagonally")
-    @Key("diagonal-clip-assisted-blocks")
-    private List<AssistedBlock> diagonalClipAssistedBlocksConfigs = List.of(
-        new AssistedBlock("minecraft:enchanting_table", true),
-        new AssistedBlock("minecraft:glass", true)
-    );
-    public transient List<PearlAssistedBlock> diagonalClipAssistedBlocks;
 
     public static class AssistedBlock {
 
@@ -69,16 +58,26 @@ public class PearlConfiguration {
         @Key("key")
         public String key;
 
-        @Comment("Can the block be interacted while holding a pearl")
+        @Comment("Can the block be interacted when holding a pearl")
         @Key("can-interact")
         public boolean canInteract;
+
+        @Comment("Can the block transfer the teleport destination to its opposite side when hit")
+        @Key("can-chain-teleport")
+        public boolean canChainTeleport;
+
+        @Comment("Can the block be excluded from clip prevention when teleporting diagonally")
+        @Key("can-clip-diagonally")
+        public boolean canClipDiagonally;
 
         private AssistedBlock() {
         }
 
-        public AssistedBlock(final String key, final boolean canInteract) {
+        public AssistedBlock(final String key, final boolean canInteract, final boolean canChainTeleport, final boolean canClipDiagonally) {
             this.key = key;
             this.canInteract = canInteract;
+            this.canChainTeleport = canChainTeleport;
+            this.canClipDiagonally = canClipDiagonally;
         }
 
     }
@@ -87,7 +86,6 @@ public class PearlConfiguration {
         Pair<List<PearlAssistedBlock>, List<PearlAssistedBlock>> pair = this.parseIdentifierAssistedConfigs(this.assistedBlocksConfigs);
         this.assistedBlocks = pair.getFirst();
         this.assistedTags = pair.getSecond();
-        this.diagonalClipAssistedBlocks = this.parseBlockAssistedConfigs(this.diagonalClipAssistedBlocksConfigs);
     }
 
     private Pair<List<PearlAssistedBlock>, List<PearlAssistedBlock>> parseIdentifierAssistedConfigs(final Iterable<AssistedBlock> assistedConfigs) {
@@ -103,7 +101,9 @@ public class PearlConfiguration {
             if (BuiltInRegistries.BLOCK.get(resourceKey).isPresent()) {
                 blocks.add(PearlAssistedBlock.of(
                     PaperAdventure.asAdventure(identifier),
-                    assisted.canInteract
+                    assisted.canInteract,
+                    assisted.canChainTeleport,
+                    assisted.canClipDiagonally
                 ));
                 continue;
             }
@@ -111,36 +111,15 @@ public class PearlConfiguration {
             if (BuiltInRegistries.BLOCK.get(tagKey).isPresent()) {
                 tags.add(PearlAssistedBlock.of(
                     PaperAdventure.asAdventure(identifier),
-                    assisted.canInteract
+                    assisted.canInteract,
+                    assisted.canChainTeleport,
+                    assisted.canClipDiagonally
                 ));
                 continue;
             }
             LOGGER.warn("No block or tag exists under the key '{}'", assisted.key);
         }
         return Pair.of(blocks, tags);
-    }
-
-    private List<PearlAssistedBlock> parseBlockAssistedConfigs(final Collection<AssistedBlock> assistedConfigs) {
-        return assistedConfigs.stream().map(assisted -> {
-                final Identifier identifier = Identifier.tryParse(assisted.key);
-                if (identifier == null) {
-                    LOGGER.error("The resource key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", assisted.key);
-                    return Optional.empty();
-                }
-                final ResourceKey<Block> resourceKey = ResourceKey.create(Registries.BLOCK, identifier);
-                final Optional<Holder.Reference<Block>> optionalBlock = BuiltInRegistries.BLOCK.get(resourceKey);
-                if (optionalBlock.isEmpty()) {
-                    LOGGER.warn("No block exists under the key '{}'", assisted.key);
-                    return Optional.empty();
-                }
-                return Optional.of(PearlAssistedBlock.of(
-                    PaperAdventure.asAdventure(identifier),
-                    assisted.canInteract
-                ));
-            }).filter(Optional::isPresent)
-            .map(Optional::get)
-            .map(PearlAssistedBlock.class::cast)
-            .toList();
     }
 
 }
