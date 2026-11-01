@@ -92,11 +92,34 @@ public class PearlConfiguration {
         List<PearlAssistedBlock> blocks = new ArrayList<>();
         List<PearlAssistedBlock> tags = new ArrayList<>();
         for (final AssistedBlock assisted : assistedConfigs) {
-            final Identifier identifier = Identifier.tryParse(assisted.key);
+            String keyString = assisted.key;
+            boolean isTag = false;
+            if (keyString.startsWith("#")) {
+                keyString = keyString.substring(1);
+                isTag = true;
+            }
+
+            final Identifier identifier = Identifier.tryParse(keyString);
             if (identifier == null) {
                 LOGGER.error("The key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", assisted.key);
                 continue;
             }
+
+            if (isTag) {
+                final TagKey<Block> tagKey = TagKey.create(Registries.BLOCK, identifier);
+                if (BuiltInRegistries.BLOCK.get(tagKey).isPresent()) {
+                    tags.add(PearlAssistedBlock.of(
+                        PaperAdventure.asAdventure(identifier),
+                        assisted.canInteract,
+                        assisted.canChainTeleport,
+                        assisted.canClipDiagonally
+                    ));
+                    continue;
+                }
+                LOGGER.warn("No tag exists under the key '{}'", assisted.key);
+                continue;
+            }
+
             final ResourceKey<Block> resourceKey = ResourceKey.create(Registries.BLOCK, identifier);
             if (BuiltInRegistries.BLOCK.get(resourceKey).isPresent()) {
                 blocks.add(PearlAssistedBlock.of(
@@ -107,17 +130,7 @@ public class PearlConfiguration {
                 ));
                 continue;
             }
-            final TagKey<Block> tagKey = TagKey.create(Registries.BLOCK, identifier);
-            if (BuiltInRegistries.BLOCK.get(tagKey).isPresent()) {
-                tags.add(PearlAssistedBlock.of(
-                    PaperAdventure.asAdventure(identifier),
-                    assisted.canInteract,
-                    assisted.canChainTeleport,
-                    assisted.canClipDiagonally
-                ));
-                continue;
-            }
-            LOGGER.warn("No block or tag exists under the key '{}'", assisted.key);
+            LOGGER.warn("No block exists under the key '{}'", assisted.key);
         }
         return Pair.of(blocks, tags);
     }
