@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.level.ClipContext;
@@ -88,20 +89,24 @@ public final class PearlUtil {
     }
 
     public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
-        final List<ResourceKey<Block>> assisted = profile.getAssistedBlocks()
+        final List<ResourceKey<Block>> assistedBlocks = profile.getAssistedBlocks()
             .stream()
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
+            .toList();
+        final List<TagKey<Block>> assistedTags = profile.getAssistedTags()
+            .stream()
+            .map(block -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
-        final boolean isHitBlockStateAssisted = hitBlockState.selenium$isAny(assisted);
+        final boolean isHitBlockStateAssisted = hitBlockState.selenium$isAny(assistedBlocks, assistedTags);
 
         Vec3 teleportPos = originalTeleport;
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
+                teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
@@ -110,13 +115,13 @@ public final class PearlUtil {
                     hitBlockPos.getZ()
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-                if (adjacentBlockState.selenium$isAny(assisted)) {
-                    teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
+                if (adjacentBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
+                    teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
                         .orElse(teleportPos);
                 }
             }
         } else if (isHitBlockStateAssisted){
-            teleportPos = PearlUtil.applyLeniency(assisted, level, hitBlockPos, direction.getOpposite(), profile.getTeleportLeniency())
+            teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.getTeleportLeniency())
                 .orElse(teleportPos);
         }
 
@@ -159,12 +164,12 @@ public final class PearlUtil {
         return pearl.oldPosition();
     }
 
-    private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
+    private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final List<TagKey<Block>> assistedTags, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
         BlockPos pos = position;
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
-            if (state.selenium$isAny(assistedBlocks)) {
+            if (state.selenium$isAny(assistedBlocks, assistedTags)) {
                 continue;
             }
             if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
@@ -192,6 +197,12 @@ public final class PearlUtil {
     public static boolean canInteractWithBlockState(final PearlProfile profile, final BlockState state) {
         for (final PearlAssistedBlock assisted : profile.getAssistedBlocks()) {
             final ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(assisted.key()));
+            if (state.is(key)) {
+                return assisted.canInteract();
+            }
+        }
+        for (final PearlAssistedBlock assisted : profile.getAssistedTags()) {
+            final TagKey<Block> key = TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(assisted.key()));
             if (state.is(key)) {
                 return assisted.canInteract();
             }

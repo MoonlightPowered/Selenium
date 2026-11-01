@@ -18,6 +18,8 @@ public interface PearlProfile {
 
     List<PearlAssistedBlock> getAssistedBlocks();
 
+    List<PearlAssistedBlock> getAssistedTags();
+
     List<PearlAssistedBlock> getDiagonalClipAssistedBlocks();
 
 }
