@@ -41,13 +41,14 @@ index 077b2a6442f12d92d56f4356a263abee4831c37d..f428a35552b3b46b8e5b8aed477d0fd4
              paperConfigurations,
              new io.papermc.paper.profile.PaperFilledProfileCache()
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 971f4e5ae6ec526e58487de3294c6a42f5d310aa..abaf92a438e9f180addf91a3b6904be7250bd509 100644
+index 971f4e5ae6ec526e58487de3294c6a42f5d310aa..e28b5ec1786a96a4f69170d0b0eee41949c3ffc6 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -252,6 +252,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -252,6 +252,8 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
          gg.pufferfish.pufferfish.PufferfishConfig.init(); // Pufferfish - Config and command
++        com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.delayedInit(); // Selenium
 +        com.moonlightpowered.selenium.service.ConfigHandlerService.initializeProfiles(); // Selenium
  
          // this.worldData.setGameType(properties.gameMode.get()); // CraftBukkit - moved to world loading
