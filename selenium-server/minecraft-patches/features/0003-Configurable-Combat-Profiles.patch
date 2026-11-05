@@ -17,7 +17,7 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 3530aebbbb8e65ae9b9137c5dced21b6d8a1ea1b..d599661bcd63151f9b219e1e9ca593b8af0fe548 100644
+index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d87298b03837b 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1112,7 +1112,7 @@ public class ServerGamePacketListenerImpl
@@ -202,10 +202,10 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..c62c94c5915d08be67494d0fe54bb065
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e69c96589b 100644
+index c2081f85dc2e14da4d2d4ef8452272e562fae705..0fad88cf8d924e655dfba3da8b4723e8e5532eec 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1496,7 +1496,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1507,7 +1507,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
@@ -214,7 +214,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              // CraftBukkit end
              this.lastHurt = damage;
              tookFullDamage = false;
-@@ -1509,7 +1509,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1520,7 +1520,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
                  return false;
              }
@@ -223,7 +223,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              this.lastHurt = damage;
              this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
              // this.actuallyHurt(level, source, damage);
-@@ -2075,9 +2075,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2086,9 +2086,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -240,7 +240,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2091,15 +2097,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2102,15 +2108,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -259,7 +259,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              // Paper end - knockback events
          }
      }
-@@ -3017,7 +3024,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3028,7 +3035,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  }
              }
              // Paper end - Prevent excessive velocity through repeated crits
@@ -268,7 +268,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3706,22 +3713,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3717,22 +3724,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -295,7 +295,7 @@ index 8131721f6b172c0e58f2f09607a6b2a9b162a4b6..ddab76cc2049b7ed5ed1e6964f9bf8e6
              dy = 0.0;
          }
  
-@@ -4974,6 +4982,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4985,6 +4993,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }

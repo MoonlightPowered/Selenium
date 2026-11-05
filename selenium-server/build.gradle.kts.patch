@@ -1,6 +1,6 @@
 --- a/pufferfish-server/build.gradle.kts
 +++ b/pufferfish-server/build.gradle.kts
-@@ -31,9 +_,26 @@
+@@ -32,9 +_,26 @@
              outputDir = rootDirectory.dir("paper-server")
          }
      }
@@ -28,7 +28,7 @@
      /* Pufferfish - Unneeded
      updatingMinecraft {
          //oldPaperCommit = "e5fe71723e2ffde7cc9fafc085ac3bb73e63175e"
-@@ -105,10 +_,18 @@
+@@ -110,10 +_,18 @@
      main {
          java { srcDir("../paper-server/src/main/java") }
          resources { srcDir("../paper-server/src/main/resources") }
@@ -47,7 +47,7 @@
      }
  }
  val log4jPlugins = sourceSets.create("log4jPlugins") {
-@@ -137,7 +_,7 @@
+@@ -142,7 +_,7 @@
  }
  
  dependencies {
@@ -56,7 +56,7 @@
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -190,8 +_,8 @@
+@@ -195,8 +_,8 @@
      testImplementation("org.junit-pioneer:junit-pioneer:2.3.0") // CartesianTest
  
      // Spark
@@ -67,7 +67,7 @@
  }
  
  tasks.jar {
-@@ -206,14 +_,14 @@
+@@ -211,14 +_,14 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",

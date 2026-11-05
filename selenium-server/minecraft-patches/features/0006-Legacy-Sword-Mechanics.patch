@@ -11,10 +11,10 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 33f84d7ef132a8949ab91b18799b1346c982f045..1a4a5aaabc49f3af2ca34eb610934f42116d8ac2 100644
+index 0fad88cf8d924e655dfba3da8b4723e8e5532eec..794f0016c7fcc5c1e5fa9d9e228099f778dd71bc 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1493,6 +1493,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1504,6 +1504,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -23,7 +23,7 @@ index 33f84d7ef132a8949ab91b18799b1346c982f045..1a4a5aaabc49f3af2ca34eb610934f42
                  return false;
              }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index f0e13a35a84c2cbe2455e0e7290750275c28e51e..f528b128534ff68b715faa6a7a4cdbbb2a1ec383 100644
+index 850e9e3be6b883016bacb3fdbd732af32aa89bed..1aff30f08fcead211b6e68735a72d26edfbc296c 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1979,6 +1979,7 @@ public abstract class Player extends Avatar implements ContainerUser {
