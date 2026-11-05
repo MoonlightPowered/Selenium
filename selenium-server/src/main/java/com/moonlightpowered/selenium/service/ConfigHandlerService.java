@@ -44,7 +44,7 @@ public final class ConfigHandlerService {
 
     public static void initialize(final Path configDir) {
         COMBAT_PROFILES_DIR = configDir.resolve(COMBAT_PROFILES_DIR_STRING);
-        SeleniumGlobalConfig.init(configDir); // FIXME: Probably should move to initializeProfiles for the defaultKey and fallbackKey to detect the config profiles
+        SeleniumGlobalConfig.init(configDir);
     }
 
     @SuppressWarnings("PatternValidation")
