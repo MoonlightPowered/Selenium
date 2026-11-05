@@ -47,7 +47,11 @@ public class PearlConfiguration {
     @Comment("Blocks candidate to be teleport-assisted")
     @Key("assisted-blocks")
     private List<AssistedBlock> assistedBlocksConfigs = List.of(
-        new AssistedBlock("minecraft:enchanting_table", true, false, true)
+        new AssistedBlock("minecraft:enchanting_table", false, false, false),
+        new AssistedBlock("minecraft:chest", false, false, false),
+        new AssistedBlock("#minecraft:stairs", false, false, false),
+        new AssistedBlock("#minecraft:slabs", false, false, false),
+        new AssistedBlock("#selenium:glass", false, false, false)
     );
     public transient List<PearlAssistedBlock> assistedBlocks;
     public transient List<PearlAssistedBlock> assistedTags;
