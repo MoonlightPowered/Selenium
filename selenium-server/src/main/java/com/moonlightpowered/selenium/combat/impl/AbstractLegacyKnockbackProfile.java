@@ -23,7 +23,7 @@ public abstract class AbstractLegacyKnockbackProfile<T extends VanillaLegacyKnoc
 
         Vec3 deltaMovement = thiz.getDeltaMovement();
         double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
-        if (thiz.getRandom().nextDouble() >= resistanceChance) {
+        if (thiz.getRandom().nextDouble() < resistanceChance) {
             return CraftVector.toBukkit(deltaMovement);
         }
 
