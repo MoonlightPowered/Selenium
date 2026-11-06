@@ -17,7 +17,7 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d87298b03837b 100644
+index 3d2bbb820901ecda1be422f7739f6afbbb33091d..1c70190d7da5bae7ff8426bff32a4257f3cdd6a7 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1112,7 +1112,7 @@ public class ServerGamePacketListenerImpl
@@ -80,7 +80,36 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
                      return;
                  default:
                      throw new IllegalArgumentException("Invalid player action");
-@@ -2233,7 +2233,7 @@ public class ServerGamePacketListenerImpl
+@@ -2186,12 +2186,19 @@ public class ServerGamePacketListenerImpl
+                         } else {
+                             SwingAnimation swingAnimation = itemStack.getInteractAnimation();
+                             // Paper start - Allow using signs inside spawn protection
+-                            final boolean passthroughSignInteraction = (level.paperConfig().spawn.allowUsingSignsInsideSpawnProtection && level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.SignBlock);
++                            final BlockState selenium$blockState = level.getBlockState(pos); // Selenium
++                            final boolean passthroughSignInteraction = (level.paperConfig().spawn.allowUsingSignsInsideSpawnProtection && selenium$blockState.getBlock() instanceof net.minecraft.world.level.block.SignBlock);
+                             if (!passthroughSignInteraction && this.server.isUnderSpawnProtection(level, pos, this.player)) {
+                                 this.player.sendSpawnProtectionMessage(pos);
+                             } else if (this.awaitingPositionFromClient == null && (level.mayInteract(this.player, pos) || passthroughSignInteraction)) {
+                                 // Paper end - Allow using signs inside spawn protection
+                                 this.player.stopUsingItem(); // CraftBukkit - SPIGOT-4706
++                                // Selenium start
++                                final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = this.getCraftPlayer().getCombatProfile().getPearl();
++                                if (itemStack.is(net.minecraft.world.item.Items.ENDER_PEARL) && !com.moonlightpowered.selenium.util.PearlUtil.canInteractWithBlockState(selenium$pearlProfile, selenium$blockState)) {
++                                    this.handleUseItem(new ServerboundUseItemPacket(hand, packet.sequence(), player.getYHeadRot(), player.getXRot(), packet.timestamp())); // Workaround, but ensures all the checks are the same and the events are triggered properly
++                                } else {
++                                // Selenium end
+                                 InteractionResult interactionResult = this.player.gameMode.useItemOn(this.player, level, itemStack, hand, blockHit);
+                                 if (interactionResult.consumesAction()) {
+                                     CriteriaTriggers.ANY_BLOCK_USE.trigger(this.player, blockHit.getBlockPos(), itemStack);
+@@ -2217,6 +2224,7 @@ public class ServerGamePacketListenerImpl
+                                     this.player
+                                         .swingAndResetAttackStrength(hand, swingAnimation, success.swingSource() != InteractionResult.SwingSource.PREDICTED);
+                                 }
++                                } // Selenium
+                             // Paper start - Fix inventory desync; MC-99075
+                             // From level.mayInteract(this.player, pos)
+                             } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
+@@ -2233,7 +2241,7 @@ public class ServerGamePacketListenerImpl
                              this.send(new ClientboundBlockUpdatePacket(level, pos));
                              this.send(new ClientboundBlockUpdatePacket(level, pos.relative(direction)));
                          }
@@ -89,7 +118,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
                          // Paper - Remove unused warning
                      }
                  }
-@@ -2391,7 +2391,7 @@ public class ServerGamePacketListenerImpl
+@@ -2391,7 +2399,7 @@ public class ServerGamePacketListenerImpl
  
              this.player.getInventory().setSelectedSlot(packet.getSlot());
              this.player.resetLastActionTime();
@@ -98,7 +127,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
          } else {
              LOGGER.warn("{} tried to set an invalid carried item", this.player.getPlainTextName());
              this.disconnect(Component.literal("Invalid hotbar selection (Hacking?)"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_ACTION); // CraftBukkit // Paper - kick event cause
-@@ -2929,7 +2929,7 @@ public class ServerGamePacketListenerImpl
+@@ -2929,7 +2937,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), true, net.minecraft.world.InteractionHand.MAIN_HAND, null);
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -107,7 +136,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
          }
      }
  
-@@ -3022,7 +3022,7 @@ public class ServerGamePacketListenerImpl
+@@ -3022,7 +3030,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), false, packet.hand(), packet.location());
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -116,7 +145,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
          }
      }
  
-@@ -3403,6 +3403,11 @@ public class ServerGamePacketListenerImpl
+@@ -3403,6 +3411,11 @@ public class ServerGamePacketListenerImpl
                              }
                          }
                          // Paper end - cartography item event
@@ -128,7 +157,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
  
                          event.setCancelled(cancelled);
                          net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
-@@ -3437,11 +3442,19 @@ public class ServerGamePacketListenerImpl
+@@ -3437,11 +3450,19 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -149,7 +178,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
-@@ -3530,7 +3543,7 @@ public class ServerGamePacketListenerImpl
+@@ -3530,7 +3551,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -158,7 +187,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..d1d52edc414a8b8c52decd8c455d8729
              }
          }
      }
-@@ -3588,7 +3601,7 @@ public class ServerGamePacketListenerImpl
+@@ -3588,7 +3609,7 @@ public class ServerGamePacketListenerImpl
                  this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
@@ -857,7 +886,7 @@ index 1d5449090d0649cb03cf87a0175aebedded20132..66acc8ef3118b68d5f339adf4136e9f1
      @Override
      public void handleEntityEvent(final @EntityEvent.Value byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..2a3d690c858aa19cb5221dd09b3bd08e25880f35 100644
+index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..e09ff423af30f9af881490a0ab79119226b85eca 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -32,14 +32,55 @@ import org.jspecify.annotations.Nullable;
@@ -925,7 +954,46 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..2a3d690c858aa19cb5221dd09b3bd08e
      }
  
      @Override
-@@ -115,7 +156,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -104,18 +145,44 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+                 Vec3 teleportPos = this.oldPosition();
+                 if (owner instanceof ServerPlayer player) {
+                     if (player.connection.isAcceptingMessages()) {
++                        // Selenium start
++                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining selenium$chaining = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.NONE;
++                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.ALLOWED;
++                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
++                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
++                            if (!selenium$pearlProfile.canClipInsideBlocks()) {
++                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performClippingPrevention(level, teleportPos, selenium$blockHitResult);
++                                selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.PREVENTED;
++                            }
++                            if (selenium$pearlProfile.getTeleportLeniency() > 0) {
++                                final Vec3 selenium$preAssistance = teleportPos;
++                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
++                                selenium$chaining = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.SUCCESSFUL;
++                            }
++                            if (selenium$chaining != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Chaining.SUCCESSFUL) {
++                                final Vec3 selenium$preAssistance = teleportPos;
++                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performDiagonalClipping(this, player, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
++                                if (teleportPos != selenium$preAssistance) {
++                                    selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.Clipping.DIAGONAL;
++                                }
++                            }
++                        }
++                        // Selenium end
+                         // CraftBukkit start
+                         // Store pre teleportation position as the teleport has been moved up.
+                         final double preTeleportX = player.getX(), preTeleportY = player.getY(), preTeleportZ = player.getZ();
+                         final float preTeleportYRot = player.getYRot(), preTeleportXRot = player.getXRot();
+-                        ServerPlayer newOwner = player.teleport(new TeleportTransition(
+-                            level, teleportPos, Vec3.ZERO, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL));
++                        // Selenium start
++                        final Vec3 selenium$velocity = selenium$pearlProfile.canPreserveVelocity() ? player.getDeltaMovement() : Vec3.ZERO;
++                        ServerPlayer newOwner = player.selenium$teleport(new TeleportTransition(
++                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$chaining, selenium$clipping);
++                        // Selenium end
+                         if (newOwner == null) {
+                             this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);
                              return;
                          }
                          // CraftBukkit end
@@ -934,7 +1002,7 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..2a3d690c858aa19cb5221dd09b3bd08e
                              Endermite endermite = EntityTypes.ENDERMITE.create(level, EntitySpawnReason.TRIGGERED);
                              if (endermite != null) {
                                  endermite.snapTo(preTeleportX, preTeleportY, preTeleportZ, preTeleportYRot, preTeleportXRot); // Paper - spawn endermite at pre teleport position as teleport has been moved up
-@@ -135,7 +176,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -135,7 +202,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                          if (newOwner != null) {
                              newOwner.resetFallDistance();
                              newOwner.resetCurrentImpulseContext();
