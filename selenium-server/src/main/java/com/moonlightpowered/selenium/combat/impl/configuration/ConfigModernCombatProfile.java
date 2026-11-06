@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.combat.impl.configuration;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.impl.configuration.knockback.ConfigModernKnockbackProfile;
 import com.moonlightpowered.selenium.combat.impl.configuration.pearl.ConfigModernPearlProfile;
 import com.moonlightpowered.selenium.combat.impl.configuration.projectile.ConfigModernProjectileProfile;
@@ -45,11 +44,6 @@ public class ConfigModernCombatProfile implements CombatProfile<ConfigModernKnoc
     @Override
     public Component getDisplayName() {
         return this.pojo.details.getDisplayName();
-    }
-
-    @Override
-    public CombatType getCombatType() {
-        return this.pojo.details.getType();
     }
 
     @Override

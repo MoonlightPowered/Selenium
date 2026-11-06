@@ -11,16 +11,15 @@ import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
-import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -56,24 +55,20 @@ public final class ConfigHandlerService {
 
         try {
             Files.createDirectories(combatProfilesDir);
-            try (Stream<Path> paths = Files.walk(combatProfilesDir)) {
-                List<Path> profilesPaths = paths
-                    .filter(Files::isRegularFile)
-                    .filter(path -> path.toString().endsWith(".yml"))
-                    .toList();
+            for (final CombatType type : CombatType.values()) {
+                final Path folder = combatProfilesDir.resolve(type.name().toLowerCase(Locale.ROOT));
+                Files.createDirectories(folder);
 
-                for (Path profilePath : profilesPaths) {
-                    try (final Reader reader = Files.newBufferedReader(profilePath)) {
-                        // Easiest way to get the type field, sadly this means it will read the file twice
-                        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(reader);
-                        String configType = (String) yaml.get("details.type", "NONE");
-                        if (configType.equalsIgnoreCase("NONE")) {
-                            continue;
-                        }
+                try (final Stream<Path> paths = Files.walk(folder)) {
+                    final List<Path> profilesPaths = paths
+                        .filter(Files::isRegularFile)
+                        .filter(path -> path.toString().endsWith(".yml"))
+                        .toList();
 
+                    for (Path profilePath : profilesPaths) {
                         // Get the key back from the file name
-                        String relativePathString = combatProfilesDir.relativize(profilePath).toString();
-                        String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
+                        final String relativePathString = folder.relativize(profilePath).toString();
+                        final String name = relativePathString.substring(0, relativePathString.lastIndexOf("."));
 
                         final Pattern pattern = Pattern.compile(KeyPattern.VALUE_PATTERN);
                         final Matcher matcher = pattern.matcher(name);
@@ -82,11 +77,16 @@ public final class ConfigHandlerService {
                             continue;
                         }
 
-                        Key key = SeleniumKey.key(name);
-                        CombatType type = CombatType.valueOf(configType);
+                        final Key key = SeleniumKey.key(name);
+                        final LocatableConfigContainer<?> container = CONFIGS.get(key);
+                        if (container != null) {
+                            LOGGER.warn("Two configs exist under the same name at '{}' and '{}', skipping...", profilePath, container.location());
+                            continue;
+                        }
+
                         switch (type) {
                             case LEGACY -> {
-                                ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                                final ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                                     .withComments()
                                     .load(ConfigLegacyCombatProfilePojo::new);
                                 pojo.save();
@@ -94,7 +94,7 @@ public final class ConfigHandlerService {
                                 CONFIGS.put(key, new LocatableConfigContainer<>(profilePath, pojo));
                             }
                             case MODERN -> {
-                                ConfigModernCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
+                                final ConfigModernCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)
                                     .withComments()
                                     .load(ConfigModernCombatProfilePojo::new);
                                 pojo.save();
@@ -103,13 +103,10 @@ public final class ConfigHandlerService {
                             }
                             default -> LOGGER.error("Config '{}' of type '{}' is not supported", key, type);
                         }
-
-                    } catch (IllegalArgumentException | ClassCastException e) {
-                        LOGGER.error("Invalid file format", e);
                     }
-
                 }
             }
+
         } catch (IOException e) {
             LOGGER.error("Failed to initialize combat profile configurations", e);
         }
@@ -137,7 +134,7 @@ public final class ConfigHandlerService {
             throw new IllegalStateException("Combat profile dir not initialized");
         }
 
-        final Path profilePath = combatProfilesDir.resolve(String.format("%s.yml", key.value()));
+        final Path profilePath = combatProfilesDir.resolve(type.name().toLowerCase(Locale.ROOT), String.format("%s.yml", key.value()));
         switch (type) {
             case LEGACY -> {
                 ConfigLegacyCombatProfilePojo pojo = ConfigurationLoader.from(profilePath)

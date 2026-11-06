@@ -10,7 +10,6 @@ import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import com.moonlightpowered.selenium.configuration.misc.ConfigInfo;
-import com.moonlightpowered.selenium.combat.CombatType;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import org.jspecify.annotations.NullMarked;
 
@@ -21,7 +20,7 @@ public class ConfigLegacyCombatProfilePojo extends ConfigurablePojo<ConfigLegacy
     public ConfigInfo info = new ConfigInfo("1.0");
 
     @Section("details")
-    public CombatProfileProperties details = new CombatProfileProperties("Vanilla", CombatType.LEGACY);
+    public CombatProfileProperties details = new CombatProfileProperties("Vanilla");
 
     @Section("global")
     public Global global = new Global();

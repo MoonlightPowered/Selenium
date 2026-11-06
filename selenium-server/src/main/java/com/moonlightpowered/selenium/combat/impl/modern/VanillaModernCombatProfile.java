@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.combat.impl.modern;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.impl.modern.knockback.VanillaModernKnockbackProfile;
 import com.moonlightpowered.selenium.combat.common.pearl.VanillaPearlProfile;
 import com.moonlightpowered.selenium.combat.common.projectile.VanillaProjectileProfile;
@@ -125,11 +124,6 @@ public class VanillaModernCombatProfile implements CombatProfile<VanillaModernKn
     @Override
     public Component getDisplayName() {
         return this.displayName;
-    }
-
-    @Override
-    public CombatType getCombatType() {
-        return CombatType.MODERN;
     }
 
     @Override

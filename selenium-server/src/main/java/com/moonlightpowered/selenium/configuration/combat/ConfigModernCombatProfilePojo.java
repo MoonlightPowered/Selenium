@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.configuration.combat;
 
-import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.combat.knockback.ModernKnockbackProperties;
 import com.moonlightpowered.selenium.configuration.combat.pearl.PearlConfiguration;
@@ -21,7 +20,7 @@ public class ConfigModernCombatProfilePojo extends ConfigurablePojo<ConfigModern
     public ConfigInfo info = new ConfigInfo("1.0");
 
     @Section("details")
-    public CombatProfileProperties details = new CombatProfileProperties("Vanilla", CombatType.MODERN);
+    public CombatProfileProperties details = new CombatProfileProperties("Vanilla");
 
     @Section("global")
     public Global global = new Global();

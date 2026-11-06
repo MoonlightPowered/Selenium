@@ -3,7 +3,6 @@ package com.moonlightpowered.selenium.combat.impl.configuration;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.configuration.combat.ConfigLegacyCombatProfilePojo;
 import com.moonlightpowered.selenium.configuration.IConfigReloadable;
-import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.impl.configuration.knockback.ConfigLegacyKnockbackProfile;
 import com.moonlightpowered.selenium.combat.impl.configuration.pearl.ConfigLegacyPearlProfile;
 import com.moonlightpowered.selenium.combat.impl.configuration.projectile.ConfigLegacyProjectileProfile;
@@ -45,11 +44,6 @@ public class ConfigLegacyCombatProfile implements CombatProfile<ConfigLegacyKnoc
     @Override
     public Component getDisplayName() {
         return this.pojo.details.getDisplayName();
-    }
-
-    @Override
-    public CombatType getCombatType() {
-        return this.pojo.details.getType();
     }
 
     @Override

@@ -32,13 +32,6 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
     Component getDisplayName();
 
     /**
-     * Type of combat
-     *
-     * @return type
-     */
-    CombatType getCombatType();
-
-    /**
      * Knockback behavior associated with this profile
      *
      * @return knockback profile

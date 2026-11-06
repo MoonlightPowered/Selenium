@@ -11,15 +11,11 @@ public class CombatProfileProperties {
     private String displayNameString = "1.0";
     private Component displayName;
 
-    @Key("type")
-    private CombatType type = CombatType.LEGACY;
-
     private CombatProfileProperties() {
     }
 
-    public CombatProfileProperties(final String displayNameString, final CombatType type) {
+    public CombatProfileProperties(final String displayNameString) {
         this.displayNameString = displayNameString;
-        this.type = type;
     }
 
     public String getDisplayNameString() {
@@ -28,10 +24,6 @@ public class CombatProfileProperties {
 
     public Component getDisplayName() {
         return this.displayName;
-    }
-
-    public CombatType getType() {
-        return this.type;
     }
 
     public void convert() {
