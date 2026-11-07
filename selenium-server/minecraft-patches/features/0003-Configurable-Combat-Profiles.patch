@@ -231,7 +231,7 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..c62c94c5915d08be67494d0fe54bb065
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index c2081f85dc2e14da4d2d4ef8452272e562fae705..0fad88cf8d924e655dfba3da8b4723e8e5532eec 100644
+index c2081f85dc2e14da4d2d4ef8452272e562fae705..eef500b1e57fb79de596ad65840f858d5fb811b6 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1507,7 +1507,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -261,8 +261,8 @@ index c2081f85dc2e14da4d2d4ef8452272e562fae705..0fad88cf8d924e655dfba3da8b4723e8
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
 +            final Vec3 selenium$originalVelocity = this.getDeltaMovement();
-+            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> selenium$profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().combat.fallbackCombat.getKnockback();
-+            final org.bukkit.util.Vector selenium$vector = com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackProfile(this, attacker, selenium$profile, power, xd, zd, source, damage, comesFromEffect);
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> selenium$profile = source.getEntity() instanceof LivingEntity living ? living.getBukkitEntity().getCombatProfile().getKnockback() : com.moonlightpowered.selenium.combat.CombatProfileRegistry.fallbackProfile().getKnockback();
++            final org.bukkit.util.Vector selenium$vector = com.moonlightpowered.selenium.combat.KnockbackApplier.apply(this, attacker, selenium$profile, power, xd, zd, source, damage, comesFromEffect);
 +            final Vec3 selenium$velocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(selenium$vector);
 +            if (false) {
 +            // Selenium end - Knockback Profiles
@@ -354,7 +354,7 @@ index 54a8384f1bc805865e81aeebcf1eadc89d097c91..84fdaab4c0d3570c1891c33fd334eddb
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 4ba3fb85b0473b4e7aa237701034d25f84e955cd..850e9e3be6b883016bacb3fdbd732af32aa89bed 100644
+index 4ba3fb85b0473b4e7aa237701034d25f84e955cd..461b2413262063e440d6e695b3714c0bebd43087 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1041,6 +1041,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -440,7 +440,7 @@ index 4ba3fb85b0473b4e7aa237701034d25f84e955cd..850e9e3be6b883016bacb3fdbd732af3
 +            // Selenium start - Handle Knockback extra
 +            final com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> profile = this.getBukkitEntity().getCombatProfile();
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackProfile<?> kbProfile = profile.getKnockback();
-+            com.moonlightpowered.selenium.util.CombatProfileUtil.handleKnockbackExtraProfile(entity, this, kbProfile, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
++            com.moonlightpowered.selenium.combat.KnockbackApplier.applyExtra(entity, this, kbProfile, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
 +            this.setDeltaMovement(this.getDeltaMovement().multiply(profile.getSprintHitSpeedMultiplier(), 1.0, profile.getSprintHitSpeedMultiplier()));
 +            entity.needsSync = true;
 +            if (profile.interruptsSprintOnHit()) {

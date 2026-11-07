@@ -6,7 +6,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import com.moonlightpowered.selenium.service.CombatProfileService;
+import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.key.SeleniumKey;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
@@ -19,24 +20,31 @@ import java.util.concurrent.CompletableFuture;
 @NullMarked
 public class CombatProfileArgument implements CustomArgumentType.Converted<Key, Key> {
 
-    private static final DynamicCommandExceptionType ERROR_INVALID_COMBAT_PROFILE = new DynamicCommandExceptionType(type ->
-        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid combat profile", type), NamedTextColor.RED))
+    private static final DynamicCommandExceptionType ERROR_INVALID_COMBAT_PROFILE = new DynamicCommandExceptionType(key ->
+        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid combat profile", key), NamedTextColor.RED))
     );
 
     @Override
+    @SuppressWarnings("PatternValidation")
     public Key convert(final Key nativeType) throws CommandSyntaxException {
-        return CombatProfileService.getCombatProfileKeys()
-            .stream()
-            .filter(i -> i.equals(nativeType))
-            .findFirst()
-            .orElseThrow(() -> ERROR_INVALID_COMBAT_PROFILE.create(nativeType));
+        if (CombatProfileRegistry.contains(nativeType)) {
+            return nativeType;
+        }
+        // Keys typed without a namespace are parsed as minecraft:<value>, allow omitting the namespace of configured profiles
+        if (nativeType.namespace().equals(Key.MINECRAFT_NAMESPACE)) {
+            final Key seleniumKey = SeleniumKey.key(nativeType.value());
+            if (CombatProfileRegistry.contains(seleniumKey)) {
+                return seleniumKey;
+            }
+        }
+        throw ERROR_INVALID_COMBAT_PROFILE.create(nativeType.asString());
     }
 
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
-        for (Key key : CombatProfileService.getCombatProfileKeys()) {
-            String keyString = key.asString();
-            if (keyString.startsWith(builder.getRemainingLowerCase())) {
+        for (final Key key : CombatProfileRegistry.keys()) {
+            final String keyString = key.asString();
+            if (keyString.startsWith(builder.getRemainingLowerCase()) || key.value().startsWith(builder.getRemainingLowerCase())) {
                 builder.suggest(keyString);
             }
         }
