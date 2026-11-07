@@ -12,7 +12,6 @@ public class DetailsSection {
     @Comment("Name shown in menus and commands, supports MiniMessage formatting")
     @Key("display-name")
     public String displayName = "Unnamed";
-
     private transient Component resolvedDisplayName = Component.text(this.displayName);
 
     @SuppressWarnings("unused")
