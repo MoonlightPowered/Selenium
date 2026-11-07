@@ -1,20 +1,22 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
+import org.jspecify.annotations.NullMarked;
 import java.util.List;
 
+@NullMarked
 public interface PearlProfile {
 
-    boolean canSpawnEndermite();
+    boolean spawnsEndermites();
 
-    boolean canClipInsideBlocks();
+    boolean allowsClippingIntoBlocks();
 
-    boolean canPreserveVelocity();
+    boolean keepsVelocityAfterTeleport();
 
     float getOwnerDamage();
 
     float getTargetDamage();
 
-    int getTeleportLeniency();
+    int getChainTeleportMaxDistance();
 
     List<PearlAssistedBlock> getAssistedBlocks();
 

@@ -194,7 +194,7 @@ public final class ProfileSubcommand {
             sender.sendMessage(SeleniumMessages.prefixedError("Failed to reload combat profile <profile>, check the console for details", Placeholder.unparsed("profile", stored.key().asString())));
             return 0;
         }
-        ReloadSubcommand.refreshEntities(entity -> entity.getCombatProfile().getKey().equals(stored.key()));
+        ReloadSubcommand.refreshEntities(entity -> entity.getCombatProfile().key().equals(stored.key()));
         sender.sendMessage(SeleniumMessages.prefixedInfo("Reloaded combat profile <profile>", Placeholder.unparsed("profile", stored.key().asString())));
         return Command.SINGLE_SUCCESS;
     }
@@ -203,7 +203,7 @@ public final class ProfileSubcommand {
         final List<LivingEntity> targets = ProfileSubcommand.resolveLivingTargets(context);
         final Key key = context.getArgument(ARG_PROFILE, Key.class);
         for (final LivingEntity target : targets) {
-            target.setCombatProfileByKey(key);
+            target.setCombatProfile(key);
         }
         context.getSource().getSender().sendMessage(SeleniumMessages.prefixedSuccess(
             "Assigned combat profile <profile> to <count> entities",
@@ -226,7 +226,7 @@ public final class ProfileSubcommand {
             sender.sendMessage(SeleniumMessages.info(
                 "<entity> is using combat profile <profile>",
                 Placeholder.component("entity", target.name()),
-                Placeholder.unparsed("profile", target.getCombatProfile().getKey().asString())
+                Placeholder.unparsed("profile", target.getCombatProfile().key().asString())
             ));
         }
         return Command.SINGLE_SUCCESS;

@@ -79,40 +79,42 @@ public interface KnockbackProfile<T> {
     T getTrident();
 
     /**
-     * Knockback hitting another player with via an unknown source
+     * Knockback hitting another player via any other source
      *
      * @return Knockback properties
      */
-    T getFallback();
+    T getOther();
 
     /**
-     * How the knockback will be handled.
+     * Calculates the base knockback, applied to every hit
+     * <p>
+     * The returned velocity is not applied by this method
      *
      * @param victim entity that will be knocked back
      * @param attacker entity that caused the knockback
      * @param properties knockback properties to apply
      * @param power knockback power
-     * @param xd x angle
-     * @param zd z angle
+     * @param directionX x component of the knockback direction
+     * @param directionZ z component of the knockback direction
      * @param source damage source
      * @param damage damage
      * @param comesFromEffect if the knockback was caused by an effect
-     * @return A summary of the changes in velocity caused by the knockback
+     * @return the resulting velocity of the victim
      */
-    Vector handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect);
+    Vector calculateKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double directionX, final double directionZ, final DamageSource source, final float damage, final boolean comesFromEffect);
 
     /**
-     * How the extra knockback or sprint knockback will be handled
+     * Applies the extra knockback, caused by sprinting
      *
      * @param victim entity that will be knocked back
      * @param attacker entity that caused the knockback
      * @param properties knockback properties to apply
-     * @param knockbackAmount how much it will be knocked back
+     * @param power extra knockback power
      * @param oldMovement velocity before knockback
      * @param source damage source
      * @param damage damage
      * @param comesFromEffect if the knockback was caused by an effect
      */
-    void handleExtraKnockback(final Entity victim, final LivingEntity attacker, final T properties, final float knockbackAmount, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect);
+    void applyExtraKnockback(final Entity victim, final LivingEntity attacker, final T properties, final float power, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect);
 
 }

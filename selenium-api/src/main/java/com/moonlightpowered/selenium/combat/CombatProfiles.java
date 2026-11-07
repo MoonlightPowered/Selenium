@@ -7,7 +7,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.function.Supplier;
 
 /**
- * The registrar for custom commands. The event for this registrar is called
+ * The registrar for custom combat profiles. The event for this registrar is called
  * while initializing the combat profile service. This means that combat profiles
  * registered via this event will be usable in Selenium configuration files.
  * <p>
@@ -19,7 +19,7 @@ import java.util.function.Supplier;
  *         final LifecycleEventManager<BootstrapContext> manager = context.getLifecycleManager();
  *         manager.registerEventHandler(LifecycleEvents.COMBAT_PROFILES, event -> {
  *             CombatProfiles registrar = event.registrar();
- *             registrar.registerCombatProfileGenerator(Key.key("yourplugin", "your_profile"), YourPluginCombatProfile::new);
+ *             registrar.registerFactory(Key.key("yourplugin", "your_profile"), YourPluginCombatProfile::new);
  *         });
  *     }
  * }
@@ -32,11 +32,11 @@ import java.util.function.Supplier;
 public interface CombatProfiles extends Registrar {
 
     /**
-     * Registers a combat profile generator
+     * Registers a combat profile factory
      *
      * @param key unique key
-     * @param generator generator
+     * @param factory factory that creates a new combat profile instance
      */
-    void registerCombatProfileGenerator(Key key, Supplier<CombatProfile<?,?,?>> generator);
+    void registerFactory(Key key, Supplier<CombatProfile<?,?,?>> factory);
 
 }

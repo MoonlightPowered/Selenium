@@ -9,17 +9,17 @@ public interface PearlAssistedBlock {
 
     Key key();
 
-    boolean canInteract();
+    boolean allowsInteraction();
 
-    boolean canChainTeleport();
+    boolean allowsChainTeleport();
 
-    boolean canClipDiagonally();
+    boolean allowsClipDiagonally();
 
     @Contract(value = "_, _, _, _ -> new", pure = true)
-    static PearlAssistedBlock of(final Key key, final boolean canInteract, final boolean canChainTeleport, final boolean canClipDiagonally) {
-        record Impl(Key key, boolean canInteract, boolean canChainTeleport, boolean canClipDiagonally) implements PearlAssistedBlock {
+    static PearlAssistedBlock of(final Key key, final boolean allowsInteract, final boolean allowsChainTeleport, final boolean allowsClipDiagonally) {
+        record Impl(Key key, boolean allowsInteraction, boolean allowsChainTeleport, boolean allowsClipDiagonally) implements PearlAssistedBlock {
         }
-        return new Impl(key, canInteract, canChainTeleport, canClipDiagonally);
+        return new Impl(key, allowsInteract, allowsChainTeleport, allowsClipDiagonally);
     }
 
 }

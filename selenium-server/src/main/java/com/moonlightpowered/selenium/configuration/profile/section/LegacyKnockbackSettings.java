@@ -45,11 +45,11 @@ public class LegacyKnockbackSettings {
     }
 
     @Comment("Knockback added on top of the base knockback when sprinting or using the Knockback enchantment")
-    @Section("bonus")
-    public Bonus bonus = new Bonus();
-    public static class Bonus {
+    @Section("extra")
+    public Extra extra = new Extra();
+    public static class Extra {
 
-        @Comment("Horizontal velocity added per bonus knockback level")
+        @Comment("Horizontal velocity added per extra knockback level")
         @Key("horizontal")
         public double horizontal = 0.5;
 

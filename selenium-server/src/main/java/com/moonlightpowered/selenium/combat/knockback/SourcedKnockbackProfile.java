@@ -65,18 +65,18 @@ public final class SourcedKnockbackProfile<P> implements KnockbackProfile<P> {
     }
 
     @Override
-    public P getFallback() {
+    public P getOther() {
         return this.get(KnockbackSource.OTHER);
     }
 
     @Override
-    public Vector handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final P properties, final double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect) {
-        return this.formula.apply(victim, attacker, properties, power, xd, zd, source, damage, comesFromEffect);
+    public Vector calculateKnockback(final LivingEntity victim, final @Nullable Entity attacker, final P properties, final double power, final double directionX, final double directionZ, final DamageSource source, final float damage, final boolean comesFromEffect) {
+        return this.formula.calculate(victim, attacker, properties, power, directionX, directionZ, source, damage, comesFromEffect);
     }
 
     @Override
-    public void handleExtraKnockback(final Entity victim, final LivingEntity attacker, final P properties, final float knockbackAmount, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect) {
-        this.formula.applyExtra(victim, attacker, properties, knockbackAmount, oldMovement, source, damage, comesFromEffect);
+    public void applyExtraKnockback(final Entity victim, final LivingEntity attacker, final P properties, final float power, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect) {
+        this.formula.applyExtra(victim, attacker, properties, power, oldMovement, source, damage, comesFromEffect);
     }
 
 }

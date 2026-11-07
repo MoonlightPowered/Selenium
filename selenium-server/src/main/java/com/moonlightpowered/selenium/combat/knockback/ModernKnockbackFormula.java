@@ -22,39 +22,39 @@ public final class ModernKnockbackFormula implements KnockbackFormula<ModernKnoc
     }
 
     @Override
-    public Vector apply(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final ModernKnockbackSettings properties, double power, double xd, double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public Vector calculate(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final ModernKnockbackSettings properties, double power, final double directionX, final double directionZ, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
         power *= 1.0 - thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-        return CraftVector.toBukkit(ModernKnockbackFormula.calculate(thiz, properties.base, power, xd, zd));
+        return CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(thiz, properties.base, power, directionX, directionZ));
     }
 
     @Override
-    public void applyExtra(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final ModernKnockbackSettings properties, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public void applyExtra(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final ModernKnockbackSettings properties, final float extraPower, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
         final Entity entity = ((CraftEntity) victim).getHandle();
 
         if (entity instanceof LivingEntity livingTarget) {
             // Copied from LivingEntity#knockback
-            final double xd = Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD);
-            final double zd = -Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD);
-            final double power = knockbackAmount * (1.0 - livingTarget.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+            final double directionX = Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD);
+            final double directionZ = -Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD);
+            final double power = extraPower * (1.0 - livingTarget.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             livingTarget.needsSync = true;
-            livingTarget.setDeltaMovement(ModernKnockbackFormula.calculate(livingTarget, properties.bonus, power, xd, zd));
+            livingTarget.setDeltaMovement(ModernKnockbackFormula.computeVelocity(livingTarget, properties.extra, power, directionX, directionZ));
         } else {
-            entity.push(-Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, thiz);
+            entity.push(-Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * extraPower, 0.1, Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * extraPower, thiz);
         }
     }
 
-    private static Vec3 calculate(final LivingEntity target, final ModernKnockbackSettings.Values component, final double power, double xd, double zd) {
+    private static Vec3 computeVelocity(final LivingEntity target, final ModernKnockbackSettings.Values component, final double power, double directionX, double directionZ) {
         final Vec3 deltaMovement = target.getDeltaMovement();
 
-        while (xd * xd + zd * zd < 1.0E-5F) {
-            xd = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
-            zd = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
+        while (directionX * directionX + directionZ * directionZ < 1.0E-5F) {
+            directionX = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
+            directionZ = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
         }
 
         // FIXME: deltaVector.y is never used so verticalMultiplier has no effect
-        final Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().multiply(
+        final Vec3 deltaVector = new Vec3(directionX, 0.0, directionZ).normalize().multiply(
             power * component.horizontalMultiplier,
             power * component.verticalMultiplier,
             power * component.horizontalMultiplier

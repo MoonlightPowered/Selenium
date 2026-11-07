@@ -11,15 +11,15 @@ import org.jspecify.annotations.Nullable;
 public interface KnockbackFormula<P> {
 
     /**
-     * Base knockback, applied to every hit
+     * Calculates the base knockback, applied to every hit
      *
      * @return resulting velocity of the victim
      */
-    Vector apply(LivingEntity victim, @Nullable Entity attacker, P properties, double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect);
+    Vector calculate(LivingEntity victim, @Nullable Entity attacker, P properties, double power, double directionX, double directionZ, DamageSource source, float damage, boolean comesFromEffect);
 
     /**
-     * Extra knockback, applied when sprinting
+     * Applies the extra knockback, caused by landing a hit while sprinting
      */
-    void applyExtra(Entity victim, LivingEntity attacker, P properties, float knockbackAmount, Vector oldMovement, DamageSource source, float damage, boolean comesFromEffect);
+    void applyExtra(Entity victim, LivingEntity attacker, P properties, float power, Vector oldMovement, DamageSource source, float damage, boolean comesFromEffect);
 
 }

@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 549864ac47c1a6805403ee56fc110d09da2a01c3..6476cbf75b9bf8430137cd7be021f51874dc70ac 100644
+index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0eb2effc3 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 @@ -2972,4 +2972,32 @@ public final class CraftServer implements Server {
@@ -14,13 +14,13 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..6476cbf75b9bf8430137cd7be021f518
      }
 +    // Selenium start - Combat Profiles API
 +    @Override
-+    public void registerCombatProfileGenerator(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile<?,?,?>> generator) {
++    public void registerCombatProfileFactory(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile<?,?,?>> factory) {
 +        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
 +        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("selenium"), "Cannot register profiles under the Selenium namespace");
-+        com.moonlightpowered.selenium.combat.CombatProfileRegistry.register(key, generator);
++        com.moonlightpowered.selenium.combat.CombatProfileRegistry.register(key, factory);
 +    }
 +    @Override
-+    public boolean combatProfileExistsWithKey(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
++    public boolean hasCombatProfile(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
 +        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.contains(key);
 +    }
 +    @Override
@@ -42,7 +42,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..6476cbf75b9bf8430137cd7be021f518
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 119959cd00560577038c582349bdf039ca7ae4bb..2496a6b5f314eb1bb3df753342300ec17b7af427 100644
+index 119959cd00560577038c582349bdf039ca7ae4bb..63326931802b2c9827684eb66ce4412a972788c4 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
@@ -63,9 +63,9 @@ index 119959cd00560577038c582349bdf039ca7ae4bb..2496a6b5f314eb1bb3df753342300ec1
 +        return this.combatProfile;
 +    }
 +    @Override
-+    public void setCombatProfileByKey(@NonNull Key key) {
++    public void setCombatProfile(@NonNull Key key) {
 +        com.moonlightpowered.selenium.combat.CombatProfileRegistry.findFactory(key)
-+            .ifPresentOrElse(generator -> this.combatProfile = generator.get(), () -> {
++            .ifPresentOrElse(factory -> this.combatProfile = factory.get(), () -> {
 +                throw new IllegalStateException("No combat profile exists with key '" + key.asString() + "'");
 +            });
 +        this.getHandle().selenium$refreshDetails();

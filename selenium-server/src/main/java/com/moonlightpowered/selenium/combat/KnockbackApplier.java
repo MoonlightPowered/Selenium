@@ -17,24 +17,24 @@ public final class KnockbackApplier {
         throw new IllegalStateException();
     }
 
-    public static <T> Vector apply(
+    public static <T> Vector calculate(
         final LivingEntity victim,
         final @Nullable Entity attacker,
         final KnockbackProfile<T> knockback,
         final double power,
-        final double xd,
-        final double zd,
+        final double directionX,
+        final double directionZ,
         final DamageSource source,
         final float damage,
         final boolean comesFromEffect
     ) {
-        return knockback.handleKnockback(
+        return knockback.calculateKnockback(
             victim.getBukkitEntity(),
             attacker == null ? null : attacker.getBukkitEntity(),
             KnockbackApplier.properties(knockback, KnockbackSource.of(source)),
             power,
-            xd,
-            zd,
+            directionX,
+            directionZ,
             new CraftDamageSource(source),
             damage,
             comesFromEffect
@@ -45,17 +45,17 @@ public final class KnockbackApplier {
         final Entity victim,
         final LivingEntity attacker,
         final KnockbackProfile<T> knockback,
-        final float knockbackAmount,
+        final float power,
         final Vec3 oldMovement,
         final DamageSource source,
         final float damage,
         final boolean comesFromEffect
     ) {
-        knockback.handleExtraKnockback(
+        knockback.applyExtraKnockback(
             victim.getBukkitEntity(),
             attacker.getBukkitEntity(),
             KnockbackApplier.properties(knockback, KnockbackSource.of(source)),
-            knockbackAmount,
+            power,
             CraftVector.toBukkit(oldMovement),
             new CraftDamageSource(source),
             damage,
@@ -73,7 +73,7 @@ public final class KnockbackApplier {
             case ARROW -> knockback.getArrow();
             case SPECTRAL_ARROW -> knockback.getSpectralArrow();
             case TRIDENT -> knockback.getTrident();
-            case OTHER -> knockback.getFallback();
+            case OTHER -> knockback.getOther();
         };
     }
 

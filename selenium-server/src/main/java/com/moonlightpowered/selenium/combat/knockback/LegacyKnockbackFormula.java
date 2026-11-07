@@ -22,7 +22,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<LegacyKnoc
     }
 
     @Override
-    public Vector apply(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final LegacyKnockbackSettings properties, final double power, final double xd, final double zd, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public Vector calculate(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final LegacyKnockbackSettings properties, final double power, final double directionX, final double directionZ, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
         final LegacyKnockbackSettings.Base base = properties.base;
 
@@ -32,14 +32,14 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<LegacyKnoc
             return CraftVector.toBukkit(deltaMovement);
         }
 
-        final double magnitude = Math.sqrt(xd * xd + zd * zd);
+        final double magnitude = Math.sqrt(directionX * directionX + directionZ * directionZ);
 
         Vec3 targetMovement = deltaMovement
             .divide(base.horizontalFriction, base.verticalFriction, base.horizontalFriction)
             .add(
-                -(xd / magnitude * base.horizontal),
+                -(directionX / magnitude * base.horizontal),
                 base.vertical,
-                -(zd / magnitude * base.horizontal)
+                -(directionZ / magnitude * base.horizontal)
             );
         if (targetMovement.y() > base.verticalLimit) {
             targetMovement = new Vec3(targetMovement.x(), base.verticalLimit, targetMovement.z());
@@ -49,15 +49,15 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<LegacyKnoc
     }
 
     @Override
-    public void applyExtra(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final LegacyKnockbackSettings properties, final float knockbackAmount, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
+    public void applyExtra(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final LegacyKnockbackSettings properties, final float power, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
         final Entity entity = ((CraftEntity) victim).getHandle();
-        final LegacyKnockbackSettings.Bonus bonus = properties.bonus;
+        final LegacyKnockbackSettings.Extra extra = properties.extra;
 
         final Vec3 motion = new Vec3(
-            -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * bonus.horizontal),
-            bonus.vertical,
-            Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount * bonus.horizontal
+            -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * power * extra.horizontal),
+            extra.vertical,
+            Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * power * extra.horizontal
         );
 
         entity.addDeltaMovement(motion);

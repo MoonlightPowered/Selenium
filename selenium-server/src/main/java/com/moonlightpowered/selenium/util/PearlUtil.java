@@ -91,12 +91,12 @@ public final class PearlUtil {
     public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final List<ResourceKey<Block>> assistedBlocks = profile.getAssistedBlocks()
             .stream()
-            .filter(PearlAssistedBlock::canChainTeleport)
+            .filter(PearlAssistedBlock::allowsChainTeleport)
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
         final List<TagKey<Block>> assistedTags = profile.getAssistedTags()
             .stream()
-            .filter(PearlAssistedBlock::canChainTeleport)
+            .filter(PearlAssistedBlock::allowsChainTeleport)
             .map(tag -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(tag.key())))
             .toList();
         final Direction direction = hitResult.getDirection();
@@ -108,7 +108,7 @@ public final class PearlUtil {
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
+                teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getChainTeleportMaxDistance())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
@@ -118,12 +118,12 @@ public final class PearlUtil {
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
                 if (adjacentBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
-                    teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getTeleportLeniency())
+                    teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.getChainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
             }
         } else if (isHitBlockStateAssisted){
-            teleportPos = PearlUtil.applyLeniency(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.getTeleportLeniency())
+            teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.getChainTeleportMaxDistance())
                 .orElse(teleportPos);
         }
 
@@ -154,12 +154,12 @@ public final class PearlUtil {
         final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
         final List<ResourceKey<Block>> assistedBlocks = profile.getAssistedBlocks()
             .stream()
-            .filter(PearlAssistedBlock::canClipDiagonally)
+            .filter(PearlAssistedBlock::allowsClipDiagonally)
             .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
         final List<TagKey<Block>> assistedTags = profile.getAssistedTags()
             .stream()
-            .filter(PearlAssistedBlock::canClipDiagonally)
+            .filter(PearlAssistedBlock::allowsClipDiagonally)
             .map(block -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
             .toList();
 
@@ -172,7 +172,7 @@ public final class PearlUtil {
         return pearl.position();
     }
 
-    private static Optional<Vec3> applyLeniency(final List<ResourceKey<Block>> assistedBlocks, final List<TagKey<Block>> assistedTags, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
+    private static Optional<Vec3> applyChainTeleport(final List<ResourceKey<Block>> assistedBlocks, final List<TagKey<Block>> assistedTags, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
         BlockPos pos = position;
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
@@ -206,13 +206,13 @@ public final class PearlUtil {
         for (final PearlAssistedBlock assisted : profile.getAssistedBlocks()) {
             final ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(assisted.key()));
             if (state.is(key)) {
-                return assisted.canInteract();
+                return assisted.allowsInteraction();
             }
         }
         for (final PearlAssistedBlock assisted : profile.getAssistedTags()) {
             final TagKey<Block> key = TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(assisted.key()));
             if (state.is(key)) {
-                return assisted.canInteract();
+                return assisted.allowsInteraction();
             }
         }
         return true;

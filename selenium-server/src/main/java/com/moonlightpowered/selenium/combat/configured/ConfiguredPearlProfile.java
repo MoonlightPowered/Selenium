@@ -24,17 +24,17 @@ public class ConfiguredPearlProfile implements PearlProfile {
     }
 
     @Override
-    public boolean canSpawnEndermite() {
+    public boolean spawnsEndermites() {
         return this.pearls().spawnEndermites;
     }
 
     @Override
-    public boolean canClipInsideBlocks() {
+    public boolean allowsClippingIntoBlocks() {
         return this.pearls().allowClippingIntoBlocks;
     }
 
     @Override
-    public boolean canPreserveVelocity() {
+    public boolean keepsVelocityAfterTeleport() {
         return this.pearls().keepVelocityAfterTeleport;
     }
 
@@ -49,7 +49,7 @@ public class ConfiguredPearlProfile implements PearlProfile {
     }
 
     @Override
-    public int getTeleportLeniency() {
+    public int getChainTeleportMaxDistance() {
         return this.pearls().chainTeleportMaxDistance;
     }
 

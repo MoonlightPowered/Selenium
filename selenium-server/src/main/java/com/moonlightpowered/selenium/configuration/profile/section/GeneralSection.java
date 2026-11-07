@@ -31,7 +31,7 @@ public class GeneralSection {
 
     @Comment({
         "Multiplier applied to the extra knockback of an attack",
-        "Bonus knockback comes from sprinting and the Knockback enchantment"
+        "Extra knockback comes from sprinting and the Knockback enchantment"
     })
     @Key("extra-knockback-multiplier")
     public float extraKnockbackMultiplier = 1.0F;

@@ -40,7 +40,7 @@ public final class CombatProfileRegistry {
     }
 
     public static void bootstrap() {
-        final PluginProfileRegistrar registrar = new PluginProfileRegistrar();
+        final CombatProfilesRegistrar registrar = new CombatProfilesRegistrar();
         LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES,
             registrar,
             BootstrapContext.class
@@ -161,8 +161,8 @@ public final class CombatProfileRegistry {
         int count = 0;
         for (final World world : Bukkit.getWorlds()) {
             for (final LivingEntity entity : world.getLivingEntities()) {
-                if (entity.getCombatProfile().getKey().equals(key)) {
-                    entity.setCombatProfileByKey(defaultProfileKey);
+                if (entity.getCombatProfile().key().equals(key)) {
+                    entity.setCombatProfile(defaultProfileKey);
                     count++;
                 }
             }

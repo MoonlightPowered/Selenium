@@ -34,7 +34,7 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public Key getKey() {
+    public Key key() {
         return this.key;
     }
 
@@ -65,42 +65,42 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public boolean interruptsSprintOnHit() {
+    public boolean stopsSprintingOnHit() {
         return this.general().stopSprintingOnHit;
     }
 
     @Override
-    public boolean canAttributeSwap() {
+    public boolean allowsAttributeSwapping() {
         return this.general().items.allowAttributeSwapping;
     }
 
     @Override
-    public boolean canRegenerateOnSaturation() {
+    public boolean hasSaturationBoost() {
         return this.general().regeneration.saturationBoost;
     }
 
     @Override
-    public boolean canSprintCrit() {
+    public boolean allowsSprintCriticalHits() {
         return this.general().allowSprintCriticalHits;
     }
 
     @Override
-    public boolean canEmitAttackSounds() {
+    public boolean playsAttackSounds() {
         return this.general().playAttackSounds;
     }
 
     @Override
-    public boolean canUseOffhand() {
+    public boolean allowsOffhand() {
         return this.general().items.allowOffhand;
     }
 
     @Override
-    public boolean canIgnoreZeroDamage() {
+    public boolean ignoresZeroDamageHits() {
         return this.general().ignoreZeroDamageHits;
     }
 
     @Override
-    public boolean canJumpTrimMovement() {
+    public boolean jumpResetsVerticalVelocity() {
         return this.general().movement.jumpResetsVerticalVelocity;
     }
 
@@ -110,12 +110,12 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public double getSprintHitSpeedMultiplier() {
+    public double getSprintHitAttackerVelocityMultiplier() {
         return this.general().sprintHitAttackerVelocityMultiplier;
     }
 
     @Override
-    public double getMovementSensitivity() {
+    public double getNegligibleMovementThreshold() {
         return this.general().movement.negligibleMovementThreshold;
     }
 
@@ -125,12 +125,12 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public float getCriticalMultiplier() {
+    public float getCriticalDamageMultiplier() {
         return this.general().criticalDamageMultiplier;
     }
 
     @Override
-    public float getKnockbackExtraMultiplier() {
+    public float getExtraKnockbackMultiplier() {
         return this.general().extraKnockbackMultiplier;
     }
 
@@ -140,7 +140,7 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public int getFireTicksIncrement() {
+    public int getMaxFireTicksPerContact() {
         return this.general().maxFireTicksPerContact;
     }
 

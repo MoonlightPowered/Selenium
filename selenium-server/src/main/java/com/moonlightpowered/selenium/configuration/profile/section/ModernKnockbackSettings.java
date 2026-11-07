@@ -16,8 +16,8 @@ public class ModernKnockbackSettings {
     public Values base = new Values();
 
     @Comment("Knockback applied separately when sprinting or using the Knockback enchantment")
-    @Section("bonus")
-    public Values bonus = new Values();
+    @Section("extra")
+    public Values extra = new Values();
 
     public static class Values {
 

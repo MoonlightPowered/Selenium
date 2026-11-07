@@ -22,7 +22,7 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return key
      */
-    Key getKey();
+    Key key();
 
     /**
      * Display name of this combat profile, used for UI elements
@@ -66,101 +66,107 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return boolean
      */
-    boolean interruptsSprintOnHit();
+    boolean stopsSprintingOnHit();
 
     /**
-     * Should the owner be able to perform MC-28289
+     * Should the owner be able to swap attributes between items
+     * <p>
+     * Hitting right after switching items uses the attributes of the previous item (MC-28289)
      *
      * @return boolean
      */
-    boolean canAttributeSwap();
+    boolean allowsAttributeSwapping();
 
     /**
-     * Should the owner be able to regenerate health after eating
+     * Should the owner regenerate health faster while their hunger bar is full and they have saturation
      *
      * @return boolean
      */
-    boolean canRegenerateOnSaturation();
+    boolean hasSaturationBoost();
 
     /**
      * Should the owner be able to land critical hits while sprinting
      *
      * @return boolean
      */
-    boolean canSprintCrit();
+    boolean allowsSprintCriticalHits();
 
     /**
-     * Should the owner emit attack sounds
+     * Should attacks play the sweep, crit, strong and weak attack sounds
      *
      * @return boolean
      */
-    boolean canEmitAttackSounds();
+    boolean playsAttackSounds();
 
     /**
      * Should the owner be able to use their offhand
      *
      * @return boolean
      */
-    boolean canUseOffhand();
+    boolean allowsOffhand();
 
     /**
-     * Should the owner be able to receive zero damage
+     * Should hits that deal no damage be ignored completely, without hurt animation or knockback
      *
      * @return boolean
      */
-    boolean canIgnoreZeroDamage();
+    boolean ignoresZeroDamageHits();
 
     /**
-     * Should jumping from the ground be able to trim vertical movement
+     * Should jumping set the vertical velocity to the jump velocity, even if it was higher before
+     * <p>
+     * When disabled, jumping right after being knocked back keeps the higher velocity
      *
      * @return boolean
      */
-    boolean canJumpTrimMovement();
+    boolean jumpResetsVerticalVelocity();
 
     /**
-     * Entity interaction range
+     * Distance from which the owner can hit and interact with other entities
      *
      * @return interaction range
      */
     double getEntityInteractionRange();
 
     /**
-     * Multiplier to apply to an entity's speed when it lands a hit while sprinting
+     * Multiplier applied to the attacker's horizontal velocity after landing a hit while sprinting
      *
      * @return multiplier
      */
-    double getSprintHitSpeedMultiplier();
+    double getSprintHitAttackerVelocityMultiplier();
 
     /**
-     * Delta movement per-axis below which movement will be considered negligible
+     * Velocity per axis below which movement is considered negligible and gets reset to 0
      *
-     * @return sensitivity
+     * @return threshold
      */
-    double getMovementSensitivity();
+    double getNegligibleMovementThreshold();
 
     /**
-     * Exhaustion caused by regenerating health
+     * Exhaustion caused by naturally regenerating health
      *
      * @return exhaustion
      */
     float getRegenerationExhaustion();
 
     /**
-     * Damage multiplier when landing a critical hit
+     * Damage multiplier applied when landing a critical hit
      *
      * @return multiplier
      */
-    float getCriticalMultiplier();
+    float getCriticalDamageMultiplier();
 
     /**
-     * Knockback multiplier when landing a hit while sprinting
+     * Multiplier applied to the extra knockback of an attack
+     * <p>
+     * Extra knockback comes from sprinting and the Knockback enchantment
      *
      * @return multiplier
      */
-    float getKnockbackExtraMultiplier();
+    float getExtraKnockbackMultiplier();
 
     /**
-     * Invulnerability ticks
+     * Ticks an entity can't be damaged again after being hit
      *
      * @return ticks
      */
@@ -173,6 +179,6 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return ticks
      */
-    int getFireTicksIncrement();
+    int getMaxFireTicksPerContact();
 
 }

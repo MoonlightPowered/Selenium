@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 @NullMarked
-public class PluginProfileRegistrar implements PaperRegistrar<BootstrapContext>, CombatProfiles {
+public class CombatProfilesRegistrar implements PaperRegistrar<BootstrapContext>, CombatProfiles {
 
     private final Map<Key, Supplier<CombatProfile<?,?,?>>> factories = new HashMap<>();
     private @Nullable BootstrapContext owner;
@@ -21,9 +21,9 @@ public class PluginProfileRegistrar implements PaperRegistrar<BootstrapContext>,
     }
 
     @Override
-    public void registerCombatProfileGenerator(final Key key, final Supplier<CombatProfile<?,?,?>> generator) {
+    public void registerFactory(final Key key, final Supplier<CombatProfile<?,?,?>> factory) {
         CombatProfileRegistry.checkPluginNamespace(key);
-        this.factories.put(key, generator);
+        this.factories.put(key, factory);
     }
 
     public Map<Key, Supplier<CombatProfile<?,?,?>>> getFactories() {
