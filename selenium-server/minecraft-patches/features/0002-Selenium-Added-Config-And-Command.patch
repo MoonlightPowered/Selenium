@@ -5,10 +5,10 @@ Subject: [PATCH] Selenium Added Config And Command
 
 
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 7fbc7e08f0eacd32d6ff5762c3cce81227115cf1..e48de21e9c2e6805f862cacfdbb925cb15b973e1 100644
+index 2a194baaa562582f254605a4cd7f1fbb5db33768..445be86a45a8dd2918d7a356af5baf7f02fafb2f 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -113,6 +113,7 @@ public class Main {
+@@ -114,6 +114,7 @@ public class Main {
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
