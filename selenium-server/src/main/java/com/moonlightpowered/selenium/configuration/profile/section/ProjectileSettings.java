@@ -1,6 +1,5 @@
 package com.moonlightpowered.selenium.configuration.profile.section;
 
-import com.moonlightpowered.selenium.combat.projectile.VanillaProjectileProperties;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import org.jspecify.annotations.NullMarked;
@@ -42,10 +41,10 @@ public class ProjectileSettings {
     public float verticalOffset;
 
     @Comment("Random spread applied to the launch direction, 0 is perfectly accurate")
-    @Key("inaccuracy")
-    public float inaccuracy;
+    @Key("uncertainty")
+    public float uncertainty;
 
-    private transient VanillaProjectileProperties properties = this.toProperties();
+    private transient com.moonlightpowered.selenium.combat.projectile.ProjectileSettings settings = this.toSettings();
 
     @SuppressWarnings("unused")
     private ProjectileSettings() {
@@ -58,7 +57,7 @@ public class ProjectileSettings {
         final float waterInertia,
         final float horizontalOffset,
         final float verticalOffset,
-        final float inaccuracy
+        final float uncertainty
     ) {
         this.speed = speed;
         this.gravity = gravity;
@@ -66,27 +65,27 @@ public class ProjectileSettings {
         this.waterInertia = waterInertia;
         this.horizontalOffset = horizontalOffset;
         this.verticalOffset = verticalOffset;
-        this.inaccuracy = inaccuracy;
+        this.uncertainty = uncertainty;
         this.resolve();
     }
 
-    public VanillaProjectileProperties getProperties() {
-        return this.properties;
+    public com.moonlightpowered.selenium.combat.projectile.ProjectileSettings getSettings() {
+        return this.settings;
     }
 
     public void resolve() {
-        this.properties = this.toProperties();
+        this.settings = this.toSettings();
     }
 
-    private VanillaProjectileProperties toProperties() {
-        return new VanillaProjectileProperties(
+    private com.moonlightpowered.selenium.combat.projectile.ProjectileSettings toSettings() {
+        return com.moonlightpowered.selenium.combat.projectile.ProjectileSettings.of(
             this.speed,
             this.gravity,
             this.airInertia,
             this.waterInertia,
             this.horizontalOffset,
             this.verticalOffset,
-            this.inaccuracy
+            this.uncertainty
         );
     }
 

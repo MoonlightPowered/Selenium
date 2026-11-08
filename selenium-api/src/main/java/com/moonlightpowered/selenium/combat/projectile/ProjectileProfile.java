@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium.combat.projectile;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public interface ProjectileProfile<T extends VanillaProjectileProperties> {
+public interface ProjectileProfile<T extends ProjectileSettings> {
 
     T getArrow();
 
