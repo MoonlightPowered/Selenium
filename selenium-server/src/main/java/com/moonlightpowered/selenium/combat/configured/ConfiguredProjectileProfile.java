@@ -1,8 +1,8 @@
 package com.moonlightpowered.selenium.combat.configured;
 
 import com.moonlightpowered.selenium.combat.ProjectileSource;
+import com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
-import com.moonlightpowered.selenium.combat.projectile.ProjectileSettings;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileConfig;
 import org.jspecify.annotations.NullMarked;
 
@@ -10,7 +10,7 @@ import org.jspecify.annotations.NullMarked;
  * Projectile profile reading from the projectiles section of a {@link CombatProfileConfig}
  */
 @NullMarked
-public class ConfiguredProjectileProfile implements ProjectileProfile<ProjectileSettings> {
+public class ConfiguredProjectileProfile implements ProjectileProfile<ProjectileAttributes> {
 
     private final CombatProfileConfig<?> config;
 
@@ -18,52 +18,52 @@ public class ConfiguredProjectileProfile implements ProjectileProfile<Projectile
         this.config = config;
     }
 
-    public ProjectileSettings get(final ProjectileSource source) {
-        return this.config.projectiles.get(source).getSettings();
+    public ProjectileAttributes get(final ProjectileSource source) {
+        return this.config.projectiles.get(source).getAttributes();
     }
 
     @Override
-    public ProjectileSettings getArrow() {
+    public ProjectileAttributes getArrow() {
         return this.get(ProjectileSource.ARROW);
     }
 
     @Override
-    public ProjectileSettings getSpectralArrow() {
+    public ProjectileAttributes getSpectralArrow() {
         return this.get(ProjectileSource.SPECTRAL_ARROW);
     }
 
     @Override
-    public ProjectileSettings getTrident() {
+    public ProjectileAttributes getTrident() {
         return this.get(ProjectileSource.TRIDENT);
     }
 
     @Override
-    public ProjectileSettings getThrownPotion() {
+    public ProjectileAttributes getThrownPotion() {
         return this.get(ProjectileSource.THROWN_POTION);
     }
 
     @Override
-    public ProjectileSettings getSnowball() {
+    public ProjectileAttributes getSnowball() {
         return this.get(ProjectileSource.SNOWBALL);
     }
 
     @Override
-    public ProjectileSettings getEgg() {
+    public ProjectileAttributes getEgg() {
         return this.get(ProjectileSource.EGG);
     }
 
     @Override
-    public ProjectileSettings getEnderpearl() {
+    public ProjectileAttributes getEnderpearl() {
         return this.get(ProjectileSource.ENDERPEARL);
     }
 
     @Override
-    public ProjectileSettings getExperienceBottle() {
+    public ProjectileAttributes getExperienceBottle() {
         return this.get(ProjectileSource.EXPERIENCE_BOTTLE);
     }
 
     @Override
-    public ProjectileSettings getFishingHook() {
+    public ProjectileAttributes getFishingHook() {
         return this.get(ProjectileSource.FISHING_HOOK);
     }
 

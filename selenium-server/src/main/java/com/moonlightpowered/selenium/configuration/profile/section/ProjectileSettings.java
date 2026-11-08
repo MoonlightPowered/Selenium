@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.configuration.profile.section;
 
+import com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import org.jspecify.annotations.NullMarked;
@@ -44,7 +45,7 @@ public class ProjectileSettings {
     @Key("uncertainty")
     public float uncertainty;
 
-    private transient com.moonlightpowered.selenium.combat.projectile.ProjectileSettings settings = this.toSettings();
+    private transient ProjectileAttributes attributes = this.toAttributes();
 
     @SuppressWarnings("unused")
     private ProjectileSettings() {
@@ -69,16 +70,16 @@ public class ProjectileSettings {
         this.resolve();
     }
 
-    public com.moonlightpowered.selenium.combat.projectile.ProjectileSettings getSettings() {
-        return this.settings;
+    public ProjectileAttributes getAttributes() {
+        return this.attributes;
     }
 
     public void resolve() {
-        this.settings = this.toSettings();
+        this.attributes = this.toAttributes();
     }
 
-    private com.moonlightpowered.selenium.combat.projectile.ProjectileSettings toSettings() {
-        return com.moonlightpowered.selenium.combat.projectile.ProjectileSettings.of(
+    private ProjectileAttributes toAttributes() {
+        return ProjectileAttributes.of(
             this.speed,
             this.gravity,
             this.airInertia,

@@ -11,7 +11,7 @@ This patch restores the following behaviors:
   5. 0.3 retrieval margin.
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index adc1017a4f35e0457c780c100bba3326c17a7de9..f0d3b0a59544a0ce12809625b56a9984c31ff5de 100644
+index adc1017a4f35e0457c780c100bba3326c17a7de9..1407530a4dc5baa791d3a8e9ae4c730b85bafedb 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -82,6 +82,11 @@ public class FishingHook extends Projectile {
@@ -31,7 +31,7 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..f0d3b0a59544a0ce12809625b56a9984
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
 +        // Selenium start - Restore Legacy Fishing Hook
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileSettings properties = player.getBukkitEntity().getCombatProfile().getProjectile().getFishingHook();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getFishingHook();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$waterDrag = properties.waterDrag();
 +        this.selenium$airDrag = properties.airDrag();
