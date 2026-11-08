@@ -1,0 +1,115 @@
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1606,7 +_,7 @@
+         }
+         // Paper end - Check distance in entity interactions
+ 
+-        this.knockback(0.4F, xd, zd, source, damage, source.getDirectEntity(), source.getDirectEntity() == null ? io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE : io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK); // CraftBukkit // Paper - knockback events
++        this.selenium$knockback(0.4F, 0.4F, xd, zd, source, damage, source.getDirectEntity(), source.getDirectEntity() == null ? io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE : io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK); // CraftBukkit // Paper - knockback events // Selenium
+         if (!blocked) {
+             this.indicateDamage(xd, zd);
+         }
+@@ -1763,7 +_,7 @@
+ 
+     protected void blockedByItem(final LivingEntity defender, final DamageSource source, final float damage, final boolean fullyBlocked) {
+         if (!fullyBlocked) {
+-            defender.knockback(0.5, defender.getX() - this.getX(), defender.getZ() - this.getZ(), source, damage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SHIELD_BLOCK); // CraftBukkit // Paper - fix attacker & knockback events
++            defender.selenium$knockback(0.5, 0.5, defender.getX() - this.getX(), defender.getZ() - this.getZ(), source, damage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SHIELD_BLOCK); // CraftBukkit // Paper - fix attacker & knockback events // Selenium
+         }
+     }
+ 
+@@ -2086,8 +_,14 @@
+     }
+ 
+     public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
+-        power *= 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+-        if (true || !(power <= 0.0)) { // CraftBukkit - Call event even when force is 0
++        // Selenium start
++        this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
++    }
++    public void selenium$knockback(double powerHorizontal, double powerVertical, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
++        powerHorizontal *= 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
++        powerVertical *= 1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
++        if (true) { // CraftBukkit - Call event even when force is 0
++        // Selenium end
+             // this.needsSync = true; // Paper - moved down
+             Vec3 deltaMovement = this.getDeltaMovement();
+ 
+@@ -2096,15 +_,15 @@
+                 zd = (this.random.nextDouble() - this.random.nextDouble()) * 0.01;
+             }
+ 
+-            Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().scale(power);
++            Vec3 deltaVector = new Vec3(xd, 0.0, zd).normalize().multiply(powerHorizontal, powerVertical, powerHorizontal); // Selenium
+             Vec3 targetMovement = new Vec3( // Paper - knockback events
+                 deltaMovement.x / 2.0 - deltaVector.x,
+-                this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + power) : deltaMovement.y,
++                this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + powerVertical) : deltaMovement.y, // Selenium
+                 deltaMovement.z / 2.0 - deltaVector.z
+             );
+             // Paper start - knockback events
+             Vec3 knockback = targetMovement.subtract(deltaMovement);
+-            io.papermc.paper.event.entity.EntityKnockbackEvent event = CraftEventFactory.callEntityKnockbackEvent(this.getBukkitEntity(), attacker, attacker, eventCause, power, knockback);
++            io.papermc.paper.event.entity.EntityKnockbackEvent event = CraftEventFactory.selenium$callEntityKnockbackEvent(this.getBukkitEntity(), attacker, attacker, eventCause, powerHorizontal, powerVertical, knockback); // Selenium
+             if (event.isCancelled()) {
+                 return;
+             }
+@@ -2116,12 +_,22 @@
+     }
+ 
+     public void knockback(final double power, final double xd, final double zd, final DamageSource source, final float damage) {
++        // Selenium start
++        this.selenium$knockback(power, power, xd, zd, source, damage);
++    }
++    public void selenium$knockback(final double powerHorizontal, final double powerVertical, final double xd, final double zd, final DamageSource source, final float damage) {
++        // Selenium end
+         // Paper start - knockback events
+-        this.knockback(power, xd, zd, source, damage, null, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.UNKNOWN);
++        this.selenium$knockback(powerHorizontal, powerVertical, xd, zd, source, damage, null, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.UNKNOWN); // Selenium
+     }
+ 
+     public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
+-        this.knockback(power, xd, zd, source, damage, false, attacker, eventCause);
++        // Selenium start
++        this.selenium$knockback(power, power, xd, zd, source, damage, attacker, eventCause);
++    }
++    public void selenium$knockback(final double powerHorizontal, final double powerVertical, double xd, double zd, final DamageSource source, final float damage, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
++        this.selenium$knockback(powerHorizontal, powerVertical, xd, zd, source, damage, false, attacker, eventCause);
++        // Selenium end
+         // Paper end - knockback events
+     }
+ 
+@@ -3390,9 +_,16 @@
+     public void causeExtraKnockback(
+         final Entity target, final float knockback, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
+     ) {
+-        if (knockback > 0.0F && target instanceof LivingEntity livingTarget) {
+-            livingTarget.knockback(
+-                knockback, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
++        // Selenium start
++        this.selenium$causeExtraKnockback(target, knockback, knockback, oldMovement, damageSource, damage, comesFromEffect);
++    }
++    public void selenium$causeExtraKnockback(
++        final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
++    ) {
++        if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
++            livingTarget.selenium$knockback(
++                knockbackHorizontal, knockbackVertical, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
++        // Selenium end
+             );
+             this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
+         }
+@@ -3540,8 +_,11 @@
+             boolean dealtDamage = dealsDamage && target.hurtServer(serverLevel, damageSource, postEnchantmentDamage);
+             affected |= dealtDamage;
+             if (dealsKnockback) {
+-                this.causeExtraKnockback(target, 0.4F, oldMovement, damageSource, postEnchantmentDamage, false);
+-                this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, postEnchantmentDamage, true);
++                // Selenium start
++                final float selenium$power = this.getKnockback(target, damageSource);
++                this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, postEnchantmentDamage, false);
++                this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, postEnchantmentDamage, true);
++                // Selenium end
+             }
+ 
+             if (dismounts && target.isPassenger() && !target.is(EntityTypeTags.CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE)) {

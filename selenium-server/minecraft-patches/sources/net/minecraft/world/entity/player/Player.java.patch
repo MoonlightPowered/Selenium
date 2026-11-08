@@ -1,0 +1,72 @@
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -1065,8 +_,11 @@
+                     Vec3 oldMovement = entity.getDeltaMovement();
+                     boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
+                     if (wasHurt) {
+-                        this.causeExtraKnockback(
+-                            entity, this.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5F : 0.0F), oldMovement, damageSource, totalDamage, true
++                        // Selenium start
++                        final float selenium$power = this.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5F : 0.0F);
++                        this.selenium$causeExtraKnockback(
++                            entity, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true
++                        // Selenium end
+                         );
+                         if (sweepAttack) {
+                             this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
+@@ -1209,12 +_,27 @@
+         final float damage,
+         final boolean comesFromEffect
+     ) {
+-        if (knockbackAmount > 0.0F) {
++        // Selenium start
++        this.selenium$causeExtraKnockback(entity, knockbackAmount, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
++    }
++    @Override
++    public void selenium$causeExtraKnockback(
++        final Entity entity,
++        final float knockbackHorizontalAmount,
++        final float knockbackVerticalAmount,
++        final Vec3 oldMovement,
++        final DamageSource damageSource,
++        final float damage,
++        final boolean comesFromEffect
++    ) {
++        if (knockbackHorizontalAmount > 0.0F || knockbackVerticalAmount > 0.0F) {
++        // Selenium end
+             if (entity instanceof LivingEntity livingTarget) {
+-                livingTarget.knockback(
+-                    knockbackAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events
++                livingTarget.selenium$knockback(
++                    knockbackHorizontalAmount, knockbackVerticalAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events // Selenium
+                 );
+             } else {
++                final float knockbackAmount = (knockbackHorizontalAmount + knockbackVerticalAmount) / 2.0F; // Selenium
+                 entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, this); // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
+             }
+ 
+@@ -1271,8 +_,8 @@
+                     nearby.lastDamageCancelled = false;
+                     if (nearby.hurtServer(serverLevel, damageSource.knownCause(org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK), enchantedDamage) && !nearby.lastDamageCancelled) {
+                         // Paper end - Only apply knockback if the event is not canceled
+-                        nearby.knockback(
+-                            0.4F, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, enchantedDamage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SWEEP_ATTACK // Paper - knockback events
++                        nearby.selenium$knockback(
++                            0.4F, 0.4F, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, enchantedDamage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SWEEP_ATTACK // Paper - knockback events // Selenium
+                         );
+                         EnchantmentHelper.doPostAttackEffects(serverLevel, nearby, damageSource);
+                     }
+@@ -1341,8 +_,11 @@
+         Vec3 oldMovement = target.getDeltaMovement();
+         boolean wasHurt = dealsDamage && target.hurtOrSimulate(damageSource, totalDamage);
+         if (dealsKnockback) {
+-            this.causeExtraKnockback(target, 0.4F, oldMovement, damageSource, totalDamage, false);
+-            this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, totalDamage, true);
++            // Selenium start
++            final float selenium$power = this.getKnockback(target, damageSource);
++            this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, totalDamage, false);
++            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true);
++            // Selenium end
+         }
+ 
+         boolean dismounted = false;

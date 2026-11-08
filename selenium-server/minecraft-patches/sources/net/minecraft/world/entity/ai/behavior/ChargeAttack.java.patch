@@ -1,0 +1,12 @@
+--- a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
++++ b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
+@@ -123,7 +_,8 @@
+         float speedFactor = Mth.clamp(this.speed * (float)body.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.2F, 2.0F) + speedBoostPower;
+         DamageSource damageSource = level.damageSources().mobAttack(body);
+         float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
+-        body.causeExtraKnockback(target, speedFactor * this.knockbackForce, body.getDeltaMovement(), damageSource, damage, false);
++        final float selenium$power = speedFactor * this.knockbackForce;
++        body.selenium$causeExtraKnockback(target, selenium$power, selenium$power, body.getDeltaMovement(), damageSource, damage, false); // Selenium
+     }
+ 
+     @Override

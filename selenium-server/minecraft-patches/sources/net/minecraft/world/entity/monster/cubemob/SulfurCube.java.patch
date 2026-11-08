@@ -1,0 +1,47 @@
+--- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
++++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+@@ -911,6 +_,10 @@
+ 
+     @Override
+     public void knockback(final double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
++        this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
++    }
++    @Override
++    public void selenium$knockback(final double powerHorizontal, final double powerVertical, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
+         if (source.getEntity() != null && this.hasBodyItem()) {
+             float horizontalHitAngleScale = 1.6F;
+             float verticalHitAngleScale = 0.5F;
+@@ -942,9 +_,12 @@
+             verticalPower = newPower.y;
+             xd = newAngle.x;
+             zd = newAngle.y;
+-            float powerMultiplier = Mth.sqrt(damage) * (comesFromEffect ? (float)power * 0.25F : 1.0F);
+-            horizontalPower *= powerMultiplier;
+-            verticalPower *= powerMultiplier;
++            // Selenium start
++            float selenium$powerHorizontalMultiplier = Mth.sqrt(damage) * (comesFromEffect ? (float)powerHorizontal * 0.25F : 1.0F);
++            float selenium$powerVerticalMultiplier = Mth.sqrt(damage) * (comesFromEffect ? (float)powerVertical * 0.25F : 1.0F);
++            horizontalPower *= selenium$powerHorizontalMultiplier;
++            verticalPower *= selenium$powerVerticalMultiplier;
++            // Selenium end
+             double knockBackResistance = this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+             horizontalPower *= (float)(1.0 - knockBackResistance);
+             verticalPower *= (float)(1.0 - knockBackResistance);
+@@ -959,7 +_,7 @@
+                 deltaMovement.x - horizontalKnockback.x, deltaMovement.y + verticalPower * 1.2, deltaMovement.z - horizontalKnockback.z
+             );
+             Vec3 knockback = targetMovement.subtract(deltaMovement);
+-            io.papermc.paper.event.entity.EntityKnockbackEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.callEntityKnockbackEvent(this.getBukkitEntity(), attacker, attacker, eventCause, power, knockback);
++            io.papermc.paper.event.entity.EntityKnockbackEvent event = org.bukkit.craftbukkit.event.CraftEventFactory.selenium$callEntityKnockbackEvent(this.getBukkitEntity(), attacker, attacker, eventCause, powerHorizontal, powerVertical, knockback); // Selenium
+             if (!event.isCancelled()) {
+                 this.needsSync = true;
+                 this.setDeltaMovement(deltaMovement.add(event.getKnockback().getX(), event.getKnockback().getY(), event.getKnockback().getZ()));
+@@ -967,7 +_,7 @@
+             // Paper end - knockback events
+             this.playSound(hitSound.value());
+         } else {
+-            super.knockback(power, xd, zd, source, damage, comesFromEffect, attacker, eventCause); // Paper - knockback events
++            super.selenium$knockback(powerHorizontal, powerVertical, xd, zd, source, damage, comesFromEffect, attacker, eventCause); // Paper - knockback events // Selenium
+         }
+     }
+ 

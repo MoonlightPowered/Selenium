@@ -1,0 +1,24 @@
+--- a/src/main/java/org/bukkit/entity/LivingEntity.java
++++ b/src/main/java/org/bukkit/entity/LivingEntity.java
+@@ -1436,6 +_,21 @@
+      */
+     void swingHand(@NotNull org.bukkit.inventory.EquipmentSlot hand, @NotNull io.papermc.paper.datacomponent.item.SwingAnimation swingAnimation);
+ 
++    // Selenium start - knockback API
++    /**
++     * Knocks back this entity from a specific direction with a specified strength. Mechanics such
++     * as knockback resistance will be factored in.
++     *
++     * The direction specified in this method will be the direction of the source of the knockback,
++     * so the entity will be pushed in the opposite direction.
++     * @param strengthHorizontal The horizontal strength of the knockback. Must be greater than 0.
++     * @param strengthVertical The vertical strength of the knockback. Must be greater than 0.
++     * @param directionX The relative x position of the knockback source direction
++     * @param directionZ The relative z position of the knockback source direction
++     */
++    default void knockback(double strengthHorizontal, double strengthVertical, double directionX, double directionZ) {
++    }
++    // Selenium end - knockback API
+     // Paper start - knockback API
+     /**
+      * Knocks back this entity from a specific direction with a specified strength. Mechanics such

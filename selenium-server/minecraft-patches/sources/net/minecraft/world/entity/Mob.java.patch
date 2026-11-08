@@ -1,0 +1,12 @@
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -1628,7 +_,8 @@
+         Vec3 oldMovement = target.getDeltaMovement();
+         boolean wasHurt = target.hurtServer(level, damageSource, dmg);
+         if (wasHurt) {
+-            this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, dmg, true);
++            final float selenium$power = this.getKnockback(target, damageSource);
++            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, dmg, true); // Selenium
+             if (target instanceof LivingEntity livingTarget) {
+                 weaponItem.hurtEnemy(livingTarget, this);
+             }

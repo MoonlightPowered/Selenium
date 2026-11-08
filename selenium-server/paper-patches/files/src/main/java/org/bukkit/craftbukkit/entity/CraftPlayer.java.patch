@@ -1,0 +1,16 @@
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
+@@ -3389,6 +_,13 @@
+         }
+     }
+ 
++    // Selenium start
++    @Override
++    public void knockback(final double strengthHorizontal, final double strengthVertical, final double directionX, final double directionZ) {
++        super.knockback(strengthHorizontal, strengthVertical, directionX, directionZ);
++        this.entity.syncVelocity = true;
++    }
++    // Selenium end
+     @Override
+     public void knockback(final double strength, final double directionX, final double directionZ) {
+         super.knockback(strength, directionX, directionZ);

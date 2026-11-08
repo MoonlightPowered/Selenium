@@ -1,0 +1,22 @@
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
+@@ -1053,10 +_,18 @@
+         throw new UnsupportedOperationException("Cannot set the hurt direction on a non player");
+     }
+ 
++    // Selenium start - knockback API
++    @Override
++    public void knockback(final double strengthHorizontal, final double strengthVertical, final double directionX, final double directionZ) {
++        Preconditions.checkArgument(strengthHorizontal > 0, "Knockback horizontal strength must be > 0");
++        Preconditions.checkArgument(strengthVertical > 0, "Knockback vertical strength must be > 0");
++        this.getHandle().selenium$knockback(strengthHorizontal, strengthVertical, directionX, directionZ, this.getHandle().damageSources().generic(), 0.0F);
++    }
++    // Selenium end - knockback API
+     @Override
+     public void knockback(final double strength, final double directionX, final double directionZ) {
+         Preconditions.checkArgument(strength > 0, "Knockback strength must be > 0");
+-        this.getHandle().knockback(strength, directionX, directionZ, this.getHandle().damageSources().generic(), 0.0F); // todo - snapshot - api - expose damage source and/or damage
++        this.getHandle().selenium$knockback(strength, strength, directionX, directionZ, this.getHandle().damageSources().generic(), 0.0F); // todo - snapshot - api - expose damage source and/or damage // Selenium
+     }
+ 
+     public void broadcastSlotBreak(final org.bukkit.inventory.EquipmentSlot slot) {
