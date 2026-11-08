@@ -7,12 +7,14 @@ import com.moonlightpowered.selenium.combat.knockback.SourcedKnockbackProfile;
 import com.moonlightpowered.selenium.configuration.profile.section.LegacyKnockbackSection;
 import com.moonlightpowered.selenium.configuration.profile.section.LegacyKnockbackSettings;
 import de.bsommerfeld.jshepherd.annotation.Section;
+import me.biquaternions.jshepherd.annotation.Order;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public class LegacyCombatProfileConfig extends CombatProfileConfig<LegacyCombatProfileConfig> {
 
+    @Order(11)
     @Section("knockback")
     public LegacyKnockbackSection knockback = new LegacyKnockbackSection();
 

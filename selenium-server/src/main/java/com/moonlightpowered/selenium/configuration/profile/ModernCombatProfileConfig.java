@@ -8,12 +8,14 @@ import com.moonlightpowered.selenium.configuration.profile.section.ModernKnockba
 import com.moonlightpowered.selenium.configuration.profile.section.ModernKnockbackSettings;
 import com.moonlightpowered.selenium.configuration.profile.section.ProjectileSettings;
 import de.bsommerfeld.jshepherd.annotation.Section;
+import me.biquaternions.jshepherd.annotation.Order;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public class ModernCombatProfileConfig extends CombatProfileConfig<ModernCombatProfileConfig> {
 
+    @Order(11)
     @Section("knockback")
     public ModernKnockbackSection knockback = new ModernKnockbackSection();
 

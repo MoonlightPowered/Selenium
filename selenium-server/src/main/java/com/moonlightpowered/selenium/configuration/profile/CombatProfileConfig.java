@@ -11,6 +11,7 @@ import de.bsommerfeld.jshepherd.annotation.PostInject;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import de.bsommerfeld.jshepherd.core.ConfigurablePojo;
 import de.bsommerfeld.jshepherd.core.ConfigurationLoader;
+import me.biquaternions.jshepherd.annotation.Order;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
@@ -23,18 +24,23 @@ public abstract class CombatProfileConfig<SELF extends CombatProfileConfig<SELF>
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileConfig.class);
 
+    @Order(1)
     @Section("info")
     public InfoSection info = new InfoSection();
 
+    @Order(2)
     @Section("details")
     public DetailsSection details;
 
+    @Order(3)
     @Section("general")
     public GeneralSection general = new GeneralSection();
 
+    @Order(21) // Just to be sure
     @Section("projectiles")
     public ProjectileSection projectiles = new ProjectileSection();
 
+    @Order(22)
     @Section("pearls")
     public PearlSection pearls = new PearlSection();
 
