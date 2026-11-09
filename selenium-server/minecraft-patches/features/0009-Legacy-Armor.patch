@@ -33,10 +33,10 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..b04cc7a1988ef1cd1dd12bccd582598c
          float damageMultiplier = 1.0F - modifiedArmorFraction;
          return damage * damageMultiplier;
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index ec9fcb9bb22f7ba8408f3a426212263118e6e22f..5e56134d5c7b5e9810e591a3828b8672c4122171 100644
+index 0c2163e16eb565e999bec7b76ca1c78ef6a9366e..edfaf44e41e8031e3a39860e7a1314977696d638 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2382,7 +2382,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2383,7 +2383,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      protected void doHurtEquipment(final DamageSource damageSource, final float damage, final EquipmentSlot... slots) {
          if (!(damage <= 0.0F)) {

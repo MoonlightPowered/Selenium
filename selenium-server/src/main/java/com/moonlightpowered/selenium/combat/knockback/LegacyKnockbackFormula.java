@@ -54,7 +54,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula {
 
         final Vec3 motion = new Vec3(
             -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower),
-            verticalPower,
+            settings.getExtra().getVertical(),
             Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower
         );
 

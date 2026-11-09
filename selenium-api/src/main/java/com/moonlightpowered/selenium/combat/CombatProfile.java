@@ -3,6 +3,7 @@ package com.moonlightpowered.selenium.combat;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
+import io.papermc.paper.registry.keys.EnchantmentKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
@@ -163,6 +164,15 @@ public interface CombatProfile {
      * @return extra knockback power
      */
     float getSprintExtraKnockback();
+
+    /**
+     * Friction applied when landing a hit with a tool enchanted with {@link EnchantmentKeys#KNOCKBACK}
+     * <p>
+     * It's added on top of the extra knockback power of the Knockback enchantment
+     *
+     * @return extra knockback power
+     */
+    float getEnchantmentKnockbackFriction();
 
     /**
      * Ticks an entity can't be damaged again after being hit

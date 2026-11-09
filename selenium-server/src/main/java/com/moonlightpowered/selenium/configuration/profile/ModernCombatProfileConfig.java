@@ -27,6 +27,7 @@ public class ModernCombatProfileConfig extends CombatProfileConfig<ModernCombatP
 
         this.general.allowSprintCriticalHits = false;
         this.general.sprintExtraKnockback = 0.5F;
+        this.general.enchantmentKnockbackFriction = 2.0F;
         this.general.playAttackSounds = true;
         this.general.entityInteractionRange = 3.0D;
         this.general.ignoreZeroDamageHits = true;

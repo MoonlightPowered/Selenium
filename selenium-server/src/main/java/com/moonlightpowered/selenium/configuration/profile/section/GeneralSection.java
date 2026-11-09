@@ -25,16 +25,21 @@ public class GeneralSection {
     @Key("stop-sprinting-on-hit")
     public boolean stopSprintingOnHit = true;
 
+    @Comment("Should the extra vertical multiply the existent power or be a constant")
+    @Key("constant-extra-vertical")
+    public boolean constantExtraVertical = true;
+
     @Comment("Multiplier applied to the attacker's horizontal velocity after landing a hit while sprinting")
     @Key("sprint-hit-attacker-velocity-multiplier")
     public double sprintHitAttackerVelocityMultiplier = 0.6D;
 
-    @Comment({
-        "Extra knockback power added when landing a hit while sprinting",
-        "It's added on top of the extra knockback power of the Knockback enchantment"
-    })
+    @Comment("Extra knockback power added when landing a hit while sprinting")
     @Key("sprint-extra-knockback")
     public float sprintExtraKnockback = 1.0F;
+
+    @Comment("Friction applied when ")
+    @Key("enchantment-knockback-friction")
+    public float enchantmentKnockbackFriction = 1.0F;
 
     @Comment("Should attacks play the sweep, crit, strong and weak attack sounds")
     @Key("play-attack-sounds")

@@ -135,6 +135,11 @@ public class ConfiguredCombatProfile implements CombatProfile {
     }
 
     @Override
+    public float getEnchantmentKnockbackFriction() {
+        return this.general().enchantmentKnockbackFriction;
+    }
+
+    @Override
     public int getInvulnerabilityTicks() {
         return this.general().invulnerabilityTicks;
     }
