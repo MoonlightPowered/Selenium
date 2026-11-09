@@ -37,7 +37,7 @@ index d30cccedeb467567d95849ca945689e4b9cbba4f..49225ac7c841dc47565685c2a49f1fec
 +     * @param key The key used to identify this combat profile
 +     * @param factory The operation performed to create this combat profile
 +     */
-+    default void registerCombatProfileFactory(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile<?,?,?>> factory) {
++    default void registerCombatProfileFactory(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile> factory) {
 +    }
 +    /**
 +     * Checks whether a combat profile exists with the given key
@@ -61,7 +61,7 @@ index d30cccedeb467567d95849ca945689e4b9cbba4f..49225ac7c841dc47565685c2a49f1fec
 +     *
 +     * @return An instance of the default combat profile
 +     */
-+    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getDefaultCombatProfile() {
++    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
 +        return null;
 +    }
 +    /**
@@ -77,7 +77,7 @@ index d30cccedeb467567d95849ca945689e4b9cbba4f..49225ac7c841dc47565685c2a49f1fec
 +     *
 +     * @return An instance of the fallback combat profile
 +     */
-+    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getFallbackCombatProfile() {
++    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 +        return null;
 +    }
 +    // Selenium end - Combat Profiles API
@@ -96,7 +96,7 @@ index fd75de933c11d336b14d7063227d4846102bbe80..816eb3131edd16b3761a4de1ffda75c7
 +     *
 +     * @return combat profile
 +     */
-+    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getCombatProfile() {
++    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getCombatProfile() {
 +        return null;
 +    }
 +    /**

@@ -14,7 +14,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0
      }
 +    // Selenium start - Combat Profiles API
 +    @Override
-+    public void registerCombatProfileFactory(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile<?,?,?>> factory) {
++    public void registerCombatProfileFactory(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile> factory) {
 +        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
 +        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("selenium"), "Cannot register profiles under the Selenium namespace");
 +        com.moonlightpowered.selenium.combat.CombatProfileRegistry.register(key, factory);
@@ -28,7 +28,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0
 +        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.defaultProfileKey();
 +    }
 +    @Override
-+    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getDefaultCombatProfile() {
++    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
 +        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.createDefaultProfile();
 +    }
 +    @Override
@@ -36,7 +36,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0
 +        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.fallbackProfileKey();
 +    }
 +    @Override
-+    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile<?,?,?> getFallbackCombatProfile() {
++    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 +        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.fallbackProfile();
 +    }
 +    // Selenium end - Combat Profiles API
@@ -49,7 +49,7 @@ index 119959cd00560577038c582349bdf039ca7ae4bb..63326931802b2c9827684eb66ce4412a
  public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      private CraftEntityEquipment equipment;
-+    private com.moonlightpowered.selenium.combat.CombatProfile<?,?,?> combatProfile = com.moonlightpowered.selenium.combat.CombatProfileRegistry.createDefaultProfile(); // Selenium - Combat Profiles
++    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileRegistry.createDefaultProfile(); // Selenium - Combat Profiles
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
@@ -59,7 +59,7 @@ index 119959cd00560577038c582349bdf039ca7ae4bb..63326931802b2c9827684eb66ce4412a
      }
 +    // Selenium start - Combat Profile API
 +    @Override
-+    public com.moonlightpowered.selenium.combat.@NonNull CombatProfile<?,?,?> getCombatProfile() {
++    public com.moonlightpowered.selenium.combat.@NonNull CombatProfile getCombatProfile() {
 +        return this.combatProfile;
 +    }
 +    @Override
