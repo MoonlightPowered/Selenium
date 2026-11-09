@@ -43,7 +43,7 @@ public final class KnockbackApplier {
         final CombatProfile profile = attacker instanceof LivingEntity living
             ? living.getBukkitEntity().getCombatProfile()
             : CombatProfileRegistry.fallbackProfile();
-        return profile.getKnockback();
+        return profile.knockback();
     }
 
     /**
@@ -74,7 +74,7 @@ public final class KnockbackApplier {
      * @return knockback settings
      */
     public static KnockbackComponents settings(final @Nullable Entity attacker, final DamageSource source) {
-        return KnockbackApplier.profile(attacker).getComponents(KnockbackApplier.source(source));
+        return KnockbackApplier.profile(attacker).components(KnockbackApplier.source(source));
     }
 
     /**
@@ -85,7 +85,7 @@ public final class KnockbackApplier {
      * @return horizontal and vertical power
      */
     public static KnockbackAttributes base(final @Nullable Entity attacker, final DamageSource source) {
-        return KnockbackApplier.settings(attacker, source).getBase();
+        return KnockbackApplier.settings(attacker, source).base();
     }
 
     /**
@@ -97,8 +97,8 @@ public final class KnockbackApplier {
      * @return horizontal and vertical power
      */
     public static KnockbackAttributes extra(final @Nullable Entity attacker, final DamageSource source, final double power) {
-        final KnockbackAttributes extra = KnockbackApplier.settings(attacker, source).getExtra();
-        return KnockbackAttributes.of(power * extra.getHorizontal(), power * extra.getVertical(), extra.getVerticalLimit(), extra.getHorizontalFriction(), extra.getVerticalFriction());
+        final KnockbackAttributes extra = KnockbackApplier.settings(attacker, source).extra();
+        return KnockbackAttributes.of(power * extra.horizontal(), power * extra.vertical(), extra.verticalLimit(), extra.horizontalFriction(), extra.verticalFriction());
     }
 
     /**
@@ -118,10 +118,10 @@ public final class KnockbackApplier {
         final boolean comesFromEffect
     ) {
         final KnockbackProfile knockback = KnockbackApplier.profile(attacker);
-        return knockback.getFormula().calculateKnockback(
+        return knockback.formula().calculateKnockback(
             victim.getBukkitEntity(),
             attacker == null ? null : attacker.getBukkitEntity(),
-            knockback.getComponents(KnockbackApplier.source(source)),
+            knockback.components(KnockbackApplier.source(source)),
             horizontalPower,
             verticalPower,
             directionX,
@@ -146,10 +146,10 @@ public final class KnockbackApplier {
         final boolean comesFromEffect
     ) {
         final KnockbackProfile knockback = KnockbackApplier.profile(attacker);
-        knockback.getFormula().applyExtraKnockback(
+        knockback.formula().applyExtraKnockback(
             victim.getBukkitEntity(),
             attacker.getBukkitEntity(),
-            knockback.getComponents(KnockbackApplier.source(source)),
+            knockback.components(KnockbackApplier.source(source)),
             horizontalPower,
             verticalPower,
             CraftVector.toBukkit(oldMovement),

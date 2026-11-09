@@ -14,21 +14,21 @@ public interface KnockbackAttributes {
      *
      * @return strength
      */
-    double getHorizontal();
+    double horizontal();
 
     /**
      * Vertical knockback strength
      *
      * @return strength
      */
-    double getVertical();
+    double vertical();
 
     /**
      * Maximum vertical velocity the victim can reach
      *
      * @return vertical limit
      */
-    default double getVerticalLimit() {
+    default double verticalLimit() {
         return 0.4;
     }
 
@@ -37,7 +37,7 @@ public interface KnockbackAttributes {
      *
      * @return horizontal friction
      */
-    default double getHorizontalFriction() {
+    default double horizontalFriction() {
         return 2.0;
     }
 
@@ -46,7 +46,7 @@ public interface KnockbackAttributes {
      *
      * @return vertical friction
      */
-    default double getVerticalFriction() {
+    default double verticalFriction() {
         return 2.0;
     }
 
@@ -74,7 +74,7 @@ public interface KnockbackAttributes {
      */
     @Contract(value = "_, _, _, _, _ -> new", pure = true)
     static KnockbackAttributes of(final double horizontal, final double vertical, final double verticalLimit, final double horizontalFriction, final double verticalFriction) {
-        record Impl(double getHorizontal, double getVertical, double getVerticalLimit, double getHorizontalFriction, double getVerticalFriction) implements KnockbackAttributes {
+        record Impl(double horizontal, double vertical, double verticalLimit, double horizontalFriction, double verticalFriction) implements KnockbackAttributes {
         }
         return new Impl(horizontal, vertical, verticalLimit, horizontalFriction, verticalFriction);
     }

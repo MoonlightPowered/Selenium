@@ -93,7 +93,7 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..bc6ccd2c7c5984c879e30f3d8f8e8b80
                                  // Paper end - Allow using signs inside spawn protection
                                  this.player.stopUsingItem(); // CraftBukkit - SPIGOT-4706
 +                                // Selenium start
-+                                final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = this.getCraftPlayer().getCombatProfile().getPearl();
++                                final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = this.getCraftPlayer().getCombatProfile().pearl();
 +                                if (itemStack.is(net.minecraft.world.item.Items.ENDER_PEARL) && !com.moonlightpowered.selenium.util.PearlUtil.canInteractWithBlockState(selenium$pearlProfile, selenium$blockState)) {
 +                                    this.handleUseItem(new ServerboundUseItemPacket(hand, packet.sequence(), player.getYHeadRot(), player.getXRot(), packet.timestamp())); // Workaround, but ensures all the checks are the same and the events are triggered properly
 +                                } else {
@@ -258,7 +258,7 @@ index 5a5d6f6ad69d9300d111968212bd6e3b40120955..e89088f4decc7389de6b4289063cdc3b
  
 -        this.selenium$knockback(0.4F, 0.4F, xd, zd, source, damage, source.getDirectEntity(), source.getDirectEntity() == null ? io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE : io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK); // CraftBukkit // Paper - knockback events // Selenium
 +        final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$base = com.moonlightpowered.selenium.combat.KnockbackApplier.base(source.getEntity(), source); // Selenium
-+        this.selenium$knockback(selenium$base.getHorizontal(), selenium$base.getVertical(), xd, zd, source, damage, source.getDirectEntity(), source.getDirectEntity() == null ? io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE : io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK); // CraftBukkit // Paper - knockback events // Selenium
++        this.selenium$knockback(selenium$base.horizontal(), selenium$base.vertical(), xd, zd, source, damage, source.getDirectEntity(), source.getDirectEntity() == null ? io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE : io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK); // CraftBukkit // Paper - knockback events // Selenium
          if (!blocked) {
              this.indicateDamage(xd, zd);
          }
@@ -266,7 +266,7 @@ index 5a5d6f6ad69d9300d111968212bd6e3b40120955..e89088f4decc7389de6b4289063cdc3b
  
      protected float getKnockback(final Entity target, final DamageSource damageSource) {
          float knockback = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
-+        float selenium$friction = this.getBukkitEntity().getCombatProfile().getEnchantmentKnockbackFriction(); // Selenium
++        float selenium$friction = this.getBukkitEntity().getCombatProfile().enchantmentKnockbackFriction(); // Selenium
          return this.level() instanceof ServerLevel level
 -            ? EnchantmentHelper.modifyKnockback(level, this.getWeaponItem(), target, damageSource, knockback) / 2.0F
 -            : knockback / 2.0F;
@@ -329,8 +329,8 @@ index 5a5d6f6ad69d9300d111968212bd6e3b40120955..e89088f4decc7389de6b4289063cdc3b
 -                this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, postEnchantmentDamage, true);
 +                final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$base = com.moonlightpowered.selenium.combat.KnockbackApplier.base(this, damageSource);
 +                final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(this, damageSource, this.getKnockback(target, damageSource));
-+                this.selenium$causeExtraKnockback(target, (float) selenium$base.getHorizontal(), (float) selenium$base.getVertical(), oldMovement, damageSource, postEnchantmentDamage, false);
-+                this.selenium$causeExtraKnockback(target, (float) selenium$extra.getHorizontal(), (float) selenium$extra.getVertical(), oldMovement, damageSource, postEnchantmentDamage, true);
++                this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, postEnchantmentDamage, false);
++                this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, postEnchantmentDamage, true);
                  // Selenium end
              }
  
@@ -346,18 +346,18 @@ index 5a5d6f6ad69d9300d111968212bd6e3b40120955..e89088f4decc7389de6b4289063cdc3b
              }
          } else {
 -            if (Math.abs(movement.x) < 0.003) {
-+            if (Math.abs(movement.x) < selenium$profile.getNegligibleMovementThreshold()) { // Selenium
++            if (Math.abs(movement.x) < selenium$profile.negligibleMovementThreshold()) { // Selenium
                  dx = 0.0;
              }
  
 -            if (Math.abs(movement.z) < 0.003) {
-+            if (Math.abs(movement.z) < selenium$profile.getNegligibleMovementThreshold()) { // Selenium
++            if (Math.abs(movement.z) < selenium$profile.negligibleMovementThreshold()) { // Selenium
                  dz = 0.0;
              }
          }
  
 -        if (Math.abs(movement.y) < 0.003) {
-+        if (Math.abs(movement.y) < selenium$profile.getNegligibleMovementThreshold()) { // Selenium
++        if (Math.abs(movement.y) < selenium$profile.negligibleMovementThreshold()) { // Selenium
              dy = 0.0;
          }
  
@@ -368,10 +368,10 @@ index 5a5d6f6ad69d9300d111968212bd6e3b40120955..e89088f4decc7389de6b4289063cdc3b
 +    // Selenium start
 +    @Override
 +    public void selenium$refreshDetails() {
-+        this.invulnerableDuration = this.getBukkitEntity().getCombatProfile().getInvulnerabilityTicks();
++        this.invulnerableDuration = this.getBukkitEntity().getCombatProfile().invulnerabilityTicks();
 +        final AttributeInstance entityInteractionRange = this.attributes.getInstance(Attributes.ENTITY_INTERACTION_RANGE);
 +        if (entityInteractionRange != null) {
-+            entityInteractionRange.setBaseValue(this.getBukkitEntity().getCombatProfile().getEntityInteractionRange());
++            entityInteractionRange.setBaseValue(this.getBukkitEntity().getCombatProfile().entityInteractionRange());
 +        }
 +    }
 +    // Selenium end
@@ -389,7 +389,7 @@ index 6304875e60ab0f35e64f24343a0dcc0c4034141f..6b59c1bc36d313b619d3859bed65c8f3
 -            final float selenium$power = this.getKnockback(target, damageSource);
 -            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, dmg, true); // Selenium
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(this, damageSource, this.getKnockback(target, damageSource)); // Selenium - Combat profile knockback
-+            this.selenium$causeExtraKnockback(target, (float) selenium$extra.getHorizontal(), (float) selenium$extra.getVertical(), oldMovement, damageSource, dmg, true); // Selenium
++            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, dmg, true); // Selenium
              if (target instanceof LivingEntity livingTarget) {
                  weaponItem.hurtEnemy(livingTarget, this);
              }
@@ -416,7 +416,7 @@ index 8f3ad6bcb0fb40fb1c6b4677440c4281391be634..9e2dfa91c4de06ce64cc04375dd08097
 -        final float selenium$power = speedFactor * this.knockbackForce;
 -        body.selenium$causeExtraKnockback(target, selenium$power, selenium$power, body.getDeltaMovement(), damageSource, damage, false); // Selenium
 +        final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(body, damageSource, speedFactor * this.knockbackForce); // Selenium - Combat profile knockback
-+        body.selenium$causeExtraKnockback(target, (float) selenium$extra.getHorizontal(), (float) selenium$extra.getVertical(), body.getDeltaMovement(), damageSource, damage, false); // Selenium
++        body.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), body.getDeltaMovement(), damageSource, damage, false); // Selenium
      }
  
      @Override
@@ -432,7 +432,7 @@ index 12c1faa46146ac7a34e18471a4ba3b6fb52a151e..6980004dbcf4d56311da6d64eef10ed0
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(body, source, blockingFactor * speedFactor * this.getKnockbackForce.applyAsDouble(body)); // Selenium - Combat profile knockback
              ramTarget.selenium$knockback(
 -                selenium$power, selenium$power, this.ramDirection.x(), this.ramDirection.z(), source, damage, body, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
-+                selenium$extra.getHorizontal(), selenium$extra.getVertical(), this.ramDirection.x(), this.ramDirection.z(), source, damage, body, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
++                selenium$extra.horizontal(), selenium$extra.vertical(), this.ramDirection.x(), this.ramDirection.z(), source, damage, body, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
              // Selenium end
              );
              this.finishRam(level, body);
@@ -453,7 +453,7 @@ index b146f7ffbadd7a073aa8962cbf9cd371623870ac..b31988eca5f811df9ab7e542d4143db8
                      if (criticalAttack) {
                          damageSource = damageSource.critical(); // Paper - critical damage API
 -                        baseDamage *= 1.5F;
-+                        baseDamage *= this.getBukkitEntity().getCombatProfile().getCriticalDamageMultiplier(); // Selenium - Combat Profiles
++                        baseDamage *= this.getBukkitEntity().getCombatProfile().criticalDamageMultiplier(); // Selenium - Combat Profiles
                      }
  
                      float totalDamage = baseDamage + magicBoost;
@@ -466,11 +466,11 @@ index b146f7ffbadd7a073aa8962cbf9cd371623870ac..b31988eca5f811df9ab7e542d4143db8
 +                        // In modern we use 'knockbackAttack' which is only true when is sprinting and a full strength attack
 +                        // Selenium will disable the cooldown logic, so all attacks will be on full strength
 +                        // See: https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/EntityHuman#L944
-+                        final float selenium$sprint = knockbackAttack ? this.getBukkitEntity().getCombatProfile().getSprintExtraKnockback() : 0.0F;
++                        final float selenium$sprint = knockbackAttack ? this.getBukkitEntity().getCombatProfile().sprintExtraKnockback() : 0.0F;
 +                        final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(this, damageSource, this.getKnockback(entity, damageSource) + selenium$sprint);
                          this.selenium$causeExtraKnockback(
 -                            entity, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true
-+                            entity, (float) selenium$extra.getHorizontal(), (float) selenium$extra.getVertical(), oldMovement, damageSource, totalDamage, true
++                            entity, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true
                          // Selenium end
                          );
                          if (sweepAttack) {
@@ -520,7 +520,7 @@ index b146f7ffbadd7a073aa8962cbf9cd371623870ac..b31988eca5f811df9ab7e542d4143db8
 +            // Selenium start - Handle Knockback extra
 +            final com.moonlightpowered.selenium.combat.CombatProfile selenium$profile = this.getBukkitEntity().getCombatProfile();
 +            com.moonlightpowered.selenium.combat.KnockbackApplier.applyExtra(entity, this, knockbackHorizontalAmount, knockbackVerticalAmount, oldMovement, damageSource, damage, comesFromEffect);
-+            this.setDeltaMovement(this.getDeltaMovement().multiply(selenium$profile.getSprintHitAttackerVelocityMultiplier(), 1.0, selenium$profile.getSprintHitAttackerVelocityMultiplier()));
++            this.setDeltaMovement(this.getDeltaMovement().multiply(selenium$profile.sprintHitAttackerVelocityMultiplier(), 1.0, selenium$profile.sprintHitAttackerVelocityMultiplier()));
 +            entity.needsSync = true;
 +            if (selenium$profile.stopsSprintingOnHit()) {
 +                this.setSprinting(false);
@@ -553,7 +553,7 @@ index b146f7ffbadd7a073aa8962cbf9cd371623870ac..b31988eca5f811df9ab7e542d4143db8
 +                        final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$base = com.moonlightpowered.selenium.combat.KnockbackApplier.base(this, damageSource); // Selenium - Disabled, but done anyway for correctness
                          nearby.selenium$knockback(
 -                            0.4F, 0.4F, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, enchantedDamage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SWEEP_ATTACK // Paper - knockback events // Selenium
-+                            selenium$base.getHorizontal(), selenium$base.getVertical(), Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, enchantedDamage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SWEEP_ATTACK // Paper - knockback events // Selenium
++                            selenium$base.horizontal(), selenium$base.vertical(), Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, enchantedDamage, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.SWEEP_ATTACK // Paper - knockback events // Selenium
                          );
                          EnchantmentHelper.doPostAttackEffects(serverLevel, nearby, damageSource);
                      }
@@ -566,8 +566,8 @@ index b146f7ffbadd7a073aa8962cbf9cd371623870ac..b31988eca5f811df9ab7e542d4143db8
 -            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true);
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$base = com.moonlightpowered.selenium.combat.KnockbackApplier.base(this, damageSource);
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes selenium$extra = com.moonlightpowered.selenium.combat.KnockbackApplier.extra(this, damageSource, this.getKnockback(target, damageSource));
-+            this.selenium$causeExtraKnockback(target, (float) selenium$base.getHorizontal(), (float) selenium$base.getVertical(), oldMovement, damageSource, totalDamage, false);
-+            this.selenium$causeExtraKnockback(target, (float) selenium$extra.getHorizontal(), (float) selenium$extra.getVertical(), oldMovement, damageSource, totalDamage, true);
++            this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, totalDamage, false);
++            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true);
              // Selenium end
          }
  
@@ -671,7 +671,7 @@ index 504472285bd8c173de2b406365d04e31870f85b8..c12a16e4a82b58ab4271978cf4351716
          super(EntityTypes.ARROW, owner, level, pickupItemStack, firedFromWeapon);
          this.updateColor();
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().projectile().thrownPotion();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -717,7 +717,7 @@ index ba218cef512fab903aac04ce5b2e649b2ea4d33c..961c5721786c484559bab9ed24ccbe97
      public SpectralArrow(final Level level, final LivingEntity owner, final ItemStack pickupItemStack, final @Nullable ItemStack firedFromWeapon) {
          super(EntityTypes.SPECTRAL_ARROW, owner, level, pickupItemStack, firedFromWeapon);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().projectile().thrownPotion();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -776,7 +776,7 @@ index 409fd5afe319cad4f1e92d9da080f000ff28c951..a8650c8ad872e53dae8ede5bb1585438
          this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(tridentItem));
          this.entityData.set(ID_FOIL, tridentItem.hasFoil());
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().projectile().thrownPotion();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -838,7 +838,7 @@ index feb881e8df506f8933100656ee1331ca5e46d39f..f04593dc3cea9025322978bac0a622b5
      public AbstractThrownPotion(final EntityType<? extends AbstractThrownPotion> type, final Level level, final LivingEntity owner, final ItemStack itemStack) {
          super(type, owner, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = owner.getBukkitEntity().getCombatProfile().projectile().thrownPotion();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -899,7 +899,7 @@ index 1511c1cbde5897391f1bcb4af47a5cd12481494d..5a6b5d4a1ec7ac1e809c77f41fb73480
      public Snowball(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.SNOWBALL, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().getProjectile().getSnowball();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().projectile().snowball();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -957,7 +957,7 @@ index 1d5449090d0649cb03cf87a0175aebedded20132..1945598d9c2440514fb09b4521fbca5c
      public ThrownEgg(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.EGG, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().getProjectile().getEgg();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().projectile().egg();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -1022,13 +1022,13 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..d1ab46b06ca0a9da1b5d71aa065c9b3d
          super(EntityTypes.ENDER_PEARL, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
 +        final com.moonlightpowered.selenium.combat.CombatProfile profile = mob.getBukkitEntity().getCombatProfile();
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = profile.getProjectile().getEnderpearl();
-+        final com.moonlightpowered.selenium.combat.pearl.PearlProfile pearlProfile = profile.getPearl();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = profile.projectile().enderpearl();
++        final com.moonlightpowered.selenium.combat.pearl.PearlProfile pearlProfile = profile.pearl();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
-+        this.selenium$ownerDamage = pearlProfile.getOwnerDamage();
-+        this.selenium$targetDamage = pearlProfile.getTargetDamage();
++        this.selenium$ownerDamage = pearlProfile.ownerDamage();
++        this.selenium$targetDamage = pearlProfile.targetDamage();
 +        this.selenium$canSpawnEndermites = pearlProfile.spawnsEndermites();
 +        // Selenium end - Projectile Profiles
      }
@@ -1065,13 +1065,13 @@ index 4abbb6a8029f6c77fdbeda9376d3d5cc5970896d..d1ab46b06ca0a9da1b5d71aa065c9b3d
 +                        // Selenium start
 +                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult selenium$chaining = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE;
 +                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.ALLOWED;
-+                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().getPearl();
++                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().pearl();
 +                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
 +                            if (!selenium$pearlProfile.allowsClippingIntoBlocks()) {
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performClippingPrevention(level, teleportPos, selenium$blockHitResult);
 +                                selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.PREVENTED;
 +                            }
-+                            if (selenium$pearlProfile.getChainTeleportMaxDistance() > 0) {
++                            if (selenium$pearlProfile.chainTeleportMaxDistance() > 0) {
 +                                final Vec3 selenium$preAssistance = teleportPos;
 +                                teleportPos = com.moonlightpowered.selenium.util.PearlUtil.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
 +                                selenium$chaining = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.SUCCESSFUL;
@@ -1140,7 +1140,7 @@ index c263d065c2494befe12036820c4b43d92b14a3d7..16e48863da81fa1eb21c317cc7b5d896
      public ThrownExperienceBottle(final Level level, final LivingEntity mob, final ItemStack itemStack) {
          super(EntityTypes.EXPERIENCE_BOTTLE, mob, level, itemStack);
 +        // Selenium start - Projectile Profiles
-+        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().getProjectile().getExperienceBottle();
++        com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = mob.getBukkitEntity().getCombatProfile().projectile().experienceBottle();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$airDrag = properties.airDrag();
 +        this.selenium$waterDrag = properties.waterDrag();
@@ -1196,7 +1196,7 @@ index 38ccab90d09c92e6b70d1457931b64fb4e6ff7ec..618be9396800251d20a1e8f45a3b37e5
                  player.heal(1.0F, org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason.SATIATED); // CraftBukkit - added RegainReason
                  // this.addExhaustion(6.0F); // CraftBukkit - EntityExhaustionEvent
 -                player.causeFoodExhaustion(player.level().spigotConfig.regenExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.REGEN); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value
-+                player.causeFoodExhaustion(profile.getRegenerationExhaustion(), org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.REGEN); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value // Selenium - Food exhaustion
++                player.causeFoodExhaustion(profile.regenerationExhaustion(), org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.REGEN); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value // Selenium - Food exhaustion
                  this.tickTimer = 0;
              }
          } else if (this.foodLevel <= 0) {
@@ -1210,8 +1210,8 @@ index c79f895ebc95ebbee1cfdf371f9544d351333938..3103894d82315950d273c81622b57261
              if (level instanceof ServerLevel serverLevel && !firedProjectiles.isEmpty()) {
 -                this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * 3.0F, 1.0F, pow == 1.0F, null, pow); // Paper - Pass draw strength
 +                // Selenium start - Projectile Profiles
-+                final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile selenium$projectile = player.getBukkitEntity().getCombatProfile().getProjectile();
-+                final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes selenium$properties = projectile.is(net.minecraft.world.item.Items.SPECTRAL_ARROW) ? selenium$projectile.getSpectralArrow() : selenium$projectile.getArrow();
++                final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile selenium$projectile = player.getBukkitEntity().getCombatProfile().projectile();
++                final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes selenium$properties = projectile.is(net.minecraft.world.item.Items.SPECTRAL_ARROW) ? selenium$projectile.spectralArrow() : selenium$projectile.arrow();
 +                this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * selenium$properties.power(), selenium$properties.uncertainty(), pow == 1.0F, null, pow); // Paper - Pass draw strength
 +                // Selenium end - Projectile Profiles
              }
@@ -1223,8 +1223,8 @@ index c79f895ebc95ebbee1cfdf371f9544d351333938..3103894d82315950d273c81622b57261
      ) {
 -        projectileEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot() + angle, 0.0F, power, uncertainty);
 +        // Selenium start - Projectile Profiles
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile selenium$projectile = shooter.getBukkitEntity().getCombatProfile().getProjectile();
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes selenium$properties = projectileEntity instanceof net.minecraft.world.entity.projectile.arrow.SpectralArrow ? selenium$projectile.getSpectralArrow() : selenium$projectile.getArrow();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileProfile selenium$projectile = shooter.getBukkitEntity().getCombatProfile().projectile();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes selenium$properties = projectileEntity instanceof net.minecraft.world.entity.projectile.arrow.SpectralArrow ? selenium$projectile.spectralArrow() : selenium$projectile.arrow();
 +        projectileEntity.selenium$shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot() + angle, selenium$properties.horizontalOffset(), selenium$properties.verticalOffset(), power, uncertainty); // Selenium - Offset
 +        // Selenium end - Projectile Profiles
      }
@@ -1240,7 +1240,7 @@ index 763f61db9b7a823dc6c202d4a9f0d027a22e55e3..c67ad176155356d30cf83872dd565c8d
          // Paper start
 -        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, 0.0F, EggItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +        // Selenium start - Projectile Profiles
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEgg();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().egg();
 +        final Projectile.Delayed<ThrownEgg> thrownEgg = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownEgg::new, (ServerLevel) level, itemStack, player, properties.horizontalOffset(), properties.verticalOffset(), properties.power(), properties.uncertainty());
 +        // Selenium end - Projectile Profiles
          com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(itemStack), (org.bukkit.entity.Projectile) thrownEgg.projectile().getBukkitEntity());
@@ -1256,7 +1256,7 @@ index e432461cce728123be0df93d8947addd6748c2c0..696bdc855bfb82ef2178ab5c6ddb3fea
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, 0.0F, EnderpearlItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getEnderpearl();
++            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().enderpearl();
 +            final Projectile.Delayed<ThrownEnderpearl> thrownEnderpearl = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownEnderpearl::new, serverLevel, itemStack, player, properties.horizontalOffset(), properties.verticalOffset(), properties.power(), properties.uncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(itemStack), (org.bukkit.entity.Projectile) thrownEnderpearl.projectile().getBukkitEntity());
@@ -1272,7 +1272,7 @@ index 0637902f6416da002345022947c18a705b23ee6f..875d96f5b15a5fd1a3a6e91dbad3fb93
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, -20.0F, 0.7F, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getExperienceBottle();
++            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().experienceBottle();
 +            final Projectile.Delayed<ThrownExperienceBottle> thrownExperienceBottle = Projectile.selenium$spawnProjectileFromRotationDelayed(ThrownExperienceBottle::new, serverLevel, itemStack, player, properties.horizontalOffset(), properties.verticalOffset(), properties.power(), properties.uncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(itemStack), (org.bukkit.entity.Projectile) thrownExperienceBottle.projectile().getBukkitEntity());
@@ -1288,7 +1288,7 @@ index 9679c5d0cfe89fed54154845c921650524aca555..d8561fac6900927c32a663d2532ff202
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<Snowball> snowball = Projectile.spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, 0.0F, SnowballItem.PROJECTILE_SHOOT_POWER, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getSnowball();
++            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().snowball();
 +            final Projectile.Delayed<Snowball> snowball = Projectile.selenium$spawnProjectileFromRotationDelayed(Snowball::new, serverLevel, itemStack, player, properties.horizontalOffset(), properties.verticalOffset(), properties.power(), properties.uncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(itemStack), (org.bukkit.entity.Projectile) snowball.projectile().getBukkitEntity());
@@ -1304,7 +1304,7 @@ index edff2264a94bb8dd6565cf915a20c68ac06b8a41..4e028c148f83126d173574ac1e276566
              // Paper start - PlayerLaunchProjectileEvent
 -            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, -20.0F, 0.5F, 1.0F);
 +            // Selenium start - Projectile Profiles
-+            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getThrownPotion();
++            final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().thrownPotion();
 +            final Projectile.Delayed<AbstractThrownPotion> thrownPotion = Projectile.selenium$spawnProjectileFromRotationDelayed(this::createPotion, serverLevel, itemStack, player, properties.horizontalOffset(), properties.verticalOffset(), properties.power(), properties.uncertainty());
 +            // Selenium end - Projectile Profiles
              com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent event = new com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent((org.bukkit.entity.Player) player.getBukkitEntity(), org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(itemStack), (org.bukkit.entity.Projectile) thrownPotion.projectile().getBukkitEntity());
@@ -1319,7 +1319,7 @@ index d90d1ab4ef150bd4e493246a4f97cab75de59b11..72793fc7f01548ef86e39b4b9152ebc7
                  entity.setRemainingFireTicks(entity.getRemainingFireTicks() + 1);
              } else if (entity instanceof ServerPlayer) {
 -                int addedFireTicks = entity.level().getRandom().nextInt(1, 3);
-+                int addedFireTicks = entity.level().getRandom().selenium$nextInt(1, ((ServerPlayer) entity).getBukkitEntity().getCombatProfile().getMaxFireTicksPerContact()); // Selenium
++                int addedFireTicks = entity.level().getRandom().selenium$nextInt(1, ((ServerPlayer) entity).getBukkitEntity().getCombatProfile().maxFireTicksPerContact()); // Selenium
                  entity.setRemainingFireTicks(entity.getRemainingFireTicks() + addedFireTicks);
              }
  

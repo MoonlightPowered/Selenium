@@ -144,7 +144,7 @@ public final class ProfileSubcommand {
         }
 
         sender.sendMessage(SeleniumMessages.prefixedInfo("Combat profile <profile>:", Placeholder.unparsed("profile", key.asString())));
-        sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Display name: <name>", Placeholder.component("name", profile.get().getDisplayName())));
+        sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Display name: <name>", Placeholder.component("name", profile.get().displayName())));
         sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Origin: <origin>", Placeholder.unparsed("origin", ProfileSubcommand.describeOrigin(key))));
         CombatProfileStore.find(key).ifPresent(stored ->
             sender.sendMessage(SeleniumMessages.info("<gray>-</gray> File: <file>", Placeholder.unparsed("file", stored.file().toString())))

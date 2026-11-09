@@ -31,7 +31,7 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..1407530a4dc5baa791d3a8e9ae4c730b
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
 +        // Selenium start - Restore Legacy Fishing Hook
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().getProjectile().getFishingHook();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().fishingHook();
 +        this.selenium$gravity = properties.gravity();
 +        this.selenium$waterDrag = properties.waterDrag();
 +        this.selenium$airDrag = properties.airDrag();

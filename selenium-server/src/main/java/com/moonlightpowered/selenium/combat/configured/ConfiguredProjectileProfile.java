@@ -23,47 +23,47 @@ public class ConfiguredProjectileProfile implements ProjectileProfile {
     }
 
     @Override
-    public ProjectileAttributes getArrow() {
+    public ProjectileAttributes arrow() {
         return this.get(ProjectileSource.ARROW);
     }
 
     @Override
-    public ProjectileAttributes getSpectralArrow() {
+    public ProjectileAttributes spectralArrow() {
         return this.get(ProjectileSource.SPECTRAL_ARROW);
     }
 
     @Override
-    public ProjectileAttributes getTrident() {
+    public ProjectileAttributes trident() {
         return this.get(ProjectileSource.TRIDENT);
     }
 
     @Override
-    public ProjectileAttributes getThrownPotion() {
+    public ProjectileAttributes thrownPotion() {
         return this.get(ProjectileSource.THROWN_POTION);
     }
 
     @Override
-    public ProjectileAttributes getSnowball() {
+    public ProjectileAttributes snowball() {
         return this.get(ProjectileSource.SNOWBALL);
     }
 
     @Override
-    public ProjectileAttributes getEgg() {
+    public ProjectileAttributes egg() {
         return this.get(ProjectileSource.EGG);
     }
 
     @Override
-    public ProjectileAttributes getEnderpearl() {
+    public ProjectileAttributes enderpearl() {
         return this.get(ProjectileSource.ENDERPEARL);
     }
 
     @Override
-    public ProjectileAttributes getExperienceBottle() {
+    public ProjectileAttributes experienceBottle() {
         return this.get(ProjectileSource.EXPERIENCE_BOTTLE);
     }
 
     @Override
-    public ProjectileAttributes getFishingHook() {
+    public ProjectileAttributes fishingHook() {
         return this.get(ProjectileSource.FISHING_HOOK);
     }
 

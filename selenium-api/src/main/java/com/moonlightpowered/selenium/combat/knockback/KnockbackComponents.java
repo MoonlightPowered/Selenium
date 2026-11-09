@@ -13,13 +13,13 @@ public interface KnockbackComponents {
      *
      * @return base knockback attributes
      */
-    KnockbackAttributes getBase();
+    KnockbackAttributes base();
 
     /**
      * Knockback applied on top of the base knockback when sprinting or using the Knockback enchantment
      *
      * @return extra knockback attributes
      */
-    KnockbackAttributes getExtra();
+    KnockbackAttributes extra();
 
 }

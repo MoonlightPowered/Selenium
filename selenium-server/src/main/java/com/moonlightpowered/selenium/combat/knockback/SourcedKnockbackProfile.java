@@ -15,12 +15,12 @@ public final class SourcedKnockbackProfile implements KnockbackProfile {
     }
 
     @Override
-    public KnockbackFormula getFormula() {
+    public KnockbackFormula formula() {
         return this.formula;
     }
 
     @Override
-    public KnockbackComponents getComponents(final KnockbackSource source) {
+    public KnockbackComponents components(final KnockbackSource source) {
         return this.lookup.apply(source);
     }
 

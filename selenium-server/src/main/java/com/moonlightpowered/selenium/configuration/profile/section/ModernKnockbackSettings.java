@@ -65,39 +65,39 @@ public class ModernKnockbackSettings implements KnockbackComponents {
         }
 
         @Override
-        public double getHorizontal() {
+        public double horizontal() {
             return this.horizontal;
         }
 
         @Override
-        public double getVertical() {
+        public double vertical() {
             return this.vertical;
         }
 
         @Override
-        public double getVerticalLimit() {
+        public double verticalLimit() {
             return this.verticalLimit;
         }
 
         @Override
-        public double getHorizontalFriction() {
+        public double horizontalFriction() {
             return this.horizontalFriction;
         }
 
         @Override
-        public double getVerticalFriction() {
+        public double verticalFriction() {
             return this.verticalFriction;
         }
 
     }
 
     @Override
-    public KnockbackAttributes getBase() {
+    public KnockbackAttributes base() {
         return this.base;
     }
 
     @Override
-    public KnockbackAttributes getExtra() {
+    public KnockbackAttributes extra() {
         return this.extra;
     }
 

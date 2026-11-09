@@ -15,14 +15,14 @@ public interface PearlProfile {
 
     boolean keepsVelocityAfterTeleport();
 
-    float getOwnerDamage();
+    float ownerDamage();
 
-    float getTargetDamage();
+    float targetDamage();
 
-    int getChainTeleportMaxDistance();
+    int chainTeleportMaxDistance();
 
-    List<PearlAssistedBlock> getAssistedBlocks();
+    List<PearlAssistedBlock> assistedBlocks();
 
-    List<PearlAssistedBlock> getAssistedTags();
+    List<PearlAssistedBlock> assistedTags();
 
 }

@@ -39,27 +39,27 @@ public class ConfiguredPearlProfile implements PearlProfile {
     }
 
     @Override
-    public float getOwnerDamage() {
+    public float ownerDamage() {
         return this.pearls().throwerDamage;
     }
 
     @Override
-    public float getTargetDamage() {
+    public float targetDamage() {
         return this.pearls().hitEntityDamage;
     }
 
     @Override
-    public int getChainTeleportMaxDistance() {
+    public int chainTeleportMaxDistance() {
         return this.pearls().chainTeleportMaxDistance;
     }
 
     @Override
-    public List<PearlAssistedBlock> getAssistedBlocks() {
+    public List<PearlAssistedBlock> assistedBlocks() {
         return this.pearls().getResolvedBlocks();
     }
 
     @Override
-    public List<PearlAssistedBlock> getAssistedTags() {
+    public List<PearlAssistedBlock> assistedTags() {
         return this.pearls().getResolvedTags();
     }
 

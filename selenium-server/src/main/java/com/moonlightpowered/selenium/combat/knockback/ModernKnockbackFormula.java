@@ -24,7 +24,7 @@ public final class ModernKnockbackFormula implements KnockbackFormula {
     public Vector calculateKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final KnockbackComponents settings, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
         final double resistance = 1.0 - thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-        return CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(thiz, settings.getBase(), horizontalPower * resistance, verticalPower * resistance, directionX, directionZ));
+        return CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(thiz, settings.base(), horizontalPower * resistance, verticalPower * resistance, directionX, directionZ));
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class ModernKnockbackFormula implements KnockbackFormula {
             final double directionZ = -Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD);
             final double resistance = 1.0 - livingTarget.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
             livingTarget.needsSync = true;
-            livingTarget.setDeltaMovement(ModernKnockbackFormula.computeVelocity(livingTarget, settings.getExtra(), horizontalPower * resistance, verticalPower * resistance, directionX, directionZ));
+            livingTarget.setDeltaMovement(ModernKnockbackFormula.computeVelocity(livingTarget, settings.extra(), horizontalPower * resistance, verticalPower * resistance, directionX, directionZ));
         } else {
             entity.push(-Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower, 0.1, Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower, thiz);
         }
@@ -54,9 +54,9 @@ public final class ModernKnockbackFormula implements KnockbackFormula {
 
         final Vec3 deltaVector = new Vec3(directionX, 0.0, directionZ).normalize().scale(horizontalPower);
         return new Vec3( // Paper - knockback events
-            deltaMovement.x / attributes.getHorizontalFriction() - deltaVector.x,
-            target.onGround() ? Math.min(attributes.getVerticalLimit(), deltaMovement.y / attributes.getVerticalFriction() + verticalPower) : deltaMovement.y,
-            deltaMovement.z / attributes.getHorizontalFriction() - deltaVector.z
+            deltaMovement.x / attributes.horizontalFriction() - deltaVector.x,
+            target.onGround() ? Math.min(attributes.verticalLimit(), deltaMovement.y / attributes.verticalFriction() + verticalPower) : deltaMovement.y,
+            deltaMovement.z / attributes.horizontalFriction() - deltaVector.z
         );
     }
 

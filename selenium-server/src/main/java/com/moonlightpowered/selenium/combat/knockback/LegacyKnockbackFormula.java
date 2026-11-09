@@ -23,7 +23,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula {
     @Override
     public Vector calculateKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final KnockbackComponents settings, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
         final LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
-        final KnockbackAttributes base = settings.getBase();
+        final KnockbackAttributes base = settings.base();
 
         final Vec3 deltaMovement = thiz.getDeltaMovement();
         final double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
@@ -34,14 +34,14 @@ public final class LegacyKnockbackFormula implements KnockbackFormula {
         final double magnitude = Math.sqrt(directionX * directionX + directionZ * directionZ);
 
         Vec3 targetMovement = deltaMovement
-            .divide(base.getHorizontalFriction(), base.getVerticalFriction(), base.getHorizontalFriction())
+            .divide(base.horizontalFriction(), base.verticalFriction(), base.horizontalFriction())
             .add(
                 -(directionX / magnitude * horizontalPower),
                 verticalPower,
                 -(directionZ / magnitude * horizontalPower)
             );
-        if (targetMovement.y() > base.getVerticalLimit()) {
-            targetMovement = new Vec3(targetMovement.x(), base.getVerticalLimit(), targetMovement.z());
+        if (targetMovement.y() > base.verticalLimit()) {
+            targetMovement = new Vec3(targetMovement.x(), base.verticalLimit(), targetMovement.z());
         }
 
         return CraftVector.toBukkit(targetMovement);
@@ -54,7 +54,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula {
 
         final Vec3 motion = new Vec3(
             -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower),
-            settings.getExtra().getVertical(),
+            settings.extra().vertical(),
             Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower
         );
 

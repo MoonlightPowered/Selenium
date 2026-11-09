@@ -39,23 +39,23 @@ public class ConfiguredCombatProfile implements CombatProfile {
     }
 
     @Override
-    public Component getDisplayName() {
+    public Component displayName() {
         final Component name = this.config.details.getDisplayName();
         return name == Component.empty() ? Component.text(key.asString()) : name;
     }
 
     @Override
-    public KnockbackProfile getKnockback() {
+    public KnockbackProfile knockback() {
         return this.knockback;
     }
 
     @Override
-    public ConfiguredProjectileProfile getProjectile() {
+    public ConfiguredProjectileProfile projectile() {
         return this.projectile;
     }
 
     @Override
-    public ConfiguredPearlProfile getPearl() {
+    public ConfiguredPearlProfile pearl() {
         return this.pearl;
     }
 
@@ -105,47 +105,47 @@ public class ConfiguredCombatProfile implements CombatProfile {
     }
 
     @Override
-    public double getEntityInteractionRange() {
+    public double entityInteractionRange() {
         return this.general().entityInteractionRange;
     }
 
     @Override
-    public double getSprintHitAttackerVelocityMultiplier() {
+    public double sprintHitAttackerVelocityMultiplier() {
         return this.general().sprintHitAttackerVelocityMultiplier;
     }
 
     @Override
-    public double getNegligibleMovementThreshold() {
+    public double negligibleMovementThreshold() {
         return this.general().movement.negligibleMovementThreshold;
     }
 
     @Override
-    public float getRegenerationExhaustion() {
+    public float regenerationExhaustion() {
         return this.general().regeneration.exhaustion;
     }
 
     @Override
-    public float getCriticalDamageMultiplier() {
+    public float criticalDamageMultiplier() {
         return this.general().criticalDamageMultiplier;
     }
 
     @Override
-    public float getSprintExtraKnockback() {
+    public float sprintExtraKnockback() {
         return this.general().sprintExtraKnockback;
     }
 
     @Override
-    public float getEnchantmentKnockbackFriction() {
+    public float enchantmentKnockbackFriction() {
         return this.general().enchantmentKnockbackFriction;
     }
 
     @Override
-    public int getInvulnerabilityTicks() {
+    public int invulnerabilityTicks() {
         return this.general().invulnerabilityTicks;
     }
 
     @Override
-    public int getMaxFireTicksPerContact() {
+    public int maxFireTicksPerContact() {
         return this.general().maxFireTicksPerContact;
     }
 

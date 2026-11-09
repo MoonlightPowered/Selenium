@@ -29,28 +29,28 @@ public interface CombatProfile {
      *
      * @return display name
      */
-    Component getDisplayName();
+    Component displayName();
 
     /**
      * Knockback behavior associated with this profile
      *
      * @return knockback profile
      */
-    KnockbackProfile getKnockback();
+    KnockbackProfile knockback();
 
     /**
      * Projectile behavior associated with this profile
      *
      * @return projectile profile
      */
-    ProjectileProfile getProjectile();
+    ProjectileProfile projectile();
 
     /**
      * Enderpearl behavior associated with this profile
      *
      * @return pearl profile
      */
-    PearlProfile getPearl();
+    PearlProfile pearl();
 
     /**
      * Should projectiles inherit the thrower's velocity
@@ -126,35 +126,35 @@ public interface CombatProfile {
      *
      * @return interaction range
      */
-    double getEntityInteractionRange();
+    double entityInteractionRange();
 
     /**
      * Multiplier applied to the attacker's horizontal velocity after landing a hit while sprinting
      *
      * @return multiplier
      */
-    double getSprintHitAttackerVelocityMultiplier();
+    double sprintHitAttackerVelocityMultiplier();
 
     /**
      * Velocity per axis below which movement is considered negligible and gets reset to 0
      *
      * @return threshold
      */
-    double getNegligibleMovementThreshold();
+    double negligibleMovementThreshold();
 
     /**
      * Exhaustion caused by naturally regenerating health
      *
      * @return exhaustion
      */
-    float getRegenerationExhaustion();
+    float regenerationExhaustion();
 
     /**
      * Damage multiplier applied when landing a critical hit
      *
      * @return multiplier
      */
-    float getCriticalDamageMultiplier();
+    float criticalDamageMultiplier();
 
     /**
      * Extra knockback power added when landing a hit while sprinting
@@ -163,7 +163,7 @@ public interface CombatProfile {
      *
      * @return extra knockback power
      */
-    float getSprintExtraKnockback();
+    float sprintExtraKnockback();
 
     /**
      * Friction applied when landing a hit with a tool enchanted with {@link EnchantmentKeys#KNOCKBACK}
@@ -172,14 +172,14 @@ public interface CombatProfile {
      *
      * @return extra knockback power
      */
-    float getEnchantmentKnockbackFriction();
+    float enchantmentKnockbackFriction();
 
     /**
      * Ticks an entity can't be damaged again after being hit
      *
      * @return ticks
      */
-    int getInvulnerabilityTicks();
+    int invulnerabilityTicks();
 
     /**
      * Maximum number of fire ticks to add when in contact with fire
@@ -188,6 +188,6 @@ public interface CombatProfile {
      *
      * @return ticks
      */
-    int getMaxFireTicksPerContact();
+    int maxFireTicksPerContact();
 
 }

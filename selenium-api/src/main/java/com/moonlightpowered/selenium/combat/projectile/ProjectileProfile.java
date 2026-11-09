@@ -9,22 +9,22 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface ProjectileProfile {
 
-    ProjectileAttributes getArrow();
+    ProjectileAttributes arrow();
 
-    ProjectileAttributes getSpectralArrow();
+    ProjectileAttributes spectralArrow();
 
-    ProjectileAttributes getTrident();
+    ProjectileAttributes trident();
 
-    ProjectileAttributes getThrownPotion();
+    ProjectileAttributes thrownPotion();
 
-    ProjectileAttributes getSnowball();
+    ProjectileAttributes snowball();
 
-    ProjectileAttributes getEgg();
+    ProjectileAttributes egg();
 
-    ProjectileAttributes getEnderpearl();
+    ProjectileAttributes enderpearl();
 
-    ProjectileAttributes getExperienceBottle();
+    ProjectileAttributes experienceBottle();
 
-    ProjectileAttributes getFishingHook();
+    ProjectileAttributes fishingHook();
 
 }

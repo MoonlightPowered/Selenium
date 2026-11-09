@@ -13,7 +13,7 @@ public interface KnockbackProfile {
      *
      * @return formula
      */
-    KnockbackFormula getFormula();
+    KnockbackFormula formula();
 
     /**
      * Knockback components of the given source
@@ -21,6 +21,6 @@ public interface KnockbackProfile {
      * @param source knockback source
      * @return components
      */
-    KnockbackComponents getComponents(KnockbackSource source);
+    KnockbackComponents components(KnockbackSource source);
 
 }
