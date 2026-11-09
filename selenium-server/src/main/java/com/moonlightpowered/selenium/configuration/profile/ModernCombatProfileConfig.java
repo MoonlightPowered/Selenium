@@ -5,7 +5,6 @@ import com.moonlightpowered.selenium.combat.configured.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.combat.knockback.ModernKnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.SourcedKnockbackProfile;
 import com.moonlightpowered.selenium.configuration.profile.section.ModernKnockbackSection;
-import com.moonlightpowered.selenium.configuration.profile.section.ModernKnockbackSettings;
 import com.moonlightpowered.selenium.configuration.profile.section.ProjectileSettings;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import me.biquaternions.jshepherd.annotation.Order;
@@ -27,7 +26,7 @@ public class ModernCombatProfileConfig extends CombatProfileConfig<ModernCombatP
         super(displayName);
 
         this.general.allowSprintCriticalHits = false;
-        this.general.extraKnockbackMultiplier = 0.5F;
+        this.general.sprintExtraKnockback = 0.5F;
         this.general.playAttackSounds = true;
         this.general.entityInteractionRange = 3.0D;
         this.general.ignoreZeroDamageHits = true;
@@ -51,8 +50,8 @@ public class ModernCombatProfileConfig extends CombatProfileConfig<ModernCombatP
     }
 
     @Override
-    public ConfiguredCombatProfile<SourcedKnockbackProfile<ModernKnockbackSettings>> createProfile(final Key key) {
-        return new ConfiguredCombatProfile<>(key, this, new SourcedKnockbackProfile<>(
+    public ConfiguredCombatProfile createProfile(final Key key) {
+        return new ConfiguredCombatProfile(key, this, new SourcedKnockbackProfile(
             source -> this.knockback.get(source),
             ModernKnockbackFormula.INSTANCE
         ));

@@ -1,5 +1,11 @@
 package com.moonlightpowered.selenium.combat.projectile;
 
+import org.jspecify.annotations.NullMarked;
+
+/**
+ * Attributes that determine how a projectile is shot, and what physics will it have
+ */
+@NullMarked
 public interface ProjectileAttributes {
 
     float power();

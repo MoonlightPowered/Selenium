@@ -3,6 +3,9 @@ package com.moonlightpowered.selenium.combat.pearl;
 import org.jspecify.annotations.NullMarked;
 import java.util.List;
 
+/**
+ * Defines how pearls will behave on impact
+ */
 @NullMarked
 public interface PearlProfile {
 

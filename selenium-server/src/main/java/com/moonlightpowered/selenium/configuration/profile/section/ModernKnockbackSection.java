@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenium.configuration.profile.section;
 
-import com.moonlightpowered.selenium.combat.KnockbackSource;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackSource;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import org.jspecify.annotations.NullMarked;

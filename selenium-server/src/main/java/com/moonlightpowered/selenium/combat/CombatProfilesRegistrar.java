@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 @NullMarked
 public class CombatProfilesRegistrar implements PaperRegistrar<BootstrapContext>, CombatProfiles {
 
-    private final Map<Key, Supplier<CombatProfile<?,?,?>>> factories = new HashMap<>();
+    private final Map<Key, Supplier<CombatProfile>> factories = new HashMap<>();
     private @Nullable BootstrapContext owner;
 
     @Override
@@ -21,12 +21,12 @@ public class CombatProfilesRegistrar implements PaperRegistrar<BootstrapContext>
     }
 
     @Override
-    public void registerFactory(final Key key, final Supplier<CombatProfile<?,?,?>> factory) {
+    public void registerFactory(final Key key, final Supplier<CombatProfile> factory) {
         CombatProfileRegistry.checkPluginNamespace(key);
         this.factories.put(key, factory);
     }
 
-    public Map<Key, Supplier<CombatProfile<?,?,?>>> getFactories() {
+    public Map<Key, Supplier<CombatProfile>> getFactories() {
         return this.factories;
     }
 

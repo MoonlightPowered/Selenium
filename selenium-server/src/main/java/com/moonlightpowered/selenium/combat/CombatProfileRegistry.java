@@ -27,12 +27,12 @@ public final class CombatProfileRegistry {
     }
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileRegistry.class);
-    private static final ConcurrentMap<Key, Supplier<CombatProfile<?,?,?>>> FACTORIES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, Supplier<CombatProfile>> FACTORIES = new ConcurrentHashMap<>();
 
     private static volatile Key defaultProfileKey = BuiltinCombatProfiles.LEGACY_KEY;
-    private static volatile Supplier<CombatProfile<?,?,?>> defaultProfileFactory = BuiltinCombatProfiles::legacy;
+    private static volatile Supplier<CombatProfile> defaultProfileFactory = BuiltinCombatProfiles::legacy;
     private static volatile Key fallbackProfileKey = BuiltinCombatProfiles.LEGACY_KEY;
-    private static volatile CombatProfile<?,?,?> fallbackProfile = BuiltinCombatProfiles.legacy();
+    private static volatile CombatProfile fallbackProfile = BuiltinCombatProfiles.legacy();
 
     static {
         FACTORIES.put(BuiltinCombatProfiles.LEGACY_KEY, BuiltinCombatProfiles::legacy);
@@ -66,7 +66,7 @@ public final class CombatProfileRegistry {
         return FACTORIES.keySet();
     }
 
-    public static Optional<Supplier<CombatProfile<?,?,?>>> findFactory(final Key key) {
+    public static Optional<Supplier<CombatProfile>> findFactory(final Key key) {
         return Optional.ofNullable(FACTORIES.get(key));
     }
 
@@ -77,7 +77,7 @@ public final class CombatProfileRegistry {
      * @param factory factory
      * @return true if no profile was previously registered under this key
      */
-    public static boolean register(final Key key, final Supplier<CombatProfile<?,?,?>> factory) {
+    public static boolean register(final Key key, final Supplier<CombatProfile> factory) {
         Preconditions.checkArgument(!key.namespace().equals(Key.MINECRAFT_NAMESPACE), "Cannot register profiles under the Minecraft namespace");
         return FACTORIES.put(key, factory) == null;
     }
@@ -131,7 +131,7 @@ public final class CombatProfileRegistry {
      *
      * @return profile
      */
-    public static CombatProfile<?,?,?> createDefaultProfile() {
+    public static CombatProfile createDefaultProfile() {
         return defaultProfileFactory.get();
     }
 
@@ -144,7 +144,7 @@ public final class CombatProfileRegistry {
      *
      * @return fallback profile
      */
-    public static CombatProfile<?,?,?> fallbackProfile() {
+    public static CombatProfile fallbackProfile() {
         return fallbackProfile;
     }
 

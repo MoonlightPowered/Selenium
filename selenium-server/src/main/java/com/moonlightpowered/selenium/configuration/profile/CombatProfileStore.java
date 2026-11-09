@@ -195,7 +195,7 @@ public final class CombatProfileStore {
     private static boolean load(final Key key, final CombatType type, final Path file) {
         try {
             final CombatProfileConfig<?> config = type.loadConfig(file, key.value());
-            final ConfiguredCombatProfile<?> profile = config.createProfile(key);
+            final ConfiguredCombatProfile profile = config.createProfile(key);
             PROFILES.put(key, new StoredProfile(key, type, file, config, profile));
             CombatProfileRegistry.register(key, () -> profile);
             return true;

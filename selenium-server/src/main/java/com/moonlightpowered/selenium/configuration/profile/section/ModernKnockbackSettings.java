@@ -1,5 +1,7 @@
 package com.moonlightpowered.selenium.configuration.profile.section;
 
+import com.moonlightpowered.selenium.combat.knockback.KnockbackComponents;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import de.bsommerfeld.jshepherd.annotation.Comment;
 import de.bsommerfeld.jshepherd.annotation.Key;
 import de.bsommerfeld.jshepherd.annotation.Section;
@@ -9,25 +11,31 @@ import org.jspecify.annotations.NullMarked;
  * Modern knockback for a single source
  */
 @NullMarked
-public class ModernKnockbackSettings {
+public class ModernKnockbackSettings implements KnockbackComponents {
 
-    @Comment("Knockback applied to every hit")
+    @Comment({
+        "Knockback applied to every hit",
+        "The horizontal and vertical values are the knockback power of the hit"
+    })
     @Section("base")
-    public Values base = new Values();
+    public Attributes base = new Attributes(0.4, 0.4);
 
-    @Comment("Knockback applied separately when sprinting or using the Knockback enchantment")
+    @Comment({
+        "Knockback applied separately when sprinting or using the Knockback enchantment",
+        "The horizontal and vertical values are multiplied by the extra knockback power of the attack"
+    })
     @Section("extra")
-    public Values extra = new Values();
+    public Attributes extra = new Attributes(1.0, 1.0);
 
-    public static class Values {
+    public static class Attributes implements KnockbackAttributes {
 
-        @Comment("Multiplier applied to the attack's knockback power horizontally")
-        @Key("horizontal-multiplier")
-        public double horizontalMultiplier = 1.0;
+        @Comment("Horizontal knockback power")
+        @Key("horizontal")
+        public double horizontal;
 
-        @Comment("Multiplier applied to the attack's knockback power vertically")
-        @Key("vertical-multiplier")
-        public double verticalMultiplier = 1.0;
+        @Comment("Vertical knockback power, only applied while the victim is on the ground")
+        @Key("vertical")
+        public double vertical;
 
         @Comment("Maximum vertical velocity the victim can reach")
         @Key("vertical-limit")
@@ -47,6 +55,50 @@ public class ModernKnockbackSettings {
         @Key("vertical-friction")
         public double verticalFriction = 2.0;
 
+        @SuppressWarnings("unused")
+        private Attributes() {
+        }
+
+        public Attributes(final double horizontal, final double vertical) {
+            this.horizontal = horizontal;
+            this.vertical = vertical;
+        }
+
+        @Override
+        public double getHorizontal() {
+            return this.horizontal;
+        }
+
+        @Override
+        public double getVertical() {
+            return this.vertical;
+        }
+
+        @Override
+        public double getVerticalLimit() {
+            return this.verticalLimit;
+        }
+
+        @Override
+        public double getHorizontalFriction() {
+            return this.horizontalFriction;
+        }
+
+        @Override
+        public double getVerticalFriction() {
+            return this.verticalFriction;
+        }
+
+    }
+
+    @Override
+    public KnockbackAttributes getBase() {
+        return this.base;
+    }
+
+    @Override
+    public KnockbackAttributes getExtra() {
+        return this.extra;
     }
 
 }

@@ -23,7 +23,7 @@ public class SeleniumNetworkManager {
             .registryAccess()
     );
 
-    public static void synchronizeCombatProperties(final ServerPlayer player, final CombatProfile<?,?,?> profile) {
+    public static void synchronizeCombatProperties(final ServerPlayer player, final CombatProfile profile) {
         final ClientboundCombatSynchronizePayload payload = new ClientboundCombatSynchronizePayload(SeleniumGlobalConfig.getInstance().client.enabled, SeleniumGlobalConfig.getInstance().client.skipMissHitPenalty);
         final FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         final RegistryFriendlyByteBuf registryBytBuf = REGISTRY_BYTE_BUF_GENERATOR.apply(buffer);

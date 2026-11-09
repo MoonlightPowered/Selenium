@@ -137,7 +137,7 @@ public final class ProfileSubcommand {
     private static int info(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
         final Key key = context.getArgument(ARG_PROFILE, Key.class);
-        final Optional<CombatProfile<?,?,?>> profile = CombatProfileRegistry.findFactory(key).map(Supplier::get);
+        final Optional<CombatProfile> profile = CombatProfileRegistry.findFactory(key).map(Supplier::get);
         if (profile.isEmpty()) {
             sender.sendMessage(SeleniumMessages.prefixedError("Combat profile <profile> doesn't exist", Placeholder.unparsed("profile", key.asString())));
             return 0;

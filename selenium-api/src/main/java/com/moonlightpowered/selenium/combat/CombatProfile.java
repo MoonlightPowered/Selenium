@@ -8,14 +8,13 @@ import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Combat behaviors
- *
- * @param <KB> knockback profile
- * @param <PJ> projectile profile
- * @param <PR> pearl profile
+ * Defines the combat behavior for a {@link org.bukkit.entity.LivingEntity}.
+ * <p>
+ * Contains behaviors on how the entity behaves during combat, how they inflict knockback to another
+ * entity, how their projectiles behave when thrown and how their pearls behave on impact.
  */
 @NullMarked
-public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends ProjectileProfile<?>, PR extends PearlProfile> {
+public interface CombatProfile {
 
     /**
      * Unique key that identifies this combat profile
@@ -36,21 +35,21 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
      *
      * @return knockback profile
      */
-    KB getKnockback();
+    KnockbackProfile getKnockback();
 
     /**
      * Projectile behavior associated with this profile
      *
      * @return projectile profile
      */
-    PJ getProjectile();
+    ProjectileProfile getProjectile();
 
     /**
      * Enderpearl behavior associated with this profile
      *
      * @return pearl profile
      */
-    PR getPearl();
+    PearlProfile getPearl();
 
     /**
      * Should projectiles inherit the thrower's velocity
@@ -157,13 +156,13 @@ public interface CombatProfile <KB extends KnockbackProfile<?>, PJ extends Proje
     float getCriticalDamageMultiplier();
 
     /**
-     * Multiplier applied to the extra knockback of an attack
+     * Extra knockback power added when landing a hit while sprinting
      * <p>
-     * Extra knockback comes from sprinting and the Knockback enchantment
+     * It's added on top of the extra knockback power of the Knockback enchantment
      *
-     * @return multiplier
+     * @return extra knockback power
      */
-    float getExtraKnockbackMultiplier();
+    float getSprintExtraKnockback();
 
     /**
      * Ticks an entity can't be damaged again after being hit

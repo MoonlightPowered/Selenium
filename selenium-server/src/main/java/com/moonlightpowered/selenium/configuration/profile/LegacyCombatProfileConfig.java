@@ -5,7 +5,6 @@ import com.moonlightpowered.selenium.combat.configured.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.combat.knockback.LegacyKnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.SourcedKnockbackProfile;
 import com.moonlightpowered.selenium.configuration.profile.section.LegacyKnockbackSection;
-import com.moonlightpowered.selenium.configuration.profile.section.LegacyKnockbackSettings;
 import de.bsommerfeld.jshepherd.annotation.Section;
 import me.biquaternions.jshepherd.annotation.Order;
 import net.kyori.adventure.key.Key;
@@ -32,8 +31,8 @@ public class LegacyCombatProfileConfig extends CombatProfileConfig<LegacyCombatP
     }
 
     @Override
-    public ConfiguredCombatProfile<SourcedKnockbackProfile<LegacyKnockbackSettings>> createProfile(final Key key) {
-        return new ConfiguredCombatProfile<>(key, this, new SourcedKnockbackProfile<>(
+    public ConfiguredCombatProfile createProfile(final Key key) {
+        return new ConfiguredCombatProfile(key, this, new SourcedKnockbackProfile(
             source -> this.knockback.get(source),
             LegacyKnockbackFormula.INSTANCE
         ));

@@ -10,7 +10,7 @@ import org.jspecify.annotations.NullMarked;
  * Projectile profile reading from the projectiles section of a {@link CombatProfileConfig}
  */
 @NullMarked
-public class ConfiguredProjectileProfile implements ProjectileProfile<ProjectileAttributes> {
+public class ConfiguredProjectileProfile implements ProjectileProfile {
 
     private final CombatProfileConfig<?> config;
 

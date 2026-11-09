@@ -9,15 +9,15 @@ import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements CombatProfile<KB, ConfiguredProjectileProfile, ConfiguredPearlProfile> {
+public class ConfiguredCombatProfile implements CombatProfile {
 
     private final Key key;
     private final CombatProfileConfig<?> config;
-    private final KB knockback;
+    private final KnockbackProfile knockback;
     private final ConfiguredProjectileProfile projectile;
     private final ConfiguredPearlProfile pearl;
 
-    public ConfiguredCombatProfile(final Key key, final CombatProfileConfig<?> config, final KB knockback) {
+    public ConfiguredCombatProfile(final Key key, final CombatProfileConfig<?> config, final KnockbackProfile knockback) {
         this.key = key;
         this.config = config;
         this.knockback = knockback;
@@ -45,7 +45,7 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public KB getKnockback() {
+    public KnockbackProfile getKnockback() {
         return this.knockback;
     }
 
@@ -130,8 +130,8 @@ public class ConfiguredCombatProfile<KB extends KnockbackProfile<?>> implements 
     }
 
     @Override
-    public float getExtraKnockbackMultiplier() {
-        return this.general().extraKnockbackMultiplier;
+    public float getSprintExtraKnockback() {
+        return this.general().sprintExtraKnockback;
     }
 
     @Override

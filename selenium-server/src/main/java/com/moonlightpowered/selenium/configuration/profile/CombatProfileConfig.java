@@ -56,7 +56,7 @@ public abstract class CombatProfileConfig<SELF extends CombatProfileConfig<SELF>
      * @param key profile key
      * @return profile
      */
-    public abstract ConfiguredCombatProfile<?> createProfile(Key key);
+    public abstract ConfiguredCombatProfile createProfile(Key key);
 
     /**
      * Computes values derived from the raw settings, like parsed display names or resolved block keys.

@@ -2,25 +2,29 @@ package com.moonlightpowered.selenium.combat.projectile;
 
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Defines how profiles behave, per type of projectile
+ *
+ */
 @NullMarked
-public interface ProjectileProfile<T extends ProjectileAttributes> {
+public interface ProjectileProfile {
 
-    T getArrow();
+    ProjectileAttributes getArrow();
 
-    T getSpectralArrow();
+    ProjectileAttributes getSpectralArrow();
 
-    T getTrident();
+    ProjectileAttributes getTrident();
 
-    T getThrownPotion();
+    ProjectileAttributes getThrownPotion();
 
-    T getSnowball();
+    ProjectileAttributes getSnowball();
 
-    T getEgg();
+    ProjectileAttributes getEgg();
 
-    T getEnderpearl();
+    ProjectileAttributes getEnderpearl();
 
-    T getExperienceBottle();
+    ProjectileAttributes getExperienceBottle();
 
-    T getFishingHook();
+    ProjectileAttributes getFishingHook();
 
 }

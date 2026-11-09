@@ -4,6 +4,9 @@ import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Block that executes some teleportation assistance when hit by an {@link org.bukkit.entity.EnderPearl}
+ */
 @NullMarked
 public interface PearlAssistedBlock {
 

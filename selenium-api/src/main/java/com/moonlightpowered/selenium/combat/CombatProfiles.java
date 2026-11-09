@@ -37,6 +37,6 @@ public interface CombatProfiles extends Registrar {
      * @param key unique key
      * @param factory factory that creates a new combat profile instance
      */
-    void registerFactory(Key key, Supplier<CombatProfile<?,?,?>> factory);
+    void registerFactory(Key key, Supplier<CombatProfile> factory);
 
 }

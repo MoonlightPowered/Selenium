@@ -30,11 +30,11 @@ public class GeneralSection {
     public double sprintHitAttackerVelocityMultiplier = 0.6D;
 
     @Comment({
-        "Multiplier applied to the extra knockback of an attack",
-        "Extra knockback comes from sprinting and the Knockback enchantment"
+        "Extra knockback power added when landing a hit while sprinting",
+        "It's added on top of the extra knockback power of the Knockback enchantment"
     })
-    @Key("extra-knockback-multiplier")
-    public float extraKnockbackMultiplier = 1.0F;
+    @Key("sprint-extra-knockback")
+    public float sprintExtraKnockback = 1.0F;
 
     @Comment("Should attacks play the sweep, crit, strong and weak attack sounds")
     @Key("play-attack-sounds")

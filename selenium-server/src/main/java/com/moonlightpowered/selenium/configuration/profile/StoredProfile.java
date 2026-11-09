@@ -21,6 +21,6 @@ public record StoredProfile(
     CombatType type,
     Path file,
     CombatProfileConfig<?> config,
-    ConfiguredCombatProfile<?> profile
+    ConfiguredCombatProfile profile
 ) {
 }
