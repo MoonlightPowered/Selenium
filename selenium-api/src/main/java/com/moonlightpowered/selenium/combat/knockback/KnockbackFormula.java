@@ -1,49 +1,48 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import io.papermc.paper.registry.keys.EnchantmentKeys;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 /**
- * How knockback is calculated and applied
+ * How knockback is calculated and applied.
+ * <p>
+ * A formula declares the attributes it works with through its type parameter. Formulas that only
+ * need the common values use {@link KnockbackAttributes} directly, formulas with more settings
+ * extend that interface and receive their own type, no casts involved:
+ * <pre>{@code
+ * public interface DetailedKnockbackAttributes extends KnockbackAttributes {
+ *     double groundHorizontal();
+ * }
+ *
+ * public final class DetailedKnockbackFormula implements KnockbackFormula<DetailedKnockbackAttributes> {
+ *     @Override
+ *     public Vector calculate(KnockbackContext context, DetailedKnockbackAttributes attributes) {
+ *         // ...
+ *     }
+ * }
+ * }</pre>
+ *
+ * @param <A> attributes the formula works with
  */
 @NullMarked
-public interface KnockbackFormula {
+public interface KnockbackFormula<A extends KnockbackAttributes> {
 
     /**
-     * Calculates the base knockback, applied to every hit
+     * Calculates the velocity the victim will have after being knocked back by a hit
      *
-     * @param victim entity that will be knocked back
-     * @param attacker entity that caused the knockback
-     * @param settings knockback settings of the source
-     * @param horizontalPower horizontal power
-     * @param verticalPower vertical power
-     * @param directionX x component of the knockback direction
-     * @param directionZ z component of the knockback direction
-     * @param source damage source
-     * @param damage damage
-     * @param comesFromEffect if the knockback was caused by an effect
-     * @return the resulting velocity of the victim
+     * @param context hit information
+     * @param attributes attributes configured for the source of the hit
+     * @return resulting velocity of the victim
      */
-    Vector calculateKnockback(LivingEntity victim, @Nullable Entity attacker, KnockbackComponents settings, double horizontalPower, double verticalPower, double directionX, double directionZ, DamageSource source, float damage, boolean comesFromEffect);
+    Vector calculate(KnockbackContext context, A attributes);
 
     /**
-     * Applies the extra knockback, caused by sprinting or the {@link EnchantmentKeys#KNOCKBACK} enchantment
+     * Applies the extra knockback caused by sprinting or the {@link EnchantmentKeys#KNOCKBACK} enchantment
      *
-     * @param victim entity that will be knocked back
-     * @param attacker entity that caused the knockback
-     * @param settings knockback settings of the source
-     * @param horizontalPower extra horizontal power
-     * @param verticalPower extra vertical power
-     * @param oldMovement velocity before knockback
-     * @param source damage source
-     * @param damage damage
-     * @param comesFromEffect if the knockback was caused by an effect
+     * @param context hit information
+     * @param attributes attributes configured for the source of the hit
      */
-    void applyExtraKnockback(Entity victim, LivingEntity attacker, KnockbackComponents settings, double horizontalPower, double verticalPower, Vector oldMovement, DamageSource source, float damage, boolean comesFromEffect);
+    void applyExtra(ExtraKnockbackContext context, A attributes);
 
 }

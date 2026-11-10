@@ -10,7 +10,7 @@ import org.bukkit.entity.Trident;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Forms of attack that can cause knockback
+ * Supported knockback sources for combat
  */
 @NullMarked
 public enum KnockbackSource {
@@ -21,37 +21,37 @@ public enum KnockbackSource {
     MELEE,
 
     /**
-     * Hitting with a {@link FishHook}
+     * {@link FishHook}
      */
     FISHING_HOOK,
 
     /**
-     * Hitting with a {@link Snowball}
+     * {@link Snowball}
      */
     SNOWBALL,
 
     /**
-     * Hitting with an {@link Egg}
+     * {@link Egg}
      */
     EGG,
 
     /**
-     * Hitting with an {@link EnderPearl}
+     * {@link EnderPearl}
      */
     ENDERPEARL,
 
     /**
-     * Hitting with an {@link Arrow}
+     * {@link Arrow}
      */
     ARROW,
 
     /**
-     * Hitting with a {@link SpectralArrow}
+     * {@link SpectralArrow}
      */
     SPECTRAL_ARROW,
 
     /**
-     * Hitting with a {@link Trident}
+     * {@link Trident}
      */
     TRIDENT,
 

@@ -1,28 +1,139 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
+import org.bukkit.entity.EnderPearl;
+import org.bukkit.entity.Endermite;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
+import java.util.Collection;
 import java.util.List;
 
 /**
- * Defines how pearls will behave on impact
+ * How an {@link EnderPearl} behaves on impact
  */
 @NullMarked
 public interface PearlProfile {
 
+    /**
+     * Should pearls be able to spawn an {@link Endermite} when landing
+     *
+     * @return boolean
+     */
     boolean spawnsEndermites();
 
+    /**
+     * Should pearls be able to clip players through blocks
+     *
+     * @return boolean
+     */
     boolean allowsClippingIntoBlocks();
 
+    /**
+     * Should players keep their velocity after being teleported
+     *
+     * @return boolean
+     */
     boolean keepsVelocityAfterTeleport();
 
-    float ownerDamage();
+    /**
+     * Damage dealt to the thrower when the pearl lands
+     *
+     * @return damage
+     */
+    float throwerDamage();
 
-    float targetDamage();
+    /**
+     * Damage dealt to the entity hit by the pearl
+     *
+     * @return damage
+     */
+    float hitEntityDamage();
 
+    /**
+     * Maximum distance a teleport can be chained when hitting an assisted block, {@code 0} disables chaining
+     *
+     * @return distance in blocks
+     */
     int chainTeleportMaxDistance();
 
+    /**
+     * Blocks that receive teleport assistance
+     *
+     * @return assisted blocks
+     */
     List<PearlAssistedBlock> assistedBlocks();
 
+    /**
+     * Block tags that receive teleport assistance
+     *
+     * @return assisted block tags
+     */
     List<PearlAssistedBlock> assistedTags();
+
+    /**
+     * A builder for a pearl profile
+     */
+    @ApiStatus.NonExtendable
+    interface Builder {
+
+        /**
+         * @see PearlProfile#spawnsEndermites()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder spawnsEndermites(boolean value);
+
+        /**
+         * @see PearlProfile#allowsClippingIntoBlocks()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder allowsClippingIntoBlocks(boolean value);
+
+        /**
+         * @see PearlProfile#keepsVelocityAfterTeleport()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder keepsVelocityAfterTeleport(boolean value);
+
+        /**
+         * @see PearlProfile#throwerDamage()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder throwerDamage(float value);
+
+        /**
+         * @see PearlProfile#hitEntityDamage()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder hitEntityDamage(float value);
+
+        /**
+         * @see PearlProfile#chainTeleportMaxDistance()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder chainTeleportMaxDistance(int value);
+
+        /**
+         * Sets the assisted blocks
+         *
+         * @see PearlProfile#assistedBlocks()
+         * @param blocks assisted blocks
+         *
+         * @return this builder
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder assistedBlocks(Collection<PearlAssistedBlock> blocks);
+
+        /**
+         * Sets the assisted block tags
+         *
+         * @see PearlProfile#assistedTags()
+         * @param tags assisted block tags
+         *
+         * @return this builder
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder assistedTags(Collection<PearlAssistedBlock> tags);
+
+    }
 
 }

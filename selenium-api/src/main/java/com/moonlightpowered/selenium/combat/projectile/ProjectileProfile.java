@@ -3,28 +3,24 @@ package com.moonlightpowered.selenium.combat.projectile;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Defines how profiles behave, per type of projectile
- *
+ * How projectiles behave, per type of projectile
  */
 @NullMarked
 public interface ProjectileProfile {
 
-    ProjectileAttributes arrow();
+    /**
+     * Attributes of the given projectile type
+     *
+     * @param type projectile type
+     * @return attributes
+     */
+    ProjectileAttributes attributes(ProjectileType type);
 
-    ProjectileAttributes spectralArrow();
-
-    ProjectileAttributes trident();
-
-    ProjectileAttributes thrownPotion();
-
-    ProjectileAttributes snowball();
-
-    ProjectileAttributes egg();
-
-    ProjectileAttributes enderpearl();
-
-    ProjectileAttributes experienceBottle();
-
-    ProjectileAttributes fishingHook();
+    /**
+     * Should projectiles add the shooter's velocity to their own
+     *
+     * @return boolean
+     */
+    boolean inheritShooterVelocity();
 
 }

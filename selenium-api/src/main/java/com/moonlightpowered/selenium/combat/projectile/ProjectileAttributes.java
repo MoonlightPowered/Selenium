@@ -1,25 +1,97 @@
 package com.moonlightpowered.selenium.combat.projectile;
 
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Attributes that determine how a projectile is shot, and what physics will it have
+ * Attributes for a projectile launch and physics
  */
 @NullMarked
 public interface ProjectileAttributes {
 
-    float power();
+    /**
+     * Launch speed, bows multiply it by how far the bow was drawn
+     *
+     * @return launch speed
+     */
+    float launchSpeed();
+
+    /**
+     * Downward velocity
+     *
+     * @return gravity
+     */
     double gravity();
-    float airDrag();
-    float waterDrag();
+
+    /**
+     * Velocity multiplier applied while in the air
+     *
+     * @return air inertia
+     */
+    float airInertia();
+
+    /**
+     * Velocity multiplier applied while in water
+     *
+     * @return water inertia
+     */
+    float waterInertia();
+
+    /**
+     * Horizontal offset applied when launching
+     *
+     * @return horizontal offset
+     */
     float horizontalOffset();
+
+    /**
+     * Vertical offset applied when launching
+     *
+     * @return vertical offset
+     */
     float verticalOffset();
+
+    /**
+     * Random spread applied when launching, {@code 0.0F} is perfectly accurate
+     *
+     * @return uncertainty
+     */
     float uncertainty();
 
-    static ProjectileAttributes of(final float power, final double gravity, final float airDrag, final float waterDrag, final float horizontalOffset, final float verticalOffset, final float uncertainty) {
-        record Impl(float power, double gravity, float airDrag, float waterDrag, float horizontalOffset, float verticalOffset, float uncertainty) implements ProjectileAttributes {
+    /**
+     * Creates projectile attributes
+     *
+     * @param launchSpeed launch speed
+     * @param gravity gravity
+     * @param airInertia velocity multiplier while in the air
+     * @param waterInertia velocity multiplier while in water
+     * @param horizontalOffset horizontal launch offset
+     * @param verticalOffset vertical launch offset
+     * @param uncertainty randomness
+     *
+     * @return attributes
+     */
+    @Contract(value = "_, _, _, _, _, _, _ -> new", pure = true)
+    static ProjectileAttributes of(
+        final float launchSpeed,
+        final double gravity,
+        final float airInertia,
+        final float waterInertia,
+        final float horizontalOffset,
+        final float verticalOffset,
+        final float uncertainty
+    ) {
+        record Impl(
+            float launchSpeed,
+            double gravity,
+            float airInertia,
+            float waterInertia,
+            float horizontalOffset,
+            float verticalOffset,
+            float uncertainty
+        ) implements ProjectileAttributes {
         }
-        return new Impl(power, gravity, airDrag, waterDrag, horizontalOffset, verticalOffset, uncertainty);
+        return new Impl(launchSpeed, gravity, airInertia, waterInertia, horizontalOffset, verticalOffset, uncertainty);
     }
 
 }

@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
+import io.papermc.paper.registry.keys.EnchantmentKeys;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
@@ -12,14 +13,14 @@ public interface KnockbackAttributes {
     /**
      * Horizontal knockback strength
      *
-     * @return strength
+     * @return horizontal strength
      */
     double horizontal();
 
     /**
      * Vertical knockback strength
      *
-     * @return strength
+     * @return vertical strength
      */
     double vertical();
 
@@ -28,39 +29,37 @@ public interface KnockbackAttributes {
      *
      * @return vertical limit
      */
-    default double verticalLimit() {
-        return 0.4;
-    }
+    double verticalLimit();
 
     /**
      * The victim's current horizontal velocity is divided by this before knockback is added
      *
      * @return horizontal friction
      */
-    default double horizontalFriction() {
-        return 2.0;
-    }
+    double horizontalFriction();
 
     /**
      * The victim's current vertical velocity is divided by this before knockback is added
      *
      * @return vertical friction
      */
-    default double verticalFriction() {
-        return 2.0;
-    }
+    double verticalFriction();
 
     /**
-     * Creates knockback attributes using the vanilla vertical limit and frictions
+     * Horizontal knockback added per point of extra knockback power, caused by sprinting or
+     * the {@link EnchantmentKeys#KNOCKBACK} enchantment
      *
-     * @param horizontal horizontal strength
-     * @param vertical vertical strength
-     * @return attributes
+     * @return extra horizontal strength
      */
-    @Contract(value = "_, _ -> new", pure = true)
-    static KnockbackAttributes of(final double horizontal, final double vertical) {
-        return KnockbackAttributes.of(horizontal, vertical, 0.4, 2.0, 2.0);
-    }
+    double extraHorizontal();
+
+    /**
+     * Vertical knockback added per point of extra knockback power, caused by sprinting or
+     * the {@link EnchantmentKeys#KNOCKBACK} enchantment
+     *
+     * @return extra vertical strength
+     */
+    double extraVertical();
 
     /**
      * Creates knockback attributes
@@ -70,13 +69,31 @@ public interface KnockbackAttributes {
      * @param verticalLimit maximum vertical velocity the victim can reach
      * @param horizontalFriction divisor applied to the victim's horizontal velocity
      * @param verticalFriction divisor applied to the victim's vertical velocity
+     * @param extraHorizontal horizontal strength per point of extra knockback power
+     * @param extraVertical vertical strength per point of extra knockback power
      * @return attributes
      */
-    @Contract(value = "_, _, _, _, _ -> new", pure = true)
-    static KnockbackAttributes of(final double horizontal, final double vertical, final double verticalLimit, final double horizontalFriction, final double verticalFriction) {
-        record Impl(double horizontal, double vertical, double verticalLimit, double horizontalFriction, double verticalFriction) implements KnockbackAttributes {
+    @Contract(value = "_, _, _, _, _, _, _ -> new", pure = true)
+    static KnockbackAttributes of(
+        final double horizontal,
+        final double vertical,
+        final double verticalLimit,
+        final double horizontalFriction,
+        final double verticalFriction,
+        final double extraHorizontal,
+        final double extraVertical
+    ) {
+        record Impl(
+            double horizontal,
+            double vertical,
+            double verticalLimit,
+            double horizontalFriction,
+            double verticalFriction,
+            double extraHorizontal,
+            double extraVertical
+        ) implements KnockbackAttributes {
         }
-        return new Impl(horizontal, vertical, verticalLimit, horizontalFriction, verticalFriction);
+        return new Impl(horizontal, vertical, verticalLimit, horizontalFriction, verticalFriction, extraHorizontal, extraVertical);
     }
 
 }
