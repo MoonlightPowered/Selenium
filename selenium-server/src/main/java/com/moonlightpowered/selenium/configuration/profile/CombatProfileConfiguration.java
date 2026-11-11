@@ -14,6 +14,7 @@ import com.moonlightpowered.selenium.combat.projectile.ProjectileType;
 import com.moonlightpowered.selenium.configuration.serializer.CommentedYamlWriter;
 import com.moonlightpowered.selenium.configuration.serializer.FloatSerializer;
 import io.papermc.paper.adventure.PaperAdventure;
+import io.papermc.paper.configuration.Configuration;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -49,7 +50,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileConfiguration.class);
     private static final ObjectMapper.Factory MAPPER = ObjectMapper.factory();
 
-    public static final String CURRENT_VERSION = "1.0";
+    public static final int CURRENT_VERSION = 1;
 
     private static final String HEADER = """
         This is a combat profile configuration file for Selenium.
@@ -57,7 +58,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
     private final CombatType<A> type;
 
-    public final Info info = new Info();
+    public int version = CURRENT_VERSION;
     public final Details details = new Details();
     public final General general = new General();
     public final A knockback;
@@ -141,15 +142,21 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             throw new ConfigurateException(root, "Could not write '" + file + "'", e);
         }
 
-        if (!CURRENT_VERSION.equals(configuration.info.version)) {
-            LOGGER.warn("Combat profile '{}' uses format version '{}', but the current version is '{}'", key.asString(), configuration.info.version, CURRENT_VERSION);
+        if (configuration.version != CURRENT_VERSION) {
+            LOGGER.warn("Combat profile '{}' uses format version {}, but the current version is {}", key.asString(), configuration.version, CURRENT_VERSION);
         }
         return configuration;
     }
 
     private void load(final ConfigurationNode root) throws SerializationException {
-        CombatProfileConfiguration.map(this.info, root.node("info"));
+        final ConfigurationNode version = root.node(Configuration.VERSION_FIELD);
+        if (version.virtual()) {
+            version.set(CURRENT_VERSION);
+        }
+        this.version = version.getInt(CURRENT_VERSION);
+
         CombatProfileConfiguration.map(this.details, root.node("details"));
+        CombatProfileConfiguration.map(this.general, root.node("general"));
 
         final ConfigurationNode knockback = root.node("knockback");
         CombatProfileConfiguration.map(this.knockback, knockback);
@@ -164,7 +171,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         CombatProfileConfiguration.map(this.projectiles, root.node("projectiles"));
         CombatProfileConfiguration.map(this.pearls, root.node("pearls"));
-        CombatProfileConfiguration.map(this.general, root.node("general"));
     }
 
     @SuppressWarnings("unchecked")
@@ -213,14 +219,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             builder.projectile(projectileType, this.projectiles.get(projectileType).toAttributes());
         }
         return builder.build();
-    }
-
-    @ConfigSerializable
-    public static final class Info {
-
-        @Comment("Version of this file's format, do not change it")
-        public String version = CURRENT_VERSION;
-
     }
 
     @ConfigSerializable
