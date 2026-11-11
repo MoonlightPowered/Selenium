@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenium.configuration.profile;
 
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.StoredCombatProfile;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
@@ -171,7 +171,7 @@ public final class CombatProfileLoader {
         try {
             final StoredCombatProfile profile = StoredCombatProfile.load(key, type, file);
             PROFILES.put(key, profile);
-            CombatProfileRegistry.register(profile);
+            CombatProfileLifecycle.register(profile);
             return true;
         } catch (final Exception e) {
             LOGGER.error("Failed to load combat profile '{}' from '{}'", key.asString(), file, e);
@@ -181,9 +181,9 @@ public final class CombatProfileLoader {
 
     private static void remove(final Key key, final MinecraftServer server) {
         PROFILES.remove(key);
-        CombatProfileRegistry.unregister(key);
-        CombatProfileRegistry.resolveConfigured(server);
-        CombatProfileRegistry.reassignEntitiesUsing(key);
+        CombatProfileLifecycle.unregister(key);
+        CombatProfileLifecycle.resolveConfigured(server);
+        CombatProfileLifecycle.reassignEntitiesUsing(key);
     }
 
     private static Map<Key, Path> scan(final CombatType<?> type) throws IOException {

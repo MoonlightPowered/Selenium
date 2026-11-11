@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium.command.subcommand;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
@@ -40,7 +40,7 @@ public final class ReloadSubcommand {
         try {
             SeleniumConfigurations.get().reloadConfigs(server);
             CombatProfileLoader.reloadAll(server);
-            CombatProfileRegistry.resolveConfigured(server);
+            CombatProfileLifecycle.resolveConfigured(server);
             ReloadSubcommand.refreshEntities(_ -> true);
         } catch (final Exception e) {
             LOGGER.error("Failed to reload Selenium configurations", e);

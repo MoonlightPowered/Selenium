@@ -4,7 +4,7 @@ import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
@@ -31,7 +31,7 @@ public class ProfileNameArgument implements CustomArgumentType.Converted<String,
         if (key.isEmpty()) {
             throw ERROR_INVALID_NAME.create(nativeType);
         }
-        if (CombatProfileRegistry.contains(key.get())) {
+        if (CombatProfileLifecycle.contains(key.get())) {
             throw ERROR_ALREADY_EXISTS.create(key.get().asString());
         }
         return nativeType;

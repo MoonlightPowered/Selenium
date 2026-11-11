@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,7 +40,7 @@ public final class KnockbackHelper {
     public static KnockbackProfile<?> profile(final @Nullable Entity attacker) {
         final CombatProfile profile = attacker instanceof final LivingEntity living
             ? living.getBukkitEntity().getCombatProfile()
-            : CombatProfileRegistry.fallbackProfile();
+            : CombatProfileLifecycle.fallbackProfile();
         return profile.knockback();
     }
 

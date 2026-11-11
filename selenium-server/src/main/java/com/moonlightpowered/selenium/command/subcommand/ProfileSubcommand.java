@@ -5,7 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.StoredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
@@ -115,7 +115,7 @@ public final class ProfileSubcommand {
 
     private static int list(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final List<Key> keys = CombatProfileRegistry.keys().stream()
+        final List<Key> keys = CombatProfileLifecycle.keys().stream()
             .sorted(Comparator.comparing(Key::asString))
             .toList();
 
@@ -133,7 +133,7 @@ public final class ProfileSubcommand {
     private static int info(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
         final Key key = context.getArgument(ARG_PROFILE, Key.class);
-        final Optional<CombatProfile> profile = CombatProfileRegistry.find(key);
+        final Optional<CombatProfile> profile = CombatProfileLifecycle.find(key);
         if (profile.isEmpty()) {
             sender.sendMessage(SeleniumMessages.prefixedError("Combat profile <profile> doesn't exist", Placeholder.unparsed("profile", key.asString())));
             return 0;
@@ -173,7 +173,7 @@ public final class ProfileSubcommand {
 
     private static int reloadAll(final CommandContext<CommandSourceStack> context) {
         CombatProfileLoader.reloadAll(MinecraftServer.getServer());
-        CombatProfileRegistry.resolveConfigured(MinecraftServer.getServer());
+        CombatProfileLifecycle.resolveConfigured(MinecraftServer.getServer());
         ReloadSubcommand.refreshEntities(_ -> true);
         context.getSource().getSender().sendMessage(SeleniumMessages.info("Reloaded <count> configured combat profiles", Placeholder.unparsed("count", String.valueOf(CombatProfileLoader.keys().size()))));
         return Command.SINGLE_SUCCESS;

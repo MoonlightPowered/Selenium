@@ -189,7 +189,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
 
         @Override
         public Builder copyOf(final Key key) {
-            final CombatProfile profile = CombatProfileRegistry.find(key)
+            final CombatProfile profile = CombatProfileLifecycle.find(key)
                 .orElseThrow(() -> new IllegalArgumentException("No combat profile is registered under '" + key.asString() + "'"));
             return this.copyOf(profile);
         }

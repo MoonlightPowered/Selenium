@@ -27,12 +27,12 @@ import java.util.concurrent.ConcurrentMap;
  * during bootstrap and the ones loaded from the combat directory
  */
 @NullMarked
-public final class CombatProfileRegistry {
-    private CombatProfileRegistry() {
+public final class CombatProfileLifecycle {
+    private CombatProfileLifecycle() {
         throw new IllegalStateException();
     }
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileRegistry.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileLifecycle.class);
     private static final ConcurrentMap<Key, CombatProfile> PROFILES = new ConcurrentHashMap<>();
 
     private static volatile CombatProfile fallbackProfile = BuiltinCombatProfiles.LEGACY;
@@ -46,7 +46,7 @@ public final class CombatProfileRegistry {
      * Calls the {@code COMBAT_PROFILES} lifecycle event so plugins can register their profiles
      */
     public static void bootstrap() {
-        final SeleniumCombatProfiles registrar = new SeleniumCombatProfiles();
+        final SeleniumCombatProfileRegistrar registrar = new SeleniumCombatProfileRegistrar();
         LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES, registrar, BootstrapContext.class);
         PROFILES.putAll(registrar.profiles());
     }
@@ -106,9 +106,9 @@ public final class CombatProfileRegistry {
      * @param server server
      */
     public static void resolveConfigured(final MinecraftServer server) {
-        fallbackProfile = CombatProfileRegistry.resolveConfigured(SeleniumGlobalConfiguration.get().combat.fallbackProfile, "fallback");
+        fallbackProfile = CombatProfileLifecycle.resolveConfigured(SeleniumGlobalConfiguration.get().combat.fallbackProfile, "fallback");
         for (final ServerLevel level : server.getAllLevels()) {
-            CombatProfileRegistry.resolveConfigured(level.seleniumConfig().combat.defaultProfile, "default (" + level.dimension().identifier() + ")");
+            CombatProfileLifecycle.resolveConfigured(level.seleniumConfig().combat.defaultProfile, "default (" + level.dimension().identifier() + ")");
         }
     }
 

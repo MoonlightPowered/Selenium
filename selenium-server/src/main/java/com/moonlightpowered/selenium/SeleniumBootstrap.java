@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenium;
 
-import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
+import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import net.minecraft.core.RegistryAccess;
@@ -22,7 +22,7 @@ public final class SeleniumBootstrap {
      * Runs the lifecycle events plugins register combat profiles with
      */
     public static void bootstrap() {
-        CombatProfileRegistry.bootstrap();
+        CombatProfileLifecycle.bootstrap();
     }
 
     /**
@@ -55,7 +55,7 @@ public final class SeleniumBootstrap {
      */
     public static void loadCombatProfiles(final MinecraftServer server) {
         CombatProfileLoader.loadAll();
-        CombatProfileRegistry.resolveConfigured(server);
+        CombatProfileLifecycle.resolveConfigured(server);
     }
 
 }

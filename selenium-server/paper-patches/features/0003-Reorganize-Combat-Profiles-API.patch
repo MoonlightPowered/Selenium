@@ -6,7 +6,7 @@ Subject: [PATCH] Reorganize Combat Profiles API
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 3ebff59977d06f6fbb2d789eb35e4db0efec87ae..3428448d8b42aba6cd4d1d752f8c38593d93d6c2 100644
+index 5bffab4a909f059856fc93bf127a1d4df69b847e..208e3c0144f061b024126782ae30027bda3a5e75 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 @@ -2974,26 +2974,12 @@ public final class CraftServer implements Server {
@@ -16,32 +16,32 @@ index 3ebff59977d06f6fbb2d789eb35e4db0efec87ae..3428448d8b42aba6cd4d1d752f8c3859
 -    public void registerCombatProfileFactory(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key, final java.util.function.@org.jspecify.annotations.NonNull Supplier<com.moonlightpowered.selenium.combat.CombatProfile> factory) {
 -        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("minecraft"), "Cannot register profiles under the Minecraft namespace");
 -        Preconditions.checkArgument(!key.namespace().equalsIgnoreCase("selenium"), "Cannot register profiles under the Selenium namespace");
--        com.moonlightpowered.selenium.combat.CombatProfileRegistry.register(key, factory);
+-        com.moonlightpowered.selenium.combat.CombatProfileLifecycle.register(key, factory);
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.Nullable CombatProfile getCombatProfile(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
-+        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.find(key).orElse(null);
++        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.find(key).orElse(null);
      }
      @Override
 -    public boolean hasCombatProfile(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
--        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.contains(key);
+-        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.contains(key);
 -    }
 -    @Override
 -    public net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key getDefaultCombatProfileKey() {
--        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.defaultProfileKey();
+-        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfileKey();
 -    }
 -    @Override
 -    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
--        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.createDefaultProfile();
+-        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.createDefaultProfile();
 -    }
 -    @Override
 -    public net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key getFallbackCombatProfileKey() {
--        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.fallbackProfileKey();
+-        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.fallbackProfileKey();
 +    public java.util.@org.jspecify.annotations.NonNull Collection<com.moonlightpowered.selenium.combat.CombatProfile> getCombatProfiles() {
-+        return java.util.Collections.unmodifiableCollection(com.moonlightpowered.selenium.combat.CombatProfileRegistry.all());
++        return java.util.Collections.unmodifiableCollection(com.moonlightpowered.selenium.combat.CombatProfileLifecycle.all());
      }
      @Override
      public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 562119e379938476206e71e4ab23ce85bbabb0ff..392b6579256041737232215781ddc71afdc18495 100644
+index 562119e379938476206e71e4ab23ce85bbabb0ff..77208685bdba29dd514c9192933b7eb2775b40f7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 @@ -2062,4 +2062,10 @@ public class CraftWorld extends CraftRegionAccessor implements World {
@@ -51,20 +51,20 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..392b6579256041737232215781ddc71a
 +    // Selenium start - Combat Profiles API
 +    @Override
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
-+        return com.moonlightpowered.selenium.combat.CombatProfileRegistry.defaultProfile(this.world);
++        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile(this.world);
 +    }
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index ede907bd735db218ead549a68d6fb531d3d01d06..e40a4ab8dc1d003ee9a9ad48c176ba84b0471374 100644
+index a604165c8adc303fdaf431fb289a0b13bcf9782e..5c156efca42312c655e68ab6cf2d24c1675acdbf 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,7 +105,7 @@ import org.jspecify.annotations.NonNull;
  public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      private CraftEntityEquipment equipment;
--    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileRegistry.createDefaultProfile(); // Selenium - Combat Profiles
-+    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileRegistry.defaultProfile(this.getHandle().level()); // Selenium - Combat Profiles
+-    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.createDefaultProfile(); // Selenium - Combat Profiles
++    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile(this.getHandle().level()); // Selenium - Combat Profiles
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
@@ -72,11 +72,11 @@ index ede907bd735db218ead549a68d6fb531d3d01d06..e40a4ab8dc1d003ee9a9ad48c176ba84
      }
      @Override
      public void setCombatProfile(@NonNull Key key) {
--        com.moonlightpowered.selenium.combat.CombatProfileRegistry.findFactory(key)
+-        com.moonlightpowered.selenium.combat.CombatProfileLifecycle.findFactory(key)
 -            .ifPresentOrElse(factory -> this.combatProfile = factory.get(), () -> {
 -                throw new IllegalStateException("No combat profile exists with key '" + key.asString() + "'");
 -            });
-+        this.combatProfile = com.moonlightpowered.selenium.combat.CombatProfileRegistry.find(key)
++        this.combatProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.find(key)
 +            .orElseThrow(() -> new IllegalArgumentException("No combat profile exists with key '" + key.asString() + "'"));
          this.getHandle().selenium$refreshDetails();
      }

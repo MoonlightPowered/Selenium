@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @NullMarked
-public final class SeleniumCombatProfiles implements CombatProfiles, PaperRegistrar<BootstrapContext> {
+public final class SeleniumCombatProfileRegistrar implements CombatProfiles, PaperRegistrar<BootstrapContext> {
 
     private final Map<Key, CombatProfile> profiles = new LinkedHashMap<>();
     private @Nullable BootstrapContext owner;
@@ -21,13 +21,13 @@ public final class SeleniumCombatProfiles implements CombatProfiles, PaperRegist
 
     @Override
     public CombatProfile.Builder builder(final Key key) {
-        CombatProfileRegistry.checkPluginNamespace(key);
+        CombatProfileLifecycle.checkPluginNamespace(key);
         return new SeleniumCombatProfile.Builder(key);
     }
 
     @Override
     public void register(final CombatProfile profile) {
-        CombatProfileRegistry.checkPluginNamespace(profile.key());
+        CombatProfileLifecycle.checkPluginNamespace(profile.key());
         this.profiles.put(profile.key(), profile);
     }
 
