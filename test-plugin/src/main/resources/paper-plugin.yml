@@ -1,0 +1,6 @@
+name: SeleniumTestPlugin
+version: '${version}'
+main: com.moonlightpowered.selenium.testplugin.TestPlugin
+bootstrapper: com.moonlightpowered.selenium.testplugin.TestPluginBootstrap
+description: Registers a test combat profile
+api-version: '1.21'

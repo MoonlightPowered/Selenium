@@ -22,4 +22,10 @@ public final class CombatProfileKeys {
      */
     public static final Key MODERN = Key.key(Key.MINECRAFT_NAMESPACE, "modern");
 
+    /**
+     * Combat profile for 1.8 combat with extra knockback multipliers while the victim is on the
+     * ground and while the attacker is sprinting
+     */
+    public static final Key DETAILED = Key.key(Key.MINECRAFT_NAMESPACE, "detailed");
+
 }

@@ -1,11 +1,14 @@
 package com.moonlightpowered.selenium.combat;
 
 import com.google.common.base.Preconditions;
+import com.moonlightpowered.selenium.combat.knockback.DetailedKnockbackAttributes;
+import com.moonlightpowered.selenium.combat.knockback.DetailedKnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.knockback.LegacyKnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.ModernKnockbackFormula;
+import com.moonlightpowered.selenium.configuration.profile.DetailedKnockbackConfiguration;
 import com.moonlightpowered.selenium.configuration.profile.KnockbackConfiguration;
 import org.jspecify.annotations.NullMarked;
 import java.util.LinkedHashMap;
@@ -28,6 +31,7 @@ public final class CombatType<A extends KnockbackAttributes> {
 
     public static final CombatType<KnockbackAttributes> LEGACY = CombatType.register("legacy", LegacyKnockbackFormula.INSTANCE, KnockbackConfiguration.class, KnockbackConfiguration::new, BuiltinCombatProfiles.LEGACY);
     public static final CombatType<KnockbackAttributes> MODERN = CombatType.register("modern", ModernKnockbackFormula.INSTANCE, KnockbackConfiguration.class, KnockbackConfiguration::new, BuiltinCombatProfiles.MODERN);
+    public static final CombatType<DetailedKnockbackAttributes> DETAILED = CombatType.register("detailed", DetailedKnockbackFormula.INSTANCE, DetailedKnockbackConfiguration.class, DetailedKnockbackConfiguration::new, BuiltinCombatProfiles.DETAILED);
 
     private final String id;
     private final KnockbackFormula<A> formula;

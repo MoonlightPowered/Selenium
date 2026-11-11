@@ -22,10 +22,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Every combat profile the server knows about: the built-in ones, the ones plugins registered
- * during bootstrap and the ones loaded from the combat directory
- */
 @NullMarked
 public final class CombatProfileLifecycle {
     private CombatProfileLifecycle() {
@@ -39,6 +35,7 @@ public final class CombatProfileLifecycle {
 
     static {
         PROFILES.put(BuiltinCombatProfiles.LEGACY.key(), BuiltinCombatProfiles.LEGACY);
+        PROFILES.put(BuiltinCombatProfiles.DETAILED.key(), BuiltinCombatProfiles.DETAILED);
         PROFILES.put(BuiltinCombatProfiles.MODERN.key(), BuiltinCombatProfiles.MODERN);
     }
 
