@@ -11,7 +11,7 @@ This patch restores the following behaviors:
   5. 0.3 retrieval margin.
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index adc1017a4f35e0457c780c100bba3326c17a7de9..1407530a4dc5baa791d3a8e9ae4c730b85bafedb 100644
+index adc1017a4f35e0457c780c100bba3326c17a7de9..8230d3eea18f11c1e0619e373e1394a1a67b27f3 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -82,6 +82,11 @@ public class FishingHook extends Projectile {
@@ -31,10 +31,10 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..1407530a4dc5baa791d3a8e9ae4c730b
          float xRot1 = player.getXRot();
          float yRot1 = player.getYRot();
 +        // Selenium start - Restore Legacy Fishing Hook
-+        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().fishingHook();
++        final com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes properties = player.getBukkitEntity().getCombatProfile().projectile().attributes(com.moonlightpowered.selenium.combat.projectile.ProjectileType.FISHING_HOOK);
 +        this.selenium$gravity = properties.gravity();
-+        this.selenium$waterDrag = properties.waterDrag();
-+        this.selenium$airDrag = properties.airDrag();
++        this.selenium$waterDrag = properties.waterInertia();
++        this.selenium$airDrag = properties.airInertia();
 +        this.snapTo(player.getX(), player.getEyeY(), player.getZ(), yRot1, xRot1);
 +        Vec3 legacyPosition = new Vec3(
 +            this.position().x() - (Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * properties.horizontalOffset()),
@@ -47,7 +47,7 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..1407530a4dc5baa791d3a8e9ae4c730b
 +            -(Mth.sin(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F),
 +            Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * Mth.cos(this.getXRot() * Mth.DEG_TO_RAD) * 0.4F
 +        );
-+        this.selenium$updateMomentum(legacyRotation, properties.power(), properties.uncertainty());
++        this.selenium$updateMomentum(legacyRotation, properties.launchSpeed(), properties.uncertainty());
 +        if (true) return;
 +        // Selenium end - Restore Legacy Fishing Hook
          float yCos = Mth.cos(-yRot1 * Mth.DEG_TO_RAD - Mth.PI);

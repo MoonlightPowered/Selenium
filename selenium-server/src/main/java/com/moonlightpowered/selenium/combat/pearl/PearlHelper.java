@@ -1,7 +1,5 @@
-package com.moonlightpowered.selenium.util;
+package com.moonlightpowered.selenium.combat.pearl;
 
-import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
-import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,9 +24,9 @@ import java.util.List;
 import java.util.Optional;
 
 @NullMarked
-public final class PearlUtil {
-    private PearlUtil() {
-        throw new RuntimeException();
+public final class PearlHelper {
+    private PearlHelper() {
+        throw new IllegalStateException();
     }
 
     private static final double CLIPPING_SETBACK = 0.5D;
@@ -108,7 +106,7 @@ public final class PearlUtil {
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
@@ -118,12 +116,12 @@ public final class PearlUtil {
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
                 if (adjacentBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
-                    teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                    teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
             }
         } else if (isHitBlockStateAssisted){
-            teleportPos = PearlUtil.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.chainTeleportMaxDistance())
+            teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.chainTeleportMaxDistance())
                 .orElse(teleportPos);
         }
 
@@ -181,7 +179,7 @@ public final class PearlUtil {
                 continue;
             }
             if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
-                pos = PearlUtil.locateBelowStandingBlock(level, pos, leniency, i)
+                pos = PearlHelper.locateBelowStandingBlock(level, pos, leniency, i)
                     .orElse(pos);
                 return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
             }

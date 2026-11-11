@@ -2,9 +2,11 @@ package com.moonlightpowered.selenium.configuration.profile;
 
 import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.combat.configured.ConfiguredCombatProfile;
+import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import net.kyori.adventure.key.Key;
+import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -25,13 +27,13 @@ import java.util.stream.Stream;
 /**
  * Combat profiles stored as configuration files.
  * <p>
- * Files live in {@code combat-profiles/<type>/<name>.yml}, the folder decides the combat type and
- * the path relative to it decides the key, e.g. {@code combat-profiles/legacy/pvp/practice.yml} becomes
+ * Files live in {@code config/combat/<type>/<name>.yml}, the folder decides the combat type and
+ * the path relative to it decides the key, e.g. {@code combat/legacy/pvp/practice.yml} becomes
  * {@code selenium:pvp/practice}.
  */
 @NullMarked
-public final class CombatProfileStore {
-    private CombatProfileStore() {
+public final class CombatProfileLoader {
+    private CombatProfileLoader() {
         throw new IllegalStateException();
     }
 
@@ -43,115 +45,94 @@ public final class CombatProfileStore {
         FAILED,
     }
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileStore.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileLoader.class);
 
-    public static final String DIRECTORY_NAME = "combat-profiles";
+    public static final String DIRECTORY_NAME = "combat";
     private static final String EXTENSION = ".yml";
 
-    private static final ConcurrentMap<Key, StoredProfile> PROFILES = new ConcurrentHashMap<>();
-    private static @Nullable Path directory = null;
-
-    public static void setDirectory(final Path configDirectory) {
-        directory = configDirectory.resolve(DIRECTORY_NAME);
-    }
+    private static final ConcurrentMap<Key, StoredCombatProfile> PROFILES = new ConcurrentHashMap<>();
 
     private static Path directory() {
-        final Path path = directory;
-        if (path == null) {
-            throw new IllegalStateException("Combat profiles directory not initialized");
-        }
-        return path;
+        return SeleniumConfigurations.get().configDir().resolve(DIRECTORY_NAME);
     }
 
-    private static Path folder(final CombatType type) {
-        return CombatProfileStore.directory().resolve(type.id());
+    private static Path folder(final CombatType<?> type) {
+        return CombatProfileLoader.directory().resolve(type.id());
     }
 
     public static Set<Key> keys() {
         return PROFILES.keySet();
     }
 
-    public static Collection<StoredProfile> all() {
+    public static Collection<StoredCombatProfile> all() {
         return PROFILES.values();
     }
 
-    public static Optional<StoredProfile> find(final Key key) {
+    public static Optional<StoredCombatProfile> find(final Key key) {
         return Optional.ofNullable(PROFILES.get(key));
     }
 
-    /**
-     * Loads every profile file that is not loaded yet
-     */
     public static void loadAll() {
-        for (final CombatType type : CombatType.values()) {
+        for (final CombatType<?> type : CombatType.values()) {
             final Map<Key, Path> files;
             try {
-                files = CombatProfileStore.scan(type);
-            } catch (IOException e) {
+                files = CombatProfileLoader.scan(type);
+            } catch (final IOException e) {
                 LOGGER.error("Failed to read the {} combat profiles folder", type, e);
                 continue;
             }
 
             files.forEach((key, file) -> {
-                final StoredProfile existing = PROFILES.get(key);
+                final StoredCombatProfile existing = PROFILES.get(key);
                 if (existing != null) {
                     if (!existing.file().equals(file)) {
                         LOGGER.warn("Two combat profiles exist under the same name at '{}' and '{}', skipping...", file, existing.file());
                     }
                     return;
                 }
-                CombatProfileStore.load(key, type, file);
+                CombatProfileLoader.load(key, type, file);
             });
         }
     }
 
-    public static void reloadAll() {
-        for (final StoredProfile stored : List.copyOf(PROFILES.values())) {
+    public static void reloadAll(final MinecraftServer server) {
+        for (final StoredCombatProfile stored : List.copyOf(PROFILES.values())) {
             if (!Files.isRegularFile(stored.file())) {
                 LOGGER.info("Combat profile file '{}' no longer exists, removing '{}'", stored.file(), stored.key().asString());
-                CombatProfileStore.remove(stored.key());
+                CombatProfileLoader.remove(stored.key(), server);
                 continue;
             }
-            try {
-                stored.config().reload();
-                stored.config().save();
-            } catch (Exception e) {
-                LOGGER.error("Failed to reload combat profile '{}'", stored.key().asString(), e);
-            }
+            CombatProfileLoader.reload(stored);
         }
-        CombatProfileStore.loadAll();
+        CombatProfileLoader.loadAll();
     }
 
-    /**
-     * Creates a new profile file filled with the defaults of its combat type
-     *
-     * @param type combat type
-     * @param name profile name, becomes the key value under the {@code selenium} namespace
-     * @return result
-     */
-    public static Result create(final CombatType type, final String name) {
-        return CombatProfileStore.create(type, name, null);
+    public static boolean reload(final StoredCombatProfile stored) {
+        try {
+            stored.reload();
+            return true;
+        } catch (final Exception e) {
+            LOGGER.error("Failed to reload combat profile '{}'", stored.key().asString(), e);
+            return false;
+        }
     }
 
-    /**
-     * Creates a new profile file as a copy of another configured profile, keeping its combat type
-     *
-     * @param source profile to copy
-     * @param name profile name, becomes the key value under the {@code selenium} namespace
-     * @return result
-     */
-    public static Result copy(final StoredProfile source, final String name) {
-        return CombatProfileStore.create(source.type(), name, source.file());
+    public static Result create(final CombatType<?> type, final String name) {
+        return CombatProfileLoader.create(type, name, null);
     }
 
-    private static Result create(final CombatType type, final String name, final @Nullable Path copyFrom) {
+    public static Result copy(final StoredCombatProfile source, final String name) {
+        return CombatProfileLoader.create(source.type(), name, source.file());
+    }
+
+    private static Result create(final CombatType<?> type, final String name, final @Nullable Path copyFrom) {
         final Optional<Key> keyOptional = SeleniumKey.tryParse(name);
         if (keyOptional.isEmpty()) {
             return Result.INVALID_NAME;
         }
 
         final Key key = keyOptional.get();
-        final Path file = CombatProfileStore.folder(type).resolve(name + EXTENSION);
+        final Path file = CombatProfileLoader.folder(type).resolve(name + EXTENSION);
         if (PROFILES.containsKey(key) || Files.exists(file)) {
             return Result.ALREADY_EXISTS;
         }
@@ -161,59 +142,52 @@ public final class CombatProfileStore {
             if (copyFrom != null) {
                 Files.copy(copyFrom, file);
             }
-        } catch (IOException e) {
+        } catch (final IOException e) {
             LOGGER.error("Failed to create combat profile file '{}'", file, e);
             return Result.FAILED;
         }
 
-        return CombatProfileStore.load(key, type, file) ? Result.SUCCESS : Result.FAILED;
+        return CombatProfileLoader.load(key, type, file) ? Result.SUCCESS : Result.FAILED;
     }
 
-    /**
-     * Deletes a profile and its file. Entities using it get the default profile assigned.
-     *
-     * @param key profile key
-     * @return result
-     */
-    public static Result delete(final Key key) {
-        final StoredProfile stored = PROFILES.get(key);
+    public static Result delete(final Key key, final MinecraftServer server) {
+        final StoredCombatProfile stored = PROFILES.get(key);
         if (stored == null) {
             return Result.NOT_FOUND;
         }
 
         try {
             Files.deleteIfExists(stored.file());
-        } catch (IOException e) {
+        } catch (final IOException e) {
             LOGGER.error("Failed to delete combat profile file '{}'", stored.file(), e);
             return Result.FAILED;
         }
 
-        CombatProfileStore.remove(key);
+        CombatProfileLoader.remove(key, server);
         return Result.SUCCESS;
     }
 
-    private static boolean load(final Key key, final CombatType type, final Path file) {
+    private static boolean load(final Key key, final CombatType<?> type, final Path file) {
         try {
-            final CombatProfileConfig<?> config = type.loadConfig(file, key.value());
-            final ConfiguredCombatProfile profile = config.createProfile(key);
-            PROFILES.put(key, new StoredProfile(key, type, file, config, profile));
-            CombatProfileRegistry.register(key, () -> profile);
+            final StoredCombatProfile profile = StoredCombatProfile.load(key, type, file);
+            PROFILES.put(key, profile);
+            CombatProfileRegistry.register(profile);
             return true;
-        } catch (Exception e) {
+        } catch (final Exception e) {
             LOGGER.error("Failed to load combat profile '{}' from '{}'", key.asString(), file, e);
             return false;
         }
     }
 
-    private static void remove(final Key key) {
+    private static void remove(final Key key, final MinecraftServer server) {
         PROFILES.remove(key);
         CombatProfileRegistry.unregister(key);
-        CombatProfileRegistry.resolveDefaults();
+        CombatProfileRegistry.resolveConfigured(server);
         CombatProfileRegistry.reassignEntitiesUsing(key);
     }
 
-    private static Map<Key, Path> scan(final CombatType type) throws IOException {
-        final Path folder = CombatProfileStore.folder(type);
+    private static Map<Key, Path> scan(final CombatType<?> type) throws IOException {
+        final Path folder = CombatProfileLoader.folder(type);
         Files.createDirectories(folder);
 
         final Map<Key, Path> files = new LinkedHashMap<>();

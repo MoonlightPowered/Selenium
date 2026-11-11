@@ -10,10 +10,9 @@ import org.bukkit.craftbukkit.entity.CraftLivingEntity;
 import org.bukkit.craftbukkit.util.CraftVector;
 import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public final class LegacyKnockbackFormula implements KnockbackFormula {
+public final class LegacyKnockbackFormula implements KnockbackFormula<KnockbackAttributes> {
 
     public static final LegacyKnockbackFormula INSTANCE = new LegacyKnockbackFormula();
 
@@ -21,44 +20,44 @@ public final class LegacyKnockbackFormula implements KnockbackFormula {
     }
 
     @Override
-    public Vector calculateKnockback(final org.bukkit.entity.LivingEntity victim, final org.bukkit.entity.@Nullable Entity attacker, final KnockbackComponents settings, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
-        final LivingEntity thiz = ((CraftLivingEntity) victim).getHandle();
-        final KnockbackAttributes base = settings.base();
+    public Vector calculate(final KnockbackContext context, final KnockbackAttributes attributes) {
+        final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
 
-        final Vec3 deltaMovement = thiz.getDeltaMovement();
-        final double resistanceChance = Math.clamp(thiz.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
-        if (thiz.getRandom().nextDouble() < resistanceChance) {
+        final Vec3 deltaMovement = victim.getDeltaMovement();
+        final double resistanceChance = Math.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
+        if (victim.getRandom().nextDouble() < resistanceChance) {
             return CraftVector.toBukkit(deltaMovement);
         }
 
-        final double magnitude = Math.sqrt(directionX * directionX + directionZ * directionZ);
+        final Vector direction = context.direction();
+        final double magnitude = Math.sqrt(direction.getX() * direction.getX() + direction.getZ() * direction.getZ());
 
         Vec3 targetMovement = deltaMovement
-            .divide(base.horizontalFriction(), base.verticalFriction(), base.horizontalFriction())
+            .divide(attributes.horizontalFriction(), attributes.verticalFriction(), attributes.horizontalFriction())
             .add(
-                -(directionX / magnitude * horizontalPower),
-                verticalPower,
-                -(directionZ / magnitude * horizontalPower)
+                -(direction.getX() / magnitude * context.horizontalPower()),
+                context.verticalPower(),
+                -(direction.getZ() / magnitude * context.horizontalPower())
             );
-        if (targetMovement.y() > base.verticalLimit()) {
-            targetMovement = new Vec3(targetMovement.x(), base.verticalLimit(), targetMovement.z());
+        if (targetMovement.y() > attributes.verticalLimit()) {
+            targetMovement = new Vec3(targetMovement.x(), attributes.verticalLimit(), targetMovement.z());
         }
 
         return CraftVector.toBukkit(targetMovement);
     }
 
     @Override
-    public void applyExtraKnockback(final org.bukkit.entity.Entity victim, final org.bukkit.entity.LivingEntity attacker, final KnockbackComponents settings, final double horizontalPower, final double verticalPower, final Vector oldMovement, final org.bukkit.damage.DamageSource source, final float damage, final boolean comesFromEffect) {
-        final LivingEntity thiz = ((CraftLivingEntity) attacker).getHandle();
-        final Entity entity = ((CraftEntity) victim).getHandle();
+    public void applyExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+        final LivingEntity attacker = ((CraftLivingEntity) context.attacker()).getHandle();
+        final Entity victim = ((CraftEntity) context.victim()).getHandle();
 
         final Vec3 motion = new Vec3(
-            -(Mth.sin(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower),
-            settings.extra().vertical(),
-            Mth.cos(thiz.getYRot() * Mth.DEG_TO_RAD) * horizontalPower
+            -(Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower()),
+            attributes.extraVertical(),
+            Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower()
         );
 
-        entity.addDeltaMovement(motion);
+        victim.addDeltaMovement(motion);
     }
 
 }

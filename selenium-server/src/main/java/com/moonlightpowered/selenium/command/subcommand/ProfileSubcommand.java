@@ -7,13 +7,13 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
 import com.moonlightpowered.selenium.combat.CombatType;
+import com.moonlightpowered.selenium.combat.StoredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
 import com.moonlightpowered.selenium.command.argument.ConfiguredProfileArgument;
-import com.moonlightpowered.selenium.command.argument.EnumArgument;
+import com.moonlightpowered.selenium.command.argument.CombatTypeArgument;
 import com.moonlightpowered.selenium.command.argument.ProfileNameArgument;
-import com.moonlightpowered.selenium.configuration.profile.CombatProfileStore;
-import com.moonlightpowered.selenium.configuration.profile.StoredProfile;
+import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import com.moonlightpowered.selenium.permissions.SeleniumPermission;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -21,17 +21,15 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
 import net.kyori.adventure.key.Key;
+import net.minecraft.server.MinecraftServer;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.jspecify.annotations.NullMarked;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Supplier;
 
 /**
  * Combat Profiles subcommand
@@ -53,8 +51,6 @@ public final class ProfileSubcommand {
         throw new IllegalStateException();
     }
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ProfileSubcommand.class);
-
     private static final String ARG_PROFILE = "profile";
     private static final String ARG_TYPE = "type";
     private static final String ARG_NAME = "name";
@@ -74,7 +70,7 @@ public final class ProfileSubcommand {
             )
             .then(Commands.literal("create")
                 .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
-                .then(Commands.argument(ARG_TYPE, new EnumArgument<>(CombatType.class))
+                .then(Commands.argument(ARG_TYPE, new CombatTypeArgument())
                     .then(Commands.argument(ARG_NAME, new ProfileNameArgument())
                         .executes(ProfileSubcommand::create)
                     )
@@ -137,7 +133,7 @@ public final class ProfileSubcommand {
     private static int info(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
         final Key key = context.getArgument(ARG_PROFILE, Key.class);
-        final Optional<CombatProfile> profile = CombatProfileRegistry.findFactory(key).map(Supplier::get);
+        final Optional<CombatProfile> profile = CombatProfileRegistry.find(key);
         if (profile.isEmpty()) {
             sender.sendMessage(SeleniumMessages.prefixedError("Combat profile <profile> doesn't exist", Placeholder.unparsed("profile", key.asString())));
             return 0;
@@ -146,51 +142,47 @@ public final class ProfileSubcommand {
         sender.sendMessage(SeleniumMessages.prefixedInfo("Combat profile <profile>:", Placeholder.unparsed("profile", key.asString())));
         sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Display name: <name>", Placeholder.component("name", profile.get().displayName())));
         sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Origin: <origin>", Placeholder.unparsed("origin", ProfileSubcommand.describeOrigin(key))));
-        CombatProfileStore.find(key).ifPresent(stored ->
+        CombatProfileLoader.find(key).ifPresent(stored ->
             sender.sendMessage(SeleniumMessages.info("<gray>-</gray> File: <file>", Placeholder.unparsed("file", stored.file().toString())))
         );
         return Command.SINGLE_SUCCESS;
     }
 
     private static int create(final CommandContext<CommandSourceStack> context) {
-        final CombatType type = context.getArgument(ARG_TYPE, CombatType.class);
+        final CombatType<?> type = context.getArgument(ARG_TYPE, CombatType.class);
         final String name = context.getArgument(ARG_NAME, String.class);
-        final CombatProfileStore.Result result = CombatProfileStore.create(type, name);
+        final CombatProfileLoader.Result result = CombatProfileLoader.create(type, name);
         ProfileSubcommand.sendResult(context.getSource().getSender(), result, name, "Created " + type.id() + " combat profile <profile>");
         return Command.SINGLE_SUCCESS;
     }
 
     private static int copy(final CommandContext<CommandSourceStack> context) {
-        final StoredProfile source = context.getArgument(ARG_PROFILE, StoredProfile.class);
+        final StoredCombatProfile source = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
         final String name = context.getArgument(ARG_NAME, String.class);
-        final CombatProfileStore.Result result = CombatProfileStore.copy(source, name);
+        final CombatProfileLoader.Result result = CombatProfileLoader.copy(source, name);
         ProfileSubcommand.sendResult(context.getSource().getSender(), result, name, "Copied " + source.key().asString() + " into combat profile <profile>");
         return Command.SINGLE_SUCCESS;
     }
 
     private static int delete(final CommandContext<CommandSourceStack> context) {
-        final StoredProfile stored = context.getArgument(ARG_PROFILE, StoredProfile.class);
-        final CombatProfileStore.Result result = CombatProfileStore.delete(stored.key());
+        final StoredCombatProfile stored = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
+        final CombatProfileLoader.Result result = CombatProfileLoader.delete(stored.key(), MinecraftServer.getServer());
         ProfileSubcommand.sendResult(context.getSource().getSender(), result, stored.key().value(), "Deleted combat profile <profile>");
         return Command.SINGLE_SUCCESS;
     }
 
     private static int reloadAll(final CommandContext<CommandSourceStack> context) {
-        CombatProfileStore.reloadAll();
-        CombatProfileRegistry.resolveDefaults();
+        CombatProfileLoader.reloadAll(MinecraftServer.getServer());
+        CombatProfileRegistry.resolveConfigured(MinecraftServer.getServer());
         ReloadSubcommand.refreshEntities(_ -> true);
-        context.getSource().getSender().sendMessage(SeleniumMessages.info("Reloaded <count> configured combat profiles", Placeholder.unparsed("count", String.valueOf(CombatProfileStore.keys().size()))));
+        context.getSource().getSender().sendMessage(SeleniumMessages.info("Reloaded <count> configured combat profiles", Placeholder.unparsed("count", String.valueOf(CombatProfileLoader.keys().size()))));
         return Command.SINGLE_SUCCESS;
     }
 
     private static int reload(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredProfile stored = context.getArgument(ARG_PROFILE, StoredProfile.class);
-        try {
-            stored.config().reload();
-            stored.config().save();
-        } catch (Exception e) {
-            LOGGER.error("Failed to reload combat profile '{}'", stored.key().asString(), e);
+        final StoredCombatProfile stored = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
+        if (!CombatProfileLoader.reload(stored)) {
             sender.sendMessage(SeleniumMessages.prefixedError("Failed to reload combat profile <profile>, check the console for details", Placeholder.unparsed("profile", stored.key().asString())));
             return 0;
         }
@@ -245,14 +237,14 @@ public final class ProfileSubcommand {
             return "built-in";
         }
         if (SeleniumKey.is(key)) {
-            return CombatProfileStore.find(key)
+            return CombatProfileLoader.find(key)
                 .map(stored -> "configured, " + stored.type().id())
                 .orElse("configured");
         }
         return "plugin";
     }
 
-    private static void sendResult(final CommandSender sender, final CombatProfileStore.Result result, final String name, final String successMessage) {
+    private static void sendResult(final CommandSender sender, final CombatProfileLoader.Result result, final String name, final String successMessage) {
         final String profile = SeleniumKey.tryParse(name).map(Key::asString).orElse(name);
         sender.sendMessage(switch (result) {
             case SUCCESS -> SeleniumMessages.prefixedSuccess(successMessage, Placeholder.unparsed("profile", profile));

@@ -5,14 +5,14 @@ Subject: [PATCH] Selenium Added Config And Command
 
 
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 2a194baaa562582f254605a4cd7f1fbb5db33768..aeea01eb8e493285c73224ff614b97542fc686dd 100644
+index 2a194baaa562582f254605a4cd7f1fbb5db33768..53d37a6d4eafb1d9131d41289848b6d259938fa8 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -114,6 +114,7 @@ public class Main {
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
-+            com.moonlightpowered.selenium.SeleniumLifecycle.bootstrap(); // Selenium
++            com.moonlightpowered.selenium.SeleniumBootstrap.bootstrap(); // Selenium
              // Paper start - Perf: Init DataConverter asynchronously
              // Init for both of these are fairly expensive class-loading wise. Both are called again below/in MinecraftServer.spin,
              // so failure during class init will become visible there.
@@ -29,27 +29,80 @@ index 350ce5c17891198933e5c5dbcf4fa43abe8b3dc4..8d88d0ee7048da39ec60ea41eceae049
          this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
      }
 diff --git a/net/minecraft/server/Services.java b/net/minecraft/server/Services.java
-index 077b2a6442f12d92d56f4356a263abee4831c37d..5952ec6d7cdbb87eab800ff875d1c74fcfaaff8b 100644
+index 077b2a6442f12d92d56f4356a263abee4831c37d..efa3f6afd7e0d2ee0a535720bf7c58b13b522b5c 100644
 --- a/net/minecraft/server/Services.java
 +++ b/net/minecraft/server/Services.java
 @@ -47,6 +47,7 @@ public record Services(
          final java.nio.file.Path legacyConfigPath = ((File) options.valueOf("paper-settings")).toPath();
          final java.nio.file.Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
          io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurations.setup(legacyConfigPath, configDirPath, nameCacheDir.toPath(), (File) options.valueOf("spigot-settings"));
-+        com.moonlightpowered.selenium.SeleniumLifecycle.initializeConfigs(configDirPath); // Selenium start - Config and command
++        com.moonlightpowered.selenium.SeleniumBootstrap.setupConfigurations(configDirPath); // Selenium - Config and command
          PaperServices paperServices = new PaperServices(
              paperConfigurations,
              new io.papermc.paper.profile.PaperFilledProfileCache()
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 971f4e5ae6ec526e58487de3294c6a42f5d310aa..363a56dbf287cce6bd4a6823b5aa7b3fadf889b0 100644
+index 971f4e5ae6ec526e58487de3294c6a42f5d310aa..fcc743538022da2c9abceb648dec44282dad1570 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -252,6 +252,8 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -237,6 +237,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+         // Paper start - initialize global and world-defaults configuration
+         this.paperConfigurations.initializeGlobalConfiguration(this.registryAccess());
+         this.paperConfigurations.initializeWorldDefaultsConfiguration(this.registryAccess());
++        com.moonlightpowered.selenium.SeleniumBootstrap.initializeConfigurations(this.registryAccess()); // Selenium - Config and command
+         // Paper end - initialize global and world-defaults configuration
+         this.server.spark.enableEarlyIfRequested(); // Paper - spark
+         // Paper start - fix converting txt to json file; convert old users earlier after PlayerList creation but before file load/save
+@@ -252,6 +253,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
          gg.pufferfish.pufferfish.PufferfishConfig.init(); // Pufferfish - Config and command
-+        com.moonlightpowered.selenium.SeleniumLifecycle.loadCombatProfiles(); // Selenium
-+        com.moonlightpowered.selenium.SeleniumLifecycle.resolveDefaultCombatProfiles(); // Selenium
++        com.moonlightpowered.selenium.SeleniumBootstrap.loadCombatProfiles(this); // Selenium - Combat profiles
  
          // this.worldData.setGameType(properties.gameMode.get()); // CraftBukkit - moved to world loading
          LOGGER.info("Default game type: {}", properties.gameMode.get());
+diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
+index 6458b360d8b8cd6f3e35b0b229a71c42567f9226..51fe9ff7692a3b1279594bddfc12415c6a0baebe 100644
+--- a/net/minecraft/server/level/ServerLevel.java
++++ b/net/minecraft/server/level/ServerLevel.java
+@@ -636,7 +636,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+         savedDataStorage.set(io.papermc.paper.world.saveddata.PaperWorldPDC.TYPE, loadedWorldData.pdc() == null ? io.papermc.paper.world.saveddata.PaperWorldPDC.TYPE.constructor().get() : loadedWorldData.pdc());
+         final GameRules gameRules = new GameRules(server.getWorldData().enabledFeatures(), savedDataStorage.computeIfAbsent(net.minecraft.world.level.gamerules.GameRuleMap.TYPE));
+         this.gameRules = gameRules;
+-        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, isDebug, biomeZoomSeed, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules)), executor); // Paper - create paper world configs // Paper - Anti-Xray - Pass executor
++        super(levelData, dimension, server.registryAccess(), levelStem.type(), false, isDebug, biomeZoomSeed, server.getMaxChainedNeighborUpdates(), loadedWorldData.bukkitName(), gen, biomeProvider, env, spigotConfig -> server.paperConfigurations.createWorldConfig(io.papermc.paper.configuration.PaperConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), spigotConfig, server.registryAccess(), gameRules)), com.moonlightpowered.selenium.configuration.SeleniumConfigurations.get().createWorldConfig(com.moonlightpowered.selenium.configuration.SeleniumConfigurations.createWorldContextMap(server.storageSource.getDimensionPath(dimension), dimension.identifier(), server.registryAccess(), gameRules)), executor); // Paper - create paper world configs // Paper - Anti-Xray - Pass executor // Selenium - create selenium world config
+         this.weatherData = savedDataStorage.computeIfAbsent(WeatherData.TYPE);
+         this.weatherData.setLevel(this);
+         this.typeKey = typeKey;
+diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
+index ab49bb83b51a3ac210f4c51ec48c11036912149e..bd1a219bf90c54826d6ae534a720349301064b96 100644
+--- a/net/minecraft/world/level/Level.java
++++ b/net/minecraft/world/level/Level.java
+@@ -168,6 +168,12 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+     public io.papermc.paper.configuration.WorldConfiguration paperConfig() {
+         return this.paperConfig;
+     }
++    // Selenium start - create selenium world config
++    private final com.moonlightpowered.selenium.configuration.SeleniumWorldConfiguration selenium$config;
++    public com.moonlightpowered.selenium.configuration.SeleniumWorldConfiguration seleniumConfig() {
++        return this.selenium$config;
++    }
++    // Selenium end - create selenium world config
+     // Paper end - add paper world config
+ 
+     public static @Nullable BlockPos lastPhysicsProblem; // Spigot
+@@ -837,6 +843,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+         org.bukkit.World.Environment environment, // Paper
+         java.util.function.Function<org.spigotmc.SpigotWorldConfig, // Spigot - create per world config
+         io.papermc.paper.configuration.WorldConfiguration> paperWorldConfigCreator, // Paper - create paper world config
++        final com.moonlightpowered.selenium.configuration.SeleniumWorldConfiguration selenium$config, // Selenium - create selenium world config
+         java.util.concurrent.Executor executor // Paper - Anti-Xray
+     ) {
+         // Paper start - getblock optimisations - cache world height/sections
+@@ -851,6 +858,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+         final org.bukkit.NamespacedKey worldKey = CraftNamespacedKey.fromMinecraft(dimension.identifier()); // Paper
+         this.spigotConfig = new org.spigotmc.SpigotWorldConfig(bukkitName, worldKey); // Spigot
+         this.paperConfig = paperWorldConfigCreator.apply(this.spigotConfig); // Paper - create paper world config
++        this.selenium$config = selenium$config; // Selenium - create selenium world config
+         this.generator = generator;
+         this.world = new CraftWorld((ServerLevel) this, worldKey, biomeProvider, environment);
+ 

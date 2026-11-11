@@ -38,6 +38,25 @@ for (name in listOf("selenium-api", "selenium-server")) {
     findProject(":$projName")!!.projectDir = file(name)
 }
 
+// Selenium start - Test plugin, enabled by creating test-plugin.settings.gradle.kts
+fun optionalInclude(name: String, op: (ProjectDescriptor.() -> Unit)? = null) {
+    val settingsFile = file("$name.settings.gradle.kts")
+    if (settingsFile.exists()) {
+        apply(from = settingsFile)
+        findProject(":$name")?.let { op?.invoke(it) }
+    } else {
+        settingsFile.writeText(
+            """
+            // Uncomment to enable the '$name' project
+            // include(":$name")
+            """.trimIndent()
+        )
+    }
+}
+
+optionalInclude("test-plugin")
+// Selenium end - Test plugin
+
 gradle.lifecycle.beforeProject {
     val mcVersion = providers.gradleProperty("mcVersion").get().trim()
     val versionChannel = providers.gradleProperty("channel").get().trim()

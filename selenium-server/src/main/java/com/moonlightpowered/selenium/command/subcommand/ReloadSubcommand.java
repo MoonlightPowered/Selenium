@@ -5,8 +5,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
-import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
-import com.moonlightpowered.selenium.configuration.profile.CombatProfileStore;
+import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
+import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import com.moonlightpowered.selenium.permissions.SeleniumPermission;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -36,17 +36,18 @@ public final class ReloadSubcommand {
     }
 
     private static int reload(final CommandContext<CommandSourceStack> context) {
+        final MinecraftServer server = MinecraftServer.getServer();
         try {
-            SeleniumGlobalConfig.getInstance().reload();
-            CombatProfileStore.reloadAll();
-            CombatProfileRegistry.resolveDefaults();
-            ReloadSubcommand.refreshEntities(entity -> true);
-        } catch (Exception e) {
+            SeleniumConfigurations.get().reloadConfigs(server);
+            CombatProfileLoader.reloadAll(server);
+            CombatProfileRegistry.resolveConfigured(server);
+            ReloadSubcommand.refreshEntities(_ -> true);
+        } catch (final Exception e) {
             LOGGER.error("Failed to reload Selenium configurations", e);
             context.getSource().getSender().sendMessage(SeleniumMessages.error("Failed to reload configurations, check the console for details."));
             return 0;
         }
-        MinecraftServer.getServer().server.reloadCount++;
+        server.server.reloadCount++;
         context.getSource().getSender().sendMessage(SeleniumMessages.info("Selenium configurations have been reloaded."));
         return Command.SINGLE_SUCCESS;
     }

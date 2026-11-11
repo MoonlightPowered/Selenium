@@ -1,9 +1,7 @@
-package com.moonlightpowered.selenium.combat;
+package com.moonlightpowered.selenium.combat.knockback;
 
-import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackComponents;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackSource;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
+import com.moonlightpowered.selenium.combat.CombatProfile;
+import com.moonlightpowered.selenium.combat.CombatProfileRegistry;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,8 +26,8 @@ import org.jspecify.annotations.Nullable;
  * The attacker decides how the victim gets knocked back, the fallback profile is used when there's no attacker
  */
 @NullMarked
-public final class KnockbackApplier {
-    private KnockbackApplier() {
+public final class KnockbackHelper {
+    private KnockbackHelper() {
         throw new IllegalStateException();
     }
 
@@ -39,8 +37,8 @@ public final class KnockbackApplier {
      * @param attacker attacker
      * @return knockback profile
      */
-    public static KnockbackProfile profile(final @Nullable Entity attacker) {
-        final CombatProfile profile = attacker instanceof LivingEntity living
+    public static KnockbackProfile<?> profile(final @Nullable Entity attacker) {
+        final CombatProfile profile = attacker instanceof final LivingEntity living
             ? living.getBukkitEntity().getCombatProfile()
             : CombatProfileRegistry.fallbackProfile();
         return profile.knockback();
@@ -67,14 +65,14 @@ public final class KnockbackApplier {
     }
 
     /**
-     * Knockback settings the attacker uses for the given damage source
+     * Knockback attributes the attacker uses for the given damage source
      *
      * @param attacker attacker
      * @param source damage source
-     * @return knockback settings
+     * @return knockback attributes
      */
-    public static KnockbackComponents settings(final @Nullable Entity attacker, final DamageSource source) {
-        return KnockbackApplier.profile(attacker).components(KnockbackApplier.source(source));
+    public static KnockbackAttributes attributes(final @Nullable Entity attacker, final DamageSource source) {
+        return KnockbackHelper.profile(attacker).attributes(KnockbackHelper.source(source));
     }
 
     /**
@@ -84,8 +82,9 @@ public final class KnockbackApplier {
      * @param source damage source
      * @return horizontal and vertical power
      */
-    public static KnockbackAttributes base(final @Nullable Entity attacker, final DamageSource source) {
-        return KnockbackApplier.settings(attacker, source).base();
+    public static KnockbackPower base(final @Nullable Entity attacker, final DamageSource source) {
+        final KnockbackAttributes attributes = KnockbackHelper.attributes(attacker, source);
+        return new KnockbackPower(attributes.horizontal(), attributes.vertical());
     }
 
     /**
@@ -96,9 +95,9 @@ public final class KnockbackApplier {
      * @param power vanilla extra knockback power, like the Knockback enchantment level plus the sprint extra knockback
      * @return horizontal and vertical power
      */
-    public static KnockbackAttributes extra(final @Nullable Entity attacker, final DamageSource source, final double power) {
-        final KnockbackAttributes extra = KnockbackApplier.settings(attacker, source).extra();
-        return KnockbackAttributes.of(power * extra.horizontal(), power * extra.vertical(), extra.verticalLimit(), extra.horizontalFriction(), extra.verticalFriction());
+    public static KnockbackPower extra(final @Nullable Entity attacker, final DamageSource source, final double power) {
+        final KnockbackAttributes attributes = KnockbackHelper.attributes(attacker, source);
+        return new KnockbackPower(power * attributes.extraHorizontal(), power * attributes.extraVertical());
     }
 
     /**
@@ -115,21 +114,19 @@ public final class KnockbackApplier {
         final double directionZ,
         final DamageSource source,
         final float damage,
-        final boolean comesFromEffect
+        final boolean fromEffect
     ) {
-        final KnockbackProfile knockback = KnockbackApplier.profile(attacker);
-        return knockback.formula().calculateKnockback(
+        return KnockbackHelper.profile(attacker).calculate(new SeleniumKnockbackContext(
             victim.getBukkitEntity(),
             attacker == null ? null : attacker.getBukkitEntity(),
-            knockback.components(KnockbackApplier.source(source)),
-            horizontalPower,
-            verticalPower,
-            directionX,
-            directionZ,
+            KnockbackHelper.source(source),
             new CraftDamageSource(source),
             damage,
-            comesFromEffect
-        );
+            fromEffect,
+            horizontalPower,
+            verticalPower,
+            new Vector(directionX, 0.0, directionZ)
+        ));
     }
 
     /**
@@ -140,23 +137,22 @@ public final class KnockbackApplier {
         final LivingEntity attacker,
         final double horizontalPower,
         final double verticalPower,
-        final Vec3 oldMovement,
+        final Vec3 previousVelocity,
         final DamageSource source,
         final float damage,
-        final boolean comesFromEffect
+        final boolean fromEffect
     ) {
-        final KnockbackProfile knockback = KnockbackApplier.profile(attacker);
-        knockback.formula().applyExtraKnockback(
+        KnockbackHelper.profile(attacker).applyExtra(new SeleniumExtraKnockbackContext(
             victim.getBukkitEntity(),
             attacker.getBukkitEntity(),
-            knockback.components(KnockbackApplier.source(source)),
-            horizontalPower,
-            verticalPower,
-            CraftVector.toBukkit(oldMovement),
+            KnockbackHelper.source(source),
             new CraftDamageSource(source),
             damage,
-            comesFromEffect
-        );
+            fromEffect,
+            horizontalPower,
+            verticalPower,
+            CraftVector.toBukkit(previousVelocity)
+        ));
     }
 
 }

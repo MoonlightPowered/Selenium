@@ -39,7 +39,7 @@ public class ProfileNameArgument implements CustomArgumentType.Converted<String,
 
     @Override
     public ArgumentType<String> getNativeType() {
-        return StringArgumentType.string();
+        return StringArgumentType.greedyString(); // Names can contain '/', which the quotable string argument rejects
     }
 
 }

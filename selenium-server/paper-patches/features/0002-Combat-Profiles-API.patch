@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0eb2effc3 100644
+index 549864ac47c1a6805403ee56fc110d09da2a01c3..3ebff59977d06f6fbb2d789eb35e4db0efec87ae 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 @@ -2972,4 +2972,32 @@ public final class CraftServer implements Server {
@@ -42,7 +42,7 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..48248914ae199d5f6b112566015fc5a0
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 119959cd00560577038c582349bdf039ca7ae4bb..63326931802b2c9827684eb66ce4412a972788c4 100644
+index eba8a0c981bd979928f5251959614abec2010d13..ede907bd735db218ead549a68d6fb531d3d01d06 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
@@ -53,7 +53,7 @@ index 119959cd00560577038c582349bdf039ca7ae4bb..63326931802b2c9827684eb66ce4412a
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
-@@ -1168,4 +1169,18 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -1176,4 +1177,18 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
          manager.untrackWaypoint(getHandle());
          manager.trackWaypoint(getHandle());
      }

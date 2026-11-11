@@ -1,25 +1,31 @@
 package com.moonlightpowered.selenium.combat;
 
 import com.google.common.base.Preconditions;
-import com.moonlightpowered.selenium.combat.builtin.BuiltinCombatProfiles;
-import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
+import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfiguration;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventRunner;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.key.Key;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
 import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import java.util.function.Supplier;
 
+/**
+ * Every combat profile the server knows about: the built-in ones, the ones plugins registered
+ * during bootstrap and the ones loaded from the combat directory
+ */
 @NullMarked
 public final class CombatProfileRegistry {
     private CombatProfileRegistry() {
@@ -27,25 +33,22 @@ public final class CombatProfileRegistry {
     }
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileRegistry.class);
-    private static final ConcurrentMap<Key, Supplier<CombatProfile>> FACTORIES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, CombatProfile> PROFILES = new ConcurrentHashMap<>();
 
-    private static volatile Key defaultProfileKey = BuiltinCombatProfiles.LEGACY_KEY;
-    private static volatile Supplier<CombatProfile> defaultProfileFactory = BuiltinCombatProfiles::legacy;
-    private static volatile Key fallbackProfileKey = BuiltinCombatProfiles.LEGACY_KEY;
-    private static volatile CombatProfile fallbackProfile = BuiltinCombatProfiles.legacy();
+    private static volatile CombatProfile fallbackProfile = BuiltinCombatProfiles.LEGACY;
 
     static {
-        FACTORIES.put(BuiltinCombatProfiles.LEGACY_KEY, BuiltinCombatProfiles::legacy);
-        FACTORIES.put(BuiltinCombatProfiles.MODERN_KEY, BuiltinCombatProfiles::modern);
+        PROFILES.put(BuiltinCombatProfiles.LEGACY.key(), BuiltinCombatProfiles.LEGACY);
+        PROFILES.put(BuiltinCombatProfiles.MODERN.key(), BuiltinCombatProfiles.MODERN);
     }
 
+    /**
+     * Calls the {@code COMBAT_PROFILES} lifecycle event so plugins can register their profiles
+     */
     public static void bootstrap() {
-        final CombatProfilesRegistrar registrar = new CombatProfilesRegistrar();
-        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES,
-            registrar,
-            BootstrapContext.class
-        );
-        FACTORIES.putAll(registrar.getFactories());
+        final SeleniumCombatProfiles registrar = new SeleniumCombatProfiles();
+        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES, registrar, BootstrapContext.class);
+        PROFILES.putAll(registrar.profiles());
     }
 
     /**
@@ -59,84 +62,74 @@ public final class CombatProfileRegistry {
     }
 
     public static boolean contains(final Key key) {
-        return FACTORIES.containsKey(key);
+        return PROFILES.containsKey(key);
     }
 
     public static Set<Key> keys() {
-        return FACTORIES.keySet();
+        return PROFILES.keySet();
     }
 
-    public static Optional<Supplier<CombatProfile>> findFactory(final Key key) {
-        return Optional.ofNullable(FACTORIES.get(key));
+    public static Collection<CombatProfile> all() {
+        return PROFILES.values();
+    }
+
+    public static Optional<CombatProfile> find(final Key key) {
+        return Optional.ofNullable(PROFILES.get(key));
     }
 
     /**
-     * Registers a combat profile factory, replacing any previous factory with the same key
+     * Registers a profile loaded from the combat directory, replacing any previous profile with the same key
      *
-     * @param key unique key, cannot be under the Minecraft namespace
-     * @param factory factory
-     * @return true if no profile was previously registered under this key
+     * @param profile profile
+     * @return true if no profile was previously registered under its key
      */
-    public static boolean register(final Key key, final Supplier<CombatProfile> factory) {
-        Preconditions.checkArgument(!key.namespace().equals(Key.MINECRAFT_NAMESPACE), "Cannot register profiles under the Minecraft namespace");
-        return FACTORIES.put(key, factory) == null;
+    public static boolean register(final StoredCombatProfile profile) {
+        return PROFILES.put(profile.key(), profile) == null;
     }
 
     /**
-     * Unregisters a combat profile factory
+     * Unregisters a profile loaded from the combat directory
      *
-     * @param key unique key, cannot be under the Minecraft namespace
+     * @param key profile key
      * @return true if a profile was registered under this key
      */
     public static boolean unregister(final Key key) {
-        Preconditions.checkArgument(!key.namespace().equals(Key.MINECRAFT_NAMESPACE), "Cannot unregister profiles under the Minecraft namespace");
-        return FACTORIES.remove(key) != null;
+        Preconditions.checkArgument(SeleniumKey.is(key), "Only profiles loaded from the combat directory can be unregistered");
+        return PROFILES.remove(key) != null;
     }
 
     /**
-     * Resolves the default and fallback profiles set in the global configuration.
-     * Must be called once every profile has been registered, and again after any reload.
-     */
-    public static void resolveDefaults() {
-        final SeleniumGlobalConfig.Combat config = SeleniumGlobalConfig.getInstance().combat;
-
-        final Key defaultKey = CombatProfileRegistry.resolveConfiguredKey(config.defaultProfile, "default");
-        defaultProfileKey = defaultKey;
-        defaultProfileFactory = FACTORIES.getOrDefault(defaultKey, BuiltinCombatProfiles::legacy);
-
-        final Key fallbackKey = CombatProfileRegistry.resolveConfiguredKey(config.fallbackProfile, "fallback");
-        fallbackProfileKey = fallbackKey;
-        fallbackProfile = FACTORIES.getOrDefault(fallbackKey, BuiltinCombatProfiles::legacy).get();
-    }
-
-    @SuppressWarnings("PatternValidation")
-    private static Key resolveConfiguredKey(final String value, final String purpose) {
-        if (Key.parseable(value)) {
-            final Key key = Key.key(value);
-            if (FACTORIES.containsKey(key)) {
-                return key;
-            }
-        }
-        LOGGER.warn("Cannot use '{}' as the {} combat profile, make sure this profile exists", value, purpose);
-        LOGGER.warn("Using '{}' as the {} combat profile instead...", BuiltinCombatProfiles.LEGACY_KEY.asString(), purpose);
-        return BuiltinCombatProfiles.LEGACY_KEY;
-    }
-
-    public static Key defaultProfileKey() {
-        return defaultProfileKey;
-    }
-
-    /**
-     * Creates a new instance of the default profile
+     * Resolves the fallback profile from the global configuration and checks that the default
+     * profile of every loaded world exists. Must be called once every profile has been registered,
+     * and again after any reload.
      *
-     * @return profile
+     * @param server server
      */
-    public static CombatProfile createDefaultProfile() {
-        return defaultProfileFactory.get();
+    public static void resolveConfigured(final MinecraftServer server) {
+        fallbackProfile = CombatProfileRegistry.resolveConfigured(SeleniumGlobalConfiguration.get().combat.fallbackProfile, "fallback");
+        for (final ServerLevel level : server.getAllLevels()) {
+            CombatProfileRegistry.resolveConfigured(level.seleniumConfig().combat.defaultProfile, "default (" + level.dimension().identifier() + ")");
+        }
     }
 
-    public static Key fallbackProfileKey() {
-        return fallbackProfileKey;
+    private static CombatProfile resolveConfigured(final Key key, final String purpose) {
+        final CombatProfile profile = PROFILES.get(key);
+        if (profile != null) {
+            return profile;
+        }
+        LOGGER.warn("Cannot use '{}' as the {} combat profile, make sure this profile exists", key.asString(), purpose);
+        LOGGER.warn("Using '{}' as the {} combat profile instead...", CombatProfileKeys.LEGACY.asString(), purpose);
+        return BuiltinCombatProfiles.LEGACY;
+    }
+
+    /**
+     * Profile entities spawn with in the given world, as set in its world configuration
+     *
+     * @param level world
+     * @return default profile
+     */
+    public static CombatProfile defaultProfile(final Level level) {
+        return PROFILES.getOrDefault(level.seleniumConfig().combat.defaultProfile, BuiltinCombatProfiles.LEGACY);
     }
 
     /**
@@ -149,7 +142,7 @@ public final class CombatProfileRegistry {
     }
 
     /**
-     * Assigns the default profile to every loaded entity currently using the given profile.
+     * Assigns the default profile of their world to every loaded entity currently using the given profile.
      * Used when a profile stops existing, so entities don't keep a stale copy of it.
      * <p>
      * Might cause a lag spike, I'll might revisit this in the future if it's too noticeable
@@ -160,9 +153,10 @@ public final class CombatProfileRegistry {
     public static int reassignEntitiesUsing(final Key key) {
         int count = 0;
         for (final World world : Bukkit.getWorlds()) {
+            final Key defaultKey = world.getDefaultCombatProfile().key();
             for (final LivingEntity entity : world.getLivingEntities()) {
                 if (entity.getCombatProfile().key().equals(key)) {
-                    entity.setCombatProfile(defaultProfileKey);
+                    entity.setCombatProfile(defaultKey);
                     count++;
                 }
             }
