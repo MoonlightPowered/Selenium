@@ -1,0 +1,18 @@
+--- a/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
++++ b/net/minecraft/world/entity/boss/enderdragon/EnderDragon.java
+@@ -581,8 +_,14 @@
+ 
+     @Override
+     public void knockback(final double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
++        // Selenium start
++        this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
++    }
++    @Override
++    public void selenium$knockback(final double powerHorizontal, final double powerVertical, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
++        // Selenium start
+         if (!this.phaseManager.getCurrentPhase().isSitting()) {
+-            super.knockback(power, xd, zd, source, damage, comesFromEffect, attacker, eventCause); // Paper - knockback events
++            super.selenium$knockback(powerHorizontal, powerVertical, xd, zd, source, damage, comesFromEffect, attacker, eventCause); // Paper - knockback events // Selenium
+         }
+     }
+ 

@@ -1,118 +1,134 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
-import org.bukkit.damage.DamageSource;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Egg;
-import org.bukkit.entity.EnderPearl;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.FishHook;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Snowball;
-import org.bukkit.entity.SpectralArrow;
-import org.bukkit.entity.Trident;
+import io.papermc.paper.registry.keys.EnchantmentKeys;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 /**
- * Knockback behavior and properties per form of attack
+ * How inflicting knockback behaves on the attacker and the victim
  *
- * @param <T> Object containing knockback properties
+ * @param <A> attributes the formula works with
  */
 @NullMarked
-public interface KnockbackProfile<T> {
+public interface KnockbackProfile<A extends KnockbackAttributes> {
 
     /**
-     * Knockback when attacking melee: with the player hands or holding an item
+     * Formula used to calculate and apply knockback
      *
-     * @return Knockback properties
+     * @return formula
      */
-    T getMelee();
+    KnockbackFormula<A> formula();
 
     /**
-     * Knockback hitting another player with a {@link FishHook}
+     * Attributes used for the given source
      *
-     * @return Knockback properties
+     * @param source knockback source
+     * @return attributes
      */
-    T getFishingHook();
+    A attributes(KnockbackSource source);
 
     /**
-     * Knockback hitting another player with a {@link Snowball}
+     * Should the attacker stop sprinting after landing a hit
      *
-     * @return Knockback properties
+     * @return boolean
      */
-    T getSnowball();
+    boolean resetsSprint();
 
     /**
-     * Knockback hitting another player with an {@link Egg}
+     * Multiplier applied to the attacker's horizontal velocity after landing a hit while sprinting
      *
-     * @return Knockback properties
+     * @return multiplier
      */
-    T getEgg();
+    double attackerSlowdown();
 
     /**
-     * Knockback hitting another player with an {@link EnderPearl}
+     * Extra knockback power added when landing a hit while sprinting
+     * <p>
+     * It's added on top of the extra knockback power of the Knockback enchantment
      *
-     * @return Knockback properties
+     * @return extra knockback power
      */
-    T getEnderpearl();
+    double sprintExtraPower();
 
     /**
-     * Knockback hitting another player with an {@link Arrow}
+     * Divisor applied to the extra knockback power of the {@link EnchantmentKeys#KNOCKBACK} enchantment
      *
-     * @return Knockback properties
+     * @return friction
      */
-    T getArrow();
+    double enchantmentFriction();
 
     /**
-     * Knockback hitting another player with a {@link SpectralArrow}
+     * Calculates the knockback of a hit with this profile's formula and attributes
      *
-     * @return Knockback properties
+     * @param context hit information
+     * @return resulting velocity of the victim
      */
-    T getSpectralArrow();
+    default Vector calculate(final KnockbackContext context) {
+        return this.formula().calculate(context, this.attributes(context.source()));
+    }
 
     /**
-     * Knockback hitting another player with a {@link Trident}
+     * Applies the extra knockback of a hit with this profile's formula and attributes
      *
-     * @return Knockback properties
+     * @param context hit information
      */
-    T getTrident();
+    default void applyExtra(final ExtraKnockbackContext context) {
+        this.formula().applyExtra(context, this.attributes(context.source()));
+    }
 
     /**
-     * Knockback hitting another player with via an unknown source
+     * Builds a knockback profile around a formula, every source starts with the same attributes
      *
-     * @return Knockback properties
+     * @param <A> attributes the formula works with
      */
-    T getFallback();
+    @ApiStatus.NonExtendable
+    interface Builder<A extends KnockbackAttributes> {
 
-    /**
-     * How the knockback will be handled.
-     *
-     * @param victim entity that will be knocked back
-     * @param attacker entity that caused the knockback
-     * @param properties knockback properties to apply
-     * @param power knockback power
-     * @param xd x angle
-     * @param zd z angle
-     * @param source damage source
-     * @param damage damage
-     * @param comesFromEffect if the knockback was caused by an effect
-     * @return A summary of the changes in velocity caused by the knockback
-     */
-    Vector handleKnockback(final LivingEntity victim, final @Nullable Entity attacker, final T properties, double power, final double xd, final double zd, final DamageSource source, final float damage, final boolean comesFromEffect);
+        /**
+         * Attributes used by every source that has no attributes of its own
+         *
+         * @param attributes attributes
+         * @return this builder
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> attributes(A attributes);
 
-    /**
-     * How the extra knockback or sprint knockback will be handled
-     *
-     * @param victim entity that will be knocked back
-     * @param attacker entity that caused the knockback
-     * @param properties knockback properties to apply
-     * @param knockbackAmount how much it will be knocked back
-     * @param oldMovement velocity before knockback
-     * @param source damage source
-     * @param damage damage
-     * @param comesFromEffect if the knockback was caused by an effect
-     */
-    void handleExtraKnockback(final Entity victim, final LivingEntity attacker, final T properties, final float knockbackAmount, final Vector oldMovement, final DamageSource source, final float damage, final boolean comesFromEffect);
+        /**
+         * Attributes used by a single source
+         *
+         * @param source source
+         * @param attributes attributes
+         * @return this builder
+         */
+        @Contract(value = "_, _ -> this", mutates = "this")
+        Builder<A> attributes(KnockbackSource source, A attributes);
+
+        /**
+         * @see KnockbackProfile#resetsSprint()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> resetsSprint(boolean value);
+
+        /**
+         * @see KnockbackProfile#attackerSlowdown()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> attackerSlowdown(double value);
+
+        /**
+         * @see KnockbackProfile#sprintExtraPower()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> sprintExtraPower(double value);
+
+        /**
+         * @see KnockbackProfile#enchantmentFriction()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> enchantmentFriction(double value);
+
+    }
 
 }

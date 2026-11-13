@@ -18,7 +18,7 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 60948ea29099bf347c19f758f090105cc115bd32..6b1e8eb3b549645e304550651ffc8243d80a8434 100644
+index 82f279c48cf3da6856ad96f753ee1a36dde9c725..365792a17f48787374a2bd47124a19084e6d8f5d 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 @@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {

@@ -16,19 +16,19 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Location originalDestination;
-    private final Chaining chaining;
-    private final Clipping clipping;
+    private final ChainResult chainResult;
+    private final ClipResult clipResult;
 
     @ApiStatus.Internal
-    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final Chaining chaining, final Clipping clipping) {
+    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final ChainResult chainResult, final ClipResult clipResult) {
         super(player, from, to, TeleportCause.ENDER_PEARL);
         this.originalDestination = originalDestination;
-        this.chaining = chaining;
-        this.clipping = clipping;
+        this.chainResult = chainResult;
+        this.clipResult = clipResult;
     }
 
     /**
-     * Gets the original teleport destinations previous to corrections or assistance
+     * Gets the original teleport destination previous to corrections or assistance
      *
      * @return original destination
      */
@@ -41,8 +41,8 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
      *
      * @return chaining result
      */
-    public Chaining getChaining() {
-        return this.chaining;
+    public ChainResult getChainResult() {
+        return this.chainResult;
     }
 
     /**
@@ -50,8 +50,8 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
      *
      * @return clipping result
      */
-    public Clipping getClipping() {
-        return this.clipping;
+    public ClipResult getClipResult() {
+        return this.clipResult;
     }
 
     @Override
@@ -63,13 +63,13 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         return HANDLER_LIST;
     }
 
-    public enum Chaining {
+    public enum ChainResult {
         NONE,
         SUCCESSFUL,
         FAILED,
     }
 
-    public enum Clipping {
+    public enum ClipResult {
         ALLOWED,
         PREVENTED,
         DIAGONAL,

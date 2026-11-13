@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.network;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig;
+import com.moonlightpowered.selenium.configuration.SeleniumGlobalConfiguration;
 import com.moonlightpowered.selenium.network.protocol.ClientboundCombatSynchronizePayload;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -23,8 +23,8 @@ public class SeleniumNetworkManager {
             .registryAccess()
     );
 
-    public static void synchronizeCombatProperties(final ServerPlayer player, final CombatProfile<?,?,?> profile) {
-        final ClientboundCombatSynchronizePayload payload = new ClientboundCombatSynchronizePayload(SeleniumGlobalConfig.getInstance().client.enabled, SeleniumGlobalConfig.getInstance().client.skipMissHitPenalty);
+    public static void synchronizeCombatProperties(final ServerPlayer player, final CombatProfile profile) {
+        final ClientboundCombatSynchronizePayload payload = new ClientboundCombatSynchronizePayload(SeleniumGlobalConfiguration.get().client.enabled, SeleniumGlobalConfiguration.get().client.skipMissHitPenalty);
         final FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         final RegistryFriendlyByteBuf registryBytBuf = REGISTRY_BYTE_BUF_GENERATOR.apply(buffer);
         ClientboundCombatSynchronizePayload.CODEC.encode(registryBytBuf, payload);

@@ -7,9 +7,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import com.moonlightpowered.selenium.combat.CombatType;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
-import com.moonlightpowered.selenium.combat.CombatType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.NullMarked;
@@ -17,27 +17,23 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
-public class CombatTypeArgument implements CustomArgumentType.Converted<CombatType, String> {
+public class CombatTypeArgument implements CustomArgumentType.Converted<CombatType<?>, String> {
 
-    private static final DynamicCommandExceptionType ERROR_INVALID_COMBAT_PROFILE = new DynamicCommandExceptionType(type ->
-        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid profile combat type", type), NamedTextColor.RED))
+    private static final DynamicCommandExceptionType ERROR_INVALID_TYPE = new DynamicCommandExceptionType(value ->
+        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid combat type", value), NamedTextColor.RED))
     );
 
     @Override
-    public CombatType convert(String nativeType) throws CommandSyntaxException {
-        try {
-            return CombatType.valueOf(nativeType.toUpperCase(Locale.ROOT));
-        } catch (IllegalArgumentException ignored) {
-            throw ERROR_INVALID_COMBAT_PROFILE.create(nativeType);
-        }
+    public CombatType<?> convert(final String nativeType) throws CommandSyntaxException {
+        return CombatType.byId(nativeType.toLowerCase(Locale.ROOT))
+            .orElseThrow(() -> ERROR_INVALID_TYPE.create(nativeType));
     }
 
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-        for (CombatType flavor : CombatType.values()) {
-            String name = flavor.toString();
-            if (name.startsWith(builder.getRemainingLowerCase())) {
-                builder.suggest(flavor.toString());
+    public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
+        for (final CombatType<?> type : CombatType.values()) {
+            if (type.id().startsWith(builder.getRemainingLowerCase())) {
+                builder.suggest(type.id());
             }
         }
         return builder.buildFuture();

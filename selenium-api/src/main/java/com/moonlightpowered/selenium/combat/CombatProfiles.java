@@ -3,23 +3,31 @@ package com.moonlightpowered.selenium.combat;
 import io.papermc.paper.plugin.lifecycle.event.registrar.Registrar;
 import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
-import java.util.function.Supplier;
+import java.util.function.Consumer;
 
 /**
- * The registrar for custom commands. The event for this registrar is called
- * while initializing the combat profile service. This means that combat profiles
- * registered via this event will be usable in Selenium configuration files.
+ * The registrar for combat profiles. The event for this registrar is called while bootstrapping
+ * the server, before any configuration is read, so profiles registered through it can be
+ * referenced from Selenium's configuration files and commands.
  * <p>
- * An example of a plugin registering a combat profile:
+ * Profiles are registered once and are immutable. Plugins that make their profiles configurable
+ * manage their own configuration and may register a {@link CombatProfile} implementation that
+ * delegates to a replaceable snapshot.
+ * <p>
+ * An example of a plugin registering a combat profile that only changes the knockback:
  * <pre>{@code
  * public class YourPluginBootstrap implements PluginBootstrap {
  *     @Override
  *     public void bootstrap(BootstrapContext context) {
- *         final LifecycleEventManager<BootstrapContext> manager = context.getLifecycleManager();
- *         manager.registerEventHandler(LifecycleEvents.COMBAT_PROFILES, event -> {
- *             CombatProfiles registrar = event.registrar();
- *             registrar.registerCombatProfileGenerator(Key.key("yourplugin", "your_profile"), YourPluginCombatProfile::new);
+ *         context.getLifecycleManager().registerEventHandler(LifecycleEvents.COMBAT_PROFILES, event -> {
+ *             event.registrar().register(Key.key("yourplugin", "your_profile"), builder -> builder
+ *                 .copyOf(CombatProfileKeys.LEGACY)
+ *                 .displayName(Component.text("Your profile"))
+ *                 .knockback(new YourKnockbackFormula(), knockback -> knockback
+ *                     .attributes(new YourKnockbackAttributes(...))
+ *                     .resetsSprint(true)));
  *         });
  *     }
  * }
@@ -32,11 +40,33 @@ import java.util.function.Supplier;
 public interface CombatProfiles extends Registrar {
 
     /**
-     * Registers a combat profile generator
+     * Creates a builder for a new profile, seeded with the values of {@link CombatProfileKeys#LEGACY}
      *
-     * @param key unique key
-     * @param generator generator
+     * @param key unique key of the profile, cannot be under the {@code minecraft} or {@code selenium} namespaces
+     * @return builder
      */
-    void registerCombatProfileGenerator(Key key, Supplier<CombatProfile<?,?,?>> generator);
+    @Contract(value = "_ -> new", pure = true)
+    CombatProfile.Builder builder(Key key);
+
+    /**
+     * Registers a combat profile under its {@link CombatProfile#key()}
+     *
+     * @param profile profile
+     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces
+     */
+    void register(CombatProfile profile);
+
+    /**
+     * Builds and registers a combat profile
+     *
+     * @param key unique key of the profile
+     * @param builder configures the profile
+     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces
+     */
+    default void register(final Key key, final Consumer<CombatProfile.Builder> builder) {
+        final CombatProfile.Builder profile = this.builder(key);
+        builder.accept(profile);
+        this.register(profile.build());
+    }
 
 }
