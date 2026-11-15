@@ -3,18 +3,21 @@ From: Biquaternions <biquaternions@serlith.net>
 Date: Sat, 22 Aug 2026 16:16:33 -0500
 Subject: [PATCH] Legacy Armor
 
+See EnchantmentManager L141
+See EntityLiving L1029
+See EntityLiving L998
 
 diff --git a/net/minecraft/world/damagesource/CombatRules.java b/net/minecraft/world/damagesource/CombatRules.java
-index 9cc810a308c9b9581ced90e31afc36f5f39bb950..b04cc7a1988ef1cd1dd12bccd582598c46369430 100644
+index 9cc810a308c9b9581ced90e31afc36f5f39bb950..bdc38dd004790df0e0839ebe025e2e184ef64d5d 100644
 --- a/net/minecraft/world/damagesource/CombatRules.java
 +++ b/net/minecraft/world/damagesource/CombatRules.java
-@@ -16,16 +16,21 @@ public class CombatRules {
+@@ -16,20 +16,39 @@ public class CombatRules {
      public static float getDamageAfterAbsorb(
          final LivingEntity victim, final float damage, final DamageSource source, final float totalArmor, final float armorToughness
      ) {
 +        // Selenium start - Legacy armor protection
-+        float legacyRealArmor = damage * (25 - totalArmor);
-+        float legacyArmorFraction = legacyRealArmor / 25.0F;
++        float selenium$realArmor = damage * (25 - totalArmor);
++        float selenium$armorFraction = selenium$realArmor / 25.0F;
 +        // Selenium end - Legacy armor protection
          float toughness = 2.0F + armorToughness / 4.0F;
          float realArmor = Mth.clamp(totalArmor - damage / toughness, totalArmor * 0.2F, 20.0F);
@@ -23,17 +26,35 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..b04cc7a1988ef1cd1dd12bccd582598c
          float modifiedArmorFraction;
          if (weaponItem != null && victim.level() instanceof ServerLevel level) {
 -            modifiedArmorFraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction), 0.0F, 1.0F);
-+            modifiedArmorFraction = legacyArmorFraction * (1.0F + Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction) - armorFraction, 0.0F, 1.0F)); // Selenium
++            modifiedArmorFraction = selenium$armorFraction * (1.0F + Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weaponItem, victim, source, armorFraction) - armorFraction, 0.0F, 1.0F)); // Selenium
          } else {
 -            modifiedArmorFraction = armorFraction;
-+            modifiedArmorFraction = legacyArmorFraction;
++            modifiedArmorFraction = selenium$armorFraction; // Selenium
          }
-+        if (true) return modifiedArmorFraction;
++        if (true) return modifiedArmorFraction; // Selenium
  
          float damageMultiplier = 1.0F - modifiedArmorFraction;
          return damage * damageMultiplier;
+     }
++    // Selenium start - Legacy armor protection
++    public static float selenium$getDamageAfterMagicAbsorb(final float damage, final float totalMagicArmor, final net.minecraft.util.RandomSource random) {
++        final int total = Mth.clamp((int) totalMagicArmor, 0, 25);
++        int epf = ((total + 1) >> 1) + random.nextInt((total >> 1) + 1);
++        if (epf > 20) {
++            epf = 20;
++        }
++        if (epf <= 0) {
++            return damage;
++        }
++        final float reduced = damage * (float) (25 - epf);
++        return reduced / 25.0F;
++    }
++    // Selenium start - Legacy armor protection
+ 
+     public static float getDamageAfterMagicAbsorb(final float damage, final float totalMagicArmor) {
+         float realArmor = Mth.clamp(totalMagicArmor, 0.0F, 20.0F);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 0c2163e16eb565e999bec7b76ca1c78ef6a9366e..edfaf44e41e8031e3a39860e7a1314977696d638 100644
+index 438258cd670c44a4ce8b07741e62018a284744e9..cb0b8121181ca10c624ffebfcdc7010cd5845b24 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -2383,7 +2383,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -45,3 +66,12 @@ index 0c2163e16eb565e999bec7b76ca1c78ef6a9366e..edfaf44e41e8031e3a39860e7a131497
  
              for (EquipmentSlot slot : slots) {
                  ItemStack itemStack = this.getItemBySlot(slot);
+@@ -2444,7 +2444,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+ 
+         if (enchantmentArmor > 0.0F) {
+-            damage = CombatRules.getDamageAfterMagicAbsorb(damage, enchantmentArmor);
++            damage = CombatRules.selenium$getDamageAfterMagicAbsorb(damage, enchantmentArmor, this.random); // Selenium
+         }
+ 
+         return damage;
