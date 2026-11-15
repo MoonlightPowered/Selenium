@@ -5,16 +5,52 @@
                  .withEffect(
                      EnchantmentEffectComponents.DAMAGE_PROTECTION,
 -                    new AddValue(LevelBasedValue.perLevel(1.0F)),
-+                    new AddValue(new LevelBasedValue.LevelsSquared(0.0F)), // Selenium
++                    new AddValue(LevelBasedValue.lookup(java.util.List.of(1.0F, 2.0F, 3.0F, 5.0F, 7.0F, 10.0F, 13.0F, 17.0F, 21.0F, 26.0F), LevelBasedValue.constant(25.0F))), // Selenium - Handled in datapack but kept as reference: floor((6 + level^2) / 3 * factor) per piece
                      DamageSourceCondition.hasDamageSource(
                          DamageSourcePredicate.Builder.damageType().tag(TagPredicate.isNot(damageTypes, DamageTypeTags.BYPASSES_INVULNERABILITY))
                      )
+@@ -176,7 +_,7 @@
+                 .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
+                 .withEffect(
+                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
+-                    new AddValue(LevelBasedValue.perLevel(2.0F)),
++                    new AddValue(LevelBasedValue.lookup(java.util.List.of(2.0F, 4.0F, 6.0F, 9.0F, 12.0F, 17.0F, 22.0F, 29.0F, 36.0F, 44.0F), LevelBasedValue.constant(25.0F))), // Selenium - Handled in datapack but kept as reference
+                     DamageSourceCondition.hasDamageSource(
+                         DamageSourcePredicate.Builder.damageType()
+                             .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_FIRE))
+@@ -209,7 +_,7 @@
+                 )
+                 .withEffect(
+                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
+-                    new AddValue(LevelBasedValue.perLevel(3.0F)),
++                    new AddValue(LevelBasedValue.lookup(java.util.List.of(5.0F, 8.0F, 12.0F, 18.0F, 25.0F, 35.0F, 45.0F, 58.0F, 72.0F, 88.0F), LevelBasedValue.constant(25.0F))), // Selenium - Handled in datapack but kept as reference
+                     DamageSourceCondition.hasDamageSource(
+                         DamageSourcePredicate.Builder.damageType()
+                             .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_FALL))
+@@ -234,7 +_,7 @@
+                 .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
+                 .withEffect(
+                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
+-                    new AddValue(LevelBasedValue.perLevel(2.0F)),
++                    new AddValue(LevelBasedValue.lookup(java.util.List.of(3.0F, 5.0F, 7.0F, 11.0F, 15.0F, 21.0F, 27.0F, 35.0F, 43.0F, 53.0F), LevelBasedValue.constant(25.0F))), // Selenium - Handled in datapack but kept as reference
+                     DamageSourceCondition.hasDamageSource(
+                         DamageSourcePredicate.Builder.damageType()
+                             .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_EXPLOSION))
+@@ -268,7 +_,7 @@
+                 .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
+                 .withEffect(
+                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
+-                    new AddValue(LevelBasedValue.perLevel(2.0F)),
++                    new AddValue(LevelBasedValue.lookup(java.util.List.of(3.0F, 5.0F, 7.0F, 11.0F, 15.0F, 21.0F, 27.0F, 35.0F, 43.0F, 53.0F), LevelBasedValue.constant(25.0F))), // Selenium - Handled in datapack but kept as reference
+                     DamageSourceCondition.hasDamageSource(
+                         DamageSourcePredicate.Builder.damageType()
+                             .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_PROJECTILE))
 @@ -602,7 +_,7 @@
                      )
                  )
                  .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.DAMAGE_EXCLUSIVE))
 -                .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F)))
-+                .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.25F, 1.25F))) // Selenium
++                .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.25F, 1.25F))) // Selenium - Handled in datapack but kept as reference
          );
          register(
              context,
