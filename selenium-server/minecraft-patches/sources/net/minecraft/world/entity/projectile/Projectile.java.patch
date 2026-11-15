@@ -45,3 +45,16 @@
  
      public static <T extends Projectile> T spawnProjectileUsingShoot(
          final Projectile.ProjectileFactory<T> creator,
+@@ -569,6 +_,12 @@
+     }
+ 
+     public DoubleDoubleImmutablePair calculateHorizontalHurtKnockbackDirection(final LivingEntity hurtEntity, final DamageSource damageSource) {
++        // Selenium start - See EntityLiving#damageEntity L797
++        final Entity selenium$source = damageSource.getEntity();
++        if (selenium$source != null) {
++            return DoubleDoubleImmutablePair.of(hurtEntity.getX() - selenium$source.getX(), hurtEntity.getZ() - selenium$source.getZ());
++        }
++        // Selenium end
+         double dx = this.getDeltaMovement().x;
+         double dz = this.getDeltaMovement().z;
+         return DoubleDoubleImmutablePair.of(dx, dz);

@@ -1,5 +1,13 @@
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1586,6 +_,7 @@
+     }
+ 
+     public void dealDefaultKnockback(final DamageSource source, final float damage, final boolean blocked) {
++        if (source.getDirectEntity() instanceof Projectile && source.getEntity() == null) return; // Selenium - See calls for EntityDamageSourceIndirect
+         double xd = 0.0;
+         double zd = 0.0;
+         if (source.getDirectEntity() instanceof Projectile projectile) {
 @@ -1606,7 +_,7 @@
          }
          // Paper end - Check distance in entity interactions
