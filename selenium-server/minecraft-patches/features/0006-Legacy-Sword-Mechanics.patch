@@ -11,10 +11,18 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index b8febd1914c523a813199c69d433720d2c5061de..ec9fcb9bb22f7ba8408f3a426212263118e6e22f 100644
+index 9be15d6d38797c64987611511abed623a6005f7c..ef0041308756d135a50bd687d783bd071485a36c 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1504,6 +1504,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1476,6 +1476,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         float damageBlocked = this.applyItemBlocking(level, source, damage, true); // Paper
+         // damage -= damageBlocked; // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to allow modification
+         boolean blocked = damageBlocked > 0.0F;
++        final boolean selenium$blockedShield = blocked && !(itemInUse.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem); // Selenium
+         // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to get amount
+         if (false && source.is(DamageTypeTags.IS_FREEZING) && this.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
+             damage *= 5.0F;
+@@ -1504,6 +1505,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -22,8 +30,58 @@ index b8febd1914c523a813199c69d433720d2c5061de..ec9fcb9bb22f7ba8408f3a4262122631
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
+@@ -1533,19 +1535,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         this.resolvePlayerResponsibleForDamage(source);
+         if (tookFullDamage) {
+             BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
+-            if (blocked && blocksAttacks != null) {
++            if (selenium$blockedShield && blocksAttacks != null) { // Selenium
+                 blocksAttacks.onBlocked(level, this);
+             } else {
+                 level.broadcastDamageEvent(this, source);
+             }
+ 
+-            if (!source.is(DamageTypeTags.NO_IMPACT) && !blocked) { // CraftBukkit - Prevent marking hurt if the damage is blocked
++            if (!source.is(DamageTypeTags.NO_IMPACT) && !selenium$blockedShield) { // CraftBukkit - Prevent marking hurt if the damage is blocked // Selenium
+                 this.markHurt();
+             }
+ 
+             boolean fullyBlocked = blocked && damage <= 0.0F;
+             if (!source.is(DamageTypeTags.NO_KNOCKBACK) && !fullyBlocked) {
+-                this.dealDefaultKnockback(source, damage, blocked);
++                this.dealDefaultKnockback(source, damage, selenium$blockedShield); // Selenium
+             }
+         }
+ 
+@@ -1561,7 +1563,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             this.playSecondaryHurtSound(source);
+         }
+ 
+-        boolean success = !blocked; // CraftBukkit - Ensure to return false if damage is blocked
++        boolean success = !selenium$blockedShield; // CraftBukkit - Ensure to return false if damage is blocked // Selenium
+         if (success) {
+             this.lastDamageSource = source;
+             this.lastDamageStamp = this.level().getGameTime();
+@@ -1648,7 +1650,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 float damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
+                 if (!dryRun) { // Paper
+                 blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
+-                if (damageBlocked > 0.0F && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions
++                if (damageBlocked > 0.0F && !(blockingWith.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem) && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions // Selenium
+                     this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
+                 }
+                 } // Paper
+@@ -1707,7 +1709,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         if (blocksAttacks == null) return;
+ 
+         blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
+-        if (damageBlocked > 0.0F && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions
++        if (damageBlocked > 0.0F && !(blockingWith.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem) && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions // Selenium
+             this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
+         }
+     }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index b31988eca5f811df9ab7e542d4143db81fff0e50..d41ec6faa4f12f370aead7722f2db49dbf737f5c 100644
+index 37865a0bebe9764c7207fbd30d1915852ad25e0c..c897cbc130294d256531020dc4fca62c647ff79d 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1996,6 +1996,7 @@ public abstract class Player extends Avatar implements ContainerUser {
