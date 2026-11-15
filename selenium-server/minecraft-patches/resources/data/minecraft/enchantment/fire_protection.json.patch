@@ -1,0 +1,26 @@
+--- a/data/minecraft/enchantment/fire_protection.json
++++ b/data/minecraft/enchantment/fire_protection.json
+@@ -21,9 +_,20 @@
+         "effect": {
+           "type": "minecraft:add",
+           "value": {
+-            "type": "minecraft:linear",
+-            "base": 2.0,
+-            "per_level_above_first": 2.0
++            "type": "minecraft:lookup",
++            "values": [
++              2.0,
++              4.0,
++              6.0,
++              9.0,
++              12.0,
++              17.0,
++              22.0,
++              29.0,
++              36.0,
++              44.0
++            ],
++            "fallback": 25.0
+           }
+         },
+         "requirements": {
