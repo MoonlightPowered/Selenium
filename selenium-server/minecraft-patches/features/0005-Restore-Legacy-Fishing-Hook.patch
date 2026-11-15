@@ -11,7 +11,7 @@ This patch restores the following behaviors:
   5. 0.3 retrieval margin.
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index adc1017a4f35e0457c780c100bba3326c17a7de9..8230d3eea18f11c1e0619e373e1394a1a67b27f3 100644
+index adc1017a4f35e0457c780c100bba3326c17a7de9..a05c613004c299bbbd5af687f1e78a8b1ea887b7 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -82,6 +82,11 @@ public class FishingHook extends Projectile {
@@ -85,6 +85,23 @@ index adc1017a4f35e0457c780c100bba3326c17a7de9..8230d3eea18f11c1e0619e373e1394a1
                      new io.papermc.paper.event.entity.FishHookStateChangeEvent((org.bukkit.entity.FishHook) getBukkitEntity(), org.bukkit.entity.FishHook.HookState.BOBBING).callEvent(); // Paper - Add FishHookStateChangeEvent. #BOBBING
                      this.currentState = FishingHook.FishHookState.BOBBING;
                      return;
+@@ -253,13 +294,13 @@ public class FishingHook extends Projectile {
+                 }
+             }
+ 
+-            if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) {
+-                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -this.getDefaultGravity(), 0.0));
+-            }
+ 
+             this.move(MoverType.SELF, this.getDeltaMovement());
+             this.applyEffectsFromBlocks();
+             this.updateRotation();
++            if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) { // Selenium - Moved down 1.8 order is: move -> drag -> gravity, see gravity at EntityFishingHook L361
++                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -this.getDefaultGravity(), 0.0));
++            }
+             if (this.currentState == FishingHook.FishHookState.FLYING && (this.onGround() || this.horizontalCollision)) {
+                 this.setDeltaMovement(Vec3.ZERO);
+             }
 @@ -286,19 +327,20 @@ public class FishingHook extends Projectile {
      }
  

@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 9be15d6d38797c64987611511abed623a6005f7c..ef0041308756d135a50bd687d783bd071485a36c 100644
+index 66da6726fc8781dbaa7ee4afd9b6374cc03a3d51..35bbfdc8e98bb220e3bf9fde0e9f00bc4c06fe3c 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1476,6 +1476,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -62,7 +62,7 @@ index 9be15d6d38797c64987611511abed623a6005f7c..ef0041308756d135a50bd687d783bd07
          if (success) {
              this.lastDamageSource = source;
              this.lastDamageStamp = this.level().getGameTime();
-@@ -1648,7 +1650,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1649,7 +1651,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  float damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
                  if (!dryRun) { // Paper
                  blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
@@ -71,7 +71,7 @@ index 9be15d6d38797c64987611511abed623a6005f7c..ef0041308756d135a50bd687d783bd07
                      this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
                  }
                  } // Paper
-@@ -1707,7 +1709,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1708,7 +1710,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (blocksAttacks == null) return;
  
          blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);

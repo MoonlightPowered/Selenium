@@ -54,10 +54,10 @@ index 9cc810a308c9b9581ced90e31afc36f5f39bb950..bdc38dd004790df0e0839ebe025e2e18
      public static float getDamageAfterMagicAbsorb(final float damage, final float totalMagicArmor) {
          float realArmor = Mth.clamp(totalMagicArmor, 0.0F, 20.0F);
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index ef0041308756d135a50bd687d783bd071485a36c..b5ca519386eddd4c6e2f93c71bb5b6aff40ae7da 100644
+index 35bbfdc8e98bb220e3bf9fde0e9f00bc4c06fe3c..deed655005fe9d762ca99bbf56c20be0cac463c7 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2445,7 +2445,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2446,7 +2446,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
  
          if (enchantmentArmor > 0.0F) {
