@@ -5,7 +5,7 @@ Subject: [PATCH] Legacy Throwables
 
 
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-index 6e3159849f30171e3828fa9301f3703786f6966b..ee39d47b66e32cdc26d96bf8dca97afb49b07585 100644
+index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f02a4e22ee 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 +++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 @@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
@@ -16,20 +16,26 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..ee39d47b66e32cdc26d96bf8dca97afb
  
      protected ThrowableProjectile(final EntityType<? extends ThrowableProjectile> type, final Level level) {
          super(type, level);
-@@ -42,10 +43,11 @@ public abstract class ThrowableProjectile extends Projectile {
+@@ -42,10 +43,9 @@ public abstract class ThrowableProjectile extends Projectile {
  
      @Override
      public void tick() {
 +        ++this.selenium$leftOwnerTickCounter; // Selenium
          this.handleFirstTickBubbleColumn();
-         this.applyGravity();
-         this.applyInertia();
+-        this.applyGravity();
+-        this.applyInertia();
 -        HitResult result = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
 +        HitResult result = this.selenium$getHitResultOnMoveVector(this::canHitEntity); // Selenium - Legacy Throwables
          Vec3 newPosition;
          if (result.getType() != HitResult.Type.MISS) {
              newPosition = result.getLocation();
-@@ -59,8 +61,18 @@ public abstract class ThrowableProjectile extends Projectile {
+@@ -55,12 +55,24 @@ public abstract class ThrowableProjectile extends Projectile {
+ 
+         this.setPos(newPosition);
+         this.updateRotation();
++        this.applyInertia();
++        this.applyGravity(); // Selenium - Moved down - EntityProjectile#t_ has the order: raytrace -> move -> inertia -> gravity
+         this.applyEffectsFromBlocks();
          super.tick();
          if (result.getType() != HitResult.Type.MISS && this.isAlive()) {
              this.preHitTargetOrDeflectSelf(result); // CraftBukkit - projectile hit event
@@ -48,3 +54,16 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..ee39d47b66e32cdc26d96bf8dca97afb
  
      private void applyInertia() {
          Vec3 movement = this.getDeltaMovement();
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
+index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c97a3ed275 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
+@@ -32,7 +32,7 @@ public abstract class ThrowableItemProjectile extends ThrowableProjectile implem
+     public ThrowableItemProjectile(
+         final EntityType<? extends ThrowableItemProjectile> type, final LivingEntity owner, final Level level, final ItemStack itemStack
+     ) {
+-        this(type, owner.getX(), owner.getEyeY() - 0.1F, owner.getZ(), level, itemStack);
++        this(type, owner.getX() - net.minecraft.util.Mth.cos(owner.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD) * 0.16F, owner.getEyeY() - 0.1F, owner.getZ() - net.minecraft.util.Mth.sin(owner.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD) * 0.16F, level, itemStack); // Selenium - See EntityProjectile#<init>
+         this.setOwner(owner);
+     }
+ 
