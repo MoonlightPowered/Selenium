@@ -17,7 +17,7 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 3d2bbb820901ecda1be422f7739f6afbbb33091d..2f7f3fe0c8101c0bbe49a1a05ed7cf38bea0c7b8 100644
+index 73fd3e87b27ee4f1dac4d188fffec83c6ec6d839..80950cc8d2ef980e954ac34d8a9d2f4819297fc9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1112,7 +1112,7 @@ public class ServerGamePacketListenerImpl
@@ -187,8 +187,8 @@ index 3d2bbb820901ecda1be422f7739f6afbbb33091d..2f7f3fe0c8101c0bbe49a1a05ed7cf38
              }
          }
      }
-@@ -3588,7 +3609,7 @@ public class ServerGamePacketListenerImpl
-                 this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);
+@@ -3589,7 +3610,7 @@ public class ServerGamePacketListenerImpl
+                 if (itemStack.selenium$hasServerOnlyDefaults()) this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), ItemStack.EMPTY); else // Selenium - Workaround for creative mode not
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
 -                if (io.papermc.paper.configuration.GlobalConfiguration.get().unsupportedSettings.updateEquipmentOnPlayerActions) this.player.detectEquipmentUpdates(); // Paper - Force update attributes.
@@ -1267,10 +1267,10 @@ index 763f61db9b7a823dc6c202d4a9f0d027a22e55e3..a1f2c0794c2b90eea2819d40c4fc3c1b
          if (event.callEvent() && thrownEgg.attemptSpawn()) {
              if (event.shouldConsume()) {
 diff --git a/net/minecraft/world/item/EnderpearlItem.java b/net/minecraft/world/item/EnderpearlItem.java
-index e432461cce728123be0df93d8947addd6748c2c0..ca52457b9682c6db40b740af356642b29367c805 100644
+index 280fe4bfd66d080d7ed929444737785a47cd6c30..f2c7b74587c9f2114987cd533608a972403400c6 100644
 --- a/net/minecraft/world/item/EnderpearlItem.java
 +++ b/net/minecraft/world/item/EnderpearlItem.java
-@@ -33,7 +33,10 @@ public class EnderpearlItem extends Item {
+@@ -31,7 +31,10 @@ public class EnderpearlItem extends Item {
          if (level instanceof ServerLevel serverLevel) {
              // CraftBukkit start
              // Paper start - PlayerLaunchProjectileEvent

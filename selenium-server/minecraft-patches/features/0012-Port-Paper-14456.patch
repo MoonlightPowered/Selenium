@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Tue, 10 Nov 2026 23:02:11 -0500
+Subject: [PATCH] Port Paper 14456
+
+Compared to the original Paper #14456, this uses the 1.8 (0.0625F) tolerance
+
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index 80950cc8d2ef980e954ac34d8a9d2f4819297fc9..3c9851b68bb88124cd833e097bb130b7c58784e6 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -1863,22 +1863,24 @@ public class ServerGamePacketListenerImpl
+         if (level.paperConfig().chunks.preventMovingIntoUnloadedChunks) {
+             flags |= ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.COLLISION_FLAG_COLLIDE_WITH_UNLOADED_CHUNKS;
+         }
++        final AABB selenium$newBox = newBox.deflate(0.0625F); // Selenium
+         ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.getCollisions(
+-            level, entity, newBox, collisionsVoxel, collisionsBB,
++            level, entity, selenium$newBox, collisionsVoxel, collisionsBB, // Selenium
+             flags,
+             null, null
+         );
+ 
++        final AABB selenium$oldBox = oldBox.deflate(0.0625F); // Selenium
+         for (int i = 0, len = collisionsBB.size(); i < len; ++i) {
+             final AABB box = collisionsBB.get(i);
+-            if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersect(box, oldBox)) {
++            if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersect(box, selenium$oldBox)) { // Selenium
+                 return true;
+             }
+         }
+ 
+         for (int i = 0, len = collisionsVoxel.size(); i < len; ++i) {
+             final VoxelShape voxel = collisionsVoxel.get(i);
+-            if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersectNoEmpty(voxel, oldBox)) {
++            if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersectNoEmpty(voxel, selenium$oldBox)) { // Selenium
+                 return true;
+             }
+         }
