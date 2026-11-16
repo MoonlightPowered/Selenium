@@ -9,16 +9,25 @@
                      } finally {
                          net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(prev);
                      }
-@@ -241,6 +_,12 @@
- 
+@@ -242,6 +_,21 @@
      public DataComponentPatch getComponentsPatch() {
          return !this.isEmpty() ? this.components.asPatch() : DataComponentPatch.EMPTY;
-+    }
+     }
++    // Selenium start
 +    public DataComponentPatch selenium$getNetworkComponentsPatch() {
 +        if (this.isEmpty()) {
 +            return DataComponentPatch.EMPTY;
 +        }
 +        return this.components.asPatch().selenium$withDefaults(this.getPrototype(), this.getItem().selenium$serverOnlyDefaults());
-     }
++    }
++    public boolean selenium$hasServerOnlyDefaults() {
++        if (this.isEmpty()) {
++            return false;
++        }
++        final DataComponentPatch patch = this.components.asPatch();
++        return patch.selenium$withDefaults(this.getPrototype(), this.getItem().selenium$serverOnlyDefaults()) != patch; // Empty patch is singleton
++    }
++    // Selenium end
  
      public DataComponentMap immutableComponents() {
+         return !this.isEmpty() ? this.components.toImmutableMap() : DataComponentMap.EMPTY;
