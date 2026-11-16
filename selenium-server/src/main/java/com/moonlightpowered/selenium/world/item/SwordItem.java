@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.world.item;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,21 +11,18 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.KineticWeapon;
-import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NullMarked;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @NullMarked
 public class SwordItem extends Item {
 
     /**
-     * This has to be handled in the ItemStack constructor, otherwise the client won't be notified this is component is available.
-     * Handling this in the ItemProperties (SwordItem constructor) causes the server to never notify of this component,
-     *   as it thinks the component doesn't exist. Otherwise, the component works, but it doesn't trigger the blocking
-     *   animation in the client.
+     * Default component for the legacy sword behavior, this will now exist at the packet level.
      * <p>
      * See {@link net.minecraft.world.item.Items#SHIELD}
      */
@@ -38,6 +35,8 @@ public class SwordItem extends Item {
         Optional.empty()
     );
 
+    private static final Set<DataComponentType<?>> DEFAULT_SET = Set.of(DataComponents.BLOCKS_ATTACKS);
+
     /**
      * Creates an instance of Sword item.
      * This custom sword uses data components and attributes.
@@ -48,7 +47,8 @@ public class SwordItem extends Item {
      * @param properties Item properties
      */
     public SwordItem(final ToolMaterial material, final float attackDamageBaseline, final float attackSpeedBaseline, final Item.Properties properties) {
-        super(properties.sword(material, attackDamageBaseline, attackSpeedBaseline));
+        super(properties.sword(material, attackDamageBaseline, attackSpeedBaseline)
+            .component(DataComponents.BLOCKS_ATTACKS, SwordItem.SWORD_BLOCKING_COMPONENT));
     }
 
     /**
@@ -90,11 +90,8 @@ public class SwordItem extends Item {
     }
 
     @Override
-    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
-        if (!components.hasNonDefault(DataComponents.BLOCKS_ATTACKS)) {
-            components.set(DataComponents.BLOCKS_ATTACKS, SwordItem.SWORD_BLOCKING_COMPONENT);
-        }
-        return super.selenium$mergeExtraComponents(components);
+    public Set<DataComponentType<?>> selenium$serverOnlyDefaults() {
+        return DEFAULT_SET;
     }
 
 }

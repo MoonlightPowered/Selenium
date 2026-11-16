@@ -5,8 +5,8 @@
          return false;
      }
 +    // Selenium start
-+    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
-+        return components;
++    public java.util.Set<net.minecraft.core.component.DataComponentType<?>> selenium$serverOnlyDefaults() {
++        return java.util.Set.of();
 +    }
 +    // Selenium end
  

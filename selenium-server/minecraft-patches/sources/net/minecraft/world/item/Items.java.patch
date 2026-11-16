@@ -84,3 +84,12 @@
      public static final Item NETHERITE_HOE = registerItem(ItemIds.NETHERITE_HOE, new Item.Properties().hoe(ToolMaterial.NETHERITE, -4.0F, 0.0F).fireResistant());
      public static final Item STICK = registerItem(ItemIds.STICK, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
      public static final Item MUSHROOM_STEW = registerItem(
+@@ -2129,7 +_,7 @@
+     public static final Item CHICKEN = registerItem(ItemIds.CHICKEN, new Item.Properties().food(Foods.CHICKEN, Consumables.CHICKEN));
+     public static final Item COOKED_CHICKEN = registerItem(ItemIds.COOKED_CHICKEN, new Item.Properties().food(Foods.COOKED_CHICKEN));
+     public static final Item ROTTEN_FLESH = registerItem(ItemIds.ROTTEN_FLESH, new Item.Properties().food(Foods.ROTTEN_FLESH, Consumables.ROTTEN_FLESH));
+-    public static final Item ENDER_PEARL = registerItem(ItemIds.ENDER_PEARL, EnderpearlItem::new, new Item.Properties().stacksTo(16).useCooldown(1.0F));
++    public static final Item ENDER_PEARL = registerItem(ItemIds.ENDER_PEARL, EnderpearlItem::new, new Item.Properties().stacksTo(16).useCooldown(Float.MIN_VALUE)); // Selenium
+     public static final Item BLAZE_ROD = registerItem(ItemIds.BLAZE_ROD, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BLAZE_ROD));
+     public static final Item GHAST_TEAR = registerItem(ItemIds.GHAST_TEAR);
+     public static final Item GOLD_NUGGET = registerItem(ItemIds.GOLD_NUGGET);

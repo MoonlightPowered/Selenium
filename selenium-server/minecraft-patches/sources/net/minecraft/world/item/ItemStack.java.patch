@@ -1,11 +1,24 @@
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -274,7 +_,7 @@
-     private ItemStack(final Holder<Item> item, final int count, final PatchedDataComponentMap components) {
-         this.item = item;
-         this.count = count;
--        this.components = components;
-+        this.components = this.getItem().selenium$mergeExtraComponents(components); // Selenium
+@@ -196,7 +_,7 @@
+                     boolean prev = net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.get();
+                     try (final io.papermc.paper.util.SafeAutoClosable ignored = io.papermc.paper.util.sanitizer.ItemObfuscationSession.withContext(c -> c.itemStack(itemStack))) { // pass the itemstack as context to the obfuscation session
+                         net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(true);
+-                    patchCodec.encode(output, itemStack.components.asPatch());
++                    patchCodec.encode(output, itemStack.selenium$getNetworkComponentsPatch()); // Selenium
+                     } finally {
+                         net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(prev);
+                     }
+@@ -241,6 +_,12 @@
+ 
+     public DataComponentPatch getComponentsPatch() {
+         return !this.isEmpty() ? this.components.asPatch() : DataComponentPatch.EMPTY;
++    }
++    public DataComponentPatch selenium$getNetworkComponentsPatch() {
++        if (this.isEmpty()) {
++            return DataComponentPatch.EMPTY;
++        }
++        return this.components.asPatch().selenium$withDefaults(this.getPrototype(), this.getItem().selenium$serverOnlyDefaults());
      }
  
-     private ItemStack(final @Nullable Void nullMarker) {
+     public DataComponentMap immutableComponents() {

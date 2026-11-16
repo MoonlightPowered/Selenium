@@ -1,0 +1,28 @@
+--- a/net/minecraft/core/component/DataComponentPatch.java
++++ b/net/minecraft/core/component/DataComponentPatch.java
+@@ -167,6 +_,25 @@
+         Object value = patch.get(type);
+         return (T)(value != null ? Removed.removedToNull(value) : prototype.get(type));
+     }
++    // Selenium start
++    public DataComponentPatch selenium$withDefaults(final DataComponentMap components, final Set<DataComponentType<?>> types) {
++        Reference2ObjectMap<DataComponentType<?>, Object> result = null;
++        for (final DataComponentType<?> type : types) {
++            if (this.map.containsKey(type)) {
++                continue;
++            }
++            final Object value = components.get(type);
++            if (value == null) {
++                continue;
++            }
++            if (result == null) {
++                result = new Reference2ObjectArrayMap<>(this.map);
++            }
++            result.put(type, value);
++        }
++        return result == null ? this : new DataComponentPatch(result);
++    }
++    // Selenium end
+ 
+     public int size() {
+         return this.map.size();

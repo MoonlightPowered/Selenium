@@ -1,16 +1,14 @@
 --- a/net/minecraft/world/item/EnderpearlItem.java
 +++ b/net/minecraft/world/item/EnderpearlItem.java
-@@ -17,6 +_,15 @@
+@@ -17,6 +_,13 @@
      public EnderpearlItem(final Item.Properties properties) {
          super(properties);
      }
 +    // Selenium start
++    private static final java.util.Set<net.minecraft.core.component.DataComponentType<?>> SELENIUM$DEFAULT_SET = java.util.Set.of(net.minecraft.core.component.DataComponents.USE_COOLDOWN);
 +    @Override
-+    public net.minecraft.core.component.PatchedDataComponentMap selenium$mergeExtraComponents(final net.minecraft.core.component.PatchedDataComponentMap components) {
-+        if (!components.hasNonDefault(net.minecraft.core.component.DataComponents.USE_COOLDOWN)) {
-+            components.set(net.minecraft.core.component.DataComponents.USE_COOLDOWN, new net.minecraft.world.item.component.UseCooldown(Float.MIN_VALUE));
-+        }
-+        return components;
++    public java.util.Set<net.minecraft.core.component.DataComponentType<?>> selenium$serverOnlyDefaults() {
++        return SELENIUM$DEFAULT_SET;
 +    }
 +    // Selenium end
  
