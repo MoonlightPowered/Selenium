@@ -54,6 +54,38 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f0
  
      private void applyInertia() {
          Vec3 movement = this.getDeltaMovement();
+diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+index 365792a17f48787374a2bd47124a19084e6d8f5d..a73cf90fddbdf82fad3ba4370ad56be916125fbe 100644
+--- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
++++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+@@ -247,7 +247,6 @@ public abstract class AbstractArrow extends Projectile {
+             this.inGroundTime = 0;
+             Vec3 originalPosition = this.position();
+             if (this.isInWater()) {
+-                this.applyInertia(this.getWaterInertia());
+                 this.addBubbleParticles(originalPosition);
+             }
+ 
+@@ -273,6 +272,7 @@ public abstract class AbstractArrow extends Projectile {
+                 yRot = (float)(Mth.atan2(movement.x, movement.z) * 180.0F / (float)Math.PI);
+             }
+ 
++            final boolean selenium$wasInWater = this.isInWater(); // Selenium - stepMoveAndHit might override the water check
+             float xRot = (float)(Mth.atan2(movement.y, movement.horizontalDistance()) * 180.0F / (float)Math.PI);
+             this.setXRot(lerpRotation(this.getXRot(), xRot));
+             this.setYRot(lerpRotation(this.getYRot(), yRot));
+@@ -291,6 +291,11 @@ public abstract class AbstractArrow extends Projectile {
+             if (!this.isInWater()) {
+                 this.applyInertia(this.getAirDrag());
+             }
++            // Selenium start
++            else if (selenium$wasInWater) {
++                this.applyInertia(this.getWaterInertia());
++            }
++            // Selenium end
+ 
+             if (physicsEnabled && !this.isInGround()) {
+                 this.applyGravity();
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
 index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c97a3ed275 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
