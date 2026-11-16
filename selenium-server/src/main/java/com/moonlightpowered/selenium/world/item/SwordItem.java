@@ -1,7 +1,9 @@
 package com.moonlightpowered.selenium.world.item;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +28,16 @@ public class SwordItem extends Item {
      * <p>
      * See {@link net.minecraft.world.item.Items#SHIELD}
      */
-    public static final BlocksAttacks SWORD_BLOCKING_COMPONENT = new BlocksAttacks(
-        0.0F, 0.0F,
-        List.of(new BlocksAttacks.DamageReduction(360.0F, Optional.empty(), 0.0F, 0.5F)),
-        new BlocksAttacks.ItemDamageFunction(Integer.MAX_VALUE, 0.0F, 1.0F),
-        Optional.empty(),
-        Optional.empty(),
-        Optional.empty()
-    );
+    public static BlocksAttacks swordBlockingComponent(final HolderLookup.Provider context) {
+        return new BlocksAttacks(
+            0.0F, 0.0F,
+            List.of(new BlocksAttacks.DamageReduction(360.0F, Optional.empty(), -0.5F, 0.5F)),
+            new BlocksAttacks.ItemDamageFunction(Integer.MAX_VALUE, 0.0F, 1.0F),
+            Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_ARMOR)),
+            Optional.empty(),
+            Optional.empty()
+        );
+    }
 
     private static final Set<DataComponentType<?>> DEFAULT_SET = Set.of(DataComponents.BLOCKS_ATTACKS);
 
@@ -48,7 +52,7 @@ public class SwordItem extends Item {
      */
     public SwordItem(final ToolMaterial material, final float attackDamageBaseline, final float attackSpeedBaseline, final Item.Properties properties) {
         super(properties.sword(material, attackDamageBaseline, attackSpeedBaseline)
-            .component(DataComponents.BLOCKS_ATTACKS, SwordItem.SWORD_BLOCKING_COMPONENT));
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, SwordItem::swordBlockingComponent));
     }
 
     /**
@@ -75,7 +79,7 @@ public class SwordItem extends Item {
                 return equippable.swapWithEquipmentSlot(stack, player);
             } else if (stack.has(DataComponents.BLOCKS_ATTACKS)) {
                 player.startUsingItem(hand);
-                return InteractionResult.SUCCESS; // Prevent using offhand
+                return InteractionResult.CONSUME; // Prevent using offhand
             } else {
                 KineticWeapon kineticWeapon = stack.get(DataComponents.KINETIC_WEAPON);
                 if (kineticWeapon != null) {
