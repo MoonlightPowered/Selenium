@@ -145,4 +145,9 @@ public final class StoredCombatProfile implements CombatProfile {
         return this.snapshot.maxFireTicksPerContact();
     }
 
+    @Override
+    public int spawnInvulnerabilityTicks() {
+        return this.snapshot.spawnInvulnerabilityTicks();
+    }
+
 }

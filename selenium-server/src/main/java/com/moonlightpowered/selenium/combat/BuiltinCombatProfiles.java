@@ -52,6 +52,7 @@ public final class BuiltinCombatProfiles {
         .criticalDamageMultiplier(1.5F)
         .invulnerabilityTicks(20)
         .maxFireTicksPerContact(1)
+        .spawnInvulnerabilityTicks(60)
         .build();
 
     public static final SeleniumCombatProfile DETAILED = new SeleniumCombatProfile.Builder(CombatProfileKeys.DETAILED, LEGACY)
@@ -89,6 +90,7 @@ public final class BuiltinCombatProfiles {
         .criticalDamageMultiplier(1.5F)
         .invulnerabilityTicks(20)
         .maxFireTicksPerContact(1)
+        .spawnInvulnerabilityTicks(60)
         .build();
 
     public static final SeleniumCombatProfile MODERN = new SeleniumCombatProfile.Builder(CombatProfileKeys.MODERN, LEGACY)
@@ -109,6 +111,7 @@ public final class BuiltinCombatProfiles {
         .negligibleMovementThreshold(0.003)
         .regenerationExhaustion(6.0F)
         .maxFireTicksPerContact(3)
+        .spawnInvulnerabilityTicks(0)
         .build();
 
 }

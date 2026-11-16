@@ -159,6 +159,13 @@ public interface CombatProfile {
     int maxFireTicksPerContact();
 
     /**
+     * Ticks a player can't be damaged after joining or respawning
+     *
+     * @return ticks
+     */
+    int spawnInvulnerabilityTicks();
+
+    /**
      * Builds an immutable combat profile. Builders are obtained from {@link CombatProfiles} and start
      * with the values of {@link CombatProfileKeys#LEGACY}, so only what differs has to be set.
      */
@@ -328,6 +335,12 @@ public interface CombatProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder maxFireTicksPerContact(int value);
+
+        /**
+         * @see CombatProfile#spawnInvulnerabilityTicks()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder spawnInvulnerabilityTicks(int value);
 
         /**
          * Builds the profile

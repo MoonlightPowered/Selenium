@@ -114,6 +114,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.general.invulnerabilityTicks = defaults.invulnerabilityTicks();
         this.general.ignoreZeroDamageHits = defaults.ignoresZeroDamageHits();
         this.general.maxFireTicksPerContact = defaults.maxFireTicksPerContact();
+        this.general.spawnInvulnerabilityTicks = defaults.spawnInvulnerabilityTicks();
         this.general.movement.jumpResetsVerticalVelocity = defaults.jumpResetsVerticalVelocity();
         this.general.movement.negligibleMovementThreshold = defaults.negligibleMovementThreshold();
         this.general.regeneration.saturationBoost = defaults.hasSaturationBoost();
@@ -209,6 +210,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             .invulnerabilityTicks(this.general.invulnerabilityTicks)
             .ignoresZeroDamageHits(this.general.ignoreZeroDamageHits)
             .maxFireTicksPerContact(this.general.maxFireTicksPerContact)
+            .spawnInvulnerabilityTicks(this.general.spawnInvulnerabilityTicks)
             .jumpResetsVerticalVelocity(this.general.movement.jumpResetsVerticalVelocity)
             .negligibleMovementThreshold(this.general.movement.negligibleMovementThreshold)
             .hasSaturationBoost(this.general.regeneration.saturationBoost)
@@ -252,6 +254,9 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         @Comment("Fire ticks added when in contact with fire, randomly between 1 and this value")
         public int maxFireTicksPerContact = 1;
+
+        @Comment("Ticks a player can't be damaged after joining or respawning")
+        public int spawnInvulnerabilityTicks = 60;
 
         public Movement movement = new Movement();
 
