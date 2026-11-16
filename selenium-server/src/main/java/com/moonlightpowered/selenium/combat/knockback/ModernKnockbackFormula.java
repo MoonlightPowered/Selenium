@@ -63,14 +63,14 @@ public final class ModernKnockbackFormula implements KnockbackFormula<KnockbackA
         }
     }
 
-    private static Vec3 computeVelocity(final LivingEntity target, final KnockbackAttributes attributes, final double horizontalPower, final double verticalPower, double directionX, double directionZ) {
+    private static Vec3 computeVelocity(final LivingEntity target, final KnockbackAttributes attributes, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ) {
         final Vec3 deltaMovement = target.getDeltaMovement();
-
+        /* Kept for reference only, this is being handled with the legacy 1.0E-4F in LivingEntity
         while (directionX * directionX + directionZ * directionZ < 1.0E-5F) {
             directionX = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
             directionZ = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
         }
-
+         */
         final Vec3 deltaVector = new Vec3(directionX, 0.0, directionZ).normalize().scale(horizontalPower);
         return new Vec3( // Paper - knockback events
             deltaMovement.x / attributes.horizontalFriction() - deltaVector.x,

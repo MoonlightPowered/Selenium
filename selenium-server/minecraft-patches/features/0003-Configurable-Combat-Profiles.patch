@@ -231,7 +231,7 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..f4ca425cf44201a746d2ee42e4f8545e
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374cc03a3d51 100644
+index 420544029214862f3776009e8252e3fce417f108..f37918e7a122385786a3abba401b5124d6125ba5 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1507,7 +1507,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -275,7 +275,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
      }
  
      protected void dropFromLootTable(final ServerLevel level, final DamageSource source, final boolean playerKilled) {
-@@ -2091,11 +2093,15 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2091,11 +2093,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
      }
      public void selenium$knockback(double powerHorizontal, double powerVertical, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
@@ -285,6 +285,10 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
          // Selenium end
              // this.needsSync = true; // Paper - moved down
 +            // Selenium start - Knockback Profiles
++            while (xd * xd + zd * zd < 1.0E-4) { // Legacy uses 1.0E-4, see EntityLiving#damageEntity L801
++                xd = (this.random.nextDouble() - this.random.nextDouble()) * 0.01;
++                zd = (this.random.nextDouble() - this.random.nextDouble()) * 0.01;
++            }
 +            final Vec3 selenium$originalVelocity = this.getDeltaMovement();
 +            final org.bukkit.util.Vector selenium$vector = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.calculate(this, attacker, powerHorizontal, powerVertical, xd, zd, source, damage, comesFromEffect);
 +            final Vec3 selenium$velocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(selenium$vector);
@@ -293,7 +297,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2109,15 +2115,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2109,15 +2119,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + powerVertical) : deltaMovement.y, // Selenium
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -312,7 +316,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
              // Paper end - knockback events
          }
      }
-@@ -3045,7 +3052,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3045,7 +3056,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  }
              }
              // Paper end - Prevent excessive velocity through repeated crits
@@ -321,7 +325,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3566,8 +3573,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3566,8 +3577,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dealsKnockback) {
                  // Selenium start
                  final float selenium$power = this.getKnockback(target, damageSource);
@@ -334,7 +338,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
                  // Selenium end
              }
  
-@@ -3744,22 +3753,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3744,22 +3757,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -361,7 +365,7 @@ index 420544029214862f3776009e8252e3fce417f108..66da6726fc8781dbaa7ee4afd9b6374c
              dy = 0.0;
          }
  
-@@ -5012,6 +5022,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5012,6 +5026,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
