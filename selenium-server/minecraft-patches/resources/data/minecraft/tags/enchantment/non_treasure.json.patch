@@ -1,0 +1,10 @@
+--- a/data/minecraft/tags/enchantment/non_treasure.json
++++ b/data/minecraft/tags/enchantment/non_treasure.json
+@@ -15,7 +_,6 @@
+     "minecraft:knockback",
+     "minecraft:fire_aspect",
+     "minecraft:looting",
+-    "minecraft:sweeping_edge",
+     "minecraft:efficiency",
+     "minecraft:silk_touch",
+     "minecraft:unbreaking",

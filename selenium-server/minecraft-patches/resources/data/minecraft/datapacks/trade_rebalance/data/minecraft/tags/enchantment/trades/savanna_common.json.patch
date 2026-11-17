@@ -1,0 +1,11 @@
+--- a/data/minecraft/datapacks/trade_rebalance/data/minecraft/tags/enchantment/trades/savanna_common.json
++++ b/data/minecraft/datapacks/trade_rebalance/data/minecraft/tags/enchantment/trades/savanna_common.json
+@@ -1,7 +_,6 @@
+ {
+   "values": [
+     "minecraft:knockback",
+-    "minecraft:binding_curse",
+-    "minecraft:sweeping_edge"
++    "minecraft:binding_curse"
+   ]
+ }
