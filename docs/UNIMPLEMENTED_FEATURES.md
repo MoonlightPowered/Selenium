@@ -1,7 +1,29 @@
 
 ## Features intentionally not implemented
 
-1. Server-side player crouching hitbox dimensions (primarily client-sided and the server won't complain either if a player tries to crouch through 1.5 block gaps)
-2. Receiving multiple player positions per tick (ViaRewind takes care of this).
-3. Repeated sprint jump boost exploit in LivingEntity#jumpFromGround (backported to PandaSpigot).
-4. Larger interpolation intervals (modern smaller intervals make the movement smoother, which is better, and do not affect 1.8 combat or a 1.8 client negatively in general)
+The following features have been identified to mismatch 1.8 but have not been corrected for multiple reasons.
+
+### Player crouching dimensions
+
+This prevents modern players from walking inside 1.5 block height gaps, but because the client is still using the vanilla
+crouching dimensions, players walk through anyway.
+
+Legacy players still perceive the vanilla 1.8 hitboxes regardless whether the player is crouching or not, so the only
+affected area is server-side sources of damage like projectiles. We will instead make projectiles use the normal player
+hitbox when crouching.
+
+### Multiple Player Positions per tick
+
+The server was able to receive multiple positions per-tick in legacy versions until Mojang added a real tick end packet.
+The legacy behavior in this case was a side effect and not really intended to happen, so we won't port this.
+
+### Larger interpolation intervals
+
+Modern Minecraft uses smaller interpolation intervals, which makes movement smoother and doesn't seem to affect the 1.8
+client negatively. We will keep modern behavior in this case as it might provide a better experience.
+
+### Join invulnerability ticks
+
+This is no longer required in modern Minecraft, has very little practical uses in actual combat (with Selenium's primary
+use case being Practice, you won't get to use this) and can be easily abused (ie, to avoid fall damage).
+

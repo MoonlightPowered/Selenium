@@ -40,7 +40,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
     private final float criticalDamageMultiplier;
     private final int invulnerabilityTicks;
     private final int maxFireTicksPerContact;
-    private final int spawnInvulnerabilityTicks;
 
     private SeleniumCombatProfile(final Builder builder) {
         this.key = builder.key;
@@ -61,7 +60,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
         this.criticalDamageMultiplier = builder.criticalDamageMultiplier;
         this.invulnerabilityTicks = builder.invulnerabilityTicks;
         this.maxFireTicksPerContact = builder.maxFireTicksPerContact;
-        this.spawnInvulnerabilityTicks = builder.spawnInvulnerabilityTicks;
     }
 
     @Override
@@ -154,11 +152,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
         return this.maxFireTicksPerContact;
     }
 
-    @Override
-    public int spawnInvulnerabilityTicks() {
-        return this.spawnInvulnerabilityTicks;
-    }
-
     // Builder with the 1.8 values as defaults
     public static final class Builder implements CombatProfile.Builder {
 
@@ -181,7 +174,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
         private float criticalDamageMultiplier = 1.5F;
         private int invulnerabilityTicks = 20;
         private int maxFireTicksPerContact = 1;
-        private int spawnInvulnerabilityTicks = 60;
 
         public Builder(final Key key) {
             this(key, BuiltinCombatProfiles.LEGACY);
@@ -220,7 +212,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
             this.criticalDamageMultiplier = other.criticalDamageMultiplier();
             this.invulnerabilityTicks = other.invulnerabilityTicks();
             this.maxFireTicksPerContact = other.maxFireTicksPerContact();
-            this.spawnInvulnerabilityTicks = other.spawnInvulnerabilityTicks();
             return this;
         }
 
@@ -355,12 +346,6 @@ public final class SeleniumCombatProfile implements CombatProfile {
         @Override
         public Builder maxFireTicksPerContact(final int value) {
             this.maxFireTicksPerContact = value;
-            return this;
-        }
-
-        @Override
-        public Builder spawnInvulnerabilityTicks(final int value) {
-            this.spawnInvulnerabilityTicks = value;
             return this;
         }
 

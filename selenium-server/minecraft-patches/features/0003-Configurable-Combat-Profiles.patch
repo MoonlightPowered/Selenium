@@ -16,49 +16,6 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
  
          this.addEntityCallback(entity);
  
-diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 2c60c6cba46bb1c4124982362f39eb70c0184a63..3a436041a1102bb0af9558e68fcabbd9835d973d 100644
---- a/net/minecraft/server/level/ServerPlayer.java
-+++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -722,6 +722,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
-         return new ServerItemCooldowns(this);
-     }
- 
-+    private long selenium$invulnerableTickTime = 0; // Selenium
-     @Override
-     public void tick() {
-         // CraftBukkit start
-@@ -732,6 +733,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
-         this.connection.tickClientLoadTimeout();
-         this.gameMode.tick();
-         this.wardenSpawnTracker.tick();
-+        ++this.selenium$invulnerableTickTime; // Selenium
-         if (this.damageCooldownTime > 0) {
-             this.damageCooldownTime--;
-         }
-@@ -1822,10 +1824,21 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
-     @Override
-     public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
-         // Paper start - disable player cramming
--        return (super.isInvulnerableTo(level, source) || this.isChangingDimension() && !source.is(DamageTypes.ENDER_PEARL) || !this.connection.hasClientLoaded())
-+        return (super.isInvulnerableTo(level, source) || this.isChangingDimension() && !source.is(DamageTypes.ENDER_PEARL) || !this.connection.hasClientLoaded()) || this.selenium$isSpawnInvulnerableTo(level, source) // Selenium
-             || (!this.level().paperConfig().collisions.allowPlayerCrammingDamage && source.is(DamageTypes.CRAMMING));
-         // Paper end - disable player cramming
-     }
-+    // Selenium start
-+    private boolean selenium$isSpawnInvulnerableTo(final ServerLevel level, final DamageSource source) {
-+        if (this.selenium$invulnerableTickTime >= this.getBukkitEntity().getCombatProfile().spawnInvulnerabilityTicks()) {
-+            return false;
-+        }
-+        if (source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-+            return false;
-+        }
-+        return !source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || !level.isPvpAllowed();
-+    }
-+    // Selenium end
- 
-     @Override
-     protected void onChangedBlock(final ServerLevel level, final BlockPos pos) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 index 73fd3e87b27ee4f1dac4d188fffec83c6ec6d839..80950cc8d2ef980e954ac34d8a9d2f4819297fc9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
