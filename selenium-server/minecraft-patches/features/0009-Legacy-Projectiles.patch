@@ -1,0 +1,226 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Sat, 3 Oct 2026 10:28:47 -0500
+Subject: [PATCH] Legacy Projectiles
+
+This patch restores the following Fishing Hook behaviors:
+  1. Initial location and momentum.
+  2. 0.4 gravity.
+  3. Entity pull force.
+  4. Entity retrieval now matches AbstractArrow as it used to match in 1.8.
+  5. 0.3 retrieval margin.
+
+This patch contains the following notes for AbstractArrow's bow boosting:
+1. In BowItem#releaseUsing, the following line seems to differ from 1.8 in the value multiplied for pow:
+    ```java
+    this.shoot(serverLevel, player, player.getUsedItemHand(), itemStack, firedProjectiles, pow * 3.0F, 1.0F, pow == 1.0F, null, pow);
+    ```
+    Compared to ItemBow#a L#31 it only multiplies 2.0F, however, inside the EntityArrow constructor it applies a 1.5F multiplication
+      just before actually using it, effectively making a 3.0F multiplication. No changes are needed there.
+2. In 1.8 entities to hit have a constant margin of 0.3 where modern gradually increments from 0.0 to 0.3 depending on the entity tick.
+    To avoid adding a new method, we instead use the method that the original ProjectileUtil#getManyEntityHitResult calls internally
+    and use a constant 0.3 margin.
+
+This patch relies on the following ATs:
+protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
+
+diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
+index f5e9751e734f8cd84e6555742bbd4e33af91ddff..3daaa1eca402018dd94605cbc11799e67dc76612 100644
+--- a/net/minecraft/world/entity/projectile/FishingHook.java
++++ b/net/minecraft/world/entity/projectile/FishingHook.java
+@@ -318,6 +318,12 @@ public class FishingHook extends Projectile {
+             this.reapplyPosition();
+         }
+     }
++    // Selenium start
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end
+ 
+     private boolean shouldStopFishing(final Player owner) {
+         if (owner.canInteractWithLevel()) {
+@@ -335,19 +341,20 @@ public class FishingHook extends Projectile {
+     }
+ 
+     private void checkCollision() {
+-        HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
++        HitResult hitResult = ProjectileUtil.selenium$getHitResultOnMoveVector(this, this::canHitEntity, 0.3F); // Selenium - Fixed entity margin
+         this.preHitTargetOrDeflectSelf(hitResult);
+     }
+ 
+     @Override
+     protected boolean canHitEntity(final Entity entity) {
+-        return super.canHitEntity(entity) || entity.isAlive() && entity instanceof ItemEntity;
++        return (!(entity instanceof Player playerEntity && this.getOwner() instanceof Player player && !player.canHarmPlayer(playerEntity)) && super.canHitEntity(entity)) || entity.isAlive() && entity instanceof ItemEntity; // Selenium
+     }
+ 
+     @Override
+     protected void onHitEntity(final EntityHitResult hitResult) {
+         super.onHitEntity(hitResult);
+         if (!this.level().isClientSide()) {
++            hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getPlayerOwner()), 0.0F); // Selenium - Fishing rod knockback
+             this.setHookedEntity(hitResult.getEntity());
+         }
+     }
+@@ -652,6 +659,11 @@ public class FishingHook extends Projectile {
+     public void pullEntity(final Entity entity) {
+         Entity owner = this.getOwner();
+         if (owner != null && entity.canSimulateMovement()) {
++            // Selenium start - Legacy fishing hook pull
++            Vec3 difference = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ());
++            entity.setDeltaMovement(entity.getDeltaMovement().add(difference.scale(0.1).add(0.0, Math.sqrt(difference.length()) * 0.08, 0.0)));
++            if (true) return;
++            // Selenium end - Legacy fishing hook pull
+             Vec3 delta = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ()).scale(0.1);
+             entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
+         }
+diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f02a4e22ee 100644
+--- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
++++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
+@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
+ 
+ public abstract class ThrowableProjectile extends Projectile {
+     private static final float MIN_CAMERA_DISTANCE_SQUARED = 12.25F;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     protected ThrowableProjectile(final EntityType<? extends ThrowableProjectile> type, final Level level) {
+         super(type, level);
+@@ -42,10 +43,9 @@ public abstract class ThrowableProjectile extends Projectile {
+ 
+     @Override
+     public void tick() {
++        ++this.selenium$leftOwnerTickCounter; // Selenium
+         this.handleFirstTickBubbleColumn();
+-        this.applyGravity();
+-        this.applyInertia();
+-        HitResult result = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
++        HitResult result = this.selenium$getHitResultOnMoveVector(this::canHitEntity); // Selenium - Legacy Throwables
+         Vec3 newPosition;
+         if (result.getType() != HitResult.Type.MISS) {
+             newPosition = result.getLocation();
+@@ -55,12 +55,24 @@ public abstract class ThrowableProjectile extends Projectile {
+ 
+         this.setPos(newPosition);
+         this.updateRotation();
++        this.applyInertia();
++        this.applyGravity(); // Selenium - Moved down - EntityProjectile#t_ has the order: raytrace -> move -> inertia -> gravity
+         this.applyEffectsFromBlocks();
+         super.tick();
+         if (result.getType() != HitResult.Type.MISS && this.isAlive()) {
+             this.preHitTargetOrDeflectSelf(result); // CraftBukkit - projectile hit event
++            this.selenium$leftOwnerTickCounter = 0; // Selenium
+         }
+     }
++    // Selenium start - Legacy Throwables
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5; // Bow boosting
++    }
++    protected HitResult selenium$getHitResultOnMoveVector(final java.util.function.Predicate<net.minecraft.world.entity.Entity> matching) {
++        return ProjectileUtil.selenium$getHitResultOnMoveVector(this, matching, 0.3F);
++    }
++    // Selenium end - Legacy Throwables
+ 
+     private void applyInertia() {
+         Vec3 movement = this.getDeltaMovement();
+diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be916125fbe 100644
+--- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
++++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
+@@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {
+     private @Nullable List<Entity> piercedAndKilledEntities;
+     private ItemStack pickupItemStack = this.getDefaultPickupItem();
+     public @Nullable ItemStack firedFromWeapon = null;
++    private int selenium$leftOwnerTickCounter = 0; // Selenium
+ 
+     protected AbstractArrow(final EntityType<? extends AbstractArrow> type, final Level level) {
+         super(type, level);
+@@ -107,6 +108,17 @@ public abstract class AbstractArrow extends Projectile {
+         }
+ 
+         this.setPos(x, y, z);
++        // Selenium end - Arrow spawn location
++        if (ownerEntity instanceof net.minecraft.world.entity.Avatar avatar) {
++            this.setRot(avatar.getYHeadRot(), avatar.getXRot());
++            this.setOldPosAndRot();
++            this.setPos(this.position().subtract(
++                Mth.cos(avatar.getYRot() * Mth.DEG_TO_RAD) * 0.16,
++                0.10000000149011612,
++                Mth.sin(avatar.getYRot() * Mth.DEG_TO_RAD) * 0.16
++            ));
++        }
++        // Selenium end - Arrow spawn location
+         if (firedFromWeapon != null && level instanceof ServerLevel serverLevel) {
+             if (firedFromWeapon.isEmpty()) {
+                 throw new IllegalArgumentException("Invalid weapon firing an arrow");
+@@ -127,7 +139,7 @@ public abstract class AbstractArrow extends Projectile {
+         final ItemStack pickupItemStack,
+         final @Nullable ItemStack firedFromWeapon
+     ) {
+-        this(type, mob.getX(), mob.getEyeY() - 0.1F, mob.getZ(), level, pickupItemStack, firedFromWeapon, mob); // CraftBukkit
++        this(type, mob.getX(), mob.getEyeY(), mob.getZ(), level, pickupItemStack, firedFromWeapon, mob); // CraftBukkit // Selenium - Use exact eye Y
+         // this.setOwner(mob); // SPIGOT-7744 - Moved to the above constructor
+     }
+ 
+@@ -231,6 +243,7 @@ public abstract class AbstractArrow extends Projectile {
+             final io.papermc.paper.configuration.type.number.IntOr.Disabled maxArrowDespawnInvulnerability = this.level().paperConfig().entities.spawning.maxArrowDespawnInvulnerability;
+             if (maxArrowDespawnInvulnerability.enabled() && this.tickCount > maxArrowDespawnInvulnerability.intValue()) this.tickDespawn();
+             // Paper end - tick life regardless after X seconds
++            ++this.selenium$leftOwnerTickCounter; // Selenium
+             this.inGroundTime = 0;
+             Vec3 originalPosition = this.position();
+             if (this.isInWater()) {
+@@ -322,6 +335,7 @@ public abstract class AbstractArrow extends Projectile {
+                 if (this.getPierceLevel() > 0 && deflection == ProjectileDeflection.NONE) {
+                     continue;
+                 }
++                this.selenium$leftOwnerTickCounter = 0; // Selenium
+                 break;
+             }
+         }
+@@ -392,6 +406,7 @@ public abstract class AbstractArrow extends Projectile {
+             this.life = 0;
+         }
+         // Paper end - Fix loophole for arrow immunity
++        this.selenium$leftOwnerTickCounter = 0; // Selenium
+     }
+ 
+     public boolean isInGround() {
+@@ -628,7 +643,7 @@ public abstract class AbstractArrow extends Projectile {
+ 
+     protected Collection<EntityHitResult> findHitEntities(final Vec3 from, final Vec3 to) {
+         return ProjectileUtil.getManyEntityHitResult(
+-            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, false, false
++            this.level(), this, from, to, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0), this::canHitEntity, 0.3F, net.minecraft.world.level.ClipContext.Block.COLLIDER, true, false // Selenium - Bow boosting
+         );
+     }
+ 
+@@ -638,6 +653,12 @@ public abstract class AbstractArrow extends Projectile {
+             && super.canHitEntity(entity)
+             && (this.piercingIgnoreEntityIds == null || !this.piercingIgnoreEntityIds.contains(entity.getId()));
+     }
++    // Selenium start - Bow boosting
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() {
++        return this.selenium$leftOwnerTickCounter >= 5;
++    }
++    // Selenium end - Bow boosting
+ 
+     @Override
+     protected void addAdditionalSaveData(final ValueOutput output) {
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
+index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c97a3ed275 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrowableItemProjectile.java
+@@ -32,7 +32,7 @@ public abstract class ThrowableItemProjectile extends ThrowableProjectile implem
+     public ThrowableItemProjectile(
+         final EntityType<? extends ThrowableItemProjectile> type, final LivingEntity owner, final Level level, final ItemStack itemStack
+     ) {
+-        this(type, owner.getX(), owner.getEyeY() - 0.1F, owner.getZ(), level, itemStack);
++        this(type, owner.getX() - net.minecraft.util.Mth.cos(owner.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD) * 0.16F, owner.getEyeY() - 0.1F, owner.getZ() - net.minecraft.util.Mth.sin(owner.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD) * 0.16F, level, itemStack); // Selenium - See EntityProjectile#<init>
+         this.setOwner(owner);
+     }
+ 

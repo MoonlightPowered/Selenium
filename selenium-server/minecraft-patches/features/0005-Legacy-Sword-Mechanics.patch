@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 66da6726fc8781dbaa7ee4afd9b6374cc03a3d51..35bbfdc8e98bb220e3bf9fde0e9f00bc4c06fe3c 100644
+index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e29291804fab 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1476,6 +1476,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
