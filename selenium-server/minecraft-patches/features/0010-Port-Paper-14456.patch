@@ -6,10 +6,10 @@ Subject: [PATCH] Port Paper 14456
 Compared to the original Paper #14456, this uses the 1.8 (0.0625F) tolerance
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 80950cc8d2ef980e954ac34d8a9d2f4819297fc9..3c9851b68bb88124cd833e097bb130b7c58784e6 100644
+index 3a0dc526b68b245970b6959ea7b994353a1b12ce..21576cf2e9eabd7f49029c7ca0a19cc7382d5244 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1863,22 +1863,24 @@ public class ServerGamePacketListenerImpl
+@@ -1898,22 +1898,24 @@ public class ServerGamePacketListenerImpl
          if (level.paperConfig().chunks.preventMovingIntoUnloadedChunks) {
              flags |= ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.COLLISION_FLAG_COLLIDE_WITH_UNLOADED_CHUNKS;
          }
