@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Thu, 19 Nov 2026 23:03:31 -0500
+Subject: [PATCH] Fix Audit Findings 0001
+
+
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index 8080e4b23d30e366a7314d0ed8cd7a8934680aaa..6ba110a09bfed1f31c2add56c4199dad13c1252c 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1511,7 +1511,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             }
+             if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().ignoresZeroDamageHits() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+             // CraftBukkit end
+-            this.lastHurt = damage;
++            this.lastHurt = originalDamage; // Selenium
+             tookFullDamage = false;
+         } else {
+             // Paper start - only call damage event when actuallyHurt will be called - move call logic down
+@@ -1523,7 +1523,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 return false;
+             }
+             if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().ignoresZeroDamageHits() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
+-            this.lastHurt = damage;
++            this.lastHurt = originalDamage; // Selenium
+             this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
+             // this.actuallyHurt(level, source, damage);
+             // CraftBukkit end
