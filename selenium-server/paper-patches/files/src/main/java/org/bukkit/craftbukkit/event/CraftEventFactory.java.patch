@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -2234,6 +_,12 @@
+@@ -2235,6 +_,12 @@
      }
  
      public static io.papermc.paper.event.entity.EntityKnockbackEvent callEntityKnockbackEvent(CraftLivingEntity entity, Entity pusher, Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause cause, double force, Vec3 knockback) {
@@ -13,7 +13,7 @@
          Vector apiKnockback = CraftVector.toBukkit(knockback);
  
          final Vector currentVelocity = entity.getVelocity();
-@@ -2250,7 +_,7 @@
+@@ -2251,7 +_,7 @@
          final io.papermc.paper.event.entity.EntityKnockbackEvent event;
          apiKnockback = legacyEvent.getFinalKnockback().subtract(currentVelocity);
          if (attacker != null) {

@@ -38,7 +38,7 @@ Additional references:
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index f9d91cfabfc59a811f05d2e1c1242c453e58d37f..3a8bbed03de53118df26da254556e72d4dbb0f19 100644
+index d80da3be66d4e0c4b4db13fb83d6b6dd523f60b9..c3be6c9cf8630e351da0eb9725c87e879935e2c8 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1179,6 +1179,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -97,10 +97,10 @@ index 25df7d80ed972839855d5cb572f5422a6b73db75..a25588dca2e8b7c905b280e067d5c260
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 51fe9ff7692a3b1279594bddfc12415c6a0baebe..ef6b1535274cd9e348decf050cc38de2cbaa7c9d 100644
+index 72ca408ce7fcdcb53f6795b7b96a28ef79e62536..e60e637e76181d947cf6ac62023697454274bec6 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -924,6 +924,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -925,6 +925,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              this.spigotConfig.currentPrimedTnt = 0; // Spigot
          }
  
@@ -113,7 +113,7 @@ index 51fe9ff7692a3b1279594bddfc12415c6a0baebe..ef6b1535274cd9e348decf050cc38de2
          // Paper - rewrite chunk system
          profiler.pop();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 80950cc8d2ef980e954ac34d8a9d2f4819297fc9..3a0dc526b68b245970b6959ea7b994353a1b12ce 100644
+index 8701c4e5f5ace83f4e8f8b96f9f1e8b86ca9382c..4b3e279a1de882b529e4dc12ef283f46c6d1ec35 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -371,7 +371,11 @@ public class ServerGamePacketListenerImpl
@@ -174,7 +174,7 @@ index 80950cc8d2ef980e954ac34d8a9d2f4819297fc9..3a0dc526b68b245970b6959ea7b99435
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3817,6 +3852,7 @@ public class ServerGamePacketListenerImpl
+@@ -3819,6 +3854,7 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;

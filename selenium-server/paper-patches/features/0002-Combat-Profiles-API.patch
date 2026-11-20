@@ -28,10 +28,10 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..208e3c0144f061b024126782ae30027b
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 562119e379938476206e71e4ab23ce85bbabb0ff..77208685bdba29dd514c9192933b7eb2775b40f7 100644
+index 6ae2d2344bb98417a110e814f4bea834cb5ee5e6..2f86a8e4eaa74727dc752210afe0fa6d03994f8a 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -2062,4 +2062,10 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -2105,4 +2105,10 @@ public class CraftWorld extends CraftRegionAccessor implements World {
          return POINTERS_SUPPLIER.view(this);
      }
      // Paper end
@@ -43,7 +43,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..77208685bdba29dd514c9192933b7eb2
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index eba8a0c981bd979928f5251959614abec2010d13..5c156efca42312c655e68ab6cf2d24c1675acdbf 100644
+index 6f013ccc0c84ad6308614b94ec0736b5d4fdab42..40b07800a4b3aea90ad1a80e2cfb07e8e1a41804 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
@@ -54,7 +54,7 @@ index eba8a0c981bd979928f5251959614abec2010d13..5c156efca42312c655e68ab6cf2d24c1
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
-@@ -1176,4 +1177,16 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -1164,4 +1165,16 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
          manager.untrackWaypoint(getHandle());
          manager.trackWaypoint(getHandle());
      }

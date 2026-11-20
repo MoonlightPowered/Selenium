@@ -59,10 +59,10 @@ index d30cccedeb467567d95849ca945689e4b9cbba4f..40d55f15cfae9a1322a59513c7a48514
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/World.java b/src/main/java/org/bukkit/World.java
-index fb5be7bfbc68cfc8a0df76c560468b9d02308710..7c6e78b8c412a2712ef3f58ec874f7e28fd880b5 100644
+index 618a28e87277e3f5013ec656c06dddb4bb7fd110..dc3cbd81210d76f54062db82d79cc0b5ec81abe9 100644
 --- a/src/main/java/org/bukkit/World.java
 +++ b/src/main/java/org/bukkit/World.java
-@@ -4799,4 +4799,15 @@ public interface World extends RegionAccessor, WorldInfo, PluginMessageRecipient
+@@ -4862,4 +4862,15 @@ public interface World extends RegionAccessor, WorldInfo, PluginMessageRecipient
              }
          }
      }
@@ -79,10 +79,10 @@ index fb5be7bfbc68cfc8a0df76c560468b9d02308710..7c6e78b8c412a2712ef3f58ec874f7e2
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/entity/LivingEntity.java b/src/main/java/org/bukkit/entity/LivingEntity.java
-index f0265e22660afb91cf6e87443ee99035e6041503..4ff2f2877dbe05c8d81c6b52e190eab9f8dc6ccb 100644
+index 101e0c1d7b7522382d9dab6e1f684a1c647014f4..f76a2420ceed5dcd69a6233098ab8d52bdad5f69 100644
 --- a/src/main/java/org/bukkit/entity/LivingEntity.java
 +++ b/src/main/java/org/bukkit/entity/LivingEntity.java
-@@ -1589,4 +1589,23 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
+@@ -1603,4 +1603,23 @@ public interface LivingEntity extends Attributable, Damageable, ProjectileSource
       */
      @Nullable
      Color getWaypointColor();
