@@ -18,7 +18,7 @@ index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..2ddfb77b1b7966b5edf08b93db9a0d79
      public CrashReport(final String title, final Throwable t) {
          this.title = title;
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 56ae61bfa624ce14eebfb419bc6d3f8b8d092aa3..2a194baaa562582f254605a4cd7f1fbb5db33768 100644
+index cb49fb5f176e907250386b5a656deca087fc1536..53d37a6d4eafb1d9131d41289848b6d259938fa8 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -110,7 +110,7 @@ public class Main {
@@ -30,7 +30,7 @@ index 56ae61bfa624ce14eebfb419bc6d3f8b8d092aa3..2a194baaa562582f254605a4cd7f1fbb
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
-@@ -167,6 +167,19 @@ public class Main {
+@@ -168,6 +168,19 @@ public class Main {
                  return;
              }
  

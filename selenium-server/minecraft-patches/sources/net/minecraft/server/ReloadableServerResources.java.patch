@@ -1,0 +1,10 @@
+--- a/net/minecraft/server/ReloadableServerResources.java
++++ b/net/minecraft/server/ReloadableServerResources.java
+@@ -47,6 +_,7 @@
+         io.papermc.paper.command.PaperCommands.registerCommands(); // Paper
+         gg.pufferfish.pufferfish.PufferfishCommand.init(); // Pufferfish - Config and command
+         gg.pufferfish.pufferfish.flare.FlareCommand.init(); // Pufferfish - Config and command
++        com.moonlightpowered.selenium.command.SeleniumCommand.init(); // Selenium - Config and command
+         this.advancements = new ServerAdvancementManager(loadingContext.lookupWithUpdatedTags());
+         this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
+     }
