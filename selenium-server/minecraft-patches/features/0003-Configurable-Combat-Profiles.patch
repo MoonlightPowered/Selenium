@@ -266,7 +266,7 @@ index 458b17a2dc096eb57fbe7ca20c8b9a2527219511..c5200f009adb2263e9bc0ab11a4631d8
  
          return true;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 2bd3f41356da56ee96210156a50cbee697d51f8c..f4ca425cf44201a746d2ee42e4f8545e24740d1e 100644
+index 2bd3f41356da56ee96210156a50cbee697d51f8c..2c083f9f45659be2f085b4339b255969dce486ad 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2840,6 +2840,11 @@ public abstract class Entity
@@ -281,17 +281,26 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..f4ca425cf44201a746d2ee42e4f8545e
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Saving entity NBT");
              CrashReportCategory category = report.addCategory("Entity being saved");
-@@ -2969,6 +2974,17 @@ public abstract class Entity
+@@ -2969,6 +2974,26 @@ public abstract class Entity
              }
              freezeLocked = input.getBooleanOr("Paper.FreezeLock", false);
              // Paper end
 +            // Selenium start - Persist Combat Profiles
 +            if (this instanceof LivingEntity living) {
 +                input.getString("Selenium.CombatProfile").map(net.kyori.adventure.key.Key::key).ifPresent(key -> {
-+                    try {
++                    Optional<com.moonlightpowered.selenium.combat.CombatProfile> selenium$optionalProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.find(key);
++                    if (selenium$optionalProfile.isPresent()) {
 +                        living.getBukkitEntity().setCombatProfile(key);
-+                    } catch (IllegalStateException ignored) {
-+                        LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile with key '{}'", living.getId(), key);
++                    } else {
++                        final net.kyori.adventure.key.Key selenium$key = this.level != null ? this.level.seleniumConfig().combat.defaultProfile : com.moonlightpowered.selenium.combat.CombatProfileKeys.LEGACY;
++                        selenium$optionalProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.find(selenium$key);
++                        if (selenium$optionalProfile.isPresent()) {
++                            living.getBukkitEntity().setCombatProfile(selenium$key);
++                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile in world [{}] with key '{}'", living.getId(), this.level != null ? this.level.dimension().registry() : null, key);
++                        } else {
++                            living.getBukkitEntity().setCombatProfile(com.moonlightpowered.selenium.combat.CombatProfileKeys.LEGACY);
++                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile from NBT and the world config with key '{}'", living.getId(), key);
++                        }
 +                    }
 +                });
 +            }
