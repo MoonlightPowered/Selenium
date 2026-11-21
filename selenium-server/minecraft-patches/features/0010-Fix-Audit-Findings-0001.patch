@@ -4,8 +4,21 @@ Date: Thu, 19 Nov 2026 23:03:31 -0500
 Subject: [PATCH] Fix Audit Findings 0001
 
 
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index 4b3e279a1de882b529e4dc12ef283f46c6d1ec35..1977167157d23af247f5b8833f82b1f042e4d73f 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -1801,7 +1801,7 @@ public class ServerGamePacketListenerImpl
+                     this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
+                     this.player.doCheckFallDamage(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, isOnGround);
+                     this.handlePlayerKnownMovement(clientDeltaMovement);
+-                    if (movedUpwards) {
++                    if (false) { // Selenium - Do not reset fall distance
+                         this.player.resetFallDistance();
+                     }
+ 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index dc2972c7915e7a4745bd407e84cddd20071e4131..31ce8bbee14203c3aa32445f1e95dd31f61e6b20 100644
+index cdb7b11c443bde2f05a0548a20a166770f9c41b5..e799cc81522b512f660213601f16f43233f3cbfa 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1511,7 +1511,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -40,3 +53,12 @@ index dc2972c7915e7a4745bd407e84cddd20071e4131..31ce8bbee14203c3aa32445f1e95dd31
      }
  
      protected void playBlockFallSound() {
+@@ -3960,7 +3960,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             return;
+         }
+         // Paper end - don't run getEntities if we're not going to use its result
+-        List<Entity> pushableEntities = this.level().getPushableEntities(this, this.getBoundingBox());
++        List<Entity> pushableEntities = this.level().getPushableEntities(this, this.getBoundingBox().inflate(0.2, 0.0, 0.2)); // Selenium
+         if (!pushableEntities.isEmpty()) {
+             if (this.level() instanceof ServerLevel serverLevel) {
+                 // Paper - don't run getEntities if we're not going to use its result; moved up

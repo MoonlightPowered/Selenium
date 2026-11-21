@@ -309,7 +309,7 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..2c083f9f45659be2f085b4339b255969
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 420544029214862f3776009e8252e3fce417f108..8165156932d3813884809d2f09a1c92e06302a25 100644
+index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e4cceefce 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1507,7 +1507,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -412,7 +412,20 @@ index 420544029214862f3776009e8252e3fce417f108..8165156932d3813884809d2f09a1c92e
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3566,8 +3577,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3414,10 +3425,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
+     ) {
+         if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
+-            livingTarget.selenium$knockback(
+-                knockbackHorizontal, knockbackVertical, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
++            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(livingTarget, this, knockbackHorizontal, knockbackVertical, oldMovement, damageSource, damage, comesFromEffect);
++            livingTarget.needsSync = true;
+         // Selenium end
+-            );
+             this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
+         }
+     }
+@@ -3566,8 +3576,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dealsKnockback) {
                  // Selenium start
                  final float selenium$power = this.getKnockback(target, damageSource);
@@ -425,7 +438,7 @@ index 420544029214862f3776009e8252e3fce417f108..8165156932d3813884809d2f09a1c92e
                  // Selenium end
              }
  
-@@ -3744,22 +3757,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3744,22 +3756,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -452,7 +465,7 @@ index 420544029214862f3776009e8252e3fce417f108..8165156932d3813884809d2f09a1c92e
              dy = 0.0;
          }
  
-@@ -5012,6 +5026,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5012,6 +5025,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
