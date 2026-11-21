@@ -25,7 +25,7 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index f5e9751e734f8cd84e6555742bbd4e33af91ddff..3daaa1eca402018dd94605cbc11799e67dc76612 100644
+index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd8669b6cd76 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -318,6 +318,12 @@ public class FishingHook extends Projectile {
@@ -41,7 +41,7 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..3daaa1eca402018dd94605cbc11799e6
  
      private boolean shouldStopFishing(final Player owner) {
          if (owner.canInteractWithLevel()) {
-@@ -335,19 +341,20 @@ public class FishingHook extends Projectile {
+@@ -335,20 +341,22 @@ public class FishingHook extends Projectile {
      }
  
      private void checkCollision() {
@@ -60,11 +60,22 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..3daaa1eca402018dd94605cbc11799e6
      protected void onHitEntity(final EntityHitResult hitResult) {
          super.onHitEntity(hitResult);
          if (!this.level().isClientSide()) {
-+            hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getPlayerOwner()), 0.0F); // Selenium - Fishing rod knockback
++            if (hitResult.getEntity().hurtServer((ServerLevel) this.level(), this.damageSources().thrown(this, this.getPlayerOwner()), 0.0F)) { // Selenium - Fishing rod knockback
              this.setHookedEntity(hitResult.getEntity());
++            } // Selenium
          }
      }
-@@ -652,6 +659,11 @@ public class FishingHook extends Projectile {
+ 
+@@ -562,7 +570,7 @@ public class FishingHook extends Projectile {
+                 this.pullEntity(this.hookedIn);
+                 CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)owner, rod, this, Collections.emptyList());
+                 this.level().broadcastEntityEvent(this, EntityEvent.FISHING_ROD_REEL_IN);
+-                dmg = this.hookedIn instanceof ItemEntity ? 3 : 5;
++                dmg = 3; // Selenium
+                 } // Paper - re-check to see if there is a hooked entity
+             } else if (this.nibble > 0) {
+                 LootParams params = new LootParams.Builder((ServerLevel)this.level())
+@@ -652,6 +660,11 @@ public class FishingHook extends Projectile {
      public void pullEntity(final Entity entity) {
          Entity owner = this.getOwner();
          if (owner != null && entity.canSimulateMovement()) {
