@@ -1,5 +1,26 @@
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -841,6 +_,11 @@
+     }
+ 
+     public @Nullable ItemEntity drop(final ItemStack itemStack, final boolean thrownFromHand, final Prediction prediction, final boolean randomly, final boolean callEvent, final java.util.function.@Nullable Consumer<org.bukkit.entity.Item> entityOperation) {
++        // Selenium start - Legacy death drops
++        return this.selenium$drop(itemStack, thrownFromHand, prediction, randomly, callEvent, this::createItemStackToDrop, entityOperation);
++    }
++    public @Nullable ItemEntity selenium$drop(final ItemStack itemStack, final boolean thrownFromHand, final Prediction prediction, final boolean randomly, final boolean callEvent, final org.apache.commons.lang3.function.TriFunction<ItemStack, Boolean, Boolean, @Nullable ItemEntity> selenium$createItemEntityOperation, final java.util.function.@Nullable Consumer<org.bukkit.entity.Item> entityOperation) {
++        // Selenium end - Legacy death drops
+         // Paper end - Extend dropItem API
+         if (itemStack.isEmpty()) {
+             return null;
+@@ -851,7 +_,7 @@
+             return null;
+         }
+ 
+-        ItemEntity entity = this.createItemStackToDrop(itemStack, randomly, thrownFromHand); // Paper - Extend dropItem API (allow change randomly)
++        ItemEntity entity = selenium$createItemEntityOperation.apply(itemStack, randomly, thrownFromHand); // Paper - Extend dropItem API (allow change randomly) // Selenium - Legacy death drops
+         if (entity != null) {
+             // CraftBukkit start - fire PlayerDropItemEvent
+             if (entityOperation != null) entityOperation.accept((org.bukkit.entity.Item) entity.getBukkitEntity());
 @@ -1586,6 +_,7 @@
      }
  
@@ -121,3 +142,34 @@
              }
  
              if (dismounts && target.isPassenger() && !target.is(EntityTypeTags.CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE)) {
+@@ -4187,6 +_,30 @@
+         }
+     }
+ 
++    // Selenium start - Legacy death drops
++    private static double selenium$withinBlock(final double previous, final double offset) {
++        double value = previous + offset;
++        if (value < Math.floor(previous)) {
++            value = Math.floor(previous);
++        }
++        if (value >= Math.ceil(previous)) {
++            value = Math.ceil(previous - 0.01);
++        }
++        return value;
++    }
++    public @Nullable ItemEntity selenium$createItemStackToDropOnDeath(final ItemStack itemStack, final boolean randomly, final boolean thrownFromHand) {
++        if (itemStack.isEmpty()) {
++            return null;
++        }
++        final net.minecraft.util.RandomSource random = this.level().getRandom();
++        final double x = selenium$withinBlock(this.getX(), random.nextFloat() * 0.7F - 0.35D);
++        final double y = selenium$withinBlock(this.getY(), random.nextFloat() * 0.7F - 0.35D);
++        final double z = selenium$withinBlock(this.getZ(), random.nextFloat() * 0.7F - 0.35D);
++        final ItemEntity entity = new ItemEntity(this.level(), x, y, z, itemStack);
++        entity.setPickUpDelay(10);
++        return entity;
++    }
++    // Selenium end - Legacy death drops
+     public @Nullable ItemEntity createItemStackToDrop(final ItemStack itemStack, final boolean randomly, final boolean thrownFromHand) {
+         if (itemStack.isEmpty()) {
+             return null;

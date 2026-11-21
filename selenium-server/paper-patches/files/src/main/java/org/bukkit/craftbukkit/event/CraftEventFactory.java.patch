@@ -1,5 +1,14 @@
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
+@@ -1034,7 +_,7 @@
+         victim.expToDrop = event.getDroppedExp();
+         victim.newExp = event.getNewExp();
+ 
+-        dropAllItems(drops, item -> victim.drop(item, false, Prediction.PREDICTED, true, true, null));
++        dropAllItems(drops, item -> victim.selenium$drop(item, false, Prediction.PREDICTED, true, true, victim::selenium$createItemStackToDropOnDeath, null)); // Selenium - Legacy death drops
+ 
+         return event;
+     }
 @@ -2235,6 +_,12 @@
      }
  
