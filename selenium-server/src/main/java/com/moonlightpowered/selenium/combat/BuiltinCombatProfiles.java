@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat;
 
+import com.moonlightpowered.selenium.combat.exhaustion.SeleniumExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.DetailedKnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.DetailedKnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
@@ -39,6 +40,9 @@ public final class BuiltinCombatProfiles {
         .pearl(new SeleniumPearlProfile.Builder()
                 .build()
         )
+        .exhaustion(new SeleniumExhaustionProfile.Builder()
+            .build()
+        )
         .allowsAttributeSwapping(true)
         .hasSaturationBoost(false)
         .allowsSprintCriticalHits(true)
@@ -76,6 +80,9 @@ public final class BuiltinCombatProfiles {
         .pearl(new SeleniumPearlProfile.Builder()
             .build()
         )
+        .exhaustion(new SeleniumExhaustionProfile.Builder()
+            .build()
+        )
         .allowsAttributeSwapping(true)
         .hasSaturationBoost(false)
         .allowsSprintCriticalHits(true)
@@ -99,6 +106,21 @@ public final class BuiltinCombatProfiles {
             .enchantmentFriction(2.0))
         .projectile(ProjectileType.FISHING_HOOK, ProjectileAttributes.of(1.5F, 0.03, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F))
         .inheritShooterVelocity(true)
+        .pearl(new SeleniumPearlProfile.Builder()
+            .keepsVelocityAfterTeleport(false)
+            .build()
+        )
+        .exhaustion(new SeleniumExhaustionProfile.Builder()
+            .attack(0.1F)
+            .damage(1.0F)
+            .jump(0.05F)
+            .sprintJump(0.2F)
+            .walk(0.0F)
+            .sprint(0.1F)
+            .swim(0.01F)
+            .hunger(0.005F)
+            .build()
+        )
         .hasSaturationBoost(true)
         .allowsSprintCriticalHits(false)
         .playsAttackSounds(true)

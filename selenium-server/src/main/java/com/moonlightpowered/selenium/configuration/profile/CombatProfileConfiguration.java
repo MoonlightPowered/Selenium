@@ -3,6 +3,7 @@ package com.moonlightpowered.selenium.configuration.profile;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.SeleniumCombatProfile;
+import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackSource;
@@ -67,6 +68,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
     public final Map<KnockbackSource, A> impactAttributes = new EnumMap<>(KnockbackSource.class);
     public final Projectiles projectiles = new Projectiles();
     public final Pearls pearls = new Pearls();
+    public final Exhaustion exhaustion = new Exhaustion();
 
     private CombatProfileConfiguration(final CombatType<A> type, final String displayName) {
         this.type = type;
@@ -106,6 +108,15 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             pearl.assistedTags().forEach(tag -> entries.add(new AssistedBlock("#" + tag.key().asString(), tag)));
             this.pearls.assistedBlocks = entries;
         }
+
+        this.exhaustion.attack = defaults.exhaustion().attack();
+        this.exhaustion.damage = defaults.exhaustion().damage();
+        this.exhaustion.jump = defaults.exhaustion().jump();
+        this.exhaustion.sprintJump = defaults.exhaustion().sprintJump();
+        this.exhaustion.sprint = defaults.exhaustion().sprint();
+        this.exhaustion.walk = defaults.exhaustion().walk();
+        this.exhaustion.swim = defaults.exhaustion().swim();
+        this.exhaustion.hunger = defaults.exhaustion().hunger();
 
         this.general.criticalDamageMultiplier = defaults.criticalDamageMultiplier();
         this.general.allowSprintCriticalHits = defaults.allowsSprintCriticalHits();
@@ -157,6 +168,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         CombatProfileConfiguration.map(this.details, root.node("details"));
         CombatProfileConfiguration.map(this.general, root.node("general"));
+        CombatProfileConfiguration.map(this.exhaustion, root.node("exhaustion"));
 
         final ConfigurationNode knockback = root.node("knockback");
         CombatProfileConfiguration.map(this.knockback, knockback);
@@ -202,6 +214,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             .knockback(knockback.build())
             .inheritShooterVelocity(this.projectiles.inheritShooterVelocity)
             .pearl(this.pearls::apply)
+            .exhaustion(this.exhaustion::apply)
             .criticalDamageMultiplier(this.general.criticalDamageMultiplier)
             .allowsSprintCriticalHits(this.general.allowSprintCriticalHits)
             .playsAttackSounds(this.general.playAttackSounds)
@@ -258,6 +271,47 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         public Regeneration regeneration = new Regeneration();
 
         public Items items = new Items();
+
+    }
+
+    @ConfigSerializable
+    public static final class Exhaustion {
+
+        @Comment("Exhaustion players get when attacking an entity")
+        public float attack = 0.3F;
+
+        @Comment("""
+            Multiplier applied to the exhaustion of a damage type when taking damage
+            Damage sources use 0.1 for every source that damages armor""")
+        public float damage = 3.0F;
+
+        @Comment("Exhaustion players get when jumping without sprinting")
+        public float jump = 0.2F;
+
+        @Comment("Exhaustion players get when jumping while sprinting")
+        public float sprintJump = 0.8F;
+
+        @Comment("Exhaustion players get while sprinting")
+        public float sprint = 0.099999994F;
+
+        @Comment("Exhaustion players get while walking or crouching")
+        public float walk = 0.01F;
+
+        @Comment("Exhaustion players get while swimming")
+        public float swim = 0.015F;
+
+        @Comment("Exhaustion players get per level of the hunger effect")
+        public float hunger = 0.025F;
+
+        void apply(final ExhaustionProfile.Builder builder) {
+            builder.attack(this.attack)
+                .damage(this.damage)
+                .jump(this.jump)
+                .sprintJump(this.sprintJump)
+                .walk(this.walk)
+                .swim(this.swim)
+                .hunger(this.hunger);
+        }
 
     }
 

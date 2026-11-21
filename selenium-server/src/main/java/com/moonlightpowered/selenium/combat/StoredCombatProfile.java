@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat;
 
+import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
@@ -78,6 +79,11 @@ public final class StoredCombatProfile implements CombatProfile {
     @Override
     public PearlProfile pearl() {
         return this.snapshot.pearl();
+    }
+
+    @Override
+    public ExhaustionProfile exhaustion() {
+        return this.snapshot.exhaustion();
     }
 
     @Override

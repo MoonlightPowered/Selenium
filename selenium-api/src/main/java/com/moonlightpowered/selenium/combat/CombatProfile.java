@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat;
 
+import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
@@ -60,6 +61,13 @@ public interface CombatProfile {
      * @return pearl profile
      */
     PearlProfile pearl();
+
+    /**
+     * Exhaustion associated with this profile
+     *
+     * @return exhaustion profile
+     */
+    ExhaustionProfile exhaustion();
 
     /**
      * Should the owner be able to swap attributes between items
@@ -250,6 +258,26 @@ public interface CombatProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder pearl(PearlProfile pearl);
+
+        /**
+         * Configures the exhaustion profile, starting from the current values
+         *
+         * @param exhaustion configures the exhaustion profile
+         * @return this builder
+         * @see CombatProfile#exhaustion()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder exhaustion(Consumer<ExhaustionProfile.Builder> exhaustion);
+
+        /**
+         * Sets an already built exhaustion profile
+         *
+         * @param exhaustion exhaustion profile
+         * @return this builder
+         * @see CombatProfile#exhaustion()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder exhaustion(ExhaustionProfile exhaustion);
 
         /**
          * @see CombatProfile#allowsAttributeSwapping()

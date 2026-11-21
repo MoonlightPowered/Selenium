@@ -1,6 +1,8 @@
 package com.moonlightpowered.selenium.combat;
 
 import com.google.common.base.Preconditions;
+import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
+import com.moonlightpowered.selenium.combat.exhaustion.SeleniumExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackFormula;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
@@ -27,6 +29,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
     private final KnockbackProfile<?> knockback;
     private final ProjectileProfile projectile;
     private final PearlProfile pearl;
+    private final ExhaustionProfile exhaustion;
     private final boolean allowsAttributeSwapping;
     private final boolean hasSaturationBoost;
     private final boolean allowsSprintCriticalHits;
@@ -47,6 +50,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
         this.knockback = Preconditions.checkNotNull(builder.knockback, "No knockback profile has been set");
         this.projectile = SeleniumProjectileProfile.of(builder.projectiles, builder.inheritShooterVelocity);
         this.pearl = Preconditions.checkNotNull(builder.pearl, "No pearl profile has been set");
+        this.exhaustion = Preconditions.checkNotNull(builder.exhaustion, "No exhaustion profile has been set");
         this.allowsAttributeSwapping = builder.allowsAttributeSwapping;
         this.hasSaturationBoost = builder.hasSaturationBoost;
         this.allowsSprintCriticalHits = builder.allowsSprintCriticalHits;
@@ -85,6 +89,11 @@ public final class SeleniumCombatProfile implements CombatProfile {
     @Override
     public PearlProfile pearl() {
         return this.pearl;
+    }
+
+    @Override
+    public ExhaustionProfile exhaustion() {
+        return this.exhaustion;
     }
 
     @Override
@@ -161,6 +170,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
         private Map<ProjectileType, ProjectileAttributes> projectiles = new EnumMap<>(ProjectileType.class);
         private boolean inheritShooterVelocity = false;
         private @Nullable PearlProfile pearl;
+        private @Nullable ExhaustionProfile exhaustion;
         private boolean allowsAttributeSwapping = true;
         private boolean hasSaturationBoost = false;
         private boolean allowsSprintCriticalHits = true;
@@ -199,6 +209,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
             this.knockback = other.knockback();
             this.projectile(other.projectile());
             this.pearl = other.pearl();
+            this.exhaustion = other.exhaustion();
             this.allowsAttributeSwapping = other.allowsAttributeSwapping();
             this.hasSaturationBoost = other.hasSaturationBoost();
             this.allowsSprintCriticalHits = other.allowsSprintCriticalHits();
@@ -268,6 +279,20 @@ public final class SeleniumCombatProfile implements CombatProfile {
         @Override
         public Builder pearl(final PearlProfile pearl) {
             this.pearl = pearl;
+            return this;
+        }
+
+        @Override
+        public Builder exhaustion(final Consumer<ExhaustionProfile.Builder> exhaustion) {
+            final SeleniumExhaustionProfile.Builder builder = this.exhaustion == null ? new SeleniumExhaustionProfile.Builder() : new SeleniumExhaustionProfile.Builder(this.exhaustion);
+            exhaustion.accept(builder);
+            this.exhaustion = builder.build();
+            return this;
+        }
+
+        @Override
+        public Builder exhaustion(final ExhaustionProfile exhaustion) {
+            this.exhaustion = exhaustion;
             return this;
         }
 
