@@ -5,7 +5,7 @@ Subject: [PATCH] Fix Audit Findings 0001
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8080e4b23d30e366a7314d0ed8cd7a8934680aaa..6ba110a09bfed1f31c2add56c4199dad13c1252c 100644
+index dc2972c7915e7a4745bd407e84cddd20071e4131..31ce8bbee14203c3aa32445f1e95dd31f61e6b20 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1511,7 +1511,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -26,3 +26,17 @@ index 8080e4b23d30e366a7314d0ed8cd7a8934680aaa..6ba110a09bfed1f31c2add56c4199dad
              this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
              // this.actuallyHurt(level, source, damage);
              // CraftBukkit end
+@@ -2351,11 +2351,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         }
+ 
+         double baseDamage = this.calculateFallPower(fallDistance);
+-        return Mth.floor(baseDamage * damageModifier * this.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER));
++        return Mth.ceil(baseDamage * damageModifier * this.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER)); // Selenium
+     }
+ 
+     private double calculateFallPower(final double fallDistance) {
+-        return fallDistance + 1.0E-6 - this.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
++        return fallDistance - this.getAttributeValue(Attributes.SAFE_FALL_DISTANCE); // Selenium
+     }
+ 
+     protected void playBlockFallSound() {
