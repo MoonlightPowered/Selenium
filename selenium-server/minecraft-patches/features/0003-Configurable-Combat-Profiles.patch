@@ -309,10 +309,10 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..2c083f9f45659be2f085b4339b255969
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e4cceefce 100644
+index ee93ded239393cda7dc80c08a97e0d912960f8b1..2c4594d5eb7f39ee5085d35c6f89f713e07828ca 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1507,7 +1507,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1512,7 +1512,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
@@ -321,7 +321,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              // CraftBukkit end
              this.lastHurt = damage;
              tookFullDamage = false;
-@@ -1520,7 +1520,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1525,7 +1525,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
                  return false;
              }
@@ -330,7 +330,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              this.lastHurt = damage;
              this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
              // this.actuallyHurt(level, source, damage);
-@@ -1607,7 +1607,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1612,7 +1612,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
          // Paper end - Check distance in entity interactions
  
@@ -340,7 +340,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
          if (!blocked) {
              this.indicateDamage(xd, zd);
          }
-@@ -1982,9 +1983,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1987,9 +1988,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      protected float getKnockback(final Entity target, final DamageSource damageSource) {
          float knockback = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
@@ -353,7 +353,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
      }
  
      protected void dropFromLootTable(final ServerLevel level, final DamageSource source, final boolean playerKilled) {
-@@ -2091,11 +2093,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2096,11 +2098,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
      }
      public void selenium$knockback(double powerHorizontal, double powerVertical, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
@@ -375,7 +375,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2109,15 +2119,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2114,15 +2124,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + powerVertical) : deltaMovement.y, // Selenium
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -394,7 +394,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              // Paper end - knockback events
          }
      }
-@@ -2581,7 +2592,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2586,7 +2597,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dmg > 0.0F || !human) {
                  if (human) {
                      // PAIL: Be sure to drag all this code from the Player subclass each update.
@@ -403,7 +403,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
                      if (dmg < 3.4028235E37F) {
                          ((net.minecraft.world.entity.player.Player)this).awardStat(Stats.DAMAGE_TAKEN, Math.round(dmg * 10.0F));
                      }
-@@ -3045,7 +3056,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3050,7 +3061,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  }
              }
              // Paper end - Prevent excessive velocity through repeated crits
@@ -412,7 +412,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3414,10 +3425,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3419,10 +3430,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
      ) {
          if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
@@ -425,7 +425,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
          }
      }
-@@ -3566,8 +3576,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3571,8 +3581,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dealsKnockback) {
                  // Selenium start
                  final float selenium$power = this.getKnockback(target, damageSource);
@@ -438,7 +438,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
                  // Selenium end
              }
  
-@@ -3744,22 +3756,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3749,22 +3761,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -465,7 +465,7 @@ index 420544029214862f3776009e8252e3fce417f108..7ffdfc84c01ea3ad2c8d755642f6c18e
              dy = 0.0;
          }
  
-@@ -5012,6 +5025,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5041,6 +5054,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -540,22 +540,6 @@ index 12c1faa46146ac7a34e18471a4ba3b6fb52a151e..233f9c590320ff408978ff222e5ea5f5
              // Selenium end
              );
              this.finishRam(level, body);
-diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 05614f0d65ae6c7f44a38053d5d75d21cd364965..f4f15ac8fe0e8990574aff6c3a657811d00778cb 100644
---- a/net/minecraft/world/entity/item/ItemEntity.java
-+++ b/net/minecraft/world/entity/item/ItemEntity.java
-@@ -155,9 +155,9 @@ public class ItemEntity extends Entity implements TraceableEntity {
-             this.yo = this.getY();
-             this.zo = this.getZ();
-             Vec3 oldMovement = this.getDeltaMovement();
--            if (com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().entities.canItemsFloatInWater && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
-+            if (this.level().seleniumConfig().entities.canItemsFloatInWater && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
-                 this.setUnderwaterMovement();
--            } else if (com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().entities.canItemsFloatInLava && this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
-+            } else if (this.level().seleniumConfig().entities.canItemsFloatInLava && this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
-                 this.setUnderLavaMovement();
-             } else {
-                 this.applyGravity();
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
 index b146f7ffbadd7a073aa8962cbf9cd371623870ac..9605376c4b94b47827938d1c14434012cd463ec1 100644
 --- a/net/minecraft/world/entity/player/Player.java

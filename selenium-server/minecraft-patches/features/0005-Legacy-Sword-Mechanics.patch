@@ -11,10 +11,10 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e29291804fab 100644
+index 2c4594d5eb7f39ee5085d35c6f89f713e07828ca..0b5d2206930b09a562acf9e2a64e8ab285ff269a 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1476,6 +1476,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1481,6 +1481,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          float damageBlocked = this.applyItemBlocking(level, source, damage, true); // Paper
          // damage -= damageBlocked; // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to allow modification
          boolean blocked = damageBlocked > 0.0F;
@@ -22,7 +22,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
          // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to get amount
          if (false && source.is(DamageTypeTags.IS_FREEZING) && this.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
              damage *= 5.0F;
-@@ -1504,6 +1505,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1509,6 +1510,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -30,7 +30,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
-@@ -1533,19 +1535,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1538,19 +1540,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.resolvePlayerResponsibleForDamage(source);
          if (tookFullDamage) {
              BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
@@ -53,7 +53,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
              }
          }
  
-@@ -1561,7 +1563,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1566,7 +1568,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              this.playSecondaryHurtSound(source);
          }
  
@@ -62,7 +62,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
          if (success) {
              this.lastDamageSource = source;
              this.lastDamageStamp = this.level().getGameTime();
-@@ -1649,7 +1651,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1654,7 +1656,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  float damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
                  if (!dryRun) { // Paper
                  blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
@@ -71,7 +71,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
                      this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
                  }
                  } // Paper
-@@ -1708,7 +1710,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1713,7 +1715,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (blocksAttacks == null) return;
  
          blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
@@ -81,7 +81,7 @@ index f37918e7a122385786a3abba401b5124d6125ba5..ac58113ce54661d8f8de58287250e292
          }
      }
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 37865a0bebe9764c7207fbd30d1915852ad25e0c..c897cbc130294d256531020dc4fca62c647ff79d 100644
+index 9605376c4b94b47827938d1c14434012cd463ec1..0297fd3546bd67bb70d4f86b33c9c592a14da262 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1996,6 +1996,7 @@ public abstract class Player extends Avatar implements ContainerUser {

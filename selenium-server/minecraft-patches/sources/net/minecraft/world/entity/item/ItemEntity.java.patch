@@ -5,10 +5,10 @@
              this.zo = this.getZ();
              Vec3 oldMovement = this.getDeltaMovement();
 -            if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
-+            if (com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().entities.canItemsFloatInWater && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
++            if (this.level().seleniumConfig().entities.canItemsFloatInWater && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
                  this.setUnderwaterMovement();
 -            } else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
-+            } else if (com.moonlightpowered.selenium.configuration.SeleniumGlobalConfig.getInstance().entities.canItemsFloatInLava && this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
++            } else if (this.level().seleniumConfig().entities.canItemsFloatInLava && this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
                  this.setUnderLavaMovement();
              } else {
                  this.applyGravity();
