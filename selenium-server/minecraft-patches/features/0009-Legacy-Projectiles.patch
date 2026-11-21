@@ -224,3 +224,29 @@ index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c9
          this.setOwner(owner);
      }
  
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..39830bc6d0dcab44e9d353e8833f9285949b8052 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
+@@ -267,6 +267,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+             super.tick();
+         }
+     }
++    // Selenium start - Let pearls not hit the thrower
++    @Override
++    protected boolean isOutsideOwnerCollisionRange() { // Copied from Projectile
++        Entity owner = this.getOwner();
++        if (owner != null) {
++            net.minecraft.world.phys.AABB aabb = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0);
++            return owner.getRootVehicle()
++                .getSelfAndPassengers()
++                .filter(net.minecraft.world.entity.EntitySelector.CAN_BE_PICKED)
++                .noneMatch(entity -> aabb.intersects(entity.getBoundingBox()));
++        } else {
++            return true;
++        }
++    }
++    // Selenium end - Let pearls not hit the thrower
+ 
+     private void playSound(final Level level, final Vec3 position) {
+         level.playSound(null, position.x, position.y, position.z, SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
