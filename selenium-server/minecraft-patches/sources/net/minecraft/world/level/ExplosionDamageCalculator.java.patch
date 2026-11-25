@@ -1,0 +1,10 @@
+--- a/net/minecraft/world/level/ExplosionDamageCalculator.java
++++ b/net/minecraft/world/level/ExplosionDamageCalculator.java
+@@ -33,6 +_,6 @@
+         Vec3 center = explosion.center();
+         double dist = Math.sqrt(entity.distanceToSqr(center)) / doubleRadius;
+         double pow = (1.0 - dist) * exposure;
+-        return (float)((pow * pow + pow) / 2.0 * 7.0 * doubleRadius + 1.0);
++        return (float)((pow * pow + pow) / 2.0 * 8.0 * doubleRadius + 1.0); // Selenium - Legacy explosion damage Explosion#a L157
+     }
+ }
