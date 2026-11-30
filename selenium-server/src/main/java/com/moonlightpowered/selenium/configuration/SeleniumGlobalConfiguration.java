@@ -1,16 +1,20 @@
 package com.moonlightpowered.selenium.configuration;
 
+import com.mojang.logging.LogUtils;
 import com.moonlightpowered.selenium.combat.CombatProfileKeys;
 import io.papermc.paper.configuration.Configuration;
 import io.papermc.paper.configuration.ConfigurationPart;
 import io.papermc.paper.configuration.type.number.IntOr;
 import net.kyori.adventure.key.Key;
+import org.slf4j.Logger;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
+import org.spongepowered.configurate.objectmapping.meta.PostProcess;
 import org.spongepowered.configurate.objectmapping.meta.Setting;
 
 @SuppressWarnings({"CanBeFinal", "FieldCanBeLocal", "FieldMayBeFinal", "NotNullFieldNotInitialized", "InnerClassMayBeStatic"})
 public class SeleniumGlobalConfiguration extends ConfigurationPart {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
     static final int CURRENT_VERSION = 1;
     private static SeleniumGlobalConfiguration instance;
     public static SeleniumGlobalConfiguration get() {
@@ -61,6 +65,14 @@ public class SeleniumGlobalConfiguration extends ConfigurationPart {
             server receives a move packet. Might cause players to not tick under high ping.
             """)
         public IntOr.Disabled maxServerTicksWithoutClientTicks = IntOr.Disabled.DISABLED;
+
+        @PostProcess
+        private void postProcess() {
+            if (this.maxServerTicksWithoutClientTicks.test(ticks -> ticks < 1)) {
+                LOGGER.error("The config option 'ticking.max-server-ticks-without-client-ticks' is {}, but it must be at least 1. Disabling max ticks...", this.maxServerTicksWithoutClientTicks.intValue());
+                this.maxServerTicksWithoutClientTicks = IntOr.Disabled.DISABLED;
+            }
+        }
 
     }
 
