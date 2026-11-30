@@ -50,3 +50,16 @@ index cb49fb5f176e907250386b5a656deca087fc1536..53d37a6d4eafb1d9131d41289848b6d2
              // Paper start - Detect headless JRE
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index d80da3be66d4e0c4b4db13fb83d6b6dd523f60b9..9f7f24e22f17ad5d9ee1995c4ad07b68fa42784b 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -1283,7 +1283,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+             // Paper end - Add onboarding message for initial server start
+             // Paper start - Improve outdated version checking
+             if (System.getProperty("paper.disableStartupVersionCheck") == null && io.papermc.paper.configuration.GlobalConfiguration.get().updateChecker.enabled) {
+-                CompletableFuture.runAsync(gg.pufferfish.pufferfish.PufferfishVersionFetcher::getUpdateStatusStartupMessage, io.papermc.paper.util.MCUtil.ASYNC_EXECUTOR); // Pufferfish - Rebrand
++                CompletableFuture.runAsync(com.moonlightpowered.selenium.SeleniumVersionFetcher::getUpdateStatusStartupMessage, io.papermc.paper.util.MCUtil.ASYNC_EXECUTOR); // Pufferfish - Rebrand // Selenium - Rebrand
+             }
+             // Paper end - Improve outdated version checking
+ 

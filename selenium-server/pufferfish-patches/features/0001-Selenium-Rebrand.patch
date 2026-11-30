@@ -4,45 +4,6 @@ Date: Tue, 11 Aug 2026 14:19:36 -0500
 Subject: [PATCH] Selenium Rebrand
 
 
-diff --git a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-index 506b6a32c2be1ff599c3205f00b34870001f9c46..e7ae6cd39bd52d4534f5ab1e5d33991660fc8ea3 100644
---- a/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-+++ b/src/main/java/gg/pufferfish/pufferfish/PufferfishVersionFetcher.java
-@@ -35,12 +35,12 @@ import static net.minecraft.server.MinecraftServer.COMPONENT_LOGGER;
- @NullMarked
- public class PufferfishVersionFetcher extends PaperVersionFetcher {
- 
--    private static final Logger LOGGER = LoggerFactory.getLogger(PufferfishVersionFetcher.class.getSimpleName());
-+    private static final Logger LOGGER = LoggerFactory.getLogger("SeleniumVersionFetcher"); // Selenium - Rebrand
-     private static final long CACHE_TIME = TimeUnit.MINUTES.toMillis(30);
- 
--    private static final String REPOSITORY = "SerlithNetwork/Puffernot";
--    private static final String DOWNLOAD_PAGE = "https://github.com/SerlithNetwork/Puffernot/releases";
--    private static final TextColor COLOR_SECONDARY = TextColor.color(0x87, 0xDD, 0xFF);
-+    private static final String REPOSITORY = "MoonlightPowered/Selenium"; // Selenium - Rebrand
-+    private static final String DOWNLOAD_PAGE = "https://github.com/MoonlightPowered/Selenium/releases"; // Selenium - Rebrand
-+    private static final TextColor COLOR_SECONDARY = TextColor.color(0x9C, 0xFF, 0xF0); // Selenium - Rebrand
- 
-     private static final int DISTANCE_ERROR = -1;
-     private static final int DISTANCE_UNKNOWN = -2;
-@@ -103,7 +103,7 @@ public class PufferfishVersionFetcher extends PaperVersionFetcher {
- 
-     private static int fetchDistanceFromSiteApi(final int actionsBuild) {
-         try {
--            final URL buildsUrl = URI.create("https://version.serlith.net/api/v1/project/fetch/pufferfish/" + PufferfishVersionFetcher.BUILD_INFO.minecraftVersionId() + "/latest/build").toURL();
-+            final URL buildsUrl = URI.create("https://version.serlith.net/api/v1/project/fetch/selenium/" + PufferfishVersionFetcher.BUILD_INFO.minecraftVersionId() + "/latest/build").toURL(); // Selenium - Rebrand
-             final HttpURLConnection connection = (HttpURLConnection) buildsUrl.openConnection();
-             connection.setConnectTimeout(5000);
-             connection.setReadTimeout(5000);
-@@ -118,7 +118,7 @@ public class PufferfishVersionFetcher extends PaperVersionFetcher {
-                 final int latest = json.getAsInt();
-                 return Math.max(latest - actionsBuild, 0);
-             } catch (final JsonSyntaxException | MalformedJsonException ex) {
--                LOGGER.error("Error parsing json from Pufferfish's downloads API", ex);
-+                LOGGER.error("Error parsing json from Selenium's downloads API", ex); // Selenium - Rebrand
-                 return DISTANCE_ERROR;
-             } catch (final SocketTimeoutException ex) {
-                 return DISTANCE_ERROR;
 diff --git a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java b/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java
 index b98ae2e7dea76df000f3071a27841042e40028fb..b7623877acb0bb90c09ff4e8050d7bed6d128e91 100644
 --- a/src/main/java/gg/pufferfish/pufferfish/compat/ServerConfigurations.java

@@ -44,6 +44,19 @@ index 7aef35f6ff608696966abc2364263a70bc899cf5..63a571be534779e898d9519614456e0a
                  .variable(LineReader.HISTORY_FILE, PaperCacheDir.moveFromServerRootAndGet(".console_history", "console_history"))
                  .completer(new ConsoleCommandCompleter(this.server))
                  .option(LineReader.Option.COMPLETE_IN_WORD, true);
+diff --git a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
+index 2bae1f6037cb27b7e8f48189b6a144a34f43d776..5391796df53ed0c604a5466685b5fb7ee8761c65 100644
+--- a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
++++ b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
+@@ -203,7 +203,7 @@ public class PaperServerInternalAPIBridge implements InternalAPIBridge {
+ 
+     @Override
+     public VersionFetcher getVersionFetcher() {
+-        return new gg.pufferfish.pufferfish.PufferfishVersionFetcher(); // Pufferfish - Rebrand
++        return new com.moonlightpowered.selenium.SeleniumVersionFetcher(); // Pufferfish - Rebrand // Selenium - Rebrand
+     }
+ 
+     @Override
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 index 9c9c3658a458e76d93785ae63744850d61a46fc3..45bd0355dec901c4ad1645332732660afcc97817 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
