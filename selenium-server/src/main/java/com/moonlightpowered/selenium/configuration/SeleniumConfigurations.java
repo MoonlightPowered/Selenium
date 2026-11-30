@@ -7,6 +7,7 @@ import io.papermc.paper.configuration.ConfigurationPart;
 import io.papermc.paper.configuration.Configurations;
 import io.papermc.paper.configuration.PaperConfigurations;
 import io.papermc.paper.configuration.mapping.InnerClassFieldDiscoverer;
+import io.papermc.paper.configuration.type.number.IntOr;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -98,7 +99,9 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
             .headerMode(HeaderMode.PRESET)
             .defaultOptions(options -> options.serializers(serializers -> serializers
                 .register(KeySerializer.INSTANCE)
-                .register(FloatSerializer.INSTANCE)));
+                .register(FloatSerializer.INSTANCE)
+                .register(IntOr.Disabled.SERIALIZER)
+            ));
     }
 
     @Override

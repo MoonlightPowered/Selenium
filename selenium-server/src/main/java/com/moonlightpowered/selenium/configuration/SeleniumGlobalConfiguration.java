@@ -3,6 +3,7 @@ package com.moonlightpowered.selenium.configuration;
 import com.moonlightpowered.selenium.combat.CombatProfileKeys;
 import io.papermc.paper.configuration.Configuration;
 import io.papermc.paper.configuration.ConfigurationPart;
+import io.papermc.paper.configuration.type.number.IntOr;
 import net.kyori.adventure.key.Key;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 import org.spongepowered.configurate.objectmapping.meta.Setting;
@@ -40,9 +41,26 @@ public class SeleniumGlobalConfiguration extends ConfigurationPart {
     public class Combat extends ConfigurationPart {
 
         @Comment("""
+            Combat profile that entities spawn with when no profile has been assigned to them yet
+            This does not apply to already existing entities""")
+        public Key defaultProfile = CombatProfileKeys.LEGACY;
+
+        @Comment("""
             Combat profile used when applying effects such as knockback when the damage source is not an entity
             For example: Arrows fired from a dispenser""")
         public Key fallbackProfile = CombatProfileKeys.LEGACY;
+
+    }
+
+    public Ticking ticking;
+
+    public class Ticking extends ConfigurationPart {
+
+        @Comment("""
+            Modern Minecraft ticks players independently from their connection, 1.8 does it when the
+            server receives a move packet. Might cause players to not tick under high ping.
+            """)
+        public IntOr.Disabled maxServerTicksWithoutClientTicks = IntOr.Disabled.DISABLED;
 
     }
 

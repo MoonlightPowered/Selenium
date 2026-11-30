@@ -17,7 +17,7 @@ index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c2221629
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 2c60c6cba46bb1c4124982362f39eb70c0184a63..892125d00520081808c0d9f8502dd70777393ed0 100644
+index 102a73345211588c7dafe25ca6a98a9a65682046..2cfab95efbf0d0ddf8148fa9b970cd35efc885f2 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -2060,19 +2060,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -266,7 +266,7 @@ index 458b17a2dc096eb57fbe7ca20c8b9a2527219511..c5200f009adb2263e9bc0ab11a4631d8
  
          return true;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 2bd3f41356da56ee96210156a50cbee697d51f8c..2c083f9f45659be2f085b4339b255969dce486ad 100644
+index 2bd3f41356da56ee96210156a50cbee697d51f8c..665803a83cdd881bc9613f5e6cb4fb75c19a8268 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2840,6 +2840,11 @@ public abstract class Entity
@@ -292,14 +292,14 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..2c083f9f45659be2f085b4339b255969
 +                    if (selenium$optionalProfile.isPresent()) {
 +                        living.getBukkitEntity().setCombatProfile(key);
 +                    } else {
-+                        final net.kyori.adventure.key.Key selenium$key = this.level != null ? this.level.seleniumConfig().combat.defaultProfile : com.moonlightpowered.selenium.combat.CombatProfileKeys.LEGACY;
++                        final net.kyori.adventure.key.Key selenium$key = com.moonlightpowered.selenium.configuration.SeleniumGlobalConfiguration.get().combat.defaultProfile;
 +                        selenium$optionalProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.find(selenium$key);
 +                        if (selenium$optionalProfile.isPresent()) {
 +                            living.getBukkitEntity().setCombatProfile(selenium$key);
-+                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile in world [{}] with key '{}'", living.getId(), this.level != null ? this.level.dimension().registry() : null, key);
++                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile with key '{}'", living.getId(), key);
 +                        } else {
 +                            living.getBukkitEntity().setCombatProfile(com.moonlightpowered.selenium.combat.CombatProfileKeys.LEGACY);
-+                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile from NBT and the world config with key '{}'", living.getId(), key);
++                            LOGGER.warn("Entity with id [{}] tried to load with an inexistent combat profile from NBT and the global config with key '{}'", living.getId(), key);
 +                        }
 +                    }
 +                });

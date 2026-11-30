@@ -12,7 +12,7 @@
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
          gg.pufferfish.pufferfish.PufferfishConfig.init(); // Pufferfish - Config and command
-+        com.moonlightpowered.selenium.SeleniumBootstrap.loadCombatProfiles(this); // Selenium - Combat profiles
++        com.moonlightpowered.selenium.SeleniumBootstrap.loadCombatProfiles(); // Selenium - Combat profiles
  
          // this.worldData.setGameType(properties.gameMode.get()); // CraftBukkit - moved to world loading
          LOGGER.info("Default game type: {}", properties.gameMode.get());

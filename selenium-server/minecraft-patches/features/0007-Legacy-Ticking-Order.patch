@@ -37,53 +37,6 @@ Additional references:
      /docs/logs/01.player-ticking-modern-after.log (Matches legacy)
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
-diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index d80da3be66d4e0c4b4db13fb83d6b6dd523f60b9..c3be6c9cf8630e351da0eb9725c87e879935e2c8 100644
---- a/net/minecraft/server/MinecraftServer.java
-+++ b/net/minecraft/server/MinecraftServer.java
-@@ -1179,6 +1179,10 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
-             // execute possibly latency sensitive chunk system tasks (see above)
-             ((ca.spottedleaf.moonrise.patches.chunk_system.server.ChunkSystemMinecraftServer)this).moonrise$executeMidTickTasks(); // Paper - rewrite chunk system
-         }
-+        // Selenium start - Tick players before entities
-+        profiler.popPush("selenium:tick_remaining_players");
-+        this.selenium$tickPlayersRemainingNoMovement();
-+        // Selenium end - Tick players before entities
-         profiler.popPush("moonrise:run_all_chunk");
-         // Paper start - rewrite chunk system
-         for (final ServerLevel world : this.getAllLevels()) {
-@@ -1201,6 +1205,31 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
- 
-         this.finishMeasuringTaskExecutionTime();
-     }
-+    // Selenium start - Legacy Player Ticking
-+    private void selenium$tickPlayersRemainingNoMovement() {
-+        for (final ServerPlayer player : this.playerList.getPlayers()) {
-+            final net.minecraft.server.network.ServerGamePacketListenerImpl listener = player.connection;
-+            final net.minecraft.network.Connection connection = listener.connection;
-+            if (!connection.isConnected() || connection.handleConnectionDisconnectOnNextTick) {
-+                continue;
-+            }
-+            net.minecraft.network.PacketProcessor.packetProcessing.push(listener); // Paper - detailed watchdog information
-+            try {
-+                listener.selenium$tickPlayerIfNoMovement();
-+            } catch (final Exception exception) {
-+                if (connection.isMemoryConnection()) {
-+                    throw new ReportedException(CrashReport.forThrowable(exception, "Ticking memory connection"));
-+                }
-+                LOGGER.warn("Failed to tick player {}", connection.getLoggableAddress(this.logIPs()), exception);
-+                final Component component = Component.literal("Internal server error");
-+                connection.send(new net.minecraft.network.protocol.common.ClientboundDisconnectPacket(component), net.minecraft.network.PacketSendListener.thenRun(() -> connection.disconnect(component)));
-+                connection.setReadOnly();
-+            } finally {
-+                net.minecraft.network.PacketProcessor.packetProcessing.pop(); // Paper - detailed watchdog information
-+            }
-+        }
-+    }
-+    // Selenium end - Legacy Player Ticking
- 
-     private void recordTaskExecutionTimeWhileWaiting() {
-         final ProfilerFiller profiler = Profiler.get();
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
 index 25df7d80ed972839855d5cb572f5422a6b73db75..a25588dca2e8b7c905b280e067d5c2603c9e7c7f 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
@@ -113,72 +66,60 @@ index 72ca408ce7fcdcb53f6795b7b96a28ef79e62536..e60e637e76181d947cf6ac6202369745
          // Paper - rewrite chunk system
          profiler.pop();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 8701c4e5f5ace83f4e8f8b96f9f1e8b86ca9382c..4b3e279a1de882b529e4dc12ef283f46c6d1ec35 100644
+index 8701c4e5f5ace83f4e8f8b96f9f1e8b86ca9382c..3503fd32257cb9078fa1d56437901ebbc4ad3fe2 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -371,7 +371,11 @@ public class ServerGamePacketListenerImpl
+@@ -371,7 +371,7 @@ public class ServerGamePacketListenerImpl
              this.ackBlockChangesUpTo = -1;
          }
  
 -        if (this.server.isPaused() || !this.tickPlayer()) {
-+        // Selenium start - Legacy player tick order
-+        final boolean selenium$disconnectedOnMovement = this.selenium$disconnectedOnPlayerMovement;
-+        this.selenium$disconnectedOnPlayerMovement = false;
-+        if (this.server.isPaused() || !selenium$disconnectedOnMovement) {
-+        // Selenium end - Legacy player tick order
++        if (this.server.isPaused() || !(this.selenium$shouldTickPlayerOnServerTick() && this.tickPlayer())) { // Selenium - Legacy player tick order
              this.keepConnectionAlive();
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
-@@ -388,6 +392,36 @@ public class ServerGamePacketListenerImpl
+@@ -388,6 +388,25 @@ public class ServerGamePacketListenerImpl
          }
      }
  
 +    // Selenium start - Legacy player tick order
-+    private boolean selenium$tickedOnMovement = false;
 +    private boolean selenium$tickedThisClientTick = false;
-+    private boolean selenium$disconnectedOnPlayerMovement = false;
-+    public void selenium$tickPlayerIfNoMovement() {
-+        if (this.selenium$tickedOnMovement) {
-+            this.selenium$tickedOnMovement = false;
-+            return;
-+        }
-+        if (!this.server.isPaused()) {
-+            this.selenium$tickPlayer();
-+        }
++    private int selenium$serverTicksSinceClientTick = 0;
++    private boolean selenium$shouldTickPlayerOnServerTick() {
++        final io.papermc.paper.configuration.type.number.IntOr.Disabled maxTicks = com.moonlightpowered.selenium.configuration.SeleniumGlobalConfiguration.get().ticking.maxServerTicksWithoutClientTicks;
++        return !maxTicks.enabled() || ++this.selenium$serverTicksSinceClientTick > maxTicks.value().getAsInt();
 +    }
-+    private boolean selenium$tickPlayerOnMovement() {
++    private boolean selenium$tickPlayerOnClientTick() {
++        this.selenium$serverTicksSinceClientTick = 0;
++        if (!com.moonlightpowered.selenium.configuration.SeleniumGlobalConfiguration.get().ticking.maxServerTicksWithoutClientTicks.enabled()) {
++            return false; // The server tick already ticks the player
++        }
 +        if (this.selenium$tickedThisClientTick || this.server.isPaused()) {
 +            return false;
 +        }
 +        this.selenium$tickedThisClientTick = true;
-+        this.selenium$tickedOnMovement = true;
-+        if (this.selenium$tickPlayer()) {
-+            return true;
-+        }
-+        return this.awaitingPositionFromClient != null || this.player.isImmobile() || this.player.isRemoved();
-+    }
-+    private boolean selenium$tickPlayer() {
-+        final boolean disconnected = this.tickPlayer();
-+        this.selenium$disconnectedOnPlayerMovement |= disconnected;
-+        return disconnected;
++        return this.tickPlayer() || this.awaitingPositionFromClient != null || this.player.isImmobile() || this.player.isRemoved();
 +    }
 +    // Selenium end - Legacy player tick order
      private boolean tickPlayer() {
          this.resetPosition();
          this.player.xo = this.player.getX();
-@@ -1495,6 +1529,7 @@ public class ServerGamePacketListenerImpl
+@@ -1495,6 +1514,7 @@ public class ServerGamePacketListenerImpl
                      if (this.updateAwaitingTeleport()) {
                          this.player.absSnapRotationTo(Mth.wrapDegrees(requestedYRot), Mth.wrapDegrees(requestedXRot));
                      } else {
-+                        if (this.selenium$tickPlayerOnMovement()) return; // Selenium
++                        if (this.selenium$tickPlayerOnClientTick()) return; // Selenium
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3819,6 +3854,7 @@ public class ServerGamePacketListenerImpl
+@@ -3819,6 +3839,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;
-+        this.selenium$tickedThisClientTick = false; // Selenium - Via handles this
++        // Selenium start - Legacy player tick order
++        this.selenium$tickPlayerOnClientTick();
++        this.selenium$tickedThisClientTick = false;
++        // Selenium end - Legacy player tick order
      }
  
      private void handlePlayerKnownMovement(final Vec3 movement) {

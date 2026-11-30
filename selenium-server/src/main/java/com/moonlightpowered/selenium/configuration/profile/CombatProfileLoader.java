@@ -6,7 +6,6 @@ import com.moonlightpowered.selenium.combat.StoredCombatProfile;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import net.kyori.adventure.key.Key;
-import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -95,11 +94,11 @@ public final class CombatProfileLoader {
         }
     }
 
-    public static void reloadAll(final MinecraftServer server) {
+    public static void reloadAll() {
         for (final StoredCombatProfile stored : List.copyOf(PROFILES.values())) {
             if (!Files.isRegularFile(stored.file())) {
                 LOGGER.info("Combat profile file '{}' no longer exists, removing '{}'", stored.file(), stored.key().asString());
-                CombatProfileLoader.remove(stored.key(), server);
+                CombatProfileLoader.remove(stored.key());
                 continue;
             }
             CombatProfileLoader.reload(stored);
@@ -150,7 +149,7 @@ public final class CombatProfileLoader {
         return CombatProfileLoader.load(key, type, file) ? Result.SUCCESS : Result.FAILED;
     }
 
-    public static Result delete(final Key key, final MinecraftServer server) {
+    public static Result delete(final Key key) {
         final StoredCombatProfile stored = PROFILES.get(key);
         if (stored == null) {
             return Result.NOT_FOUND;
@@ -163,7 +162,7 @@ public final class CombatProfileLoader {
             return Result.FAILED;
         }
 
-        CombatProfileLoader.remove(key, server);
+        CombatProfileLoader.remove(key);
         return Result.SUCCESS;
     }
 
@@ -179,10 +178,10 @@ public final class CombatProfileLoader {
         }
     }
 
-    private static void remove(final Key key, final MinecraftServer server) {
+    private static void remove(final Key key) {
         PROFILES.remove(key);
         CombatProfileLifecycle.unregister(key);
-        CombatProfileLifecycle.resolveConfigured(server);
+        CombatProfileLifecycle.resolveConfigured();
         CombatProfileLifecycle.reassignEntitiesUsing(key);
     }
 

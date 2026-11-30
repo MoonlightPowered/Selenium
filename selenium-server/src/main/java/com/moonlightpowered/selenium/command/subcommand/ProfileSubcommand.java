@@ -21,7 +21,6 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
 import net.kyori.adventure.key.Key;
-import net.minecraft.server.MinecraftServer;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
@@ -166,14 +165,14 @@ public final class ProfileSubcommand {
 
     private static int delete(final CommandContext<CommandSourceStack> context) {
         final StoredCombatProfile stored = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
-        final CombatProfileLoader.Result result = CombatProfileLoader.delete(stored.key(), MinecraftServer.getServer());
+        final CombatProfileLoader.Result result = CombatProfileLoader.delete(stored.key());
         ProfileSubcommand.sendResult(context.getSource().getSender(), result, stored.key().value(), "Deleted combat profile <profile>");
         return Command.SINGLE_SUCCESS;
     }
 
     private static int reloadAll(final CommandContext<CommandSourceStack> context) {
-        CombatProfileLoader.reloadAll(MinecraftServer.getServer());
-        CombatProfileLifecycle.resolveConfigured(MinecraftServer.getServer());
+        CombatProfileLoader.reloadAll();
+        CombatProfileLifecycle.resolveConfigured();
         ReloadSubcommand.refreshEntities(_ -> true);
         context.getSource().getSender().sendMessage(SeleniumMessages.info("Reloaded <count> configured combat profiles", Placeholder.unparsed("count", String.valueOf(CombatProfileLoader.keys().size()))));
         return Command.SINGLE_SUCCESS;

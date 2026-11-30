@@ -1,9 +1,7 @@
 package com.moonlightpowered.selenium.configuration;
 
-import com.moonlightpowered.selenium.combat.CombatProfileKeys;
 import io.papermc.paper.configuration.Configuration;
 import io.papermc.paper.configuration.ConfigurationPart;
-import net.kyori.adventure.key.Key;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 import org.spongepowered.configurate.objectmapping.meta.Setting;
 
@@ -14,17 +12,6 @@ public class SeleniumWorldConfiguration extends ConfigurationPart {
 
     @Setting(Configuration.VERSION_FIELD)
     public int version = CURRENT_VERSION;
-
-    public Combat combat;
-
-    public class Combat extends ConfigurationPart {
-
-        @Comment("""
-            Combat profile that entities spawn with in this world when no profile has been assigned to them yet
-            This does not apply to already existing entities""")
-        public Key defaultProfile = CombatProfileKeys.LEGACY;
-
-    }
 
     public Entities entities;
 

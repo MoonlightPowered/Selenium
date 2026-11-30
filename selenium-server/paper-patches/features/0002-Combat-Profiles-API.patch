@@ -5,10 +5,10 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 549864ac47c1a6805403ee56fc110d09da2a01c3..208e3c0144f061b024126782ae30027bda3a5e75 100644
+index 549864ac47c1a6805403ee56fc110d09da2a01c3..4c4850673b3ee39ed9958f5fa52177dc80326aaf 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2972,4 +2972,18 @@ public final class CraftServer implements Server {
+@@ -2972,4 +2972,22 @@ public final class CraftServer implements Server {
      public void allowPausing(final Plugin plugin, final boolean value) {
          this.console.addPluginAllowingSleep(plugin.getName(), value);
      }
@@ -22,35 +22,24 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..208e3c0144f061b024126782ae30027b
 +        return java.util.Collections.unmodifiableCollection(com.moonlightpowered.selenium.combat.CombatProfileLifecycle.all());
 +    }
 +    @Override
++    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
++        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile();
++    }
++    @Override
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 +        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.fallbackProfile();
 +    }
 +    // Selenium end - Combat Profiles API
  }
-diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 6ae2d2344bb98417a110e814f4bea834cb5ee5e6..2f86a8e4eaa74727dc752210afe0fa6d03994f8a 100644
---- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-+++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -2105,4 +2105,10 @@ public class CraftWorld extends CraftRegionAccessor implements World {
-         return POINTERS_SUPPLIER.view(this);
-     }
-     // Paper end
-+    // Selenium start - Combat Profiles API
-+    @Override
-+    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
-+        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile(this.world);
-+    }
-+    // Selenium end - Combat Profiles API
- }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 6f013ccc0c84ad6308614b94ec0736b5d4fdab42..40b07800a4b3aea90ad1a80e2cfb07e8e1a41804 100644
+index 6f013ccc0c84ad6308614b94ec0736b5d4fdab42..9c3efd75a0952f609ec987fba660a92a51da259b 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 @@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
  public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      private CraftEntityEquipment equipment;
-+    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile(this.getHandle().level()); // Selenium - Combat Profiles
++    private com.moonlightpowered.selenium.combat.CombatProfile combatProfile = com.moonlightpowered.selenium.combat.CombatProfileLifecycle.defaultProfile(); // Selenium - Combat Profiles
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);

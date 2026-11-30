@@ -39,8 +39,8 @@ public final class ReloadSubcommand {
         final MinecraftServer server = MinecraftServer.getServer();
         try {
             SeleniumConfigurations.get().reloadConfigs(server);
-            CombatProfileLoader.reloadAll(server);
-            CombatProfileLifecycle.resolveConfigured(server);
+            CombatProfileLoader.reloadAll();
+            CombatProfileLifecycle.resolveConfigured();
             ReloadSubcommand.refreshEntities(_ -> true);
         } catch (final Exception e) {
             LOGGER.error("Failed to reload Selenium configurations", e);

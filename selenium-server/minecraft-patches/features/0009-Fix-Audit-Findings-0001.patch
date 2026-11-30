@@ -5,10 +5,10 @@ Subject: [PATCH] Fix Audit Findings 0001
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 4b3e279a1de882b529e4dc12ef283f46c6d1ec35..1977167157d23af247f5b8833f82b1f042e4d73f 100644
+index 3503fd32257cb9078fa1d56437901ebbc4ad3fe2..d82eb70aebdabe70426b5c6c0105f9774b648fc1 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1801,7 +1801,7 @@ public class ServerGamePacketListenerImpl
+@@ -1786,7 +1786,7 @@ public class ServerGamePacketListenerImpl
                      this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
                      this.player.doCheckFallDamage(clientDeltaMovement.x, clientDeltaMovement.y, clientDeltaMovement.z, isOnGround);
                      this.handlePlayerKnownMovement(clientDeltaMovement);

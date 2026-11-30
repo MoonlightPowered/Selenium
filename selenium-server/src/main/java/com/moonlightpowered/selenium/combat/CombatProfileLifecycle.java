@@ -7,9 +7,6 @@ import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventRunner;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.key.Key;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
@@ -31,6 +28,7 @@ public final class CombatProfileLifecycle {
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileLifecycle.class);
     private static final ConcurrentMap<Key, CombatProfile> PROFILES = new ConcurrentHashMap<>();
 
+    private static volatile CombatProfile defaultProfile = BuiltinCombatProfiles.LEGACY;
     private static volatile CombatProfile fallbackProfile = BuiltinCombatProfiles.LEGACY;
 
     static {
@@ -96,17 +94,12 @@ public final class CombatProfileLifecycle {
     }
 
     /**
-     * Resolves the fallback profile from the global configuration and checks that the default
-     * profile of every loaded world exists. Must be called once every profile has been registered,
-     * and again after any reload.
-     *
-     * @param server server
+     * Resolves the default and fallback profiles from the global configuration. Must be called once
+     * every profile has been registered, and again after any reload.
      */
-    public static void resolveConfigured(final MinecraftServer server) {
+    public static void resolveConfigured() {
+        defaultProfile = CombatProfileLifecycle.resolveConfigured(SeleniumGlobalConfiguration.get().combat.defaultProfile, "default");
         fallbackProfile = CombatProfileLifecycle.resolveConfigured(SeleniumGlobalConfiguration.get().combat.fallbackProfile, "fallback");
-        for (final ServerLevel level : server.getAllLevels()) {
-            CombatProfileLifecycle.resolveConfigured(level.seleniumConfig().combat.defaultProfile, "default (" + level.dimension().identifier() + ")");
-        }
     }
 
     private static CombatProfile resolveConfigured(final Key key, final String purpose) {
@@ -120,13 +113,12 @@ public final class CombatProfileLifecycle {
     }
 
     /**
-     * Profile entities spawn with in the given world, as set in its world configuration
+     * Profile entities spawn with when no profile has been assigned to them yet, as set in the global configuration
      *
-     * @param level world
      * @return default profile
      */
-    public static CombatProfile defaultProfile(final Level level) {
-        return PROFILES.getOrDefault(level.seleniumConfig().combat.defaultProfile, BuiltinCombatProfiles.LEGACY);
+    public static CombatProfile defaultProfile() {
+        return defaultProfile;
     }
 
     /**
@@ -139,7 +131,7 @@ public final class CombatProfileLifecycle {
     }
 
     /**
-     * Assigns the default profile of their world to every loaded entity currently using the given profile.
+     * Assigns the default profile to every loaded entity currently using the given profile.
      * Used when a profile stops existing, so entities don't keep a stale copy of it.
      * <p>
      * Might cause a lag spike, I'll might revisit this in the future if it's too noticeable
@@ -149,8 +141,8 @@ public final class CombatProfileLifecycle {
      */
     public static int reassignEntitiesUsing(final Key key) {
         int count = 0;
+        final Key defaultKey = defaultProfile.key();
         for (final World world : Bukkit.getWorlds()) {
-            final Key defaultKey = world.getDefaultCombatProfile().key();
             for (final LivingEntity entity : world.getLivingEntities()) {
                 if (entity.getCombatProfile().key().equals(key)) {
                     entity.setCombatProfile(defaultKey);

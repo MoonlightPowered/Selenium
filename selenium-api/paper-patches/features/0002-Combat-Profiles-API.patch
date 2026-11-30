@@ -22,10 +22,10 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index d30cccedeb467567d95849ca945689e4b9cbba4f..40d55f15cfae9a1322a59513c7a48514511fb04c 100644
+index d30cccedeb467567d95849ca945689e4b9cbba4f..feb98a1b3afeba6813c15bb91608e37a459ae2bf 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2850,4 +2850,32 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2850,4 +2850,41 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
      // Paper end - API to check if the server is sleeping
@@ -48,32 +48,21 @@ index d30cccedeb467567d95849ca945689e4b9cbba4f..40d55f15cfae9a1322a59513c7a48514
 +        return java.util.List.of();
 +    }
 +    /**
++     * Gets the default combat profile defined in {@code selenium-global.yml}, which entities spawn
++     * with when no profile has been assigned to them yet
++     *
++     * @return the default combat profile
++     */
++    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
++        return null;
++    }
++    /**
 +     * Gets the fallback combat profile defined in {@code selenium-global.yml}, used when the source
 +     * of an effect isn't an entity
 +     *
 +     * @return the fallback combat profile
 +     */
 +    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
-+        return null;
-+    }
-+    // Selenium end - Combat Profiles API
- }
-diff --git a/src/main/java/org/bukkit/World.java b/src/main/java/org/bukkit/World.java
-index 618a28e87277e3f5013ec656c06dddb4bb7fd110..dc3cbd81210d76f54062db82d79cc0b5ec81abe9 100644
---- a/src/main/java/org/bukkit/World.java
-+++ b/src/main/java/org/bukkit/World.java
-@@ -4862,4 +4862,15 @@ public interface World extends RegionAccessor, WorldInfo, PluginMessageRecipient
-             }
-         }
-     }
-+
-+    // Selenium start - Combat Profiles API
-+    /**
-+     * Gets the combat profile entities spawn with in this world, defined in {@code selenium-world.yml}
-+     *
-+     * @return the default combat profile
-+     */
-+    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getDefaultCombatProfile() {
 +        return null;
 +    }
 +    // Selenium end - Combat Profiles API

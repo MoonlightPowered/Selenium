@@ -4,7 +4,6 @@ import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.ConfigurateException;
 import java.nio.file.Path;
@@ -50,12 +49,10 @@ public final class SeleniumBootstrap {
 
     /**
      * Loads the profiles stored in the combat folder and resolves the configured profiles
-     *
-     * @param server server
      */
-    public static void loadCombatProfiles(final MinecraftServer server) {
+    public static void loadCombatProfiles() {
         CombatProfileLoader.loadAll();
-        CombatProfileLifecycle.resolveConfigured(server);
+        CombatProfileLifecycle.resolveConfigured();
     }
 
 }
