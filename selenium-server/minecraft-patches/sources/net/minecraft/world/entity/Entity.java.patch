@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5622,6 +_,20 @@
+@@ -5622,6 +_,23 @@
              return this.save;
          }
      }
@@ -16,6 +16,9 @@
 +        );
 +    }
 +    public void selenium$refreshDetails() {
++    }
++    public AABB selenium$getProjectileHitbox() {
++        return this.getBoundingBox();
 +    }
 +    // Selenium end - Entity Utilities
  

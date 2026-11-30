@@ -1,0 +1,23 @@
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+@@ -569,6 +_,11 @@
+     }
+ 
+     public void getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate) {
++        // Selenium start
++        this.selenium$getEntities(except, box, into, predicate, Entity::getBoundingBox);
++    }
++    public void selenium$getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate, final java.util.function.Function<Entity, AABB> selenium$bb) {
++        // Selenium end
+         final int minChunkX = (Mth.floor(box.minX) - 2) >> 4;
+         final int minChunkZ = (Mth.floor(box.minZ) - 2) >> 4;
+         final int maxChunkX = (Mth.floor(box.maxX) + 2) >> 4;
+@@ -600,7 +_,7 @@
+                             continue;
+                         }
+ 
+-                        chunk.getEntities(except, box, into, predicate);
++                        chunk.selenium$getEntities(except, box, into, predicate, selenium$bb); // Selenium
+                     }
+                 }
+             }

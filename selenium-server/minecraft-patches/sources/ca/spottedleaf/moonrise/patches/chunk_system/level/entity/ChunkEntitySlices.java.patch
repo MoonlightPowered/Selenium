@@ -1,0 +1,35 @@
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
+@@ -323,6 +_,11 @@
+         this.hardCollidingEntities.getEntities(except, box, into, predicate);
+     }
+ 
++    // Selenium start
++    public void selenium$getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate, final java.util.function.Function<Entity, AABB> selenium$bb) {
++        this.allEntities.selenium$getEntities(except, box, into, predicate, selenium$bb);
++    }
++    // Selenium end
+     public void getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate) {
+         this.allEntities.getEntities(except, box, into, predicate);
+     }
+@@ -518,6 +_,11 @@
+         }
+ 
+         public void getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate) {
++            // Selenium start
++            this.selenium$getEntities(except, box, into, predicate, Entity::getBoundingBox);
++        }
++        public void selenium$getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate, final java.util.function.Function<Entity, AABB> selenium$bb) {
++            // Selenium end
+             if (this.count == 0) {
+                 return;
+             }
+@@ -543,7 +_,7 @@
+                 for (int i = 0, len = Math.min(storage.length, list.size()); i < len; ++i) {
+                     final Entity entity = storage[i];
+ 
+-                    if (entity == null || entity == except || !entity.getBoundingBox().intersects(box)) {
++                    if (entity == null || entity == except || !selenium$bb.apply(entity).intersects(box)) { // Selenium
+                         continue;
+                     }
+ 

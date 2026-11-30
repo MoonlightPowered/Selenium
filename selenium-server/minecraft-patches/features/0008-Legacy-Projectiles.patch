@@ -24,6 +24,27 @@ This patch contains the following notes for AbstractArrow's bow boosting:
 This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 026a141c02dba7244091aa41d694aa05daf1fabb..b672acad72edc270a5b8d7e9095a057873da799e 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -2256,6 +2256,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+         return false;
+     }
+ 
++    // Selenium start - Legacy projectiles
++    @Override
++    public AABB selenium$getProjectileHitbox() {
++        final Pose pose = this.getPose();
++        if (pose == Pose.STANDING || pose == Pose.SLEEPING || pose == Pose.DYING) {
++            return this.getBoundingBox();
++        }
++        return this.getDimensions(Pose.STANDING).makeBoundingBox(this.position());
++    }
++    // Selenium end - Legacy projectiles
+     @Override
+     public boolean onClimbable() {
+         return !this.abilities.flying && super.onClimbable();
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
 index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd8669b6cd76 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
@@ -87,6 +108,50 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd86
              Vec3 delta = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ()).scale(0.1);
              entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
          }
+diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
+index 8a1ca643dbb2977d8e0b1e41199fd91b439592f6..8a68d03681a68c0e0350c6a3a961d1bfad3181a7 100644
+--- a/net/minecraft/world/entity/projectile/Projectile.java
++++ b/net/minecraft/world/entity/projectile/Projectile.java
+@@ -184,7 +184,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+             return owner.getRootVehicle()
+                 .getSelfAndPassengers()
+                 .filter(EntitySelector.CAN_BE_PICKED)
+-                .noneMatch(entity -> aabb.intersects(entity.getBoundingBox()));
++                .noneMatch(entity -> aabb.intersects(entity.selenium$getProjectileHitbox())); // Selenium
+         } else {
+             return true;
+         }
+diff --git a/net/minecraft/world/entity/projectile/ProjectileUtil.java b/net/minecraft/world/entity/projectile/ProjectileUtil.java
+index ae6d6c148cc80e4cb8708780dcdea46b4aaf9ad4..886fef49d8476c2a7b467fe427731bd7a08d0fd8 100644
+--- a/net/minecraft/world/entity/projectile/ProjectileUtil.java
++++ b/net/minecraft/world/entity/projectile/ProjectileUtil.java
+@@ -175,7 +175,7 @@ public final class ProjectileUtil {
+         Optional<Vec3> nearestLocation = Optional.empty();
+         Entity hitEntity = null;
+ 
+-        for (Entity entity : level.getEntities(source, targetSearchArea, matching)) {
++        for (Entity entity : level.selenium$getEntities(source, targetSearchArea, matching, Entity::selenium$getProjectileHitbox)) { // Selenium
+             AABB bb = entity.getBoundingBox().inflate(entityMargin);
+             Optional<Vec3> location = bb.clip(from, to);
+             if (location.isPresent()) {
+@@ -229,7 +229,7 @@ public final class ProjectileUtil {
+     ) {
+         List<EntityHitResult> collector = new ArrayList<>();
+ 
+-        for (Entity entity : level.getEntities(source, targetSearchArea, matching)) {
++        for (Entity entity : level.selenium$getEntities(source, targetSearchArea, matching, Entity::selenium$getProjectileHitbox)) { // Selenium
+             AABB entityBB = entity.getBoundingBox();
+             if (includeFromEntity && entityBB.contains(from)) {
+                 collector.add(new EntityHitResult(entity, from));
+@@ -249,7 +249,7 @@ public final class ProjectileUtil {
+                             towardsTarget = hitResult.getLocation();
+                         }
+ 
+-                        Optional<Vec3> surfaceHit = entity.getBoundingBox().clip(outsideHitPosition, towardsTarget);
++                        Optional<Vec3> surfaceHit = entity.selenium$getProjectileHitbox().clip(outsideHitPosition, towardsTarget); // Selenium
+                         if (surfaceHit.isPresent()) {
+                             collector.add(new EntityHitResult(entity, projectSurfaceHitLocation ? surfaceHit.get() : outsideHitPosition));
+                         }
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f02a4e22ee 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
@@ -236,7 +301,7 @@ index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c9
      }
  
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..39830bc6d0dcab44e9d353e8833f9285949b8052 100644
+index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..aba0618a68f024bda3d7a9080f2b4bfbe9387296 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -267,6 +267,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
@@ -252,7 +317,7 @@ index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..39830bc6d0dcab44e9d353e8833f9285
 +            return owner.getRootVehicle()
 +                .getSelfAndPassengers()
 +                .filter(net.minecraft.world.entity.EntitySelector.CAN_BE_PICKED)
-+                .noneMatch(entity -> aabb.intersects(entity.getBoundingBox()));
++                .noneMatch(entity -> aabb.intersects(entity.selenium$getProjectileHitbox()));
 +        } else {
 +            return true;
 +        }
@@ -261,3 +326,16 @@ index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..39830bc6d0dcab44e9d353e8833f9285
  
      private void playSound(final Level level, final Vec3 position) {
          level.playSound(null, position.x, position.y, position.z, SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
+index f8e0c1871990d34c5dead6b76010ba5533d09b50..da36a58fcf181397affe79fca2f0ef9f1cfd04ef 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
+@@ -52,7 +52,7 @@ public class ThrownSplashPotion extends AbstractThrownPotion {
+ 
+             for (LivingEntity entity : entities) {
+                 if (entity.isAffectedByPotions()) {
+-                    double dist = potionAabb.distanceToSqr(entity.getBoundingBox().inflate(margin));
++                    double dist = potionAabb.distanceToSqr(entity.selenium$getProjectileHitbox().inflate(margin)); // Selenium
+                     if (dist < 16.0) {
+                         double scale = 1.0 - Math.sqrt(dist) / 4.0; // Paper - diff on change, used when calling the splash event for water splash potions
+                         // CraftBukkit start

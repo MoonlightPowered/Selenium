@@ -9,8 +9,8 @@ This prevents modern players from walking inside 1.5 block height gaps, but beca
 crouching dimensions, players walk through anyway.
 
 Legacy players still perceive the vanilla 1.8 hitboxes regardless whether the player is crouching or not, so the only
-affected area is server-side sources of damage like projectiles. We will instead make projectiles use the normal player
-hitbox when crouching.
+affected area is server-side sources of damage like projectiles. Projectiles resolve hits against the standing player
+hitbox instead (see the Legacy Projectile Hitboxes patch).
 
 ### Multiple Player Positions per tick
 

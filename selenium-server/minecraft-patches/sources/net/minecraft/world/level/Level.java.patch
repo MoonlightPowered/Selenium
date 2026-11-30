@@ -29,3 +29,21 @@
          this.generator = generator;
          this.world = new CraftWorld((ServerLevel) this, worldKey, biomeProvider, environment);
  
+@@ -1768,11 +_,16 @@
+ 
+     @Override
+     public List<Entity> getEntities(final @Nullable Entity except, final AABB bb, final Predicate<? super Entity> selector) {
++        // Selenium start
++        return this.selenium$getEntities(except, bb, selector, Entity::getBoundingBox);
++    }
++    public List<Entity> selenium$getEntities(final @Nullable Entity except, final AABB bb, final Predicate<? super Entity> selector, final java.util.function.Function<Entity, AABB> selenium$bb) {
++        // Selenium end
+         Profiler.get().incrementCounter("getEntities");
+         // Paper start - rewrite chunk system
+         final List<Entity> ret = new java.util.ArrayList<>();
+ 
+-        ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemLevel)this).moonrise$getEntityLookup().getEntities(except, bb, ret, selector);
++        ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemLevel)this).moonrise$getEntityLookup().selenium$getEntities(except, bb, ret, selector, selenium$bb); // Selenium
+ 
+         ca.spottedleaf.moonrise.common.PlatformHooks.get().addToGetEntities((Level)(Object)this, except, bb, selector, ret);
+ 
