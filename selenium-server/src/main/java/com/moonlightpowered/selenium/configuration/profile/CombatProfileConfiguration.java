@@ -16,6 +16,7 @@ import com.moonlightpowered.selenium.configuration.serializer.CommentedYamlWrite
 import com.moonlightpowered.selenium.configuration.serializer.FloatSerializer;
 import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.configuration.Configuration;
+import io.papermc.paper.configuration.type.number.IntOr;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -33,6 +34,7 @@ import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.ObjectMapper;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
+import org.spongepowered.configurate.objectmapping.meta.PostProcess;
 import org.spongepowered.configurate.serialize.SerializationException;
 import org.spongepowered.configurate.yaml.NodeStyle;
 import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
@@ -44,6 +46,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.OptionalInt;
 
 @NullMarked
 public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
@@ -101,7 +104,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.pearls.keepVelocityAfterTeleport = pearl.keepsVelocityAfterTeleport();
         this.pearls.throwerDamage = pearl.throwerDamage();
         this.pearls.hitEntityDamage = pearl.hitEntityDamage();
-        this.pearls.chainTeleportMaxDistance = pearl.chainTeleportMaxDistance();
+        this.pearls.chainTeleportMaxDistance = Pearls.chainDistance(pearl.chainTeleportMaxDistance());
         if (!pearl.assistedBlocks().isEmpty() || !pearl.assistedTags().isEmpty()) {
             final List<AssistedBlock> entries = new ArrayList<>();
             pearl.assistedBlocks().forEach(block -> entries.add(new AssistedBlock(block.key().asString(), block)));
@@ -139,6 +142,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             .nodeStyle(NodeStyle.BLOCK)
             .defaultOptions(options -> options.serializers(serializers -> serializers
                 .register(FloatSerializer.INSTANCE)
+                .register(IntOr.Disabled.SERIALIZER)
                 .registerAnnotatedObjects(MAPPER)))
             .build();
 
@@ -266,6 +270,14 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         public Regeneration regeneration = new Regeneration();
 
         public Items items = new Items();
+
+        @PostProcess
+        private void postProcess() {
+            if (this.maxFireTicksPerContact < 1) {
+                LOGGER.error("The config entry 'general.max-fire-ticks-per-contact' is {}, but it must be at least 1. Using 1...", this.maxFireTicksPerContact);
+                this.maxFireTicksPerContact = 1;
+            }
+        }
 
     }
 
@@ -431,8 +443,8 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         @Comment("Damage dealt to the entity hit by the pearl")
         public float hitEntityDamage = 0.0F;
 
-        @Comment("Maximum distance a teleport can be chained when hitting an assisted block, 0 disables chaining")
-        public int chainTeleportMaxDistance = 0;
+        @Comment("Maximum distance in blocks a teleport can be chained when hitting an assisted block")
+        public IntOr.Disabled chainTeleportMaxDistance = IntOr.Disabled.DISABLED;
 
         @Comment("""
             Blocks that can assist pearl teleports
@@ -444,6 +456,18 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             new AssistedBlock("#minecraft:slabs", false, false, false),
             new AssistedBlock("#selenium:glass", false, false, false)
         );
+
+        @PostProcess
+        private void postProcess() {
+            if (this.chainTeleportMaxDistance.test(distance -> distance < 1)) {
+                LOGGER.error("The config entry 'pearls.chain-teleport-max-distance' is {}, but it must be at least 1. Disabling chained teleports...", this.chainTeleportMaxDistance.intValue());
+                this.chainTeleportMaxDistance = IntOr.Disabled.DISABLED;
+            }
+        }
+
+        static IntOr.Disabled chainDistance(final int value) {
+            return value > 0 ? new IntOr.Disabled(OptionalInt.of(value)) : IntOr.Disabled.DISABLED;
+        }
 
         void apply(final PearlProfile.Builder builder) {
             final List<PearlAssistedBlock> blocks = new ArrayList<>();
@@ -479,7 +503,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
                 .keepsVelocityAfterTeleport(this.keepVelocityAfterTeleport)
                 .throwerDamage(this.throwerDamage)
                 .hitEntityDamage(this.hitEntityDamage)
-                .chainTeleportMaxDistance(this.chainTeleportMaxDistance)
+                .chainTeleportMaxDistance(this.chainTeleportMaxDistance.or(0))
                 .assistedBlocks(blocks)
                 .assistedTags(tags);
         }
