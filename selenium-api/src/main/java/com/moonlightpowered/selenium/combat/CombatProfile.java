@@ -123,13 +123,6 @@ public interface CombatProfile {
     boolean jumpResetsVerticalVelocity();
 
     /**
-     * Distance from which the owner can hit and interact with other entities
-     *
-     * @return interaction range
-     */
-    double entityInteractionRange();
-
-    /**
      * Velocity per axis below which movement is considered negligible and gets reset to 0
      *
      * @return threshold
@@ -320,12 +313,6 @@ public interface CombatProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder jumpResetsVerticalVelocity(boolean value);
-
-        /**
-         * @see CombatProfile#entityInteractionRange()
-         */
-        @Contract(value = "_ -> this", mutates = "this")
-        Builder entityInteractionRange(double value);
 
         /**
          * @see CombatProfile#negligibleMovementThreshold()

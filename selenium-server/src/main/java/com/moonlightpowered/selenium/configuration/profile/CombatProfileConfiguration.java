@@ -121,7 +121,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.general.criticalDamageMultiplier = defaults.criticalDamageMultiplier();
         this.general.allowSprintCriticalHits = defaults.allowsSprintCriticalHits();
         this.general.playAttackSounds = defaults.playsAttackSounds();
-        this.general.entityInteractionRange = defaults.entityInteractionRange();
         this.general.invulnerabilityTicks = defaults.invulnerabilityTicks();
         this.general.ignoreZeroDamageHits = defaults.ignoresZeroDamageHits();
         this.general.maxFireTicksPerContact = defaults.maxFireTicksPerContact();
@@ -218,7 +217,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             .criticalDamageMultiplier(this.general.criticalDamageMultiplier)
             .allowsSprintCriticalHits(this.general.allowSprintCriticalHits)
             .playsAttackSounds(this.general.playAttackSounds)
-            .entityInteractionRange(this.general.entityInteractionRange)
             .invulnerabilityTicks(this.general.invulnerabilityTicks)
             .ignoresZeroDamageHits(this.general.ignoreZeroDamageHits)
             .maxFireTicksPerContact(this.general.maxFireTicksPerContact)
@@ -253,9 +251,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         @Comment("Should attacks play the sweep, crit, strong and weak attack sounds")
         public boolean playAttackSounds = false;
-
-        @Comment("Distance from which players can hit and interact with other entities")
-        public double entityInteractionRange = 3.1;
 
         @Comment("Ticks an entity can't be damaged again after being hit")
         public int invulnerabilityTicks = 20;

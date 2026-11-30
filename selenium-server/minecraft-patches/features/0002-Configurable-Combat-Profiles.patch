@@ -5,7 +5,7 @@ Subject: [PATCH] Configurable Combat Profiles
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
-index 99b5026d8dfa9668caf15e9ae27619d9d433b441..972e813172880d753e07d9e4c22216291ffe80c9 100644
+index 38dd69072abcc94f6894b49e5c7b79ca643f1c3c..7053546fff45e72ceff35fbf2ceb5657ee2edf1e 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 @@ -449,6 +449,7 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
@@ -266,7 +266,7 @@ index 458b17a2dc096eb57fbe7ca20c8b9a2527219511..c5200f009adb2263e9bc0ab11a4631d8
  
          return true;
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 2bd3f41356da56ee96210156a50cbee697d51f8c..665803a83cdd881bc9613f5e6cb4fb75c19a8268 100644
+index f14f9fdfd4da81575a240864f41b4d8b5840b9b2..e719e669ec9b047ca793371dfcf94856acc6afc5 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -2840,6 +2840,11 @@ public abstract class Entity
@@ -309,7 +309,7 @@ index 2bd3f41356da56ee96210156a50cbee697d51f8c..665803a83cdd881bc9613f5e6cb4fb75
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index ee93ded239393cda7dc80c08a97e0d912960f8b1..2c4594d5eb7f39ee5085d35c6f89f713e07828ca 100644
+index ee93ded239393cda7dc80c08a97e0d912960f8b1..48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1512,7 +1512,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -465,7 +465,7 @@ index ee93ded239393cda7dc80c08a97e0d912960f8b1..2c4594d5eb7f39ee5085d35c6f89f713
              dy = 0.0;
          }
  
-@@ -5041,6 +5054,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5041,6 +5054,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -473,10 +473,6 @@ index ee93ded239393cda7dc80c08a97e0d912960f8b1..2c4594d5eb7f39ee5085d35c6f89f713
 +    @Override
 +    public void selenium$refreshDetails() {
 +        this.invulnerableDuration = this.getBukkitEntity().getCombatProfile().invulnerabilityTicks();
-+        final AttributeInstance entityInteractionRange = this.attributes.getInstance(Attributes.ENTITY_INTERACTION_RANGE);
-+        if (entityInteractionRange != null) {
-+            entityInteractionRange.setBaseValue(this.getBukkitEntity().getCombatProfile().entityInteractionRange());
-+        }
 +    }
 +    // Selenium end
  

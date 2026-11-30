@@ -122,11 +122,6 @@ public final class StoredCombatProfile implements CombatProfile {
     }
 
     @Override
-    public double entityInteractionRange() {
-        return this.snapshot.entityInteractionRange();
-    }
-
-    @Override
     public double negligibleMovementThreshold() {
         return this.snapshot.negligibleMovementThreshold();
     }

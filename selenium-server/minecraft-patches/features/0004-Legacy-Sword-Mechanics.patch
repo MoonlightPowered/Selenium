@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 2c4594d5eb7f39ee5085d35c6f89f713e07828ca..0b5d2206930b09a562acf9e2a64e8ab285ff269a 100644
+index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b34ebc7748 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1481,6 +1481,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -80,32 +80,3 @@ index 2c4594d5eb7f39ee5085d35c6f89f713e07828ca..0b5d2206930b09a562acf9e2a64e8ab2
              this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
          }
      }
-diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 9605376c4b94b47827938d1c14434012cd463ec1..0297fd3546bd67bb70d4f86b33c9c592a14da262 100644
---- a/net/minecraft/world/entity/player/Player.java
-+++ b/net/minecraft/world/entity/player/Player.java
-@@ -1996,6 +1996,7 @@ public abstract class Player extends Avatar implements ContainerUser {
-     }
- 
-     public boolean cannotAttackWithItem(final ItemStack itemStack, final int tolerance) {
-+        if (true) return false; // Selenium - Always let the player attack (otherwise we'll fallback to floating point magic)
-         float requiredStrength = itemStack.getOrDefault(DataComponents.MINIMUM_ATTACK_CHARGE, 0.0F);
-         float optimisticStrength = (this.attackStrengthTicker + tolerance) / this.getCurrentItemAttackStrengthDelay();
-         return requiredStrength > 0.0F && optimisticStrength < requiredStrength;
-@@ -2256,6 +2257,16 @@ public abstract class Player extends Avatar implements ContainerUser {
-     public boolean onClimbable() {
-         return !this.abilities.flying && super.onClimbable();
-     }
-+    // Selenium start - Legacy attack speed
-+    @Override
-+    public void selenium$refreshDetails() {
-+        final net.minecraft.world.entity.ai.attributes.AttributeInstance attackSpeed = this.getAttributes().getInstance(Attributes.ATTACK_SPEED);
-+        if (attackSpeed != null) {
-+            attackSpeed.setBaseValue(80.0);
-+        }
-+        super.selenium$refreshDetails();
-+    }
-+    // Selenium end - Legacy attack speed
- 
-     public String debugInfo() {
-         return MoreObjects.toStringHelper(this)
