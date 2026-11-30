@@ -327,9 +327,18 @@ index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..aba0618a68f024bda3d7a9080f2b4bfb
      private void playSound(final Level level, final Vec3 position) {
          level.playSound(null, position.x, position.y, position.z, SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
-index f8e0c1871990d34c5dead6b76010ba5533d09b50..da36a58fcf181397affe79fca2f0ef9f1cfd04ef 100644
+index f8e0c1871990d34c5dead6b76010ba5533d09b50..0861121234a45836acdf50d25eea745f212503df 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownSplashPotion.java
+@@ -44,7 +44,7 @@ public class ThrownSplashPotion extends AbstractThrownPotion {
+         Iterable<MobEffectInstance> mobEffects = contents.getAllEffects();
+         AABB potionAabb = hitResult == null ? this.getBoundingBox() : this.getBoundingBox().move(hitResult.getLocation().subtract(this.position())); // Paper - More projectile API
+         AABB effectAabb = potionAabb.inflate(4.0, 2.0, 4.0);
+-        List<LivingEntity> entities = this.level().getEntitiesOfClass(LivingEntity.class, effectAabb);
++        List<LivingEntity> entities = this.level().selenium$getEntitiesOfClass(LivingEntity.class, effectAabb, net.minecraft.world.entity.EntitySelector.NO_SPECTATORS, Entity::selenium$getProjectileHitbox); // Selenium
+         java.util.Map<org.bukkit.entity.LivingEntity, Double> affected = new java.util.HashMap<>(); // CraftBukkit
+         float margin = ProjectileUtil.computeMargin(this);
+         if (!entities.isEmpty()) {
 @@ -52,7 +52,7 @@ public class ThrownSplashPotion extends AbstractThrownPotion {
  
              for (LivingEntity entity : entities) {

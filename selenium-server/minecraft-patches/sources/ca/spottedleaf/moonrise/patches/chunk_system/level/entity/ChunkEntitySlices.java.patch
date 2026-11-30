@@ -12,6 +12,26 @@
      public void getEntities(final Entity except, final AABB box, final List<Entity> into, final Predicate<? super Entity> predicate) {
          this.allEntities.getEntities(except, box, into, predicate);
      }
+@@ -378,12 +_,17 @@
+ 
+     public <T extends Entity> void getEntities(final Class<? extends T> clazz, final Entity except, final AABB box, final List<? super T> into,
+                                                final Predicate<? super T> predicate) {
++        // Selenium start
++        this.selenium$getEntities(clazz, except, box, into, predicate, Entity::getBoundingBox);
++    }
++    public <T extends Entity> void selenium$getEntities(final Class<? extends T> clazz, final Entity except, final AABB box, final List<? super T> into, final Predicate<? super T> predicate, final java.util.function.Function<Entity, AABB> selenium$bb) {
++        // Selenium end
+         EntityCollectionBySection collection = this.entitiesByClass.get(clazz);
+         if (collection != null) {
+-            collection.getEntities(except, box, (List)into, (Predicate)predicate);
++            collection.selenium$getEntities(except, box, (List)into, (Predicate)predicate, selenium$bb); // Selenium
+         } else {
+             this.entitiesByClass.put(clazz, collection = this.initClass(clazz));
+-            collection.getEntities(except, box, (List)into, (Predicate)predicate);
++            collection.selenium$getEntities(except, box, (List)into, (Predicate)predicate, selenium$bb); // Selenium
+         }
+     }
+ 
 @@ -518,6 +_,11 @@
          }
  

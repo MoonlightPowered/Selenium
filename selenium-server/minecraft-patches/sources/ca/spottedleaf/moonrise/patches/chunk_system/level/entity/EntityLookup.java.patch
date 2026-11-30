@@ -21,3 +21,24 @@
                      }
                  }
              }
+@@ -688,6 +_,11 @@
+ 
+     public <T extends Entity> void getEntities(final Class<? extends T> clazz, final Entity except, final AABB box, final List<? super T> into,
+                                                final Predicate<? super T> predicate) {
++        // Selenium start
++        this.selenium$getEntities(clazz, except, box, into, predicate, Entity::getBoundingBox);
++    }
++    public <T extends Entity> void selenium$getEntities(final Class<? extends T> clazz, final Entity except, final AABB box, final List<? super T> into, final Predicate<? super T> predicate, final java.util.function.Function<Entity, AABB> selenium$bb) {
++        // Selenium end
+         final int minChunkX = (Mth.floor(box.minX) - 2) >> 4;
+         final int minChunkZ = (Mth.floor(box.minZ) - 2) >> 4;
+         final int maxChunkX = (Mth.floor(box.maxX) + 2) >> 4;
+@@ -719,7 +_,7 @@
+                             continue;
+                         }
+ 
+-                        chunk.getEntities(clazz, except, box, into, predicate);
++                        chunk.selenium$getEntities(clazz, except, box, into, predicate, selenium$bb); // Selenium
+                     }
+                 }
+             }
