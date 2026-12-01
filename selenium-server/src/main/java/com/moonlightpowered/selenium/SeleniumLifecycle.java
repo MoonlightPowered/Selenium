@@ -12,8 +12,8 @@ import java.nio.file.Path;
  * Entry points the server calls while starting up, in this order
  */
 @NullMarked
-public final class SeleniumBootstrap {
-    private SeleniumBootstrap() {
+public final class SeleniumLifecycle {
+    private SeleniumLifecycle() {
         throw new IllegalStateException();
     }
 
