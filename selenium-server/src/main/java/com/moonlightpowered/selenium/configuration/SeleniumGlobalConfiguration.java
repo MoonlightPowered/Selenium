@@ -28,18 +28,6 @@ public class SeleniumGlobalConfiguration extends ConfigurationPart {
     @Setting(Configuration.VERSION_FIELD)
     public int version = CURRENT_VERSION;
 
-    public Client client;
-
-    public class Client extends ConfigurationPart {
-
-        @Comment("Enables the use of the Selenium client mod in this server")
-        public boolean enabled = true;
-
-        @Comment("Restores 1.7 hit registration by skipping the hit penalty when missing a hit")
-        public boolean skipMissHitPenalty = false;
-
-    }
-
     public Combat combat;
 
     public class Combat extends ConfigurationPart {

@@ -1,5 +1,22 @@
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
+@@ -2228,6 +_,16 @@
+             this.sendCustomPayload(id, message);
+         }
+     }
++    // Selenium start - Unregistered plugin messages
++    @Override
++    public void sendUnregisteredPluginMessage(final Plugin source, final String channel, final byte[] message) {
++        StandardMessenger.validatePluginMessage(this.server.getMessenger(), source, channel, message);
++        if (this.getHandle().connection == null) return;
++
++        final Identifier id = Identifier.parse(StandardMessenger.validateAndCorrectChannel(channel));
++        this.sendCustomPayload(id, message);
++    }
++    // Selenium end - Unregistered plugin messages
+ 
+     private void sendCustomPayload(Identifier id, byte[] message) {
+         ClientboundCustomPayloadPacket packet = new ClientboundCustomPayloadPacket(new DiscardedPayload(id, message));
 @@ -3389,6 +_,13 @@
          }
      }

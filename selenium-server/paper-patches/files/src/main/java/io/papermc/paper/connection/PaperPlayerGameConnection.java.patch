@@ -1,0 +1,15 @@
+--- a/src/main/java/io/papermc/paper/connection/PaperPlayerGameConnection.java
++++ b/src/main/java/io/papermc/paper/connection/PaperPlayerGameConnection.java
+@@ -34,6 +_,12 @@
+     public void sendPluginMessage(final Plugin source, final String channel, final byte[] message) {
+         getPlayer().sendPluginMessage(source, channel, message);
+     }
++    // Selenium start - Unregistered plugin messages
++    @Override
++    public void sendUnregisteredPluginMessage(final Plugin source, final String channel, final byte[] message) {
++        getPlayer().sendUnregisteredPluginMessage(source, channel, message);
++    }
++    // Selenium end - Unregistered plugin messages
+ 
+     @Override
+     public Set<String> getListeningPluginChannels() {
