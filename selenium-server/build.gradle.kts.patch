@@ -1,17 +1,11 @@
 --- a/pufferfish-server/build.gradle.kts
 +++ b/pufferfish-server/build.gradle.kts
-@@ -1,4 +_,4 @@
--import io.papermc.fill.model.BuildChannel
-+import me.biquaternions.sandrone.gradle.model.BuildChannel // Selenium
- import io.papermc.paperweight.attribute.DevBundleOutput
- import io.papermc.paperweight.util.*
- import java.time.Instant
 @@ -9,7 +_,7 @@
      idea
      id("io.papermc.paperweight.core")
      // id("io.papermc.paperweight.paper-checkstyle") // Pufferfish - No checkstyle
 -    id("io.papermc.fill.gradle") version "1.0.14"
-+    id("me.biquaternions.sandrone.gradle") version "0.0.1" // Selenium
++    id("me.biquaternions.sandrone.gradle") version "0.0.2" // Selenium
  }
  
  val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
