@@ -24,7 +24,7 @@ public final class VersionSubcommand {
     }
 
     private static int version(final CommandContext<CommandSourceStack> context) {
-        context.getSource().getSender().sendMessage(SeleniumMessages.info(
+        context.getSource().getSender().sendMessage(SeleniumMessages.prefixedInfo(
             "This server is running <name> version <version> (Implementing API version <api>)",
             Placeholder.unparsed("name", Bukkit.getName()),
             Placeholder.unparsed("version", Bukkit.getVersion()),

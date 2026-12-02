@@ -9,11 +9,17 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.key.Key;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -137,20 +143,97 @@ public final class CombatProfileLifecycle {
      * Might cause a lag spike, I'll might revisit this in the future if it's too noticeable
      *
      * @param key profile key
-     * @return number of entities that got reassigned
+     * @return entities that got reassigned
      */
-    public static int reassignEntitiesUsing(final Key key) {
-        int count = 0;
+    public static EntityCount reassignEntitiesUsing(final Key key) {
         final Key defaultKey = defaultProfile.key();
+        final List<LivingEntity> entities = CombatProfileLifecycle.entitiesUsing(key);
+        for (final LivingEntity entity : entities) {
+            entity.setCombatProfile(defaultKey);
+        }
+        return EntityCount.of(entities);
+    }
+
+    /**
+     * Refreshes every loaded entity currently using the given profile, so changes to the profile's
+     * values reach them
+     *
+     * @param key profile key
+     * @return entities that got refreshed
+     */
+    public static EntityCount refreshEntitiesUsing(final Key key) {
+        final List<LivingEntity> entities = CombatProfileLifecycle.entitiesUsing(key);
+        for (final LivingEntity entity : entities) {
+            CombatProfileLifecycle.refresh(entity);
+        }
+        return EntityCount.of(entities);
+    }
+
+    /**
+     * Refreshes a single entity, so it picks up the current values of its profile
+     *
+     * @param entity entity
+     */
+    public static void refresh(final LivingEntity entity) {
+        ((CraftEntity) entity).getHandle().selenium$refreshDetails();
+    }
+
+    private static List<LivingEntity> entitiesUsing(final Key key) {
+        final List<LivingEntity> entities = new ArrayList<>();
         for (final World world : Bukkit.getWorlds()) {
             for (final LivingEntity entity : world.getLivingEntities()) {
                 if (entity.getCombatProfile().key().equals(key)) {
-                    entity.setCombatProfile(defaultKey);
-                    count++;
+                    entities.add(entity);
                 }
             }
         }
-        return count;
+        return entities;
+    }
+
+    /**
+     * Counts the loaded entities using each profile in a single pass
+     *
+     * @return counts by profile key, profiles no entity uses are absent
+     */
+    public static Map<Key, EntityCount> countEntities() {
+        final Map<Key, EntityCount> counts = new HashMap<>();
+        for (final World world : Bukkit.getWorlds()) {
+            for (final LivingEntity entity : world.getLivingEntities()) {
+                counts.merge(entity.getCombatProfile().key(), EntityCount.of(entity), EntityCount::plus);
+            }
+        }
+        return counts;
+    }
+
+    /**
+     * Number of living entities, split into players and every other entity
+     *
+     * @param players players
+     * @param others living entities that aren't players
+     */
+    public record EntityCount(int players, int others) {
+
+        public static final EntityCount NONE = new EntityCount(0, 0);
+        private static final EntityCount PLAYER = new EntityCount(1, 0);
+        private static final EntityCount OTHER = new EntityCount(0, 1);
+
+        static EntityCount of(final LivingEntity entity) {
+            return entity instanceof Player ? EntityCount.PLAYER : EntityCount.OTHER;
+        }
+
+        static EntityCount of(final Collection<? extends LivingEntity> entities) {
+            final int players = (int) entities.stream().filter(Player.class::isInstance).count();
+            return new EntityCount(players, entities.size() - players);
+        }
+
+        public int total() {
+            return this.players + this.others;
+        }
+
+        public EntityCount plus(final EntityCount other) {
+            return new EntityCount(this.players + other.players, this.others + other.others);
+        }
+
     }
 
 }

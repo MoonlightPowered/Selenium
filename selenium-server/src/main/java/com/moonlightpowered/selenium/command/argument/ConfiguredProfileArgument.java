@@ -7,6 +7,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
@@ -14,7 +15,6 @@ import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.NullMarked;
 import java.util.concurrent.CompletableFuture;
 
@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
 public class ConfiguredProfileArgument implements CustomArgumentType.Converted<StoredCombatProfile, Key> {
 
     private static final DynamicCommandExceptionType ERROR_INVALID_COMBAT_PROFILE = new DynamicCommandExceptionType(key ->
-        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a configured combat profile", key), NamedTextColor.RED))
+        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a configured combat profile", key), SeleniumMessages.ERROR))
     );
 
     @Override

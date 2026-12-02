@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -72,6 +73,10 @@ public final class CombatProfileLoader {
     }
 
     public static void loadAll() {
+        CombatProfileLoader.loadAll(new ArrayList<>());
+    }
+
+    private static void loadAll(final List<Key> failed) {
         for (final CombatType<?> type : CombatType.values()) {
             final Map<Key, Path> files;
             try {
@@ -89,21 +94,27 @@ public final class CombatProfileLoader {
                     }
                     return;
                 }
-                CombatProfileLoader.load(key, type, file);
+                if (!CombatProfileLoader.load(key, type, file)) {
+                    failed.add(key);
+                }
             });
         }
     }
 
-    public static void reloadAll() {
+    public static List<Key> reloadAll() {
+        final List<Key> failed = new ArrayList<>();
         for (final StoredCombatProfile stored : List.copyOf(PROFILES.values())) {
             if (!Files.isRegularFile(stored.file())) {
                 LOGGER.info("Combat profile file '{}' no longer exists, removing '{}'", stored.file(), stored.key().asString());
                 CombatProfileLoader.remove(stored.key());
                 continue;
             }
-            CombatProfileLoader.reload(stored);
+            if (!CombatProfileLoader.reload(stored)) {
+                failed.add(stored.key());
+            }
         }
-        CombatProfileLoader.loadAll();
+        CombatProfileLoader.loadAll(failed);
+        return failed;
     }
 
     public static boolean reload(final StoredCombatProfile stored) {

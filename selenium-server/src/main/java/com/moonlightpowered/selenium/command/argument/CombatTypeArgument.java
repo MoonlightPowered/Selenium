@@ -8,10 +8,10 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.moonlightpowered.selenium.combat.CombatType;
+import com.moonlightpowered.selenium.command.SeleniumMessages;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.NullMarked;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 public class CombatTypeArgument implements CustomArgumentType.Converted<CombatType<?>, String> {
 
     private static final DynamicCommandExceptionType ERROR_INVALID_TYPE = new DynamicCommandExceptionType(value ->
-        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid combat type", value), NamedTextColor.RED))
+        MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a valid combat type", value), SeleniumMessages.ERROR))
     );
 
     @Override

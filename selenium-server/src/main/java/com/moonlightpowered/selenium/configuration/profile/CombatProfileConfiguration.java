@@ -4,6 +4,7 @@ import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatType;
 import com.moonlightpowered.selenium.combat.SeleniumCombatProfile;
 import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
+import com.moonlightpowered.selenium.combat.knockback.DetailedKnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackSource;
@@ -26,11 +27,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
+import org.spongepowered.configurate.ConfigurationOptions;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.ObjectMapper;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
@@ -46,6 +49,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 @NullMarked
@@ -53,6 +57,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatProfileConfiguration.class);
     private static final ObjectMapper.Factory MAPPER = ObjectMapper.factory();
+    private static final YamlConfigurationLoader NODES = CombatProfileConfiguration.loader().build();
 
     public static final int CURRENT_VERSION = 1;
 
@@ -73,14 +78,13 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
     public final Pearls pearls = new Pearls();
     public final Exhaustion exhaustion = new Exhaustion();
 
-    private CombatProfileConfiguration(final CombatType<A> type, final String displayName) {
+    private CombatProfileConfiguration(final CombatType<A> type, final CombatProfile seed, final KnockbackProfile<? extends A> knockback, final String displayName) {
         this.type = type;
-        final CombatProfile defaults = type.defaults();
-        final KnockbackProfile<A> knockback = type.defaultKnockback();
 
         this.details.displayName = displayName;
 
-        this.knockback = type.toSection(knockback.attributes(KnockbackSource.MELEE));
+        final A melee = knockback.attributes(KnockbackSource.MELEE);
+        this.knockback = type.toSection(melee);
         this.rules.resetSprint = knockback.resetsSprint();
         this.rules.attackerSlowdown = knockback.attackerSlowdown();
         this.rules.sprintExtraPower = knockback.sprintExtraPower();
@@ -89,16 +93,19 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             if (source == KnockbackSource.MELEE) {
                 continue;
             }
-            this.impact.put(source, new Impact());
-            this.impactAttributes.put(source, type.toSection(knockback.attributes(source)));
+            final A attributes = knockback.attributes(source);
+            final Impact impact = new Impact();
+            impact.enabled = !CombatProfileConfiguration.sameAttributes(melee, attributes);
+            this.impact.put(source, impact);
+            this.impactAttributes.put(source, type.toSection(attributes));
         }
 
-        this.projectiles.inheritShooterVelocity = defaults.projectile().inheritShooterVelocity();
+        this.projectiles.inheritShooterVelocity = seed.projectile().inheritShooterVelocity();
         for (final ProjectileType projectileType : ProjectileType.values()) {
-            this.projectiles.get(projectileType).set(defaults.projectile().attributes(projectileType));
+            this.projectiles.get(projectileType).set(seed.projectile().attributes(projectileType));
         }
 
-        final PearlProfile pearl = defaults.pearl();
+        final PearlProfile pearl = seed.pearl();
         this.pearls.spawnEndermites = pearl.spawnsEndermites();
         this.pearls.allowClippingIntoBlocks = pearl.allowsClippingIntoBlocks();
         this.pearls.keepVelocityAfterTeleport = pearl.keepsVelocityAfterTeleport();
@@ -112,54 +119,132 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             this.pearls.assistedBlocks = entries;
         }
 
-        this.exhaustion.attack = defaults.exhaustion().attack();
-        this.exhaustion.damage = defaults.exhaustion().damage();
-        this.exhaustion.jump = defaults.exhaustion().jump();
-        this.exhaustion.sprintJump = defaults.exhaustion().sprintJump();
-        this.exhaustion.sprint = defaults.exhaustion().sprint();
-        this.exhaustion.walk = defaults.exhaustion().walk();
-        this.exhaustion.swim = defaults.exhaustion().swim();
-        this.exhaustion.hunger = defaults.exhaustion().hunger();
+        final ExhaustionProfile exhaustion = seed.exhaustion();
+        this.exhaustion.attack = exhaustion.attack();
+        this.exhaustion.damage = exhaustion.damage();
+        this.exhaustion.jump = exhaustion.jump();
+        this.exhaustion.sprintJump = exhaustion.sprintJump();
+        this.exhaustion.sprint = exhaustion.sprint();
+        this.exhaustion.walk = exhaustion.walk();
+        this.exhaustion.swim = exhaustion.swim();
+        this.exhaustion.hunger = exhaustion.hunger();
 
-        this.general.criticalDamageMultiplier = defaults.criticalDamageMultiplier();
-        this.general.allowSprintCriticalHits = defaults.allowsSprintCriticalHits();
-        this.general.playAttackSounds = defaults.playsAttackSounds();
-        this.general.invulnerabilityTicks = defaults.invulnerabilityTicks();
-        this.general.ignoreZeroDamageHits = defaults.ignoresZeroDamageHits();
-        this.general.maxFireTicksPerContact = defaults.maxFireTicksPerContact();
-        this.general.movement.jumpResetsVerticalVelocity = defaults.jumpResetsVerticalVelocity();
-        this.general.movement.negligibleMovementThreshold = defaults.negligibleMovementThreshold();
-        this.general.regeneration.saturationBoost = defaults.hasSaturationBoost();
-        this.general.regeneration.exhaustion = defaults.regenerationExhaustion();
-        this.general.items.allowOffhand = defaults.allowsOffhand();
-        this.general.items.allowAttributeSwapping = defaults.allowsAttributeSwapping();
+        this.general.criticalDamageMultiplier = seed.criticalDamageMultiplier();
+        this.general.allowSprintCriticalHits = seed.allowsSprintCriticalHits();
+        this.general.playAttackSounds = seed.playsAttackSounds();
+        this.general.invulnerabilityTicks = seed.invulnerabilityTicks();
+        this.general.ignoreZeroDamageHits = seed.ignoresZeroDamageHits();
+        this.general.maxFireTicksPerContact = seed.maxFireTicksPerContact();
+        this.general.movement.jumpResetsVerticalVelocity = seed.jumpResetsVerticalVelocity();
+        this.general.movement.negligibleMovementThreshold = seed.negligibleMovementThreshold();
+        this.general.regeneration.saturationBoost = seed.hasSaturationBoost();
+        this.general.regeneration.exhaustion = seed.regenerationExhaustion();
+        this.general.items.allowOffhand = seed.allowsOffhand();
+        this.general.items.allowAttributeSwapping = seed.allowsAttributeSwapping();
     }
 
-    public static <A extends KnockbackAttributes> CombatProfileConfiguration<A> load(final CombatType<A> type, final Key key, final Path file) throws ConfigurateException {
-        final YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
-            .path(file)
+    /**
+     * Configuration a fresh file of the given type is seeded with
+     *
+     * @param type combat type
+     * @param displayName display name to write into the details section
+     * @param <A> attributes of the type
+     * @return configuration
+     */
+    public static <A extends KnockbackAttributes> CombatProfileConfiguration<A> defaults(final CombatType<A> type, final String displayName) {
+        return new CombatProfileConfiguration<>(type, type.defaults(), type.defaultKnockback(), displayName);
+    }
+
+    public static CombatProfileConfiguration<?> of(final CombatProfile profile) {
+        final String displayName = MiniMessage.miniMessage().serialize(profile.displayName());
+        final Optional<CombatType<?>> type = CombatType.byFormula(profile.knockback().formula());
+        final CombatProfileConfiguration<?> configuration;
+        if (type.isPresent()) {
+            configuration = CombatProfileConfiguration.seeded(type.get(), profile, displayName);
+        } else {
+            final KnockbackProfile<? extends KnockbackAttributes> knockback = profile.knockback();
+            configuration = new CombatProfileConfiguration<KnockbackAttributes>(CombatType.LEGACY, profile, knockback, displayName);
+        }
+        if (profile.pearl().assistedBlocks().isEmpty() && profile.pearl().assistedTags().isEmpty()) {
+            configuration.pearls.assistedBlocks = new ArrayList<>();
+        }
+        return configuration;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <A extends KnockbackAttributes> CombatProfileConfiguration<A> seeded(final CombatType<A> type, final CombatProfile profile, final String displayName) {
+        final KnockbackProfile<A> knockback = (KnockbackProfile<A>) profile.knockback(); // Picked by formula, the profile uses this type's attributes
+        return new CombatProfileConfiguration<>(type, profile, knockback, displayName);
+    }
+
+    private static boolean sameAttributes(final KnockbackAttributes first, final KnockbackAttributes second) {
+        if (first == second || first.equals(second)) {
+            return true;
+        }
+        final boolean sameBase = first.horizontal() == second.horizontal()
+            && first.vertical() == second.vertical()
+            && first.verticalLimit() == second.verticalLimit()
+            && first.horizontalFriction() == second.horizontalFriction()
+            && first.verticalFriction() == second.verticalFriction()
+            && first.extraHorizontal() == second.extraHorizontal()
+            && first.extraVertical() == second.extraVertical();
+        if (sameBase && first instanceof final DetailedKnockbackAttributes firstDetailed && second instanceof final DetailedKnockbackAttributes secondDetailed) {
+            return firstDetailed.groundHorizontal() == secondDetailed.groundHorizontal()
+                && firstDetailed.groundVertical() == secondDetailed.groundVertical()
+                && firstDetailed.sprintHorizontal() == secondDetailed.sprintHorizontal()
+                && firstDetailed.sprintVertical() == secondDetailed.sprintVertical();
+        }
+        return sameBase;
+    }
+
+    private static ConfigurationOptions options(final ConfigurationOptions options) {
+        return options.serializers(serializers -> serializers
+            .register(FloatSerializer.INSTANCE)
+            .register(IntOr.Disabled.SERIALIZER)
+            .registerAnnotatedObjects(MAPPER));
+    }
+
+    public static CommentedConfigurationNode read(final Path file) throws ConfigurateException {
+        return CombatProfileConfiguration.loader().path(file).build().load();
+    }
+
+    private static YamlConfigurationLoader.Builder loader() {
+        return YamlConfigurationLoader.builder()
             .indent(2)
             .nodeStyle(NodeStyle.BLOCK)
-            .defaultOptions(options -> options.serializers(serializers -> serializers
-                .register(FloatSerializer.INSTANCE)
-                .register(IntOr.Disabled.SERIALIZER)
-                .registerAnnotatedObjects(MAPPER)))
-            .build();
+            .defaultOptions(CombatProfileConfiguration::options);
+    }
 
-        final CommentedConfigurationNode root = loader.load();
-        final CombatProfileConfiguration<A> configuration = new CombatProfileConfiguration<>(type, key.value());
+    public static <A extends KnockbackAttributes> CombatProfileConfiguration<A> load(final CombatType<A> type, final Key key, final ConfigurationNode root) throws SerializationException {
+        final CombatProfileConfiguration<A> configuration = CombatProfileConfiguration.fromNode(type, key, root);
+        if (configuration.version != CURRENT_VERSION) {
+            LOGGER.warn("Combat profile '{}' uses format version {}, but the current version is {}", key.asString(), configuration.version, CURRENT_VERSION);
+        }
+        return configuration;
+    }
+
+    /**
+     * Same as {@link #load(CombatType, Key, ConfigurationNode)} without the version warning
+     */
+    static <A extends KnockbackAttributes> CombatProfileConfiguration<A> fromNode(final CombatType<A> type, final Key key, final ConfigurationNode root) throws SerializationException {
+        final CombatProfileConfiguration<A> configuration = CombatProfileConfiguration.defaults(type, key.value());
         configuration.load(root);
+        return configuration;
+    }
+
+    public static void write(final ConfigurationNode root, final Path file) throws ConfigurateException {
         try {
             Files.createDirectories(file.getParent());
             CommentedYamlWriter.write(root, file, HEADER);
         } catch (final IOException e) {
             throw new ConfigurateException(root, "Could not write '" + file + "'", e);
         }
+    }
 
-        if (configuration.version != CURRENT_VERSION) {
-            LOGGER.warn("Combat profile '{}' uses format version {}, but the current version is {}", key.asString(), configuration.version, CURRENT_VERSION);
-        }
-        return configuration;
+    public CommentedConfigurationNode save() throws SerializationException {
+        final CommentedConfigurationNode root = NODES.createNode();
+        this.mapSections(root);
+        return root;
     }
 
     private void load(final ConfigurationNode root) throws SerializationException {
@@ -168,7 +253,10 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             version.set(CURRENT_VERSION);
         }
         this.version = version.getInt(CURRENT_VERSION);
+        this.mapSections(root);
+    }
 
+    private void mapSections(final ConfigurationNode root) throws SerializationException {
         CombatProfileConfiguration.map(this.details, root.node("details"));
         CombatProfileConfiguration.map(this.general, root.node("general"));
         CombatProfileConfiguration.map(this.exhaustion, root.node("exhaustion"));
@@ -315,6 +403,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
                 .damage(this.damage)
                 .jump(this.jump)
                 .sprintJump(this.sprintJump)
+                .sprint(this.sprint)
                 .walk(this.walk)
                 .swim(this.swim)
                 .hunger(this.hunger);
@@ -473,19 +562,14 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             final List<PearlAssistedBlock> blocks = new ArrayList<>();
             final List<PearlAssistedBlock> tags = new ArrayList<>();
             for (final AssistedBlock entry : this.assistedBlocks) {
-                final boolean isTag = entry.block.startsWith("#");
-                final String keyString = isTag ? entry.block.substring(1) : entry.block;
-
-                final Identifier identifier = Identifier.tryParse(keyString);
+                final boolean isTag = AssistedBlock.isTag(entry.block);
+                final Identifier identifier = AssistedBlock.identifier(entry.block);
                 if (identifier == null) {
                     LOGGER.error("The key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", entry.block);
                     continue;
                 }
 
-                final boolean exists = isTag
-                    ? BuiltInRegistries.BLOCK.get(TagKey.create(Registries.BLOCK, identifier)).isPresent()
-                    : BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, identifier)).isPresent();
-                if (!exists) {
+                if (!AssistedBlock.exists(identifier, isTag)) {
                     LOGGER.warn("No {} exists under the key '{}'", isTag ? "tag" : "block", entry.block);
                     continue;
                 }
@@ -538,6 +622,20 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         AssistedBlock(final String block, final PearlAssistedBlock assisted) {
             this(block, assisted.allowsInteraction(), assisted.allowsChainTeleport(), assisted.allowsClipDiagonally());
+        }
+
+        public static boolean isTag(final String block) {
+            return block.startsWith("#");
+        }
+
+        public static @Nullable Identifier identifier(final String block) {
+            return Identifier.tryParse(AssistedBlock.isTag(block) ? block.substring(1) : block);
+        }
+
+        public static boolean exists(final Identifier identifier, final boolean tag) {
+            return tag
+                ? BuiltInRegistries.BLOCK.get(TagKey.create(Registries.BLOCK, identifier)).isPresent()
+                : BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, identifier)).isPresent();
         }
 
     }

@@ -9,6 +9,7 @@ import com.moonlightpowered.selenium.configuration.profile.CombatProfileConfigur
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
+import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
 import java.nio.file.Path;
 
@@ -19,24 +20,31 @@ public final class StoredCombatProfile implements CombatProfile {
     private final CombatType<?> type;
     private final Path file;
     private volatile SeleniumCombatProfile snapshot;
+    private volatile CommentedConfigurationNode node;
 
-    private StoredCombatProfile(final Key key, final CombatType<?> type, final Path file, final SeleniumCombatProfile snapshot) {
+    private StoredCombatProfile(final Key key, final CombatType<?> type, final Path file, final Loaded loaded) {
         this.key = key;
         this.type = type;
         this.file = file;
-        this.snapshot = snapshot;
+        this.snapshot = loaded.snapshot();
+        this.node = loaded.node();
     }
 
     public static StoredCombatProfile load(final Key key, final CombatType<?> type, final Path file) throws ConfigurateException {
         return new StoredCombatProfile(key, type, file, StoredCombatProfile.parse(key, type, file));
     }
 
-    private static <A extends KnockbackAttributes> SeleniumCombatProfile parse(final Key key, final CombatType<A> type, final Path file) throws ConfigurateException {
-        return CombatProfileConfiguration.load(type, key, file).toProfile(key);
+    private static <A extends KnockbackAttributes> Loaded parse(final Key key, final CombatType<A> type, final Path file) throws ConfigurateException {
+        final CommentedConfigurationNode root = CombatProfileConfiguration.read(file);
+        final CombatProfileConfiguration<A> configuration = CombatProfileConfiguration.load(type, key, root);
+        CombatProfileConfiguration.write(root, file);
+        return new Loaded(configuration.toProfile(key), root.copy());
     }
 
     public void reload() throws ConfigurateException {
-        this.snapshot = StoredCombatProfile.parse(this.key, this.type, this.file);
+        final Loaded loaded = StoredCombatProfile.parse(this.key, this.type, this.file);
+        this.node = loaded.node();
+        this.snapshot = loaded.snapshot();
     }
 
     public CombatType<?> type() {
@@ -54,6 +62,15 @@ public final class StoredCombatProfile implements CombatProfile {
      */
     public SeleniumCombatProfile snapshot() {
         return this.snapshot;
+    }
+
+    /**
+     * Root node the snapshot was parsed from, as last loaded and with every value filled in
+     *
+     * @return copy of the node
+     */
+    public CommentedConfigurationNode node() {
+        return this.node.copy();
     }
 
     @Override
@@ -144,6 +161,9 @@ public final class StoredCombatProfile implements CombatProfile {
     @Override
     public int maxFireTicksPerContact() {
         return this.snapshot.maxFireTicksPerContact();
+    }
+
+    private record Loaded(SeleniumCombatProfile snapshot, CommentedConfigurationNode node) {
     }
 
 }

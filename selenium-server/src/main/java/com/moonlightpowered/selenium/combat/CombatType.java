@@ -63,6 +63,21 @@ public final class CombatType<A extends KnockbackAttributes> {
     }
 
     /**
+     * Type using the given formula, profiles with that formula use the type's attributes
+     *
+     * @param formula knockback formula
+     * @return type, empty for formulas of no type, like the ones of plugins
+     */
+    public static Optional<CombatType<?>> byFormula(final KnockbackFormula<?> formula) {
+        for (final CombatType<?> type : BY_ID.values()) {
+            if (type.formula == formula) {
+                return Optional.of(type);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
      * Lowercase identifier, used for folder names and command arguments
      *
      * @return identifier

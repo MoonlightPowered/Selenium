@@ -1,47 +1,50 @@
 package com.moonlightpowered.selenium.command.subcommand;
 
-import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.moonlightpowered.selenium.combat.CombatProfile;
-import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
-import com.moonlightpowered.selenium.combat.CombatType;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.moonlightpowered.selenium.combat.StoredCombatProfile;
-import com.moonlightpowered.selenium.command.SeleniumMessages;
+import com.moonlightpowered.selenium.command.argument.AssistedBlockArgument;
+import com.moonlightpowered.selenium.command.argument.AssistedFlagArgument;
 import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
-import com.moonlightpowered.selenium.command.argument.ConfiguredProfileArgument;
 import com.moonlightpowered.selenium.command.argument.CombatTypeArgument;
+import com.moonlightpowered.selenium.command.argument.ConfiguredProfileArgument;
 import com.moonlightpowered.selenium.command.argument.ProfileNameArgument;
-import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
-import com.moonlightpowered.selenium.key.SeleniumKey;
+import com.moonlightpowered.selenium.command.argument.ProfilePathArgument;
 import com.moonlightpowered.selenium.permissions.SeleniumPermission;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
-import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
-import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
+import org.bukkit.permissions.Permission;
 import org.jspecify.annotations.NullMarked;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.function.Predicate;
 
 /**
- * Combat Profiles subcommand
+ * Combat Profiles subcommand, the executors live in the {@code Profile*Commands} classes.
+ * <p>
+ * The editor menu only runs {@code edit}, which answers quietly: the menu again and a trace on the
+ * action bar. The typed {@code set}, {@code reset} and {@code blocks} confirm in chat.
  *
  * <pre>
- * /selenium profile list
- * /selenium profile info &lt;profile&gt;
- * /selenium profile create &lt;type&gt; &lt;name&gt;
+ * /selenium profile list [&lt;type&gt;]
+ * /selenium profile info &lt;profile&gt; [&lt;section&gt;]
+ * /selenium profile get &lt;targets&gt;
+ * /selenium profile users &lt;profile&gt;
+ * /selenium profile assign &lt;targets&gt; &lt;profile&gt;
+ * /selenium profile create &lt;type&gt; &lt;name&gt; [&lt;display-name&gt;]
  * /selenium profile copy &lt;configured-profile&gt; &lt;name&gt;
  * /selenium profile delete &lt;configured-profile&gt;
  * /selenium profile reload [&lt;configured-profile&gt;]
- * /selenium profile assign &lt;entities&gt; &lt;profile&gt;
- * /selenium profile get &lt;entities&gt;
+ * /selenium profile set &lt;configured-profile&gt; &lt;path&gt; &lt;value&gt;
+ * /selenium profile reset &lt;configured-profile&gt; &lt;path&gt;
+ * /selenium profile edit &lt;configured-profile&gt; &lt;path&gt;
+ * /selenium profile edit &lt;configured-profile&gt; blocks add &lt;block-or-tag&gt;
+ * /selenium profile edit &lt;configured-profile&gt; blocks &lt;block-or-tag&gt; &lt;flag&gt;
+ * /selenium profile edit &lt;configured-profile&gt; blocks &lt;block-or-tag&gt; remove
+ * /selenium profile blocks add &lt;configured-profile&gt; &lt;block-or-tag&gt;
+ * /selenium profile blocks remove &lt;configured-profile&gt; &lt;block-or-tag&gt;
+ * /selenium profile blocks flag &lt;configured-profile&gt; &lt;block-or-tag&gt; &lt;flag&gt; &lt;true|false&gt;
  * </pre>
  */
 @NullMarked
@@ -50,208 +53,166 @@ public final class ProfileSubcommand {
         throw new IllegalStateException();
     }
 
-    private static final String ARG_PROFILE = "profile";
-    private static final String ARG_TYPE = "type";
-    private static final String ARG_NAME = "name";
-    private static final String ARG_TARGETS = "targets";
+    static final String ARG_PROFILE = "profile";
+    static final String ARG_TYPE = "type";
+    static final String ARG_NAME = "name";
+    static final String ARG_DISPLAY_NAME = "display-name";
+    static final String ARG_TARGETS = "targets";
+    static final String ARG_PATH = "path";
+    static final String ARG_VALUE = "value";
+    static final String ARG_BLOCK = "block";
+    static final String ARG_FLAG = "flag";
+    static final String ARG_ENABLED = "enabled";
 
     public static LiteralArgumentBuilder<CommandSourceStack> create() {
         return Commands.literal("profile")
             .then(Commands.literal("list")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_VIEW))
-                .executes(ProfileSubcommand::list)
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_VIEW))
+                .executes(ProfileViewCommands::list)
+                .then(Commands.argument(ARG_TYPE, new CombatTypeArgument())
+                    .executes(ProfileViewCommands::listType)
+                )
             )
             .then(Commands.literal("info")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_VIEW))
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_VIEW))
                 .then(Commands.argument(ARG_PROFILE, new CombatProfileArgument())
-                    .executes(ProfileSubcommand::info)
-                )
-            )
-            .then(Commands.literal("create")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
-                .then(Commands.argument(ARG_TYPE, new CombatTypeArgument())
-                    .then(Commands.argument(ARG_NAME, new ProfileNameArgument())
-                        .executes(ProfileSubcommand::create)
-                    )
-                )
-            )
-            .then(Commands.literal("copy")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
-                .then(Commands.argument(ARG_PROFILE, new ConfiguredProfileArgument())
-                    .then(Commands.argument(ARG_NAME, new ProfileNameArgument())
-                        .executes(ProfileSubcommand::copy)
-                    )
-                )
-            )
-            .then(Commands.literal("delete")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
-                .then(Commands.argument(ARG_PROFILE, new ConfiguredProfileArgument())
-                    .executes(ProfileSubcommand::delete)
-                )
-            )
-            .then(Commands.literal("reload")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
-                .executes(ProfileSubcommand::reloadAll)
-                .then(Commands.argument(ARG_PROFILE, new ConfiguredProfileArgument())
-                    .executes(ProfileSubcommand::reload)
-                )
-            )
-            .then(Commands.literal("assign")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_ASSIGN))
-                .then(Commands.argument(ARG_TARGETS, ArgumentTypes.entities())
-                    .then(Commands.argument(ARG_PROFILE, new CombatProfileArgument())
-                        .executes(ProfileSubcommand::assign)
+                    .executes(ProfileViewCommands::info)
+                    .then(Commands.argument(ARG_PATH, new ProfilePathArgument(ARG_PROFILE, ProfilePathArgument.Kind.SECTION))
+                        .executes(ProfileViewCommands::infoSection)
                     )
                 )
             )
             .then(Commands.literal("get")
-                .requires(source -> source.getSender().hasPermission(SeleniumPermission.COMMAND_PROFILE_VIEW))
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_VIEW))
                 .then(Commands.argument(ARG_TARGETS, ArgumentTypes.entities())
-                    .executes(ProfileSubcommand::get)
+                    .executes(ProfileEntityCommands::get)
+                )
+            )
+            .then(Commands.literal("users")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_VIEW))
+                .then(Commands.argument(ARG_PROFILE, new CombatProfileArgument())
+                    .executes(ProfileEntityCommands::users)
+                )
+            )
+            .then(Commands.literal("assign")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_ASSIGN))
+                .then(Commands.argument(ARG_TARGETS, ArgumentTypes.entities())
+                    .then(Commands.argument(ARG_PROFILE, new CombatProfileArgument())
+                        .executes(ProfileEntityCommands::assign)
+                    )
+                )
+            )
+            .then(Commands.literal("create")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(Commands.argument(ARG_TYPE, new CombatTypeArgument())
+                    .then(Commands.argument(ARG_NAME, new ProfileNameArgument())
+                        .executes(ProfileManageCommands::create)
+                        .then(Commands.argument(ARG_DISPLAY_NAME, StringArgumentType.greedyString())
+                            .executes(ProfileManageCommands::createNamed)
+                        )
+                    )
+                )
+            )
+            .then(Commands.literal("copy")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(ProfileSubcommand.configuredProfile()
+                    .then(Commands.argument(ARG_NAME, new ProfileNameArgument())
+                        .executes(ProfileManageCommands::copy)
+                    )
+                )
+            )
+            .then(Commands.literal("delete")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(ProfileSubcommand.configuredProfile()
+                    .executes(ProfileManageCommands::delete)
+                )
+            )
+            .then(Commands.literal("reload")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .executes(ProfileManageCommands::reloadAll)
+                .then(ProfileSubcommand.configuredProfile()
+                    .executes(ProfileManageCommands::reload)
+                )
+            )
+            .then(Commands.literal("set")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(ProfileSubcommand.configuredProfile()
+                    .then(Commands.argument(ARG_PATH, new ProfilePathArgument(ARG_PROFILE, ProfilePathArgument.Kind.VALUE))
+                        .then(Commands.argument(ARG_VALUE, StringArgumentType.greedyString())
+                            .suggests(ProfileEditCommands::suggestValue)
+                            .executes(ProfileEditCommands::set)
+                        )
+                    )
+                )
+            )
+            .then(Commands.literal("reset")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(ProfileSubcommand.configuredProfile()
+                    .then(Commands.argument(ARG_PATH, new ProfilePathArgument(ARG_PROFILE, ProfilePathArgument.Kind.RESETTABLE))
+                        .executes(ProfileEditCommands::reset)
+                    )
+                )
+            )
+            .then(Commands.literal("edit")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(ProfileSubcommand.configuredProfile()
+                    // Literals are tried before arguments, no path is called blocks
+                    .then(Commands.literal("blocks")
+                        .then(Commands.literal("add")
+                            .then(Commands.argument(ARG_BLOCK, new AssistedBlockArgument(ARG_PROFILE, AssistedBlockArgument.Suggest.REGISTRY))
+                                .executes(ProfileEditCommands::editAddBlock)
+                            )
+                        )
+                        .then(Commands.argument(ARG_BLOCK, new AssistedBlockArgument(ARG_PROFILE, AssistedBlockArgument.Suggest.ENTRIES))
+                            .then(Commands.literal("remove")
+                                .executes(ProfileEditCommands::editRemoveBlock)
+                            )
+                            .then(Commands.argument(ARG_FLAG, new AssistedFlagArgument())
+                                .executes(ProfileEditCommands::editBlockFlag)
+                            )
+                        )
+                    )
+                    .then(Commands.argument(ARG_PATH, new ProfilePathArgument(ARG_PROFILE, ProfilePathArgument.Kind.VALUE))
+                        .executes(ProfileEditCommands::edit)
+                    )
+                )
+            )
+            .then(Commands.literal("blocks")
+                .requires(ProfileSubcommand.permission(SeleniumPermission.COMMAND_PROFILE_MANAGE))
+                .then(Commands.literal("add")
+                    .then(ProfileSubcommand.configuredProfile()
+                        .then(Commands.argument(ARG_BLOCK, new AssistedBlockArgument(ARG_PROFILE, AssistedBlockArgument.Suggest.REGISTRY))
+                            .executes(ProfileEditCommands::addBlock)
+                        )
+                    )
+                )
+                .then(Commands.literal("remove")
+                    .then(ProfileSubcommand.configuredProfile()
+                        .then(Commands.argument(ARG_BLOCK, new AssistedBlockArgument(ARG_PROFILE, AssistedBlockArgument.Suggest.ENTRIES))
+                            .executes(ProfileEditCommands::removeBlock)
+                        )
+                    )
+                )
+                .then(Commands.literal("flag")
+                    .then(ProfileSubcommand.configuredProfile()
+                        .then(Commands.argument(ARG_BLOCK, new AssistedBlockArgument(ARG_PROFILE, AssistedBlockArgument.Suggest.ENTRIES))
+                            .then(Commands.argument(ARG_FLAG, new AssistedFlagArgument())
+                                .then(Commands.argument(ARG_ENABLED, BoolArgumentType.bool())
+                                    .executes(ProfileEditCommands::setBlockFlag)
+                                )
+                            )
+                        )
+                    )
                 )
             );
     }
 
-    private static int list(final CommandContext<CommandSourceStack> context) {
-        final CommandSender sender = context.getSource().getSender();
-        final List<Key> keys = CombatProfileLifecycle.keys().stream()
-            .sorted(Comparator.comparing(Key::asString))
-            .toList();
-
-        sender.sendMessage(SeleniumMessages.prefixedInfo("<count> combat profiles are registered:", Placeholder.unparsed("count", String.valueOf(keys.size()))));
-        for (final Key key : keys) {
-            sender.sendMessage(SeleniumMessages.info(
-                "<gray>-</gray> <profile> <gray>(<origin>)</gray>",
-                Placeholder.unparsed("profile", key.asString()),
-                Placeholder.unparsed("origin", ProfileSubcommand.describeOrigin(key))
-            ));
-        }
-        return Command.SINGLE_SUCCESS;
+    private static RequiredArgumentBuilder<CommandSourceStack, StoredCombatProfile> configuredProfile() {
+        return Commands.argument(ARG_PROFILE, new ConfiguredProfileArgument());
     }
 
-    private static int info(final CommandContext<CommandSourceStack> context) {
-        final CommandSender sender = context.getSource().getSender();
-        final Key key = context.getArgument(ARG_PROFILE, Key.class);
-        final Optional<CombatProfile> profile = CombatProfileLifecycle.find(key);
-        if (profile.isEmpty()) {
-            sender.sendMessage(SeleniumMessages.prefixedError("Combat profile <profile> doesn't exist", Placeholder.unparsed("profile", key.asString())));
-            return 0;
-        }
-
-        sender.sendMessage(SeleniumMessages.prefixedInfo("Combat profile <profile>:", Placeholder.unparsed("profile", key.asString())));
-        sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Display name: <name>", Placeholder.component("name", profile.get().displayName())));
-        sender.sendMessage(SeleniumMessages.info("<gray>-</gray> Origin: <origin>", Placeholder.unparsed("origin", ProfileSubcommand.describeOrigin(key))));
-        CombatProfileLoader.find(key).ifPresent(stored ->
-            sender.sendMessage(SeleniumMessages.info("<gray>-</gray> File: <file>", Placeholder.unparsed("file", stored.file().toString())))
-        );
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int create(final CommandContext<CommandSourceStack> context) {
-        final CombatType<?> type = context.getArgument(ARG_TYPE, CombatType.class);
-        final String name = context.getArgument(ARG_NAME, String.class);
-        final CombatProfileLoader.Result result = CombatProfileLoader.create(type, name);
-        ProfileSubcommand.sendResult(context.getSource().getSender(), result, name, "Created " + type.id() + " combat profile <profile>");
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int copy(final CommandContext<CommandSourceStack> context) {
-        final StoredCombatProfile source = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
-        final String name = context.getArgument(ARG_NAME, String.class);
-        final CombatProfileLoader.Result result = CombatProfileLoader.copy(source, name);
-        ProfileSubcommand.sendResult(context.getSource().getSender(), result, name, "Copied " + source.key().asString() + " into combat profile <profile>");
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int delete(final CommandContext<CommandSourceStack> context) {
-        final StoredCombatProfile stored = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
-        final CombatProfileLoader.Result result = CombatProfileLoader.delete(stored.key());
-        ProfileSubcommand.sendResult(context.getSource().getSender(), result, stored.key().value(), "Deleted combat profile <profile>");
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int reloadAll(final CommandContext<CommandSourceStack> context) {
-        CombatProfileLoader.reloadAll();
-        CombatProfileLifecycle.resolveConfigured();
-        ReloadSubcommand.refreshEntities(_ -> true);
-        context.getSource().getSender().sendMessage(SeleniumMessages.info("Reloaded <count> configured combat profiles", Placeholder.unparsed("count", String.valueOf(CombatProfileLoader.keys().size()))));
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int reload(final CommandContext<CommandSourceStack> context) {
-        final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ARG_PROFILE, StoredCombatProfile.class);
-        if (!CombatProfileLoader.reload(stored)) {
-            sender.sendMessage(SeleniumMessages.prefixedError("Failed to reload combat profile <profile>, check the console for details", Placeholder.unparsed("profile", stored.key().asString())));
-            return 0;
-        }
-        ReloadSubcommand.refreshEntities(entity -> entity.getCombatProfile().key().equals(stored.key()));
-        sender.sendMessage(SeleniumMessages.prefixedInfo("Reloaded combat profile <profile>", Placeholder.unparsed("profile", stored.key().asString())));
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int assign(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final List<LivingEntity> targets = ProfileSubcommand.resolveLivingTargets(context);
-        final Key key = context.getArgument(ARG_PROFILE, Key.class);
-        for (final LivingEntity target : targets) {
-            target.setCombatProfile(key);
-        }
-        context.getSource().getSender().sendMessage(SeleniumMessages.prefixedSuccess(
-            "Assigned combat profile <profile> to <count> entities",
-            Placeholder.unparsed("profile", key.asString()),
-            Placeholder.unparsed("count", String.valueOf(targets.size()))
-        ));
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int get(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final CommandSender sender = context.getSource().getSender();
-        final List<LivingEntity> targets = ProfileSubcommand.resolveLivingTargets(context);
-        if (targets.isEmpty()) {
-            SeleniumMessages.prefixedError("No entities found that match this criteria");
-            return 0;
-        }
-
-        SeleniumMessages.prefixedInfo("Profile results:");
-        for (final LivingEntity target : targets) {
-            sender.sendMessage(SeleniumMessages.info(
-                "<entity> is using combat profile <profile>",
-                Placeholder.component("entity", target.name()),
-                Placeholder.unparsed("profile", target.getCombatProfile().key().asString())
-            ));
-        }
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static List<LivingEntity> resolveLivingTargets(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final List<Entity> entities = context.getArgument(ARG_TARGETS, EntitySelectorArgumentResolver.class).resolve(context.getSource());
-        return entities.stream()
-            .filter(LivingEntity.class::isInstance)
-            .map(LivingEntity.class::cast)
-            .toList();
-    }
-
-    private static String describeOrigin(final Key key) {
-        if (key.namespace().equals(Key.MINECRAFT_NAMESPACE)) {
-            return "built-in";
-        }
-        if (SeleniumKey.is(key)) {
-            return CombatProfileLoader.find(key)
-                .map(stored -> "configured, " + stored.type().id())
-                .orElse("configured");
-        }
-        return "plugin";
-    }
-
-    private static void sendResult(final CommandSender sender, final CombatProfileLoader.Result result, final String name, final String successMessage) {
-        final String profile = SeleniumKey.tryParse(name).map(Key::asString).orElse(name);
-        sender.sendMessage(switch (result) {
-            case SUCCESS -> SeleniumMessages.prefixedSuccess(successMessage, Placeholder.unparsed("profile", profile));
-            case INVALID_NAME -> SeleniumMessages.prefixedError("<profile> is not a valid name, only lowercase letters, numbers, '.', '-', '_' and '/' are allowed", Placeholder.unparsed("profile", name));
-            case ALREADY_EXISTS -> SeleniumMessages.prefixedError("Combat profile <profile> already exists", Placeholder.unparsed("profile", profile));
-            case NOT_FOUND -> SeleniumMessages.prefixedError("Combat profile <profile> doesn't exist", Placeholder.unparsed("profile", profile));
-            case FAILED -> SeleniumMessages.prefixedError("Something went wrong with combat profile <profile>, check the console for details", Placeholder.unparsed("profile", profile));
-        });
+    private static Predicate<CommandSourceStack> permission(final Permission permission) {
+        return source -> source.getSender().hasPermission(permission);
     }
 
 }

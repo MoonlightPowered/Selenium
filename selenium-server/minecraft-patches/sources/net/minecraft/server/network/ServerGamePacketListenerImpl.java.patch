@@ -1,5 +1,13 @@
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -366,6 +_,7 @@
+ 
+     @Override
+     public void tick() {
++        com.moonlightpowered.selenium.command.input.ChatInputSessions.tick(this.getCraftPlayer()); // Selenium - Chat input sessions
+         if (this.ackBlockChangesUpTo > -1) {
+             this.send(new ClientboundBlockChangedAckPacket(this.ackBlockChangesUpTo));
+             this.ackBlockChangesUpTo = -1;
 @@ -1863,14 +_,14 @@
          if (level.paperConfig().chunks.preventMovingIntoUnloadedChunks) {
              flags |= ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.COLLISION_FLAG_COLLIDE_WITH_UNLOADED_CHUNKS;
@@ -17,6 +25,23 @@
          for (int i = 0, len = collisionsBB.size(); i < len; ++i) {
              final AABB box = collisionsBB.get(i);
              if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersect(box, deflatedOldBox)) {
+@@ -2346,6 +_,7 @@
+     private void removePlayerFromWorld(net.kyori.adventure.text.@Nullable Component quitMessage) {
+         // Paper end - Fix kick event leave message not being sent
+         this.chatMessageChain.close();
++        com.moonlightpowered.selenium.command.input.ChatInputSessions.quit(this.getCraftPlayer()); // Selenium - Chat input sessions
+         // CraftBukkit start - Replace vanilla quit message handling with our own.
+         /*
+         this.server.invalidateStatus();
+@@ -2674,6 +_,8 @@
+         String rawMessage = message.signedContent();
+         if (rawMessage.isEmpty()) {
+             LOGGER.warn("{} tried to send an empty message", this.player.getScoreboardName());
++        } else if (com.moonlightpowered.selenium.command.input.ChatInputSessions.intercept(this.getCraftPlayer(), rawMessage)) { // Selenium - Chat input sessions
++            // consumed, handled on the main thread
+         } else if (this.getCraftPlayer().isConversing()) {
+             final String conversationInput = rawMessage;
+             this.server.processQueue.add(() -> ServerGamePacketListenerImpl.this.getCraftPlayer().acceptConversationInput(conversationInput));
 @@ -3588,6 +_,7 @@
              // CraftBukkit end
              if (validSlot && validData) {
