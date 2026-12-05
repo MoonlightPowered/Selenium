@@ -22,7 +22,6 @@ public final class SeleniumMessages {
     public static final TextColor FROZEN = TextColor.color(0x8A8F98);
     public static final TextColor DEFAULT_VALUE = TextColor.color(0x5C6370);
     public static final TextColor CHANGED = TextColor.color(0xFFD479);
-    public static final TextColor WHITE = TextColor.color(0xFFFFFF);
 
     public static final TextColor SECTION_DETAILS = TextColor.color(0xF05AF0); // light purple
     public static final TextColor SECTION_GENERAL = TextColor.color(0xFFA500); // gold

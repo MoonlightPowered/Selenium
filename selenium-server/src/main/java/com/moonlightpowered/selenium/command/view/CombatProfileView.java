@@ -204,7 +204,7 @@ public final class CombatProfileView {
             }
         }
         final List<Component> buttons = SeleniumComponents.wrap(tabs.stream()
-            .map(section -> SeleniumComponents.sectionButton(ProfileSection.labelOf(section), ProfileSection.colorOf(section), ProfileClickCommands.info(profile.key(), section), "View " + section))
+            .map(section -> SeleniumComponents.sectionButton(ProfileSection.labelOf(section), ProfileClickCommands.info(profile.key(), section), "View " + section))
             .toList());
         return SeleniumComponents.page(lines, buttons);
     }
@@ -251,7 +251,7 @@ public final class CombatProfileView {
         final TextComponent.Builder title = Component.text().append(profile.displayName());
         final TextColor color = ProfileSection.colorOf(section);
         for (final String segment : section.split("\\.")) {
-            title.append(Component.text(" " + SeleniumGlyphs.ARROW + " ", SeleniumMessages.SECONDARY)).append(SeleniumComponents.gradient(segment, color));
+            title.append(Component.text(" " + SeleniumGlyphs.ARROW + " ", SeleniumMessages.SECONDARY)).append(Component.text(segment, color));
         }
         lines.add(SeleniumComponents.run(title.build(), ProfileClickCommands.info(profile.key()), "Click to view the summary"));
 
@@ -264,7 +264,7 @@ public final class CombatProfileView {
 
         final List<Component> children = new ArrayList<>();
         for (final String child : CombatProfileView.children(CombatProfileEditor.sections(shown.tree), section)) {
-            children.add(SeleniumComponents.sectionButton(ProfileSection.capitalize(CombatProfileView.name(child)), color, ProfileClickCommands.info(profile.key(), child), "View " + child));
+            children.add(SeleniumComponents.sectionButton(Component.text(ProfileSection.capitalize(CombatProfileView.name(child)), color), ProfileClickCommands.info(profile.key(), child), "View " + child));
         }
         final List<Component> buttons = new ArrayList<>(SeleniumComponents.wrap(children));
 

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.command.CommandSender;
@@ -40,12 +41,6 @@ public final class SeleniumComponents {
      * Lines an editor page takes at least, short pages are padded between their content and their buttons
      */
     public static final int MIN_PAGE_HEIGHT = 9;
-
-    /**
-     * How far gradients lighten a color toward white, low enough that 1.8 clients map every
-     * character to the same legacy color
-     */
-    private static final float GRADIENT_LIGHTEN = 0.12F;
 
     private static final String INDENT = " ";
     // Entries of a list sit two spaces deeper than the rows holding them, one space is barely visible
@@ -204,45 +199,24 @@ public final class SeleniumComponents {
     }
 
     /**
-     * Button of a profile section, the label is a gradient of the section's color and the brackets use the color itself
+     * Button of a profile section, the brackets are dark gray so the label stands out
      *
      * @param label label, without brackets
-     * @param color color of the top level section
      * @param command command, with the leading slash
      * @param hover hover
      * @return button
      */
-    public static Component sectionButton(final String label, final TextColor color, final String command, final String hover) {
+    public static Component sectionButton(final Component label, final String command, final String hover) {
         final Component button = Component.text()
-            .append(Component.text("[", color))
-            .append(SeleniumComponents.gradient(label, color))
-            .append(Component.text("]", color))
+            .append(Component.text("[", NamedTextColor.DARK_GRAY))
+            .append(label)
+            .append(Component.text("]", NamedTextColor.DARK_GRAY))
             .build();
         return SeleniumComponents.run(button, command, hover);
     }
 
     public static TextComponent bracketed(final ButtonLabel label, final TextColor color) {
         return Component.text("[" + label.text() + "]", color);
-    }
-
-    /**
-     * Text going from a color to a lighter tone of it in the middle and back
-     *
-     * @param text text
-     * @param color base color
-     * @return gradient
-     */
-    public static Component gradient(final String text, final TextColor color) {
-        final TextColor light = TextColor.lerp(SeleniumComponents.GRADIENT_LIGHTEN, color, SeleniumMessages.WHITE);
-        final int length = text.length();
-        final TextComponent.Builder gradient = Component.text();
-        for (int i = 0; i < length; i++) {
-            final float position = length == 1 ? 0.0F : (float) i / (length - 1);
-            // 0 at both ends, 1 in the middle
-            final float weight = 1.0F - Math.abs(2.0F * position - 1.0F);
-            gradient.append(Component.text(text.charAt(i), TextColor.lerp(weight, color, light)));
-        }
-        return gradient.build();
     }
 
     /**
