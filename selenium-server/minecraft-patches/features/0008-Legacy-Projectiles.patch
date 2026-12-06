@@ -25,10 +25,10 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 026a141c02dba7244091aa41d694aa05daf1fabb..b672acad72edc270a5b8d7e9095a057873da799e 100644
+index 99e82a4ffb552dc5311eff300832e996a791b854..19ce938718e17a6feefc9b3014350066e1915684 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2256,6 +2256,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2294,6 +2294,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          return false;
      }
  
@@ -46,10 +46,10 @@ index 026a141c02dba7244091aa41d694aa05daf1fabb..b672acad72edc270a5b8d7e9095a0578
      public boolean onClimbable() {
          return !this.abilities.flying && super.onClimbable();
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd8669b6cd76 100644
+index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018ef18d16f 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -318,6 +318,12 @@ public class FishingHook extends Projectile {
+@@ -319,6 +319,12 @@ public class FishingHook extends Projectile {
              this.reapplyPosition();
          }
      }
@@ -62,7 +62,7 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd86
  
      private boolean shouldStopFishing(final Player owner) {
          if (owner.canInteractWithLevel()) {
-@@ -335,20 +341,22 @@ public class FishingHook extends Projectile {
+@@ -336,20 +342,22 @@ public class FishingHook extends Projectile {
      }
  
      private void checkCollision() {
@@ -87,7 +87,7 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd86
          }
      }
  
-@@ -562,7 +570,7 @@ public class FishingHook extends Projectile {
+@@ -563,7 +571,7 @@ public class FishingHook extends Projectile {
                  this.pullEntity(this.hookedIn);
                  CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)owner, rod, this, Collections.emptyList());
                  this.level().broadcastEntityEvent(this, EntityEvent.FISHING_ROD_REEL_IN);
@@ -96,7 +96,7 @@ index f5e9751e734f8cd84e6555742bbd4e33af91ddff..0835aacdbda785f13fd5e4a2d0d4bd86
                  } // Paper - re-check to see if there is a hooked entity
              } else if (this.nibble > 0) {
                  LootParams params = new LootParams.Builder((ServerLevel)this.level())
-@@ -652,6 +660,11 @@ public class FishingHook extends Projectile {
+@@ -653,6 +661,11 @@ public class FishingHook extends Projectile {
      public void pullEntity(final Entity entity) {
          Entity owner = this.getOwner();
          if (owner != null && entity.canSimulateMovement()) {

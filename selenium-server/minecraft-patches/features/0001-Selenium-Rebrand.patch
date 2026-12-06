@@ -18,7 +18,7 @@ index 65dfd3729478be2a5a73bfda1e1f4b55b1372a7e..2ddfb77b1b7966b5edf08b93db9a0d79
      public CrashReport(final String title, final Throwable t) {
          this.title = title;
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index cb49fb5f176e907250386b5a656deca087fc1536..53d37a6d4eafb1d9131d41289848b6d259938fa8 100644
+index 808060ccb1d9bb2d6e4d70aac1caa465048806be..aeea01eb8e493285c73224ff614b97542fc686dd 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -110,7 +110,7 @@ public class Main {
@@ -51,10 +51,10 @@ index cb49fb5f176e907250386b5a656deca087fc1536..53d37a6d4eafb1d9131d41289848b6d2
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index d80da3be66d4e0c4b4db13fb83d6b6dd523f60b9..9f7f24e22f17ad5d9ee1995c4ad07b68fa42784b 100644
+index 0991d30d24499050c3732878dc5b83502e17781d..4df32a9d2cbeee272bcf24ec54756a1aa8c17f74 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1283,7 +1283,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1285,7 +1285,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // Paper end - Add onboarding message for initial server start
              // Paper start - Improve outdated version checking
              if (System.getProperty("paper.disableStartupVersionCheck") == null && io.papermc.paper.configuration.GlobalConfiguration.get().updateChecker.enabled) {

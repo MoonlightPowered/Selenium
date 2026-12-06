@@ -11,7 +11,7 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b34ebc7748 100644
+index 98d556a91d6edaba606cd857f4aae3e0c5985ec0..7a793970f9c7cc5bc8720d0d23b05ce00bd087a3 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1481,6 +1481,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -22,7 +22,7 @@ index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b3
          // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to get amount
          if (false && source.is(DamageTypeTags.IS_FREEZING) && this.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
              damage *= 5.0F;
-@@ -1509,6 +1510,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1510,6 +1511,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -30,7 +30,7 @@ index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b3
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
-@@ -1538,19 +1540,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1539,19 +1541,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.resolvePlayerResponsibleForDamage(source);
          if (tookFullDamage) {
              BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
@@ -53,7 +53,7 @@ index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b3
              }
          }
  
-@@ -1566,7 +1568,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1567,7 +1569,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              this.playSecondaryHurtSound(source);
          }
  
@@ -62,7 +62,7 @@ index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b3
          if (success) {
              this.lastDamageSource = source;
              this.lastDamageStamp = this.level().getGameTime();
-@@ -1654,7 +1656,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1655,7 +1657,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  float damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
                  if (!dryRun) { // Paper
                  blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
@@ -71,7 +71,7 @@ index 48be7ab7462e8c2bb6a8c36a4b5c96f458dcdc49..1432b7fc75656c4141f9f667117ae0b3
                      this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
                  }
                  } // Paper
-@@ -1713,7 +1715,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1714,7 +1716,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (blocksAttacks == null) return;
  
          blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);

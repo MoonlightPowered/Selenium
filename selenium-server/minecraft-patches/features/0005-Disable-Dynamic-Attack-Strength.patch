@@ -32,10 +32,10 @@ index 703da05c356f1d4aa260c4eab9c4c1c7f3b4b865..b025df88898f2f1bc91e13dd50fb8186
      public PacketType<ClientboundUpdateAttributesPacket> type() {
          return GamePacketTypes.CLIENTBOUND_UPDATE_ATTRIBUTES;
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index e46f95b19da1c14f240ec6697f22b5e220e0a835..dfc91b7edad388e5897ba9412576a9eeb5a4af59 100644
+index 48eaad3bf8093d921812a126a9414b23d1fd5bf8..3a1eda71733d428c6d05d61706c3bce282258ac4 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -376,7 +376,7 @@ public class ServerEntity {
+@@ -433,7 +433,7 @@ public class ServerEntity {
                      ((ServerPlayer) this.entity).getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }
                  // CraftBukkit end
@@ -44,7 +44,7 @@ index e46f95b19da1c14f240ec6697f22b5e220e0a835..dfc91b7edad388e5897ba9412576a9ee
              }
          }
  
-@@ -445,7 +445,7 @@ public class ServerEntity {
+@@ -502,7 +502,7 @@ public class ServerEntity {
                      serverPlayer.getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }
                  // CraftBukkit end
@@ -73,10 +73,10 @@ index f417a0bc6212fc242aa21c0b28dbd39112e45cc8..ab488c7e028dd0a5696e56a2cd7e749c
      public Set<AttributeInstance> getAttributesToSync() {
          return this.attributesToSync;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 9605376c4b94b47827938d1c14434012cd463ec1..6c961477fa6fdcd369b00d9c354723a0b157d97b 100644
+index 77c65bdf5f98c425ae1e94bbcfe407c2df755efe..99e82a4ffb552dc5311eff300832e996a791b854 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1134,6 +1134,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1172,6 +1172,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      private boolean isSweepAttack(final boolean fullStrengthAttack, final boolean criticalAttack, final boolean knockbackAttack) {
@@ -84,7 +84,7 @@ index 9605376c4b94b47827938d1c14434012cd463ec1..6c961477fa6fdcd369b00d9c354723a0
          if (fullStrengthAttack && !criticalAttack && !knockbackAttack && this.onGround()) {
              double approximateSpeedSq = this.getKnownMovement().horizontalDistanceSqr();
              double maxSpeedForSweepAttack = this.getSpeed() * 2.5;
-@@ -1992,16 +1993,19 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2030,16 +2031,19 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      public float getCurrentItemAttackStrengthDelay() {
@@ -104,7 +104,7 @@ index 9605376c4b94b47827938d1c14434012cd463ec1..6c961477fa6fdcd369b00d9c354723a0
          return Mth.clamp((this.attackStrengthTicker + a) / this.getCurrentItemAttackStrengthDelay(), 0.0F, 1.0F);
      }
  
-@@ -2266,6 +2270,13 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2304,6 +2308,13 @@ public abstract class Player extends Avatar implements ContainerUser {
              .add("permission", printPlayerPermissions(this.permissions()))
              .toString();
      }
