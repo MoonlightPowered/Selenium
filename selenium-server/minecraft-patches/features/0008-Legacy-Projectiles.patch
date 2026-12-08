@@ -25,10 +25,10 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 99e82a4ffb552dc5311eff300832e996a791b854..19ce938718e17a6feefc9b3014350066e1915684 100644
+index 395643094aa64aa1a0d61532b1036f34c3dddc9a..3632176efe532569553ee0abb57ae33e1e02b01d 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2294,6 +2294,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2326,6 +2326,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          return false;
      }
  
@@ -46,10 +46,10 @@ index 99e82a4ffb552dc5311eff300832e996a791b854..19ce938718e17a6feefc9b3014350066
      public boolean onClimbable() {
          return !this.abilities.flying && super.onClimbable();
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018ef18d16f 100644
+index 51ca1e239e7fb141f3abe36b18bcb4cb91e6a559..0a5f764f6f352a2ccf4f378be7ee5678dceff88f 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -319,6 +319,12 @@ public class FishingHook extends Projectile {
+@@ -318,6 +318,12 @@ public class FishingHook extends Projectile {
              this.reapplyPosition();
          }
      }
@@ -62,7 +62,7 @@ index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018
  
      private boolean shouldStopFishing(final Player owner) {
          if (owner.canInteractWithLevel()) {
-@@ -336,20 +342,22 @@ public class FishingHook extends Projectile {
+@@ -335,20 +341,22 @@ public class FishingHook extends Projectile {
      }
  
      private void checkCollision() {
@@ -87,7 +87,7 @@ index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018
          }
      }
  
-@@ -563,7 +571,7 @@ public class FishingHook extends Projectile {
+@@ -562,7 +570,7 @@ public class FishingHook extends Projectile {
                  this.pullEntity(this.hookedIn);
                  CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer)owner, rod, this, Collections.emptyList());
                  this.level().broadcastEntityEvent(this, EntityEvent.FISHING_ROD_REEL_IN);
@@ -96,7 +96,7 @@ index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018
                  } // Paper - re-check to see if there is a hooked entity
              } else if (this.nibble > 0) {
                  LootParams params = new LootParams.Builder((ServerLevel)this.level())
-@@ -653,6 +661,11 @@ public class FishingHook extends Projectile {
+@@ -652,6 +660,11 @@ public class FishingHook extends Projectile {
      public void pullEntity(final Entity entity) {
          Entity owner = this.getOwner();
          if (owner != null && entity.canSimulateMovement()) {
@@ -106,23 +106,23 @@ index d472256cb8ede13d2b5ec3af781f22af3ad5f015..4f4d43f2095e765e0f56f435c8a45018
 +            if (true) return;
 +            // Selenium end - Legacy fishing hook pull
              Vec3 delta = new Vec3(owner.getX() - this.getX(), owner.getY() - this.getY(), owner.getZ() - this.getZ()).scale(0.1);
-             entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
+             entity.addDeltaMovement(delta);
          }
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 8a1ca643dbb2977d8e0b1e41199fd91b439592f6..8a68d03681a68c0e0350c6a3a961d1bfad3181a7 100644
+index 96030d640ff34482d3a4dd80aaff225bd5a99d28..e6bc5d288c278910530cc73bb82aa4720e8e243f 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -184,7 +184,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
-             return owner.getRootVehicle()
-                 .getSelfAndPassengers()
-                 .filter(EntitySelector.CAN_BE_PICKED)
--                .noneMatch(entity -> aabb.intersects(entity.getBoundingBox()));
-+                .noneMatch(entity -> aabb.intersects(entity.selenium$getProjectileHitbox())); // Selenium
+@@ -182,7 +182,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+         Entity owner = this.getOwner();
+         if (owner != null) {
+             AABB aabb = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(1.0);
+-            return owner.getRootVehicle().getSelfAndPassengers().noneMatch(entity -> aabb.intersects(entity.getBoundingBox()));
++            return owner.getRootVehicle().getSelfAndPassengers().noneMatch(entity -> aabb.intersects(entity.selenium$getProjectileHitbox())); // Selenium
          } else {
              return true;
          }
 diff --git a/net/minecraft/world/entity/projectile/ProjectileUtil.java b/net/minecraft/world/entity/projectile/ProjectileUtil.java
-index ae6d6c148cc80e4cb8708780dcdea46b4aaf9ad4..886fef49d8476c2a7b467fe427731bd7a08d0fd8 100644
+index 7057281229ad52f9da7d555ffc56dc858c2862b5..f03bf93eecfdbb81e6cc52b04463acf1228bc86b 100644
 --- a/net/minecraft/world/entity/projectile/ProjectileUtil.java
 +++ b/net/minecraft/world/entity/projectile/ProjectileUtil.java
 @@ -175,7 +175,7 @@ public final class ProjectileUtil {
@@ -153,10 +153,10 @@ index ae6d6c148cc80e4cb8708780dcdea46b4aaf9ad4..886fef49d8476c2a7b467fe427731bd7
                              collector.add(new EntityHitResult(entity, projectSurfaceHitLocation ? surfaceHit.get() : outsideHitPosition));
                          }
 diff --git a/net/minecraft/world/entity/projectile/ThrowableProjectile.java b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f02a4e22ee 100644
+index a79e996e7a9f7987376f4cd6b12657832e828c82..fab8a4698494a0c47862b505be1b5217d73d8721 100644
 --- a/net/minecraft/world/entity/projectile/ThrowableProjectile.java
 +++ b/net/minecraft/world/entity/projectile/ThrowableProjectile.java
-@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
+@@ -9,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
  
  public abstract class ThrowableProjectile extends Projectile {
      private static final float MIN_CAMERA_DISTANCE_SQUARED = 12.25F;
@@ -164,7 +164,7 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f0
  
      protected ThrowableProjectile(final EntityType<? extends ThrowableProjectile> type, final Level level) {
          super(type, level);
-@@ -42,10 +43,9 @@ public abstract class ThrowableProjectile extends Projectile {
+@@ -41,10 +42,9 @@ public abstract class ThrowableProjectile extends Projectile {
  
      @Override
      public void tick() {
@@ -177,7 +177,7 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f0
          Vec3 newPosition;
          if (result.getType() != HitResult.Type.MISS) {
              newPosition = result.getLocation();
-@@ -55,12 +55,24 @@ public abstract class ThrowableProjectile extends Projectile {
+@@ -54,12 +54,24 @@ public abstract class ThrowableProjectile extends Projectile {
  
          this.setPos(newPosition);
          this.updateRotation();
@@ -203,10 +203,10 @@ index 6e3159849f30171e3828fa9301f3703786f6966b..05a1ba1709fad25688f05de2b08614f0
      private void applyInertia() {
          Vec3 movement = this.getDeltaMovement();
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be916125fbe 100644
+index e2435591dce57f2e2ac172d5bd00c90adf11d4de..44d405babc82fd1d4abae0b67c09d6b2ea8a72ab 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -77,6 +77,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -76,6 +76,7 @@ public abstract class AbstractArrow extends Projectile {
      private @Nullable List<Entity> piercedAndKilledEntities;
      private ItemStack pickupItemStack = this.getDefaultPickupItem();
      public @Nullable ItemStack firedFromWeapon = null;
@@ -214,7 +214,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
  
      protected AbstractArrow(final EntityType<? extends AbstractArrow> type, final Level level) {
          super(type, level);
-@@ -107,6 +108,17 @@ public abstract class AbstractArrow extends Projectile {
+@@ -106,6 +107,17 @@ public abstract class AbstractArrow extends Projectile {
          }
  
          this.setPos(x, y, z);
@@ -232,7 +232,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
          if (firedFromWeapon != null && level instanceof ServerLevel serverLevel) {
              if (firedFromWeapon.isEmpty()) {
                  throw new IllegalArgumentException("Invalid weapon firing an arrow");
-@@ -127,7 +139,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -126,7 +138,7 @@ public abstract class AbstractArrow extends Projectile {
          final ItemStack pickupItemStack,
          final @Nullable ItemStack firedFromWeapon
      ) {
@@ -241,7 +241,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
          // this.setOwner(mob); // SPIGOT-7744 - Moved to the above constructor
      }
  
-@@ -231,6 +243,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -230,6 +242,7 @@ public abstract class AbstractArrow extends Projectile {
              final io.papermc.paper.configuration.type.number.IntOr.Disabled maxArrowDespawnInvulnerability = this.level().paperConfig().entities.spawning.maxArrowDespawnInvulnerability;
              if (maxArrowDespawnInvulnerability.enabled() && this.tickCount > maxArrowDespawnInvulnerability.intValue()) this.tickDespawn();
              // Paper end - tick life regardless after X seconds
@@ -249,7 +249,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
              this.inGroundTime = 0;
              Vec3 originalPosition = this.position();
              if (this.isInWater()) {
-@@ -322,6 +335,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -321,6 +334,7 @@ public abstract class AbstractArrow extends Projectile {
                  if (this.getPierceLevel() > 0 && deflection == ProjectileDeflection.NONE) {
                      continue;
                  }
@@ -257,7 +257,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
                  break;
              }
          }
-@@ -392,6 +406,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -373,6 +387,7 @@ public abstract class AbstractArrow extends Projectile {
              this.life = 0;
          }
          // Paper end - Fix loophole for arrow immunity
@@ -265,7 +265,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
      }
  
      public boolean isInGround() {
-@@ -628,7 +643,7 @@ public abstract class AbstractArrow extends Projectile {
+@@ -609,7 +624,7 @@ public abstract class AbstractArrow extends Projectile {
  
      protected Collection<EntityHitResult> findHitEntities(final Vec3 from, final Vec3 to) {
          return ProjectileUtil.getManyEntityHitResult(
@@ -274,7 +274,7 @@ index 90e2796df4ece63b32c93eb34188b66a139c0a0f..a73cf90fddbdf82fad3ba4370ad56be9
          );
      }
  
-@@ -638,6 +653,12 @@ public abstract class AbstractArrow extends Projectile {
+@@ -619,6 +634,12 @@ public abstract class AbstractArrow extends Projectile {
              && super.canHitEntity(entity)
              && (this.piercingIgnoreEntityIds == null || !this.piercingIgnoreEntityIds.contains(entity.getId()));
      }
@@ -301,10 +301,10 @@ index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c9
      }
  
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 3c83b15f6e9fce5f5dd9cb2394987e545b79b0d4..aba0618a68f024bda3d7a9080f2b4bfbe9387296 100644
+index e6a8769f5b98978e126a1cc623db7aa43009e40e..d3a6801be2e06418f025edc713c3b6ec2605df90 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -267,6 +267,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -268,6 +268,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              super.tick();
          }
      }

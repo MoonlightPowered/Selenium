@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -841,6 +_,11 @@
+@@ -832,6 +_,11 @@
      }
  
      public @Nullable ItemEntity drop(final ItemStack itemStack, final boolean thrownFromHand, final Prediction prediction, final boolean randomly, final boolean callEvent, final java.util.function.@Nullable Consumer<org.bukkit.entity.Item> entityOperation) {
@@ -12,7 +12,7 @@
          // Paper end - Extend dropItem API
          if (itemStack.isEmpty()) {
              return null;
-@@ -851,7 +_,7 @@
+@@ -842,7 +_,7 @@
              return null;
          }
  
@@ -21,7 +21,7 @@
          if (entity != null) {
              // CraftBukkit start - fire PlayerDropItemEvent
              if (entityOperation != null) entityOperation.accept((org.bukkit.entity.Item) entity.getBukkitEntity());
-@@ -1587,6 +_,7 @@
+@@ -1603,6 +_,7 @@
      }
  
      public void dealDefaultKnockback(final DamageSource source, final float damage, final boolean blocked) {
@@ -29,7 +29,7 @@
          double xd = 0.0;
          double zd = 0.0;
          if (source.getDirectEntity() instanceof Projectile projectile) {
-@@ -1607,7 +_,7 @@
+@@ -1623,7 +_,7 @@
          }
          // Paper end - Check distance in entity interactions
  
@@ -38,7 +38,7 @@
          if (!blocked) {
              this.indicateDamage(xd, zd);
          }
-@@ -1764,7 +_,7 @@
+@@ -1787,7 +_,7 @@
  
      protected void blockedByItem(final LivingEntity defender, final DamageSource source, final float damage, final boolean fullyBlocked) {
          if (!fullyBlocked) {
@@ -47,7 +47,7 @@
          }
      }
  
-@@ -2087,8 +_,14 @@
+@@ -2125,8 +_,14 @@
      }
  
      public void knockback(double power, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) { // Paper - knockback events
@@ -64,7 +64,7 @@
              // this.needsSync = true; // Paper - moved down
              Vec3 deltaMovement = this.getDeltaMovement();
  
-@@ -2097,15 +_,15 @@
+@@ -2135,15 +_,15 @@
                  zd = (this.random.nextDouble() - this.random.nextDouble()) * 0.01;
              }
  
@@ -83,7 +83,7 @@
              if (event.isCancelled()) {
                  return;
              }
-@@ -2117,12 +_,22 @@
+@@ -2155,12 +_,22 @@
      }
  
      public void knockback(final double power, final double xd, final double zd, final DamageSource source, final float damage) {
@@ -108,7 +108,7 @@
          // Paper end - knockback events
      }
  
-@@ -3391,9 +_,16 @@
+@@ -3418,9 +_,16 @@
      public void causeExtraKnockback(
          final Entity target, final float knockback, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
      ) {
@@ -128,7 +128,7 @@
              );
              this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
          }
-@@ -3541,8 +_,11 @@
+@@ -3568,8 +_,11 @@
              boolean dealtDamage = dealsDamage && target.hurtServer(serverLevel, damageSource, postEnchantmentDamage);
              affected |= dealtDamage;
              if (dealsKnockback) {
@@ -142,7 +142,7 @@
              }
  
              if (dismounts && target.isPassenger() && !target.is(EntityTypeTags.CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE)) {
-@@ -4188,6 +_,30 @@
+@@ -4201,6 +_,30 @@
          }
      }
  

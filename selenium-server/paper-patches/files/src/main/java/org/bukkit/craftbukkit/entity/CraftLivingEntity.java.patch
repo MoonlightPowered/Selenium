@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-@@ -1041,10 +_,18 @@
+@@ -1045,10 +_,18 @@
          throw new UnsupportedOperationException("Cannot set the hurt direction on a non player");
      }
  

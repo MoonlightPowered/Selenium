@@ -1,10 +1,10 @@
 --- a/net/minecraft/server/ReloadableServerResources.java
 +++ b/net/minecraft/server/ReloadableServerResources.java
-@@ -47,6 +_,7 @@
-         io.papermc.paper.command.PaperCommands.registerCommands(); // Paper
+@@ -53,6 +_,7 @@
+         io.papermc.paper.command.PaperCommands.registerCommands();
          gg.pufferfish.pufferfish.PufferfishCommand.init(); // Pufferfish - Config and command
          gg.pufferfish.pufferfish.flare.FlareCommand.init(); // Pufferfish - Config and command
 +        com.moonlightpowered.selenium.command.SeleniumCommand.init(); // Selenium - Config and command
-         this.advancements = new ServerAdvancementManager(loadingContext.lookupWithUpdatedTags());
-         this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
-     }
+         // Paper - Brigadier Command API - use modern alias registration
+         this.advancements = new ServerAdvancementManager(fullRegistries);
+         this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, fullRegistries, enabledFeatures, this.commands.parseBox());

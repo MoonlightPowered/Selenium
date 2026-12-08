@@ -11,18 +11,18 @@ At this moment, this only restores the mechanic, we still have to make the behav
   how it used to work in 1.8
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 98d556a91d6edaba606cd857f4aae3e0c5985ec0..7a793970f9c7cc5bc8720d0d23b05ce00bd087a3 100644
+index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a3abac196 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1481,6 +1481,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
-         float damageBlocked = this.applyItemBlocking(level, source, damage, true); // Paper
-         // damage -= damageBlocked; // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to allow modification
-         boolean blocked = damageBlocked > 0.0F;
+@@ -1498,6 +1498,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         if (false && blocked) { // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to allow modification
+             damage -= damageBlocked.get();
+         }
 +        final boolean selenium$blockedShield = blocked && !(itemInUse.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem); // Selenium
          // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to get amount
          if (false && source.is(DamageTypeTags.IS_FREEZING) && this.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
              damage *= 5.0F;
-@@ -1510,6 +1511,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1527,6 +1528,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -30,7 +30,7 @@ index 98d556a91d6edaba606cd857f4aae3e0c5985ec0..7a793970f9c7cc5bc8720d0d23b05ce0
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
-@@ -1539,19 +1541,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1556,19 +1558,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.resolvePlayerResponsibleForDamage(source);
          if (tookFullDamage) {
              BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
@@ -46,32 +46,33 @@ index 98d556a91d6edaba606cd857f4aae3e0c5985ec0..7a793970f9c7cc5bc8720d0d23b05ce0
                  this.markHurt();
              }
  
-             boolean fullyBlocked = blocked && damage <= 0.0F;
+-            boolean fullyBlocked = blocked && damage <= 0.0F;
++            boolean fullyBlocked = selenium$blockedShield && damage <= 0.0F; // Selenium
              if (!source.is(DamageTypeTags.NO_KNOCKBACK) && !fullyBlocked) {
 -                this.dealDefaultKnockback(source, damage, blocked);
 +                this.dealDefaultKnockback(source, damage, selenium$blockedShield); // Selenium
              }
          }
  
-@@ -1567,7 +1569,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1584,7 +1586,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              this.playSecondaryHurtSound(source);
          }
  
 -        boolean success = !blocked; // CraftBukkit - Ensure to return false if damage is blocked
 +        boolean success = !selenium$blockedShield; // CraftBukkit - Ensure to return false if damage is blocked // Selenium
          if (success) {
-             this.lastDamageSource = source;
-             this.lastDamageStamp = this.level().getGameTime();
-@@ -1655,7 +1657,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
-                 float damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
+             this.setLastDamageSource(source);
+ 
+@@ -1674,7 +1676,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 Optional<Float> damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
                  if (!dryRun) { // Paper
-                 blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);
--                if (damageBlocked > 0.0F && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions
-+                if (damageBlocked > 0.0F && !(blockingWith.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem) && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions // Selenium
-                     this.blockUsingItem(level, livingEntity, source, damage, damageBlocked >= damage);
+                 blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked.orElse(0.0F));
+-                if (damageBlocked.isPresent() && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions
++                if (damageBlocked.isPresent() && !(blockingWith.getItem() instanceof com.moonlightpowered.selenium.world.item.SwordItem) && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity && livingEntity.distanceToSqr(this) <= Mth.square(200.0)) { // Paper - Fix shield disable inconsistency & Check distance in entity interactions // Selenium
+                     this.blockUsingItem(level, livingEntity, source, damage, damageBlocked.get() >= damage);
                  }
                  } // Paper
-@@ -1714,7 +1716,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1733,7 +1735,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (blocksAttacks == null) return;
  
          blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);

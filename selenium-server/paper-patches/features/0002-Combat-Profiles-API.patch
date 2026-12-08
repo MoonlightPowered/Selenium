@@ -5,12 +5,12 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 549864ac47c1a6805403ee56fc110d09da2a01c3..4c4850673b3ee39ed9958f5fa52177dc80326aaf 100644
+index a4874a39e67f510477061039935002f9c862996d..f2daacc5425b540f290de934c68e09c8ff88a931 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2972,4 +2972,22 @@ public final class CraftServer implements Server {
-     public void allowPausing(final Plugin plugin, final boolean value) {
-         this.console.addPluginAllowingSleep(plugin.getName(), value);
+@@ -2869,4 +2869,22 @@ public final class CraftServer implements Server {
+     public String getContact() {
+         return this.console.statusContactDetails();
      }
 +    // Selenium start - Combat Profiles API
 +    @Override
@@ -32,10 +32,10 @@ index 549864ac47c1a6805403ee56fc110d09da2a01c3..4c4850673b3ee39ed9958f5fa52177dc
 +    // Selenium end - Combat Profiles API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-index 6f013ccc0c84ad6308614b94ec0736b5d4fdab42..9c3efd75a0952f609ec987fba660a92a51da259b 100644
+index da5585121e6bdaefdbbed8de6b73196921c22b57..e2164dbcf19134f139ee75f53c1707af988053a5 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
-@@ -105,6 +105,7 @@ import org.jspecify.annotations.NonNull;
+@@ -107,6 +107,7 @@ import org.jspecify.annotations.NonNull;
  public class CraftLivingEntity extends CraftEntity implements LivingEntity {
  
      private CraftEntityEquipment equipment;
@@ -43,7 +43,7 @@ index 6f013ccc0c84ad6308614b94ec0736b5d4fdab42..9c3efd75a0952f609ec987fba660a92a
  
      public CraftLivingEntity(final CraftServer server, final net.minecraft.world.entity.LivingEntity entity) {
          super(server, entity);
-@@ -1164,4 +1165,16 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+@@ -1168,4 +1169,16 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
          manager.untrackWaypoint(getHandle());
          manager.trackWaypoint(getHandle());
      }

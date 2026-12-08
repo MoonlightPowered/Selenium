@@ -5,27 +5,27 @@ Subject: [PATCH] Restore Legacy Consumables
 
 
 diff --git a/net/minecraft/world/effect/MobEffects.java b/net/minecraft/world/effect/MobEffects.java
-index 6ff87b95edad31dc3d1f548a58c72e32ca0e5614..36ddc02d7172a3c1b6888b7243bf07e1d80eb645 100644
+index f79bb7d66c38a20ce84abc28e66f7b7927eaab3d..e22f914ac910eb3ade80de5b0f3e8004515528bb 100644
 --- a/net/minecraft/world/effect/MobEffects.java
 +++ b/net/minecraft/world/effect/MobEffects.java
-@@ -43,7 +43,7 @@ public class MobEffects {
+@@ -44,7 +44,7 @@ public class MobEffects {
      public static final Holder<MobEffect> STRENGTH = register(
-         "strength",
+         MobEffectIds.STRENGTH,
          new MobEffect(MobEffectCategory.BENEFICIAL, 16762624)
 -            .addAttributeModifier(Attributes.ATTACK_DAMAGE, Identifier.withDefaultNamespace("effect.strength"), 3.0, AttributeModifier.Operation.ADD_VALUE)
 +            .addAttributeModifier(Attributes.ATTACK_DAMAGE, Identifier.withDefaultNamespace("effect.strength"), 1.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL) // Selenium - Legacy Strength Effect
      );
-     public static final Holder<MobEffect> INSTANT_HEALTH = register("instant_health", new HealOrHarmMobEffect(MobEffectCategory.BENEFICIAL, 16262179, false));
-     public static final Holder<MobEffect> INSTANT_DAMAGE = register("instant_damage", new HealOrHarmMobEffect(MobEffectCategory.HARMFUL, 11101546, true));
-@@ -75,7 +75,7 @@ public class MobEffects {
+     public static final Holder<MobEffect> INSTANT_HEALTH = register(
+         MobEffectIds.INSTANT_HEALTH, new HealOrHarmMobEffect(MobEffectCategory.BENEFICIAL, 16262179, false)
+@@ -82,7 +82,7 @@ public class MobEffects {
      public static final Holder<MobEffect> WEAKNESS = register(
-         "weakness",
+         MobEffectIds.WEAKNESS,
          new MobEffect(MobEffectCategory.HARMFUL, 4738376)
 -            .addAttributeModifier(Attributes.ATTACK_DAMAGE, Identifier.withDefaultNamespace("effect.weakness"), -4.0, AttributeModifier.Operation.ADD_VALUE)
 +            .addAttributeModifier(Attributes.ATTACK_DAMAGE, Identifier.withDefaultNamespace("effect.weakness"), -0.5, AttributeModifier.Operation.ADD_VALUE) // Selenium - Legacy Weakness Effect
      );
-     public static final Holder<MobEffect> POISON = register("poison", new PoisonMobEffect(MobEffectCategory.HARMFUL, 8889187));
-     public static final Holder<MobEffect> WITHER = register("wither", new WitherMobEffect(MobEffectCategory.HARMFUL, 7561558));
+     public static final Holder<MobEffect> POISON = register(MobEffectIds.POISON, new PoisonMobEffect(MobEffectCategory.HARMFUL, 8889187));
+     public static final Holder<MobEffect> WITHER = register(MobEffectIds.WITHER, new WitherMobEffect(MobEffectCategory.HARMFUL, 7561558));
 diff --git a/net/minecraft/world/item/component/Consumables.java b/net/minecraft/world/item/component/Consumables.java
 index 402eef3ae39f113368741e7b521a156309a8275b..56ec9470fe3b1acfa25af6df5c68df808c05a71a 100644
 --- a/net/minecraft/world/item/component/Consumables.java

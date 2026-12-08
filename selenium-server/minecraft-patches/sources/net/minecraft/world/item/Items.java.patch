@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/Items.java
 +++ b/net/minecraft/world/item/Items.java
-@@ -1661,55 +_,55 @@
+@@ -1621,55 +_,55 @@
      );
      public static final Item NETHERITE_SCRAP = registerItem(ItemIds.NETHERITE_SCRAP, new Item.Properties().fireResistant());
      public static final Item WOODEN_SWORD = registerItem(
@@ -84,7 +84,7 @@
      public static final Item NETHERITE_HOE = registerItem(ItemIds.NETHERITE_HOE, new Item.Properties().hoe(ToolMaterial.NETHERITE, -4.0F, 0.0F).fireResistant());
      public static final Item STICK = registerItem(ItemIds.STICK, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
      public static final Item MUSHROOM_STEW = registerItem(
-@@ -2129,7 +_,7 @@
+@@ -2135,7 +_,7 @@
      public static final Item CHICKEN = registerItem(ItemIds.CHICKEN, new Item.Properties().food(Foods.CHICKEN, Consumables.CHICKEN));
      public static final Item COOKED_CHICKEN = registerItem(ItemIds.COOKED_CHICKEN, new Item.Properties().food(Foods.COOKED_CHICKEN));
      public static final Item ROTTEN_FLESH = registerItem(ItemIds.ROTTEN_FLESH, new Item.Properties().food(Foods.ROTTEN_FLESH, Consumables.ROTTEN_FLESH));

@@ -14,6 +14,7 @@ import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.dedicated.DedicatedServer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
@@ -37,7 +38,7 @@ public final class ReloadSubcommand {
     }
 
     private static int reload(final CommandContext<CommandSourceStack> context) {
-        final MinecraftServer server = MinecraftServer.getServer();
+        final DedicatedServer server = (DedicatedServer) MinecraftServer.getServer();
         final List<Key> failed;
         try {
             SeleniumConfigurations.get().reloadConfigs(server);

@@ -1,10 +1,10 @@
 --- a/net/minecraft/server/Services.java
 +++ b/net/minecraft/server/Services.java
-@@ -47,6 +_,7 @@
-         final java.nio.file.Path legacyConfigPath = ((File) options.valueOf("paper-settings")).toPath();
-         final java.nio.file.Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
-         io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurations.setup(legacyConfigPath, configDirPath, nameCacheDir.toPath(), (File) options.valueOf("spigot-settings"));
-+        com.moonlightpowered.selenium.SeleniumLifecycle.setupConfigurations(configDirPath); // Selenium - Config and command
+@@ -45,6 +_,7 @@
+         UserNameToIdResolver profileCache = new CachedUserNameToIdResolver(profileRepository, userCacheFile); // Paper
+         // Paper start - load paper config files from cli options
+         io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurationsInitializer.create(options);
++        com.moonlightpowered.selenium.SeleniumLifecycle.setupConfigurations(((File) options.valueOf("paper-settings-directory")).toPath()); // Selenium - Config and command
          PaperServices paperServices = new PaperServices(
              paperConfigurations,
              new io.papermc.paper.profile.PaperFilledProfileCache()

@@ -1,30 +1,27 @@
 package com.moonlightpowered.selenium.configuration;
 
-import com.moonlightpowered.selenium.configuration.serializer.CommentedYamlWriter;
-import com.moonlightpowered.selenium.configuration.serializer.FloatSerializer;
 import com.moonlightpowered.selenium.configuration.serializer.KeySerializer;
+import io.leangen.geantyref.GenericTypeReflector;
 import io.papermc.paper.configuration.ConfigurationPart;
 import io.papermc.paper.configuration.Configurations;
+import io.papermc.paper.configuration.GlobalConfiguration;
 import io.papermc.paper.configuration.PaperConfigurations;
 import io.papermc.paper.configuration.mapping.InnerClassFieldDiscoverer;
+import io.papermc.paper.configuration.serializer.FloatSerializer;
 import io.papermc.paper.configuration.type.number.IntOr;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.gamerules.GameRules;
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
-import org.spongepowered.configurate.ConfigurationOptions;
-import org.spongepowered.configurate.loader.HeaderMode;
 import org.spongepowered.configurate.objectmapping.ObjectMapper;
 import org.spongepowered.configurate.serialize.SerializationException;
 import org.spongepowered.configurate.util.CheckedFunction;
-import org.spongepowered.configurate.yaml.NodeStyle;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
@@ -32,9 +29,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
-import java.util.function.UnaryOperator;
-
-import static io.leangen.geantyref.GenericTypeReflector.erase;
 
 @NullMarked
 public final class SeleniumConfigurations extends Configurations<SeleniumGlobalConfiguration, SeleniumWorldConfiguration> {
@@ -93,10 +87,7 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
 
     @Override
     protected YamlConfigurationLoader.Builder createLoaderBuilder() {
-        return YamlConfigurationLoader.builder()
-            .indent(2)
-            .nodeStyle(NodeStyle.BLOCK)
-            .headerMode(HeaderMode.PRESET)
+        return super.createLoaderBuilder()
             .defaultOptions(options -> options.serializers(serializers -> serializers
                 .register(KeySerializer.INSTANCE)
                 .register(FloatSerializer.INSTANCE)
@@ -117,8 +108,8 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
     }
 
     @Override
-    protected YamlConfigurationLoader.Builder createGlobalLoaderBuilder(final RegistryAccess registryAccess) {
-        return super.createGlobalLoaderBuilder(registryAccess)
+    protected YamlConfigurationLoader.Builder createGlobalLoaderBuilder(final ContextMap contextMap) {
+        return super.createGlobalLoaderBuilder(contextMap)
             .defaultOptions(options -> options.header(GLOBAL_HEADER));
     }
 
@@ -130,7 +121,7 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
 
     @Override
     protected boolean isConfigType(final Type type) {
-        return ConfigurationPart.class.isAssignableFrom(erase(type));
+        return ConfigurationPart.class.isAssignableFrom(GenericTypeReflector.erase(type));
     }
 
     @Override
@@ -144,52 +135,15 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
     }
 
     @Override
-    public SeleniumGlobalConfiguration initializeGlobalConfiguration(final RegistryAccess registryAccess) throws ConfigurateException {
-        final SeleniumGlobalConfiguration configuration = super.initializeGlobalConfiguration(registryAccess);
-        SeleniumGlobalConfiguration.set(configuration);
-        return configuration;
-    }
-
-    @Override
-    protected SeleniumGlobalConfiguration initializeGlobalConfiguration(final RegistryAccess registryAccess, final CheckedFunction<ConfigurationNode, SeleniumGlobalConfiguration, SerializationException> creator) throws ConfigurateException {
-        final SeleniumGlobalConfiguration configuration = super.initializeGlobalConfiguration(registryAccess, creator);
-        this.rewriteWithComments(
-            this.createGlobalLoaderBuilder(registryAccess).defaultOptions(this.applyFactory(this.createGlobalObjectMapperFactoryBuilder().build())),
-            this.globalFolder.resolve(this.globalConfigFileName),
-            this.globalConfigClass,
-            GLOBAL_HEADER
-        );
-        return configuration;
-    }
-
-    @Override
-    public void initializeWorldDefaultsConfiguration(final RegistryAccess registryAccess) throws ConfigurateException {
-        super.initializeWorldDefaultsConfiguration(registryAccess);
-        final ContextMap contextMap = this.createDefaultContextMap(registryAccess).put(FIRST_DEFAULT).build();
-        this.rewriteWithComments(
-            this.createWorldConfigLoaderBuilder(contextMap).defaultOptions(this.applyFactory(this.createWorldObjectMapperFactoryBuilder(contextMap).build())),
-            this.globalFolder.resolve(this.defaultWorldConfigFileName),
-            this.worldConfigClass,
-            WORLD_DEFAULTS_HEADER
-        );
-    }
-
-    // Workaround for configurate dropping node comments
-    private <T> void rewriteWithComments(final YamlConfigurationLoader.Builder builder, final Path file, final Class<T> type, final String header) throws ConfigurateException {
-        final YamlConfigurationLoader loader = builder.path(file).build();
-        final CommentedConfigurationNode node = loader.load();
-        node.set(type, node.require(type));
+    public SeleniumGlobalConfiguration initializeGlobalConfiguration(final DedicatedServer server) throws ConfigurateException {
+        final boolean firstStart = GlobalConfiguration.isFirstStart;
         try {
-            CommentedYamlWriter.write(node, file, header);
-        } catch (final IOException e) {
-            throw new ConfigurateException(node, "Could not write '" + file + "'", e);
+            final SeleniumGlobalConfiguration configuration = super.initializeGlobalConfiguration(server);
+            SeleniumGlobalConfiguration.set(configuration);
+            return configuration;
+        } finally {
+            GlobalConfiguration.isFirstStart = firstStart;
         }
-    }
-
-    private UnaryOperator<ConfigurationOptions> applyFactory(final ObjectMapper.Factory factory) {
-        return options -> options.serializers(builder -> builder
-            .register(this::isConfigType, factory.asTypeSerializer())
-            .registerAnnotatedObjects(factory));
     }
 
     @Override
@@ -202,9 +156,9 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
         }
     }
 
-    public void reloadConfigs(final MinecraftServer server) {
+    public void reloadConfigs(final DedicatedServer server) {
         try {
-            this.initializeGlobalConfiguration(server.registryAccess(), SeleniumConfigurations.reloader(this.globalConfigClass, SeleniumGlobalConfiguration.get()));
+            this.initializeGlobalConfiguration(this.createGlobalContextMap(server).build(), SeleniumConfigurations.reloader(this.globalConfigClass, SeleniumGlobalConfiguration.get()));
             this.initializeWorldDefaultsConfiguration(server.registryAccess());
             for (final ServerLevel level : server.getAllLevels()) {
                 this.createWorldConfig(SeleniumConfigurations.createWorldContextMap(level), SeleniumConfigurations.reloader(this.worldConfigClass, level.seleniumConfig()));

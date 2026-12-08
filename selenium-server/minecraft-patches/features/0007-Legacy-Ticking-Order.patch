@@ -37,39 +37,11 @@ Additional references:
      /docs/logs/01.player-ticking-modern-after.log (Matches legacy)
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
-diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index 25df7d80ed972839855d5cb572f5422a6b73db75..a25588dca2e8b7c905b280e067d5c2603c9e7c7f 100644
---- a/net/minecraft/server/level/ServerChunkCache.java
-+++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -508,7 +508,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
-         if (tickChunks) {
-             ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.level).moonrise$getPlayerChunkLoader().tick(); // Paper - rewrite chunk system
-             this.tickChunks();
--            this.chunkMap.tick();
-         }
- 
-         profiler.popPush("unload");
-diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index b894a587808d403275199b7b91ada9dea80f2399..b5f6c9ce9ea9eda08c18ec93fdc0208812e1f321 100644
---- a/net/minecraft/server/level/ServerLevel.java
-+++ b/net/minecraft/server/level/ServerLevel.java
-@@ -927,6 +927,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
-             this.spigotConfig.currentPrimedTnt = 0; // Spigot
-         }
- 
-+        // Selenium start - Move entity trackers
-+        profiler.push("selenium:tracker");
-+        this.chunkSource.chunkMap.tick();
-+        profiler.pop();
-+        // Selenium end - Move entity trackers
-         profiler.push("entityManagement");
-         // Paper - rewrite chunk system
-         profiler.pop();
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 9a96b713e656c66164c4d9a6b3d413191084ae2c..dee4ffc4a1b2bfb3d3a7152b7b1f55d69c530e0d 100644
+index c4b8e76d57a8df66252ee4446199096c37ee81d5..d5d96f4e46741622a790b8315eb2d6ff3a9348f7 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -372,7 +372,7 @@ public class ServerGamePacketListenerImpl
+@@ -374,7 +374,7 @@ public class ServerGamePacketListenerImpl
              this.ackBlockChangesUpTo = -1;
          }
  
@@ -78,7 +50,7 @@ index 9a96b713e656c66164c4d9a6b3d413191084ae2c..dee4ffc4a1b2bfb3d3a7152b7b1f55d6
              this.keepConnectionAlive();
              this.chatSpamThrottler.tick();
              this.commandSpamThrottler.tick();
-@@ -389,6 +389,25 @@ public class ServerGamePacketListenerImpl
+@@ -391,6 +391,25 @@ public class ServerGamePacketListenerImpl
          }
      }
  
@@ -104,7 +76,7 @@ index 9a96b713e656c66164c4d9a6b3d413191084ae2c..dee4ffc4a1b2bfb3d3a7152b7b1f55d6
      private boolean tickPlayer() {
          this.resetPosition();
          this.player.xo = this.player.getX();
-@@ -1496,6 +1515,7 @@ public class ServerGamePacketListenerImpl
+@@ -1498,6 +1517,7 @@ public class ServerGamePacketListenerImpl
                      if (this.updateAwaitingTeleport()) {
                          this.player.absSnapRotationTo(Mth.wrapDegrees(requestedYRot), Mth.wrapDegrees(requestedXRot));
                      } else {
@@ -112,7 +84,7 @@ index 9a96b713e656c66164c4d9a6b3d413191084ae2c..dee4ffc4a1b2bfb3d3a7152b7b1f55d6
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3833,6 +3853,10 @@ public class ServerGamePacketListenerImpl
+@@ -3838,6 +3858,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;
@@ -124,31 +96,31 @@ index 9a96b713e656c66164c4d9a6b3d413191084ae2c..dee4ffc4a1b2bfb3d3a7152b7b1f55d6
  
      private void handlePlayerKnownMovement(final Vec3 movement) {
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index 8279dde6d89f987babd3ab33708a8e2c8dbdd476..d472256cb8ede13d2b5ec3af781f22af3ad5f015 100644
+index 99053c56da654c74eac003f4d9455d366079771f..51ca1e239e7fb141f3abe36b18bcb4cb91e6a559 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
-@@ -303,13 +303,13 @@ public class FishingHook extends Projectile {
+@@ -302,13 +302,13 @@ public class FishingHook extends Projectile {
                  }
              }
  
 -            if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) {
--                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -this.getDefaultGravity(), 0.0));
+-                this.addDeltaMovement(0.0, -this.getDefaultGravity(), 0.0);
 -            }
  
              this.move(MoverType.SELF, this.getDeltaMovement());
              this.applyEffectsFromBlocks();
              this.updateRotation();
 +            if (!fluidState.is(FluidTags.WATER) && !this.onGround() && this.hookedIn == null) { // Selenium - Moved down 1.8 order is: move -> drag -> gravity, see gravity at EntityFishingHook L361
-+                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -this.getDefaultGravity(), 0.0));
++                this.addDeltaMovement(0.0, -this.getDefaultGravity(), 0.0);
 +            }
              if (this.currentState == FishingHook.FishHookState.FLYING && (this.onGround() || this.horizontalCollision)) {
                  this.setDeltaMovement(Vec3.ZERO);
              }
 diff --git a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-index 82f279c48cf3da6856ad96f753ee1a36dde9c725..90e2796df4ece63b32c93eb34188b66a139c0a0f 100644
+index f7d6a3237e414ccf90d0a12a2d5f30aa9ef55151..e2435591dce57f2e2ac172d5bd00c90adf11d4de 100644
 --- a/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/AbstractArrow.java
-@@ -234,7 +234,6 @@ public abstract class AbstractArrow extends Projectile {
+@@ -233,7 +233,6 @@ public abstract class AbstractArrow extends Projectile {
              this.inGroundTime = 0;
              Vec3 originalPosition = this.position();
              if (this.isInWater()) {
@@ -156,15 +128,15 @@ index 82f279c48cf3da6856ad96f753ee1a36dde9c725..90e2796df4ece63b32c93eb34188b66a
                  this.addBubbleParticles(originalPosition);
              }
  
-@@ -260,6 +259,7 @@ public abstract class AbstractArrow extends Projectile {
-                 yRot = (float)(Mth.atan2(movement.x, movement.z) * 180.0F / (float)Math.PI);
+@@ -259,6 +258,7 @@ public abstract class AbstractArrow extends Projectile {
+                 yRot = (float)(Mth.atan2(movement.x, movement.z) * (180.0F / (float)Math.PI));
              }
  
 +            final boolean selenium$wasInWater = this.isInWater(); // Selenium - stepMoveAndHit might override the water check
-             float xRot = (float)(Mth.atan2(movement.y, movement.horizontalDistance()) * 180.0F / (float)Math.PI);
+             float xRot = (float)(Mth.atan2(movement.y, movement.horizontalDistance()) * (180.0F / (float)Math.PI));
              this.setXRot(lerpRotation(this.getXRot(), xRot));
              this.setYRot(lerpRotation(this.getYRot(), yRot));
-@@ -278,6 +278,11 @@ public abstract class AbstractArrow extends Projectile {
+@@ -277,6 +277,11 @@ public abstract class AbstractArrow extends Projectile {
              if (!this.isInWater()) {
                  this.applyInertia(this.getAirDrag());
              }

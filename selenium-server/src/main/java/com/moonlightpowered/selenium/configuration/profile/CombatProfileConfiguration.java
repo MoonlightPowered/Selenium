@@ -13,10 +13,9 @@ import com.moonlightpowered.selenium.combat.pearl.PearlAssistedBlock;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileType;
-import com.moonlightpowered.selenium.configuration.serializer.CommentedYamlWriter;
-import com.moonlightpowered.selenium.configuration.serializer.FloatSerializer;
 import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.configuration.Configuration;
+import io.papermc.paper.configuration.serializer.FloatSerializer;
 import io.papermc.paper.configuration.type.number.IntOr;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -26,6 +25,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import org.geysermc.configurate.yaml.BlankLineStyle;
+import org.geysermc.configurate.yaml.NodeStyle;
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -34,13 +36,12 @@ import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.ConfigurationOptions;
+import org.spongepowered.configurate.loader.HeaderMode;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.ObjectMapper;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 import org.spongepowered.configurate.objectmapping.meta.PostProcess;
 import org.spongepowered.configurate.serialize.SerializationException;
-import org.spongepowered.configurate.yaml.NodeStyle;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -198,7 +199,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
     }
 
     private static ConfigurationOptions options(final ConfigurationOptions options) {
-        return options.serializers(serializers -> serializers
+        return options.header(HEADER).serializers(serializers -> serializers
             .register(FloatSerializer.INSTANCE)
             .register(IntOr.Disabled.SERIALIZER)
             .registerAnnotatedObjects(MAPPER));
@@ -212,6 +213,9 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         return YamlConfigurationLoader.builder()
             .indent(2)
             .nodeStyle(NodeStyle.BLOCK)
+            .headerMode(HeaderMode.PRESET)
+            .commentsEnabled(true)
+            .blankLineStyle(BlankLineStyle.ROOT_CHILDREN)
             .defaultOptions(CombatProfileConfiguration::options);
     }
 
@@ -235,10 +239,16 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
     public static void write(final ConfigurationNode root, final Path file) throws ConfigurateException {
         try {
             Files.createDirectories(file.getParent());
-            CommentedYamlWriter.write(root, file, HEADER);
         } catch (final IOException e) {
             throw new ConfigurateException(root, "Could not write '" + file + "'", e);
         }
+        for (final ConfigurationNode child : root.childrenMap().values()) {
+            if (child instanceof final CommentedConfigurationNode commented && HEADER.equals(commented.comment())) {
+                commented.comment(null);
+            }
+            break;
+        }
+        CombatProfileConfiguration.loader().path(file).build().save(root);
     }
 
     public CommentedConfigurationNode save() throws SerializationException {

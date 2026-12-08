@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.server.dedicated.DedicatedServer;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.ConfigurateException;
 import java.nio.file.Path;
@@ -34,14 +34,14 @@ public final class SeleniumLifecycle {
     }
 
     /**
-     * Reads the global and world defaults files, once the registries exist
+     * Reads the global and world defaults files, right after Paper reads its own
      *
-     * @param registryAccess registry access
+     * @param server the server
      */
-    public static void initializeConfigurations(final RegistryAccess registryAccess) {
+    public static void initializeConfigurations(final DedicatedServer server) {
         try {
-            SeleniumConfigurations.get().initializeGlobalConfiguration(registryAccess);
-            SeleniumConfigurations.get().initializeWorldDefaultsConfiguration(registryAccess);
+            SeleniumConfigurations.get().initializeGlobalConfiguration(server);
+            SeleniumConfigurations.get().initializeWorldDefaultsConfiguration(server.registryAccess());
         } catch (final ConfigurateException e) {
             throw new RuntimeException("Could not load the Selenium configuration files", e);
         }

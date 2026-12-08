@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -216,6 +_,17 @@
+@@ -214,6 +_,17 @@
          float xd = -Mth.sin(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
          float yd = -Mth.sin((xRot + yOffset) * Mth.DEG_TO_RAD);
          float zd = Mth.cos(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
@@ -18,7 +18,7 @@
          this.shoot(xd, yd, zd, pow, uncertainty);
          Vec3 sourceMovement = source.getKnownMovement();
          // Paper start - allow disabling relative velocity
-@@ -279,6 +_,26 @@
+@@ -301,6 +_,26 @@
              projectile -> projectile.shootFromRotation(source, source.getXRot(), source.getYRot(), yOffset, pow, uncertainty)
          );
      }
@@ -45,7 +45,7 @@
  
      public static <T extends Projectile> T spawnProjectileUsingShoot(
          final Projectile.ProjectileFactory<T> creator,
-@@ -569,6 +_,12 @@
+@@ -591,6 +_,12 @@
      }
  
      public DoubleDoubleImmutablePair calculateHorizontalHurtKnockbackDirection(final LivingEntity hurtEntity, final DamageSource damageSource) {
