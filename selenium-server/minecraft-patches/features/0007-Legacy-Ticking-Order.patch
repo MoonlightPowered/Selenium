@@ -9,6 +9,8 @@ There have been 2 significant changes to the ticking order since 1.8:
 
 1. The entity tracker now ticks alongside chunk ticking, which has caused knockback
      to feel unresponsive since 1.14. See: https://mojira.dev/MC-297196
+     This was fixed in 26.4 by Mojang by separating tracker ticking from sending changes,
+     the second being moved after the entity tick, like in 1.8
 2. The player entity used to tick as part of a packet scheduled task at the start of the tick,
      which has caused the attack frequency to be 1 tick longer (divided by 2 in LivingEntity).
      See: https://github.com/kernitus/BukkitOldCombatMechanics/issues/19
@@ -17,6 +19,8 @@ To address these differences, the tracker has been moved to tick after ticking e
   Ticking the tracker later can cause issues long-term. See: https://github.com/PaperMC/Paper/pull/13094
   However, after looking into the code, it doesn't seem that it could cause issues by itself,
   although it will definitely cause issues with plugins that expect packets to be sent in a certain order.
+  The tracker tick has been moved to the end of the tick alongside sending entity changes, mostly to keep
+  parity between ticking order. It is no longer relevant for MC-297196 as it is already fixed.
 The player ticking has also been moved to the current tick. In 1.8 the player tick was bound to the
   movement packet (wtf why), which would schedule the ticking task to happen early on the tickloop
   and the invulnerability duration to be perceived as 18 rather than the intended 20.
@@ -37,6 +41,65 @@ Additional references:
      /docs/logs/01.player-ticking-modern-after.log (Matches legacy)
      /docs/patches/0001-Player-Ticking-Horrible-Loggers.patch
 
+diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
+index b984a98e9dec69cd7e80fdab67cc211e6b2c8e21..8356efdb833bf7cf7f31959f6efb3389e3406ce0 100644
+--- a/net/minecraft/server/level/ChunkMap.java
++++ b/net/minecraft/server/level/ChunkMap.java
+@@ -1092,6 +1092,29 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+         }
+     }
+     // Paper end - optimise entity tracker
++    // Selenium start - Merge ChunkMap#newTrackerTick and ChunkMap#newSendEntityChanges, mostly for parity, no longer relevant for MC-297196 (fixed by Mojang)
++    public void selenium$trackerTick() {
++        this.iteratingTrackerEntities = true;
++        try {
++            final ca.spottedleaf.moonrise.common.list.ReferenceList<net.minecraft.world.entity.Entity> trackerEntities = this.trackerEntities;
++            final Entity[] trackerEntitiesRaw = trackerEntities.getRawDataUnchecked();
++            for (int i = 0, len = trackerEntities.size(); i < len; ++i) {
++                final Entity entity = trackerEntitiesRaw[i];
++                final ChunkMap.TrackedEntity tracker = ((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerEntity)entity).moonrise$getTrackedEntity();
++                if (tracker == null) {
++                    continue;
++                }
++                ((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerTrackedEntity)tracker).moonrise$tick(((ca.spottedleaf.moonrise.patches.chunk_system.entity.ChunkSystemEntity)entity).moonrise$getChunkData().nearbyPlayers);
++                if (((ca.spottedleaf.moonrise.patches.entity_tracker.EntityTrackerTrackedEntity)tracker).moonrise$hasPlayers()
++                    || ((ca.spottedleaf.moonrise.patches.chunk_system.entity.ChunkSystemEntity)entity).moonrise$getChunkStatus().isOrAfter(FullChunkStatus.ENTITY_TICKING)) {
++                    tracker.serverEntity.sendChanges();
++                }
++            }
++        } finally {
++            this.iteratingTrackerEntities = false;
++        }
++    }
++    // Selenium end
+ 
+     protected void tick() {
+         // Paper start - optimise entity tracker
+diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
+index 03a660e9da2beceae8a56613c8d385fc6419d25f..b2404ea45e9503261839c811c3c8665dece09c7f 100644
+--- a/net/minecraft/server/level/ServerChunkCache.java
++++ b/net/minecraft/server/level/ServerChunkCache.java
+@@ -509,7 +509,6 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+         if (tickChunks) {
+             ((ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel)this.level).moonrise$getPlayerChunkLoader().tick(); // Paper - rewrite chunk system
+             this.tickChunks();
+-            this.chunkMap.tick();
+         }
+ 
+         profiler.popPush("unload");
+diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
+index ea66fb5251819e0937a11c32f89c8e063739a4d5..eb52981992f5632578846092509dc60a03ff5e80 100644
+--- a/net/minecraft/server/level/ServerLevel.java
++++ b/net/minecraft/server/level/ServerLevel.java
+@@ -926,7 +926,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+         profiler.push("entityManagement");
+         // Paper - rewrite chunk system
+         profiler.popPush("entityTracking");
+-        this.getChunkSource().chunkMap.sendEntityChanges();
++        this.getChunkSource().chunkMap.selenium$trackerTick(); // Selenium
+         profiler.pop();
+         profiler.push("debugSynchronizers");
+         if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 index c4b8e76d57a8df66252ee4446199096c37ee81d5..d5d96f4e46741622a790b8315eb2d6ff3a9348f7 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
