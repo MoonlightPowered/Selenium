@@ -9,7 +9,7 @@
  
          return event;
      }
-@@ -2235,6 +_,12 @@
+@@ -2248,6 +_,12 @@
      }
  
      public static io.papermc.paper.event.entity.EntityKnockbackEvent callEntityKnockbackEvent(CraftLivingEntity entity, Entity pusher, Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause cause, double force, Vec3 knockback) {
@@ -22,7 +22,7 @@
          Vector apiKnockback = CraftVector.toBukkit(knockback);
  
          final Vector currentVelocity = entity.getVelocity();
-@@ -2251,7 +_,7 @@
+@@ -2264,7 +_,7 @@
          final io.papermc.paper.event.entity.EntityKnockbackEvent event;
          apiKnockback = legacyEvent.getFinalKnockback().subtract(currentVelocity);
          if (attacker != null) {
