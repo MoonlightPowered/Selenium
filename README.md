@@ -10,26 +10,13 @@ Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://git
 
 </div>
 
-> [!WARNING]
-> This project is in its early stages and I do not recommend using it. \
-> At the time of writing this, it DOES NOT match a 1.8 combat behavior 1:1. 
->
-
 > [!CAUTION]
-> Any plugin that expects modern combat mechanics is considered incompatible. \
-> Any plugin that attempts to restore 1.8 behavior is also considered fundamentally incompatible,
-> as it does the exact same thing this project attempts to achieve. \
-> Entity tracking has been moved after ticking entities, any plugin relying on this behavior
-> will also be considered incompatible.
->
-
-> [!CAUTION]
-> Migration from Paper or other forks to Selenium is possible, however
-> migration from Selenium to Paper or other forks is not supported. \
-> Selenium modifies, some items data components **permanently**, these will
-> persist after migration. \
-> For example, all exiting swords will still be able to block attacks after migrating
-> to other software. Selenium has no reliable way to undo these changes for migration.
+> This project introduced modifications to the tickloop order, it might and will
+> cause misbehavior on plugins that rely on "Event A" triggering before "Event B". \
+> Plugins or minigames designed to work with modern mechanics such as cooldown are
+> not considered incompatible, but are up to the owner to adapt. \
+> Plugins that attempt to restore 1.8 behavior are also considered fundamentally incompatible,
+> as they do the exact same thing this project already does.
 >
 
 Design
@@ -96,7 +83,7 @@ the upstream code and patches follow [Paper's License](https://github.com/PaperM
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
-When contributing to Selenium, code and patches will be considered as released under the MIT license. \
+When contributing to Selenium, code and patches will be assumed to be released under the MIT license. \
 When forking Selenium, you get all the freedom granted by the MIT license. \
 When taking substantial code or patches from Selenium (without forking), we do ask the following: 
 
@@ -121,7 +108,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.moonlightpowered.selenium:selenium-api:26.3.build.+")
+    compileOnly("com.moonlightpowered.selenium:selenium-api:26.4.build.+")
 }
 
 java {
@@ -164,4 +151,3 @@ Credits
 1. PaperMC Team.
 2. Pufferfish Host.
 3. PandaSpigot Team.
-4. Winds-Studio, for their auto release script.
