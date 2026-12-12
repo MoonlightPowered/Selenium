@@ -137,6 +137,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.general.ignoreZeroDamageHits = seed.ignoresZeroDamageHits();
         this.general.maxFireTicksPerContact = seed.maxFireTicksPerContact();
         this.general.movement.jumpResetsVerticalVelocity = seed.jumpResetsVerticalVelocity();
+        this.general.movement.ascentResetsFallDistance = seed.ascentResetsFallDistance();
         this.general.movement.negligibleMovementThreshold = seed.negligibleMovementThreshold();
         this.general.regeneration.saturationBoost = seed.hasSaturationBoost();
         this.general.regeneration.exhaustion = seed.regenerationExhaustion();
@@ -323,6 +324,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             .ignoresZeroDamageHits(this.general.ignoreZeroDamageHits)
             .maxFireTicksPerContact(this.general.maxFireTicksPerContact)
             .jumpResetsVerticalVelocity(this.general.movement.jumpResetsVerticalVelocity)
+            .ascentResetsFallDistance(this.general.movement.ascentResetsFallDistance)
             .negligibleMovementThreshold(this.general.movement.negligibleMovementThreshold)
             .hasSaturationBoost(this.general.regeneration.saturationBoost)
             .regenerationExhaustion(this.general.regeneration.exhaustion)
@@ -657,6 +659,11 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             Should jumping set the vertical velocity to the jump velocity, even if it was higher before
             When disabled, jumping right after being knocked back keeps the higher velocity""")
         public boolean jumpResetsVerticalVelocity = true;
+
+        @Comment("""
+            Should moving upwards reset the fall distance
+            When disabled, fall damage counts from the highest point reached, even after being lifted back up mid-fall""")
+        public boolean ascentResetsFallDistance = false;
 
         @Comment("Velocity per axis below which movement is considered negligible and gets reset to 0")
         public double negligibleMovementThreshold = 0.005;

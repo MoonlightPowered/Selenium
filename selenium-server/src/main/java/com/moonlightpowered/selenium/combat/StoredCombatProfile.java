@@ -139,6 +139,11 @@ public final class StoredCombatProfile implements CombatProfile {
     }
 
     @Override
+    public boolean ascentResetsFallDistance() {
+        return this.snapshot.ascentResetsFallDistance();
+    }
+
+    @Override
     public double negligibleMovementThreshold() {
         return this.snapshot.negligibleMovementThreshold();
     }

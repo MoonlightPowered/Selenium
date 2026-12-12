@@ -73,7 +73,7 @@ index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fff
      }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..42de47fac9562170a09691d4d74ac70f614afc47 100644
+index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7f93da9d3 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1115,7 +1115,7 @@ public class ServerGamePacketListenerImpl
@@ -84,6 +84,15 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..42de47fac9562170a09691d4d74ac70f
 +            if (!this.player.getBukkitEntity().getCombatProfile().allowsAttributeSwapping()) this.player.detectEquipmentUpdates(); // Paper - Force update attributes. // Selenium - Combat Profiles
          }
      }
+ 
+@@ -1767,7 +1767,7 @@ public class ServerGamePacketListenerImpl
+                     this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
+                     this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(clientDeltaMovement, isOnGround);
+                     this.handlePlayerKnownMovement(clientDeltaMovement);
+-                    if (movedUpwards) {
++                    if (movedUpwards && this.player.getBukkitEntity().getCombatProfile().ascentResetsFallDistance()) { // Selenium - Do not reset fall distance
+                         this.player.resetFallDistance();
+                     }
  
 @@ -2020,7 +2020,7 @@ public class ServerGamePacketListenerImpl
                      }

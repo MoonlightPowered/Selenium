@@ -123,6 +123,15 @@ public interface CombatProfile {
     boolean jumpResetsVerticalVelocity();
 
     /**
+     * Should moving upwards reset the fall distance
+     * <p>
+     * When disabled, fall damage counts from the highest point reached, even after being lifted back up mid-fall
+     *
+     * @return boolean
+     */
+    boolean ascentResetsFallDistance();
+
+    /**
      * Velocity per axis below which movement is considered negligible and gets reset to 0
      *
      * @return threshold
@@ -313,6 +322,12 @@ public interface CombatProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder jumpResetsVerticalVelocity(boolean value);
+
+        /**
+         * @see CombatProfile#ascentResetsFallDistance()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder ascentResetsFallDistance(boolean value);
 
         /**
          * @see CombatProfile#negligibleMovementThreshold()

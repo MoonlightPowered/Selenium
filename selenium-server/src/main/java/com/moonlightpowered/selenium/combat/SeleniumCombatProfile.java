@@ -37,6 +37,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
     private final boolean allowsOffhand;
     private final boolean ignoresZeroDamageHits;
     private final boolean jumpResetsVerticalVelocity;
+    private final boolean ascentResetsFallDistance;
     private final double negligibleMovementThreshold;
     private final float regenerationExhaustion;
     private final float criticalDamageMultiplier;
@@ -57,6 +58,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
         this.allowsOffhand = builder.allowsOffhand;
         this.ignoresZeroDamageHits = builder.ignoresZeroDamageHits;
         this.jumpResetsVerticalVelocity = builder.jumpResetsVerticalVelocity;
+        this.ascentResetsFallDistance = builder.ascentResetsFallDistance;
         this.negligibleMovementThreshold = builder.negligibleMovementThreshold;
         this.regenerationExhaustion = builder.regenerationExhaustion;
         this.criticalDamageMultiplier = builder.criticalDamageMultiplier;
@@ -130,6 +132,11 @@ public final class SeleniumCombatProfile implements CombatProfile {
     }
 
     @Override
+    public boolean ascentResetsFallDistance() {
+        return this.ascentResetsFallDistance;
+    }
+
+    @Override
     public double negligibleMovementThreshold() {
         return this.negligibleMovementThreshold;
     }
@@ -171,6 +178,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
         private boolean allowsOffhand = false;
         private boolean ignoresZeroDamageHits = false;
         private boolean jumpResetsVerticalVelocity = true;
+        private boolean ascentResetsFallDistance = false;
         private double negligibleMovementThreshold = 0.005;
         private float regenerationExhaustion = 3.0F;
         private float criticalDamageMultiplier = 1.5F;
@@ -209,6 +217,7 @@ public final class SeleniumCombatProfile implements CombatProfile {
             this.allowsOffhand = other.allowsOffhand();
             this.ignoresZeroDamageHits = other.ignoresZeroDamageHits();
             this.jumpResetsVerticalVelocity = other.jumpResetsVerticalVelocity();
+            this.ascentResetsFallDistance = other.ascentResetsFallDistance();
             this.negligibleMovementThreshold = other.negligibleMovementThreshold();
             this.regenerationExhaustion = other.regenerationExhaustion();
             this.criticalDamageMultiplier = other.criticalDamageMultiplier();
@@ -326,6 +335,12 @@ public final class SeleniumCombatProfile implements CombatProfile {
         @Override
         public Builder jumpResetsVerticalVelocity(final boolean value) {
             this.jumpResetsVerticalVelocity = value;
+            return this;
+        }
+
+        @Override
+        public Builder ascentResetsFallDistance(final boolean value) {
+            this.ascentResetsFallDistance = value;
             return this;
         }
 
