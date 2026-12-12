@@ -17,7 +17,7 @@ index 93285a9794ee87387e9b033950edae69e2d5abe4..c6ed9b49a4a7592da35b6132c6e51922
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index ec6d1063cf3b8ed51ae0ce97ce8fe35fed4f64c1..0c175d0cf6b8342e53b660c1383c9f7807c9ed4b 100644
+index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fffa1e0beb0 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -2111,19 +2111,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -73,7 +73,7 @@ index ec6d1063cf3b8ed51ae0ce97ce8fe35fed4f64c1..0c175d0cf6b8342e53b660c1383c9f78
      }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 33eae0c2632e8b7d166ca00d5e1dacd9cd0c4c72..c4b8e76d57a8df66252ee4446199096c37ee81d5 100644
+index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..42de47fac9562170a09691d4d74ac70f614afc47 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1115,7 +1115,7 @@ public class ServerGamePacketListenerImpl
@@ -312,7 +312,7 @@ index 5b9aabad187abcca6b21976bb638d068cfdff086..f47beab99067dc8592748eb9922c0580
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index fff16dc4bcc64f33bfcef8d4e4c22cd8cbce1864..8d9aa6135a75b226e8c889aa3b9e26c0609854d5 100644
+index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa88e8bdb7 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -1530,7 +1530,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -322,7 +322,7 @@ index fff16dc4bcc64f33bfcef8d4e4c22cd8cbce1864..8d9aa6135a75b226e8c889aa3b9e26c0
 -            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0 && (source.getWeaponItem() == null || !source.getWeaponItem().is(ItemTags.KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE))) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
 +            if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().ignoresZeroDamageHits() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event. // Selenium - profile decides, regardless of KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE
              // CraftBukkit end
-             this.lastHurt = damage;
+             this.lastHurt = originalDamage; // Selenium
              tookFullDamage = false;
 @@ -1543,7 +1543,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
@@ -330,7 +330,7 @@ index fff16dc4bcc64f33bfcef8d4e4c22cd8cbce1864..8d9aa6135a75b226e8c889aa3b9e26c0
              }
 -            if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0 && (source.getWeaponItem() == null || !source.getWeaponItem().is(ItemTags.KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE))) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
 +            if (this instanceof ServerPlayer selenium$player && selenium$player.getBukkitEntity().getCombatProfile().ignoresZeroDamageHits() && event.getDamage() == 0 && originalDamage == 0) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event. // Selenium - profile decides, regardless of KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE
-             this.lastHurt = damage;
+             this.lastHurt = originalDamage; // Selenium
              this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
              // this.actuallyHurt(level, source, damage);
 @@ -1629,7 +1629,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -815,10 +815,10 @@ index c579065df36567377d7898508dc9bc494dbe01d2..99053c56da654c74eac003f4d9455d36
  
      public void pullEntity(final Entity entity) {
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 3e89f075fba90203044fbfa544952ea244743e62..96030d640ff34482d3a4dd80aaff225bd5a99d28 100644
+index ce7e806d0289010f6f289673f43e7a910f862a1d..b39cd7767bb569ee2db67b14d1e54072e5c70378 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -231,7 +231,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+@@ -233,7 +233,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {
          if (!sourceMovement.isFinite()) {
              sourceMovement = Vec3.ZERO;
          }

@@ -1,5 +1,20 @@
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
+@@ -192,9 +_,11 @@
+         return new Vec3(xd, yd, zd)
+             .normalize()
+             .add(
+-                this.random.triangle(0.0, 0.0172275 * uncertainty),
+-                this.random.triangle(0.0, 0.0172275 * uncertainty),
+-                this.random.triangle(0.0, 0.0172275 * uncertainty)
++                // Selenium start - Use Gaussian instead of triangular
++                this.random.nextGaussian() * 0.007499999832361937 * uncertainty,
++                this.random.nextGaussian() * 0.007499999832361937 * uncertainty,
++                this.random.nextGaussian() * 0.007499999832361937 * uncertainty
++                // Selenium end - Use Gaussian instead of triangular
+             )
+             .scale(pow);
+     }
 @@ -214,6 +_,17 @@
          float xd = -Mth.sin(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
          float yd = -Mth.sin((xRot + yOffset) * Mth.DEG_TO_RAD);
