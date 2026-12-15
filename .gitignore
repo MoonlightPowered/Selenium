@@ -62,3 +62,4 @@ manifest.mf
 /paper-api
 *.jar
 test-plugin.settings.gradle.kts
+/references

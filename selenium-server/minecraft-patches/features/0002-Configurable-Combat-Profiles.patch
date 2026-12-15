@@ -549,7 +549,7 @@ index 8518bb01a93c626a67e468afb9f9f8ce53ba182b..0cf9fa78edbabd2a218650a5ea16db05
              );
              this.finishRam(level, body);
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..478ee3f3c719e3fa7f088bcfbe06914358a9495f 100644
+index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49084ffcba 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1100,6 +1100,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -635,7 +635,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..478ee3f3c719e3fa7f088bcfbe069143
 +            // Selenium start - Handle Knockback extra
 +            final com.moonlightpowered.selenium.combat.CombatProfile selenium$profile = this.getBukkitEntity().getCombatProfile();
 +            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(entity, this, knockbackHorizontalAmount, knockbackVerticalAmount, oldMovement, damageSource, damage, comesFromEffect);
-+            this.setDeltaMovement(this.getDeltaMovement().multiply(selenium$profile.knockback().attackerSlowdown(), 1.0, selenium$profile.knockback().attackerSlowdown()));
++            this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
 +            entity.needsSync = true;
 +            if (selenium$profile.knockback().resetsSprint()) {
 +                this.setSprinting(false);

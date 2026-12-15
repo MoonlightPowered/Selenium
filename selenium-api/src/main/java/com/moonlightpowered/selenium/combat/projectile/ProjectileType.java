@@ -9,12 +9,14 @@ import org.bukkit.entity.SpectralArrow;
 import org.bukkit.entity.ThrownExpBottle;
 import org.bukkit.entity.ThrownPotion;
 import org.bukkit.entity.Trident;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * Supported projectiles for combat
  */
 @NullMarked
+@ApiStatus.Experimental
 public enum ProjectileType {
 
     /**

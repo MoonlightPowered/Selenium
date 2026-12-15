@@ -23,7 +23,6 @@ public final class BuiltinCombatProfiles {
         .knockback(LegacyKnockbackFormula.INSTANCE, knockback -> knockback
             .attributes(KnockbackAttributes.of(0.4, 0.4, 0.4000000059604645, 2.0, 2.0, 0.5, 0.1))
             .resetsSprint(true)
-            .attackerSlowdown(0.6)
             .sprintExtraPower(1.0)
             .enchantmentFriction(1.0)
         )
@@ -63,7 +62,6 @@ public final class BuiltinCombatProfiles {
         .knockback(DetailedKnockbackFormula.INSTANCE, knockback -> knockback
             .attributes(DetailedKnockbackAttributes.of(0.4, 0.4, 0.4000000059604645, 2.0, 2.0, 0.5, 0.1, 1.0, 1.0, 1.0, 1.0))
             .resetsSprint(true)
-            .attackerSlowdown(0.6)
             .sprintExtraPower(1.0)
             .enchantmentFriction(1.0)
         )

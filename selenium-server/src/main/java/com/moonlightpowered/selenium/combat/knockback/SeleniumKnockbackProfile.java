@@ -12,7 +12,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
     private final KnockbackFormula<A> formula;
     private final Map<KnockbackSource, A> attributes;
     private final boolean resetsSprint;
-    private final double attackerSlowdown;
     private final double sprintExtraPower;
     private final double enchantmentFriction;
 
@@ -23,7 +22,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
             this.attributes.put(source, builder.attributes.getOrDefault(source, Preconditions.checkNotNull(builder.defaultAttributes, "No knockback attributes have been set")));
         }
         this.resetsSprint = builder.resetsSprint;
-        this.attackerSlowdown = builder.attackerSlowdown;
         this.sprintExtraPower = builder.sprintExtraPower;
         this.enchantmentFriction = builder.enchantmentFriction;
     }
@@ -44,11 +42,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
     }
 
     @Override
-    public double attackerSlowdown() {
-        return this.attackerSlowdown;
-    }
-
-    @Override
     public double sprintExtraPower() {
         return this.sprintExtraPower;
     }
@@ -64,7 +57,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
         private final Map<KnockbackSource, A> attributes = new EnumMap<>(KnockbackSource.class);
         private @Nullable A defaultAttributes;
         private boolean resetsSprint = true;
-        private double attackerSlowdown = 0.6;
         private double sprintExtraPower = 1.0;
         private double enchantmentFriction = 1.0;
 
@@ -74,7 +66,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
 
         public Builder<A> rules(final KnockbackProfile<?> other) {
             this.resetsSprint = other.resetsSprint();
-            this.attackerSlowdown = other.attackerSlowdown();
             this.sprintExtraPower = other.sprintExtraPower();
             this.enchantmentFriction = other.enchantmentFriction();
             return this;
@@ -95,12 +86,6 @@ public final class SeleniumKnockbackProfile<A extends KnockbackAttributes> imple
         @Override
         public Builder<A> resetsSprint(final boolean value) {
             this.resetsSprint = value;
-            return this;
-        }
-
-        @Override
-        public Builder<A> attackerSlowdown(final double value) {
-            this.attackerSlowdown = value;
             return this;
         }
 

@@ -36,6 +36,7 @@ import java.util.function.Consumer;
  * @see io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents#COMBAT_PROFILES
  */
 @NullMarked
+@ApiStatus.Experimental
 @ApiStatus.NonExtendable
 public interface CombatProfiles extends Registrar {
 

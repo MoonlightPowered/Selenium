@@ -12,6 +12,7 @@ import org.jspecify.annotations.NullMarked;
  * @param <A> attributes the formula works with
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface KnockbackProfile<A extends KnockbackAttributes> {
 
     /**
@@ -35,13 +36,6 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
      * @return boolean
      */
     boolean resetsSprint();
-
-    /**
-     * Multiplier applied to the attacker's horizontal velocity after landing a hit while sprinting
-     *
-     * @return multiplier
-     */
-    double attackerSlowdown();
 
     /**
      * Extra knockback power added when landing a hit while sprinting
@@ -110,12 +104,6 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder<A> resetsSprint(boolean value);
-
-        /**
-         * @see KnockbackProfile#attackerSlowdown()
-         */
-        @Contract(value = "_ -> this", mutates = "this")
-        Builder<A> attackerSlowdown(double value);
 
         /**
          * @see KnockbackProfile#sprintExtraPower()

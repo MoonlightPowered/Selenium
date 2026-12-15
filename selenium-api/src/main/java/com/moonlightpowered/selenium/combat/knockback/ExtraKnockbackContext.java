@@ -13,6 +13,7 @@ import org.jspecify.annotations.NullMarked;
  * or using a tool with the {@link EnchantmentKeys#KNOCKBACK} enchantment
  */
 @NullMarked
+@ApiStatus.Experimental
 @ApiStatus.NonExtendable
 public interface ExtraKnockbackContext {
 

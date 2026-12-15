@@ -7,12 +7,14 @@ import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Snowball;
 import org.bukkit.entity.SpectralArrow;
 import org.bukkit.entity.Trident;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * Supported knockback sources for combat
  */
 @NullMarked
+@ApiStatus.Experimental
 public enum KnockbackSource {
 
     /**

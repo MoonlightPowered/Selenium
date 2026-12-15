@@ -2,6 +2,7 @@ package com.moonlightpowered.selenium.combat.knockback;
 
 import io.papermc.paper.registry.keys.EnchantmentKeys;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -13,6 +14,7 @@ import org.jspecify.annotations.NullMarked;
  * @param <A> attributes the formula works with
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface KnockbackFormula<A extends KnockbackAttributes> {
 
     /**

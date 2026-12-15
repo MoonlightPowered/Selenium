@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
  * Context gathered when inflicting knockback to an entity
  */
 @NullMarked
+@ApiStatus.Experimental
 @ApiStatus.NonExtendable
 public interface KnockbackContext {
 

@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat.projectile;
 
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
@@ -7,6 +8,7 @@ import org.jspecify.annotations.NullMarked;
  * Attributes for a projectile launch and physics
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface ProjectileAttributes {
 
     /**

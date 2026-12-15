@@ -25,6 +25,7 @@ import java.util.function.Consumer;
  * reloading their own configuration, implement this interface and delegate to a replaceable snapshot.
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface CombatProfile {
 
     /**

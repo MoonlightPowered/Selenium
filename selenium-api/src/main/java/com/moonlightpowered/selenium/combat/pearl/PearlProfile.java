@@ -12,6 +12,7 @@ import java.util.List;
  * How an {@link EnderPearl} behaves on impact
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface PearlProfile {
 
     /**

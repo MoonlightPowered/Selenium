@@ -8,6 +8,7 @@ import org.jspecify.annotations.NullMarked;
  * How exhaustion is applied when performing actions
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface ExhaustionProfile {
 
     /**

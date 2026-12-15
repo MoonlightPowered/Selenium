@@ -1,11 +1,13 @@
 package com.moonlightpowered.selenium.combat.projectile;
 
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * How projectiles behave, per type of projectile
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface ProjectileProfile {
 
     /**

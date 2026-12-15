@@ -2,6 +2,7 @@ package com.moonlightpowered.selenium.combat.pearl;
 
 import net.kyori.adventure.key.Key;
 import org.bukkit.entity.EnderPearl;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
@@ -9,6 +10,7 @@ import org.jspecify.annotations.NullMarked;
  * Block or tag, that assists the teleport of a player when an {@link EnderPearl} that hits it
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface PearlAssistedBlock {
 
     /**

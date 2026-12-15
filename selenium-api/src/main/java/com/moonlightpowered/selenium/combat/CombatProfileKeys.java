@@ -1,12 +1,14 @@
 package com.moonlightpowered.selenium.combat;
 
 import net.kyori.adventure.key.Key;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * Keys of the combat profiles Selenium always registers
  */
 @NullMarked
+@ApiStatus.Experimental
 public final class CombatProfileKeys {
     private CombatProfileKeys() {
         throw new IllegalStateException();

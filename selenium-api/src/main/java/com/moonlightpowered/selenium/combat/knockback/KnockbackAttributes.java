@@ -1,6 +1,7 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import io.papermc.paper.registry.keys.EnchantmentKeys;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
@@ -8,6 +9,7 @@ import org.jspecify.annotations.NullMarked;
  * Knockback common attributes
  */
 @NullMarked
+@ApiStatus.Experimental
 public interface KnockbackAttributes {
 
     /**
