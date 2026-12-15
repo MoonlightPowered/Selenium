@@ -1,11 +1,13 @@
 package com.moonlightpowered.selenium.event.player;
 
+import io.papermc.paper.entity.TeleportFlag;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
+import java.util.Set;
 
 /**
  * Holds information for teleport events caused by an enderpearl
@@ -20,8 +22,8 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     private final ClipResult clipResult;
 
     @ApiStatus.Internal
-    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final ChainResult chainResult, final ClipResult clipResult) {
-        super(player, from, to, TeleportCause.ENDER_PEARL);
+    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final ChainResult chainResult, final ClipResult clipResult, final Set<TeleportFlag.Relative> teleportFlags) {
+        super(player, from, to, TeleportCause.ENDER_PEARL, teleportFlags);
         this.originalDestination = originalDestination;
         this.chainResult = chainResult;
         this.clipResult = clipResult;

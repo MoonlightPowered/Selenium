@@ -24,6 +24,11 @@ paperweight {
             outputFile = file("selenium-api/build.gradle.kts")
             patchFile = file("selenium-api/build.gradle.kts.patch")
         }
+        patchFile {
+            path = "pufferfish-checkstyle/build.gradle.kts"
+            outputFile = file("selenium-checkstyle/build.gradle.kts")
+            patchFile = file("selenium-checkstyle/build.gradle.kts.patch")
+        }
         patchRepo("paperApi") {
             upstreamPath = "paper-api"
             patchesDir = file("selenium-api/paper-patches")
@@ -35,6 +40,16 @@ paperweight {
             patchesDir = file("selenium-api/pufferfish-patches")
             outputDir = file("pufferfish-api")
         }
+        patchRepo("paperCheckstyle") {
+            upstreamPath = "paper-checkstyle"
+            patchesDir = file("selenium-checkstyle/paper-patches")
+            outputDir = file("paper-checkstyle")
+        }
+        patchRepo("paperCheckstyleConfig") {
+            upstreamPath = ".checkstyle"
+            patchesDir = file("selenium-checkstyle/config-patches")
+            outputDir = file(".checkstyle")
+        }
     }
 }
 
@@ -42,12 +57,17 @@ subprojects {
     apply {
         plugin("java-library")
         plugin("maven-publish")
+        plugin("io.papermc.paperweight.paper-checkstyle")
     }
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
             languageVersion = JavaLanguageVersion.of(25)
         }
+    }
+
+    dependencies {
+        "checkstyle"(project(":selenium-checkstyle"))
     }
 
     tasks.withType<JavaCompile> {

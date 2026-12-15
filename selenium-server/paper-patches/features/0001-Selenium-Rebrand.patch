@@ -32,12 +32,12 @@ index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..ba59ce0eacb707b01dcc98cfa0ac3a70
                  metrics.addCustomChart(new Metrics.DrilldownPie("java_version", () -> {
                      Map<String, Map<String, Integer>> map = new HashMap<>();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index bbef1e7de664594b2900f3ee836b5f458025fc8b..83c1f641f9afc37ba3d2ffab5050c2e5488e3fa3 100644
+index 576e0a24d934abf9db9a1f3407c1917fed1ed625..482068ba89d3f57a09d84a382214c0a72c2d46af 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
-     @Override
-     protected LineReader buildReader(LineReaderBuilder builder) {
+@@ -56,7 +56,7 @@ public final class PaperConsole {
+ 
+     private LineReader buildReader(LineReaderBuilder builder) {
          builder
 -                .appName("Pufferfish") // Pufferfish - Rebrand
 +                .appName("Selenium") // Pufferfish - Rebrand // Selenium - Rebrand

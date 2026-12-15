@@ -1,0 +1,25 @@
+--- a/.checkstyle/ignored_directories.txt
++++ b/.checkstyle/ignored_directories.txt
+@@ -227,3 +_,22 @@
+ pufferfish-server/src/main/java/gg/pufferfish/pufferfish/flare/collectors/
+ pufferfish-server/src/main/java/gg/pufferfish/pufferfish/sentry/
+ pufferfish-server/src/main/java/gg/pufferfish/pufferfish/util/
++selenium-server/src/main/java/com/moonlightpowered/selenium/
++selenium-server/src/main/java/com/moonlightpowered/selenium/combat/
++selenium-server/src/main/java/com/moonlightpowered/selenium/combat/exhaustion/
++selenium-server/src/main/java/com/moonlightpowered/selenium/combat/knockback/
++selenium-server/src/main/java/com/moonlightpowered/selenium/combat/pearl/
++selenium-server/src/main/java/com/moonlightpowered/selenium/combat/projectile/
++selenium-server/src/main/java/com/moonlightpowered/selenium/command/
++selenium-server/src/main/java/com/moonlightpowered/selenium/command/argument/
++selenium-server/src/main/java/com/moonlightpowered/selenium/command/input/
++selenium-server/src/main/java/com/moonlightpowered/selenium/command/subcommand/
++selenium-server/src/main/java/com/moonlightpowered/selenium/command/view/
++selenium-server/src/main/java/com/moonlightpowered/selenium/configuration/
++selenium-server/src/main/java/com/moonlightpowered/selenium/configuration/profile/
++selenium-server/src/main/java/com/moonlightpowered/selenium/configuration/serializer/
++selenium-server/src/main/java/com/moonlightpowered/selenium/entity/attributes/
++selenium-server/src/main/java/com/moonlightpowered/selenium/key/
++selenium-server/src/main/java/com/moonlightpowered/selenium/permissions/
++selenium-server/src/main/java/com/moonlightpowered/selenium/spark/
++selenium-server/src/main/java/com/moonlightpowered/selenium/world/item/

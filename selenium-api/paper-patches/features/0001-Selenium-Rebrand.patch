@@ -5,13 +5,16 @@ Subject: [PATCH] Selenium Rebrand
 
 
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfo.java b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-index 26a637da780c8441be8274caecbf605a29587965..2be6f580e135982577ce15b2de20895fd12df07d 100644
+index 3a3ad747005ee0bc47b51091a18f99127612aa6f..b9d4da4f165fe1929db66f094dd374eed475c368 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfo.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-@@ -18,6 +18,7 @@ public interface ServerBuildInfo {
+@@ -21,6 +21,10 @@ public interface ServerBuildInfo {
+      * The brand id for Pufferfish.
       */
-     Key BRAND_PAPER_ID = Key.key("papermc", "paper");
      Key BRAND_PUFFERFISH_ID = Key.key("pufferfish", "pufferfish"); // Pufferfish - Rebrand
++    /**
++     * The brand id for Selenium.
++     */
 +    Key BRAND_SELENIUM_ID = Key.key("moonlight", "selenium"); // Selenium - Rebrand
  
      /**

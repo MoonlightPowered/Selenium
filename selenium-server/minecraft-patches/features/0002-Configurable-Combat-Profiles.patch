@@ -17,10 +17,10 @@ index 93285a9794ee87387e9b033950edae69e2d5abe4..c6ed9b49a4a7592da35b6132c6e51922
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fffa1e0beb0 100644
+index 6764e3a009e4769bc7525b9d1c67f0cb6c154445..a7fe304c917c8c53bc2a10d1ca5a5a9d15028d56 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -2111,19 +2111,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2113,19 +2113,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                  int distance = Math.round((float)Math.sqrt(dx * dx + dy * dy + dz * dz) * 100.0F);
                  if (distance > 0) {
                      this.awardStat(Stats.SWIM_ONE_CM, distance);
@@ -43,7 +43,7 @@ index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fff
                  }
              } else if (this.onClimbable()) {
                  if (dy > 0.0) {
-@@ -2134,13 +2134,13 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2136,13 +2136,13 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                  if (horizontalDistance > 0) {
                      if (this.isSprinting()) {
                          this.awardStat(Stats.SPRINT_ONE_CM, horizontalDistance);
@@ -60,7 +60,7 @@ index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fff
                      }
                  }
              } else if (this.isFallFlying()) {
-@@ -2219,9 +2219,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2221,9 +2221,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          super.jumpFromGround();
          this.awardStat(Stats.JUMP);
          if (this.isSprinting()) {
@@ -73,7 +73,7 @@ index 3faf0549cf6b2a788325d2d736571e3d357ac4d9..20b5282dcf4e29d0040e04b026d18fff
      }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7f93da9d3 100644
+index 3dea815ac83c12ef779f6f8a7ec7c697f5e1f628..c139f3d2c3571888af50904b988c7b6a9e73571c 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1115,7 +1115,7 @@ public class ServerGamePacketListenerImpl
@@ -94,7 +94,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                          this.player.resetFallDistance();
                      }
  
-@@ -2020,7 +2020,7 @@ public class ServerGamePacketListenerImpl
+@@ -2015,7 +2015,7 @@ public class ServerGamePacketListenerImpl
                      }
                      break;
                  case SWAP_ITEM_WITH_OFFHAND:
@@ -103,7 +103,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                          ItemStack swap = this.player.getItemInHand(InteractionHand.OFF_HAND);
                          // CraftBukkit start - inspiration taken from DispenserRegistry (See SpigotCraft#394)
                          org.bukkit.inventory.ItemStack mainHand = CraftItemStack.asBukkitMirror(swap);
-@@ -2042,7 +2042,7 @@ public class ServerGamePacketListenerImpl
+@@ -2037,7 +2037,7 @@ public class ServerGamePacketListenerImpl
                          }
                          // CraftBukkit end
                          this.player.stopUsingItem();
@@ -112,7 +112,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                      }
                      break;
                  case DROP_ITEM:
-@@ -2063,22 +2063,22 @@ public class ServerGamePacketListenerImpl
+@@ -2058,22 +2058,22 @@ public class ServerGamePacketListenerImpl
                          }
                          // CraftBukkit end
                          this.player.drop(false);
@@ -139,7 +139,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                      break;
                  case START_DESTROY_BLOCK:
                  case CHANGE_DESTROY_DIRECTION:
-@@ -2112,7 +2112,7 @@ public class ServerGamePacketListenerImpl
+@@ -2107,7 +2107,7 @@ public class ServerGamePacketListenerImpl
                          }
                      }
                      // Paper end - Send block entities after destroy prediction
@@ -148,7 +148,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                      break;
                  default:
                      throw new IllegalArgumentException("Invalid player action");
-@@ -2194,12 +2194,19 @@ public class ServerGamePacketListenerImpl
+@@ -2189,12 +2189,19 @@ public class ServerGamePacketListenerImpl
                          } else {
                              SwingAnimation swingAnimation = itemStack.getInteractAnimation();
                              // Paper start - Allow using signs inside spawn protection
@@ -169,7 +169,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                                  InteractionResult interactionResult = this.player.gameMode.useItemOn(this.player, level, itemStack, hand, blockHit);
                                  if (interactionResult.consumesAction()) {
                                      CriteriaTriggers.ANY_BLOCK_USE.trigger(this.player, blockHit.getBlockPos(), itemStack);
-@@ -2225,6 +2232,7 @@ public class ServerGamePacketListenerImpl
+@@ -2220,6 +2227,7 @@ public class ServerGamePacketListenerImpl
                                      this.player
                                          .swingAndResetAttackStrength(hand, swingAnimation, success.swingSource() != InteractionResult.SwingSource.PREDICTED);
                                  }
@@ -177,7 +177,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                              // Paper start - Fix inventory desync; MC-99075
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
-@@ -2241,7 +2249,7 @@ public class ServerGamePacketListenerImpl
+@@ -2236,7 +2244,7 @@ public class ServerGamePacketListenerImpl
                              this.send(new ClientboundBlockUpdatePacket(level, pos));
                              this.send(new ClientboundBlockUpdatePacket(level, pos.relative(direction)));
                          }
@@ -186,7 +186,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
                          // Paper - Remove unused warning
                      }
                  }
-@@ -2410,7 +2418,7 @@ public class ServerGamePacketListenerImpl
+@@ -2405,7 +2413,7 @@ public class ServerGamePacketListenerImpl
  
              this.player.getInventory().setSelectedSlot(packet.getSlot());
              this.player.resetLastActionTime();
@@ -195,7 +195,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
          } else {
              LOGGER.warn("{} tried to set an invalid carried item", this.player.getPlainTextName());
              this.disconnect(Component.literal("Invalid hotbar selection (Hacking?)"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_ACTION); // CraftBukkit // Paper - kick event cause
-@@ -2949,7 +2957,7 @@ public class ServerGamePacketListenerImpl
+@@ -2944,7 +2952,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), true, net.minecraft.world.InteractionHand.MAIN_HAND, null);
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -204,7 +204,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
          }
      }
  
-@@ -3042,7 +3050,7 @@ public class ServerGamePacketListenerImpl
+@@ -3037,7 +3045,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), false, packet.hand(), packet.location());
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -213,7 +213,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
          }
      }
  
-@@ -3423,6 +3431,11 @@ public class ServerGamePacketListenerImpl
+@@ -3418,6 +3426,11 @@ public class ServerGamePacketListenerImpl
                              }
                          }
                          // Paper end - cartography item event
@@ -225,7 +225,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
  
                          event.setCancelled(cancelled);
                          net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
-@@ -3457,11 +3470,19 @@ public class ServerGamePacketListenerImpl
+@@ -3452,11 +3465,19 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -246,7 +246,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
-@@ -3550,7 +3571,7 @@ public class ServerGamePacketListenerImpl
+@@ -3545,7 +3566,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -255,7 +255,7 @@ index d5734d56042ec6e9a74aff2efd5e66f6e8a5574c..c920872ee9a5244bf389c26eb42eb1a7
              }
          }
      }
-@@ -3609,7 +3630,7 @@ public class ServerGamePacketListenerImpl
+@@ -3604,7 +3625,7 @@ public class ServerGamePacketListenerImpl
                  if (itemStack.selenium$hasServerOnlyDefaults()) this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), ItemStack.EMPTY); else // Selenium - Workaround for creative mode not
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
@@ -549,10 +549,10 @@ index 8518bb01a93c626a67e468afb9f9f8ce53ba182b..0cf9fa78edbabd2a218650a5ea16db05
              );
              this.finishRam(level, body);
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49084ffcba 100644
+index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d7656eb7c 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1100,6 +1100,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1109,6 +1109,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      boolean fullStrengthAttack = attackStrengthScale > 0.9F;
                      boolean knockbackAttack;
                      if (this.isSprinting() && fullStrengthAttack) {
@@ -560,7 +560,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
                          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
                          knockbackAttack = true;
                      } else {
-@@ -1111,7 +1112,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1120,7 +1121,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      criticalAttack = criticalAttack && !this.level().paperConfig().entities.behavior.disablePlayerCrits; // Paper - Toggleable player crits
                      if (criticalAttack) {
                          damageSource = damageSource.critical(); // Paper - critical damage API
@@ -569,7 +569,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
                      }
  
                      float totalDamage = baseDamage + magicBoost;
-@@ -1125,9 +1126,14 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1134,9 +1135,14 @@ public abstract class Player extends Avatar implements ContainerUser {
                      boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
                      if (wasHurt) {
                          // Selenium start
@@ -586,7 +586,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
                          // Selenium end
                          );
                          if (sweepAttack) {
-@@ -1138,8 +1144,9 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1147,8 +1153,9 @@ public abstract class Player extends Avatar implements ContainerUser {
                          this.setLastHurtMob(entity);
                          this.itemAttackInteraction(entity, attackingItemStack, damageSource, true);
                          this.damageStatsAndHearts(entity, oldLivingEntityHealth);
@@ -597,7 +597,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
                          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
                      }
                  }
-@@ -1166,6 +1173,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1175,6 +1182,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && entity instanceof Projectile projectile
              && callEvent.getAsBoolean() // Paper - damage events
              && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, EntityReference.of(this), true, 1.0)) {
@@ -605,7 +605,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
              this.makeSound(SoundEvents.PLAYER_ATTACK_NODAMAGE); // Paper - Use makeSound to avoid duplicating client-side sound for source player
              return true;
          } else {
-@@ -1181,7 +1189,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1190,7 +1198,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && !this.isMobilityRestricted()
              && !this.isPassenger()
              && entity instanceof LivingEntity
@@ -614,7 +614,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
      }
  
      private boolean isSweepAttack(final boolean fullStrengthAttack, final boolean criticalAttack, final boolean knockbackAttack) {
-@@ -1205,11 +1213,13 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1214,11 +1222,13 @@ public abstract class Player extends Avatar implements ContainerUser {
          final float magicBoost
      ) {
          if (criticalAttack) {
@@ -628,7 +628,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
              this.playServerSideSound(fullStrengthAttack ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
          }
  
-@@ -1286,6 +1296,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1295,6 +1305,16 @@ public abstract class Player extends Avatar implements ContainerUser {
      ) {
          if (knockbackHorizontalAmount > 0.0F || knockbackVerticalAmount > 0.0F) {
          // Selenium end
@@ -645,7 +645,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
              if (entity instanceof LivingEntity livingTarget) {
                  livingTarget.selenium$knockback(
                      knockbackHorizontalAmount, knockbackVerticalAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events // Selenium
-@@ -1301,6 +1321,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1310,6 +1330,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              this.setSprinting(false);
              }
              // Paper end - Configurable sprint interruption on attack
@@ -653,7 +653,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
          }
  
          if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer && entity.syncVelocity) {
-@@ -1335,6 +1356,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1344,6 +1365,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {
@@ -661,7 +661,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_SWEEP);
          if (this.level() instanceof ServerLevel serverLevel) {
              float var12 = 1.0F + (float)this.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * baseDamage;
-@@ -1350,8 +1372,9 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1359,8 +1381,9 @@ public abstract class Player extends Avatar implements ContainerUser {
                      nearby.lastDamageCancelled = false;
                      if (nearby.hurtServer(serverLevel, damageSource.knownCause(org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK), enchantedDamage) && !nearby.lastDamageCancelled) {
                          // Paper end - Only apply knockback if the event is not canceled
@@ -672,7 +672,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
                          );
                          EnchantmentHelper.doPostAttackEffects(serverLevel, nearby, damageSource);
                      }
-@@ -1421,9 +1444,10 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1430,9 +1453,10 @@ public abstract class Player extends Avatar implements ContainerUser {
          boolean wasHurt = dealsDamage && target.hurtOrSimulate(damageSource, totalDamage);
          if (dealsKnockback) {
              // Selenium start
@@ -686,7 +686,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
              // Selenium end
          }
  
-@@ -1441,7 +1465,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1450,7 +1474,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          this.setLastHurtMob(target);
          this.itemAttackInteraction(target, weaponItem, damageSource, wasHurt);
          this.damageStatsAndHearts(target, oldLivingEntityHealth);
@@ -695,7 +695,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
          return true;
      }
  
-@@ -2075,7 +2099,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2084,7 +2108,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public void detectEquipmentUpdates() {
          super.detectEquipmentUpdates();
  
@@ -704,7 +704,7 @@ index 8b0cb2087a52d8a10eddb1a6f153080be1076a46..3f7ad51e1fa45a78454c6981db2d2e49
              return;
          }
  
-@@ -2238,6 +2262,15 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2247,6 +2271,15 @@ public abstract class Player extends Avatar implements ContainerUser {
      public boolean canSprint() {
          return true;
      }

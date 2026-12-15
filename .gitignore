@@ -60,6 +60,9 @@ manifest.mf
 /selenium-api/build.gradle.kts
 /pufferfish-api
 /paper-api
+/selenium-checkstyle/build.gradle.kts
+/paper-checkstyle
+/.checkstyle
 *.jar
 test-plugin.settings.gradle.kts
 /references

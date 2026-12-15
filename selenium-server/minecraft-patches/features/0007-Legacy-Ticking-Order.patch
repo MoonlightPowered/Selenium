@@ -88,7 +88,7 @@ index 03a660e9da2beceae8a56613c8d385fc6419d25f..b2404ea45e9503261839c811c3c8665d
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index ea66fb5251819e0937a11c32f89c8e063739a4d5..eb52981992f5632578846092509dc60a03ff5e80 100644
+index 96b88f14ccbefe739a581a23bc915be1a9a4bbf9..e415edb9b00f1497a0eb2ab914121488f18280c9 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -926,7 +926,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -101,7 +101,7 @@ index ea66fb5251819e0937a11c32f89c8e063739a4d5..eb52981992f5632578846092509dc60a
          profiler.push("debugSynchronizers");
          if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index c4b8e76d57a8df66252ee4446199096c37ee81d5..d5d96f4e46741622a790b8315eb2d6ff3a9348f7 100644
+index c139f3d2c3571888af50904b988c7b6a9e73571c..853f595d743ee54eb34944858db1d7b35c9fce5d 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -374,7 +374,7 @@ public class ServerGamePacketListenerImpl
@@ -147,7 +147,7 @@ index c4b8e76d57a8df66252ee4446199096c37ee81d5..d5d96f4e46741622a790b8315eb2d6ff
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3838,6 +3858,10 @@ public class ServerGamePacketListenerImpl
+@@ -3833,6 +3853,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;

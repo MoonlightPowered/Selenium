@@ -25,10 +25,10 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 395643094aa64aa1a0d61532b1036f34c3dddc9a..3632176efe532569553ee0abb57ae33e1e02b01d 100644
+index df19821f3e3ad38328323ca21ef18eab37208241..4e2447700d455a50f7e3f42608c2e35175080351 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2326,6 +2326,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2335,6 +2335,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          return false;
      }
  
@@ -109,7 +109,7 @@ index 51ca1e239e7fb141f3abe36b18bcb4cb91e6a559..0a5f764f6f352a2ccf4f378be7ee5678
              entity.addDeltaMovement(delta);
          }
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 96030d640ff34482d3a4dd80aaff225bd5a99d28..e6bc5d288c278910530cc73bb82aa4720e8e243f 100644
+index b39cd7767bb569ee2db67b14d1e54072e5c70378..aabb915718cee48802a2ae54b76a8968bca2a16a 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
 @@ -182,7 +182,7 @@ public abstract class Projectile extends Entity implements TraceableEntity {

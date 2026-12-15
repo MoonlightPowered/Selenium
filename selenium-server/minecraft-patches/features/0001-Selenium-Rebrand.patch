@@ -18,7 +18,7 @@ index f58926b71ebdc2480d2026ac1bbdf19455f0b56d..1952d253e5e61f7b9192f130e2d11302
      public CrashReport(final String title, final Throwable t) {
          this.title = title;
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index b4926d243f175d0fd351903dfc19727ea88b10af..54151d2e680a4987035b8c3c0811be8f07295a65 100644
+index c4896a87f30e1b7cf7e7b4041a7aec26a611a344..9dd65dd989969810746af65b869e53f2eb41742f 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
 @@ -112,7 +112,7 @@ public class Main {
@@ -30,7 +30,7 @@ index b4926d243f175d0fd351903dfc19727ea88b10af..54151d2e680a4987035b8c3c0811be8f
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
-@@ -160,6 +160,19 @@ public class Main {
+@@ -174,6 +174,19 @@ public class Main {
                  return;
              }
  
@@ -51,7 +51,7 @@ index b4926d243f175d0fd351903dfc19727ea88b10af..54151d2e680a4987035b8c3c0811be8f
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index bf3e13d84cd3f3dd06af5ab42790cb4f033da57b..64d34747fba2c07acf3a59db389a76b27382cd17 100644
+index 4ed4daea0df29d57467e0bb2d744ff9ed417e6ee..a25d4522eb5aff842db9e45a01711199d21b791e 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1290,7 +1290,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa

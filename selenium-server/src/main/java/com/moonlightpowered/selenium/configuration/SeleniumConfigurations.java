@@ -9,10 +9,11 @@ import io.papermc.paper.configuration.PaperConfigurations;
 import io.papermc.paper.configuration.mapping.InnerClassFieldDiscoverer;
 import io.papermc.paper.configuration.serializer.FloatSerializer;
 import io.papermc.paper.configuration.type.number.IntOr;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jspecify.annotations.NullMarked;
@@ -96,8 +97,8 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
     }
 
     @Override
-    protected ObjectMapper.Factory.Builder createGlobalObjectMapperFactoryBuilder() {
-        return super.createGlobalObjectMapperFactoryBuilder()
+    protected ObjectMapper.Factory.Builder createGlobalObjectMapperFactoryBuilder(final ContextMap contextMap) {
+        return super.createGlobalObjectMapperFactoryBuilder(contextMap)
             .addDiscoverer(InnerClassFieldDiscoverer.globalConfig(List.of()));
     }
 
@@ -178,14 +179,15 @@ public final class SeleniumConfigurations extends Configurations<SeleniumGlobalC
     }
 
     public static ContextMap createWorldContextMap(final ServerLevel level) {
-        return SeleniumConfigurations.createWorldContextMap(level.getServer().storageSource.getDimensionPath(level.dimension()), level.dimension().identifier(), level.registryAccess(), level.getGameRules());
+        return SeleniumConfigurations.createWorldContextMap(level.getServer(), level.dimension(), level.getGameRules());
     }
 
-    public static ContextMap createWorldContextMap(final Path dir, final Identifier worldKey, final RegistryAccess registryAccess, final GameRules gameRules) {
+    public static ContextMap createWorldContextMap(final MinecraftServer server, final ResourceKey<Level> dimension, final GameRules gameRules) {
         return ContextMap.builder()
-            .put(WORLD_DIRECTORY, dir)
-            .put(WORLD_KEY, worldKey)
-            .put(REGISTRY_ACCESS, registryAccess)
+            .put(SERVER, server)
+            .put(WORLD_DIRECTORY, server.storageSource.getDimensionPath(dimension))
+            .put(WORLD_KEY, dimension.identifier())
+            .put(REGISTRY_ACCESS, server.registryAccess())
             .put(GAME_RULES, gameRules)
             .build();
     }

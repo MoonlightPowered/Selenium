@@ -1,6 +1,15 @@
 --- a/pufferfish-api/build.gradle.kts
 +++ b/pufferfish-api/build.gradle.kts
-@@ -120,17 +_,21 @@
+@@ -109,7 +_,7 @@
+     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
+ 
+     // checkstyle
+-    checkstyle(project(":pufferfish-checkstyle")) // Pufferfish
++    checkstyle(project(":selenium-checkstyle")) // Pufferfish // Selenium
+ }
+ 
+ val generatedDir: java.nio.file.Path = rootProject.layout.projectDirectory.dir("paper-api/src/generated/java").asFile.toPath()
+@@ -123,17 +_,21 @@
          java {
              srcDir(generatedDir)
              srcDir(file("../paper-api/src/main/java"))

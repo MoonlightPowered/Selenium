@@ -1,0 +1,13 @@
+--- a/.checkstyle/ignored_directories.txt
++++ b/.checkstyle/ignored_directories.txt
+@@ -114,3 +_,10 @@
+ pufferfish-api/src/main/java/gg/pufferfish/pufferfish/
+ pufferfish-api/src/main/java/gg/pufferfish/pufferfish/sentry/
+ pufferfish-api/src/main/java/gg/pufferfish/pufferfish/simd/
++selenium-api/src/main/java/com/moonlightpowered/selenium/combat/
++selenium-api/src/main/java/com/moonlightpowered/selenium/combat/exhaustion/
++selenium-api/src/main/java/com/moonlightpowered/selenium/combat/knockback/
++selenium-api/src/main/java/com/moonlightpowered/selenium/combat/pearl/
++selenium-api/src/main/java/com/moonlightpowered/selenium/combat/projectile/
++selenium-api/src/main/java/com/moonlightpowered/selenium/event/entity/
++selenium-api/src/main/java/com/moonlightpowered/selenium/event/player/

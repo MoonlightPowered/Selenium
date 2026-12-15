@@ -33,7 +33,7 @@ if (!file(".git").exists()) {
 }
 
 rootProject.name = "selenium"
-for (name in listOf("selenium-api", "selenium-server")) {
+for (name in listOf("selenium-api", "selenium-server", "selenium-checkstyle")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
     findProject(":$projName")!!.projectDir = file(name)

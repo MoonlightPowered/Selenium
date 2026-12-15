@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -236,6 +_,7 @@
+@@ -238,6 +_,7 @@
          // Paper start - initialize global and world-defaults configuration; has to be before CraftServer
          this.paperConfigurations.initializeGlobalConfiguration(this);
          this.paperConfigurations.initializeWorldDefaultsConfiguration(this.registryAccess());
@@ -8,7 +8,7 @@
          // Paper end - initialize global and world-defaults configuration
          // Spigot start
          this.setPlayerList(new DedicatedPlayerList(this, this.registries(), this.playerDataStorage));
-@@ -254,6 +_,7 @@
+@@ -257,6 +_,7 @@
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
          gg.pufferfish.pufferfish.PufferfishConfig.init(); // Pufferfish - Config and command
