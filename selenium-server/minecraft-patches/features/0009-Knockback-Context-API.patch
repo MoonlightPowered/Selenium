@@ -1,0 +1,209 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Biquaternions <biquaternions@serlith.net>
+Date: Tue, 15 Dec 2026 20:26:01 -0500
+Subject: [PATCH] Knockback Context API
+
+Formulas now return a knockback result instead of changing the victim, and the extra knockback
+receives the raw enchantment and sprint power plus a snapshot of the victim taken before the damage
+is dealt. This lets the server apply the result in one place and gives formulas the state they need.
+
+diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
+index 40a547f3a7c00838357b6095c10d315a83ab0301..3c260ab89f24b6a9f79998358455a405eb0a5901 100644
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -2148,8 +2148,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 zd = (this.random.nextDouble() - this.random.nextDouble()) * 0.01;
+             }
+             final Vec3 selenium$originalVelocity = this.getDeltaMovement();
+-            final org.bukkit.util.Vector selenium$vector = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.calculate(this, attacker, powerHorizontal, powerVertical, xd, zd, source, damage, comesFromEffect);
+-            final Vec3 selenium$velocity = org.bukkit.craftbukkit.util.CraftVector.toVec3(selenium$vector);
++            final Vec3 selenium$velocity = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.calculateBase(this, powerHorizontal, powerVertical, xd, zd, source, damage, comesFromEffect);
+             if (false) {
+             // Selenium end - Knockback Profiles
+             Vec3 deltaMovement = this.getDeltaMovement();
+@@ -3454,14 +3453,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         final Entity target, final float knockback, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
+     ) {
+         // Selenium start
+-        this.selenium$causeExtraKnockback(target, knockback, knockback, oldMovement, damageSource, damage, comesFromEffect);
++        this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(knockback, knockback), new com.moonlightpowered.selenium.combat.knockback.VictimSnapshot(oldMovement, com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target).invulnerabilityTicks()), damageSource, damage, comesFromEffect);
+     }
+     public void selenium$causeExtraKnockback(
+-        final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
++        final Entity target, final com.moonlightpowered.selenium.combat.knockback.KnockbackPower power, final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot, final DamageSource damageSource, final float damage, final boolean comesFromEffect
+     ) {
+-        if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
+-            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(livingTarget, this, knockbackHorizontal, knockbackVertical, oldMovement, damageSource, damage, comesFromEffect);
+-            livingTarget.needsSync = true;
++        if (target instanceof LivingEntity livingTarget && com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(livingTarget, this, power, snapshot, damageSource, damage, comesFromEffect)) {
+         // Selenium end
+             this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
+         }
+@@ -3605,6 +3602,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+             DamageSource damageSource = weaponItem.getDamageSource(this);
+             float postEnchantmentDamage = EnchantmentHelper.modifyDamage(serverLevel, weaponItem, target, damageSource, baseDamage);
+             Vec3 oldMovement = target.getDeltaMovement();
++            final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target); // Selenium
+             boolean affected = dealsKnockback;
+             boolean dealtDamage = dealsDamage && target.hurtServer(serverLevel, damageSource, postEnchantmentDamage);
+             affected |= dealtDamage;
+@@ -3612,9 +3610,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+                 // Selenium start
+                 final float selenium$power = this.getKnockback(target, damageSource);
+                 final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$base = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.base(this, damageSource);
+-                final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource));
+-                this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, postEnchantmentDamage, false);
+-                this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, postEnchantmentDamage, true);
++                final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource), 0.0F);
++                this.selenium$causeExtraKnockback(target, selenium$base, selenium$snapshot, damageSource, postEnchantmentDamage, false);
++                this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, damageSource, postEnchantmentDamage, true);
+                 // Selenium end
+             }
+ 
+diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
+index 6a6e280dab77409c5add0c83b1c2d56da56f7ab1..3e543bb079b9e7dbe1b4063eb7e95415e39bc5b3 100644
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -1647,10 +1647,11 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+         dmg = EnchantmentHelper.modifyDamage(level, weaponItem, target, damageSource, dmg);
+         dmg += weaponItem.getItem().getAttackDamageBonus(target, dmg, damageSource);
+         Vec3 oldMovement = target.getDeltaMovement();
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target); // Selenium
+         boolean wasHurt = target.hurtServer(level, damageSource, dmg);
+         if (wasHurt) {
+-            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource)); // Selenium - Combat profile knockback
+-            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, dmg, true); // Selenium
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource), 0.0F); // Selenium - Combat profile knockback
++            this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, damageSource, dmg, true); // Selenium
+             if (target instanceof LivingEntity livingTarget) {
+                 weaponItem.hurtEnemy(livingTarget, this);
+             }
+diff --git a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
+index d64f1e2327c8d84834dcb61e34b009dd3d7d78f2..54468b06c1a017908520af3c61d0ea81c20410f2 100644
+--- a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
++++ b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
+@@ -101,8 +101,9 @@ public class ChargeAttack extends Behavior<Animal> {
+                 return;
+             }
+ 
++            final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(closestAttackTarget); // Selenium
+             this.dealDamageToTarget(level, body, closestAttackTarget);
+-            this.dealKnockBack(level, body, closestAttackTarget);
++            this.dealKnockBack(level, body, closestAttackTarget, selenium$snapshot); // Selenium
+             this.stop(level, body, timestamp);
+         }
+     }
+@@ -115,7 +116,7 @@ public class ChargeAttack extends Behavior<Animal> {
+         }
+     }
+ 
+-    private void dealKnockBack(final ServerLevel level, final Animal body, final LivingEntity target) {
++    private void dealKnockBack(final ServerLevel level, final Animal body, final LivingEntity target, final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot) { // Selenium
+         int movementSpeedLevel = body.hasEffect(MobEffects.SPEED) ? body.getEffect(MobEffects.SPEED).getAmplifier() + 1 : 0;
+         int movementSlowdownLevel = body.hasEffect(MobEffects.SLOWNESS) ? body.getEffect(MobEffects.SLOWNESS).getAmplifier() + 1 : 0;
+         float speedBoostPower = 0.25F * (movementSpeedLevel - movementSlowdownLevel);
+@@ -123,7 +124,7 @@ public class ChargeAttack extends Behavior<Animal> {
+         DamageSource damageSource = level.damageSources().mobAttack(body);
+         float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
+         final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(body, damageSource, speedFactor * this.knockbackForce); // Selenium - Combat profile knockback
+-        body.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), body.getDeltaMovement(), damageSource, damage, false); // Selenium
++        body.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, damageSource, damage, false); // Selenium
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
+index 4e2447700d455a50f7e3f42608c2e35175080351..37803fde0093d7b67c454f211803a0c2f8a7ff6d 100644
+--- a/net/minecraft/world/entity/player/Player.java
++++ b/net/minecraft/world/entity/player/Player.java
+@@ -1132,6 +1132,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+                     }
+ 
+                     Vec3 oldMovement = entity.getDeltaMovement();
++                    final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(entity); // Selenium
+                     boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
+                     if (wasHurt) {
+                         // Selenium start
+@@ -1140,9 +1141,9 @@ public abstract class Player extends Avatar implements ContainerUser {
+                         // Selenium will disable the cooldown logic, so all attacks will be on full strength
+                         // See: https://papersrc.biquaternions.me/1/paper-1.8.8/net/minecraft/server/EntityHuman#L944
+                         final float selenium$sprint = knockbackAttack ? (float) this.getBukkitEntity().getCombatProfile().knockback().sprintExtraPower() : 0.0F;
+-                        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(entity, damageSource) + selenium$sprint);
++                        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(entity, damageSource), selenium$sprint);
+                         this.selenium$causeExtraKnockback(
+-                            entity, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true
++                            entity, selenium$extra, selenium$snapshot, damageSource, totalDamage, true
+                         // Selenium end
+                         );
+                         if (sweepAttack) {
+@@ -1292,36 +1293,45 @@ public abstract class Player extends Avatar implements ContainerUser {
+         final boolean comesFromEffect
+     ) {
+         // Selenium start
+-        this.selenium$causeExtraKnockback(entity, knockbackAmount, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
++        this.selenium$causeExtraKnockback(entity, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(knockbackAmount, knockbackAmount), new com.moonlightpowered.selenium.combat.knockback.VictimSnapshot(oldMovement, com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(entity).invulnerabilityTicks()), damageSource, damage, comesFromEffect);
+     }
+     @Override
+     public void selenium$causeExtraKnockback(
+         final Entity entity,
+-        final float knockbackHorizontalAmount,
+-        final float knockbackVerticalAmount,
+-        final Vec3 oldMovement,
++        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower power,
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot,
+         final DamageSource damageSource,
+         final float damage,
+         final boolean comesFromEffect
+     ) {
+-        if (knockbackHorizontalAmount > 0.0F || knockbackVerticalAmount > 0.0F) {
++        final Vec3 oldMovement = snapshot.velocity();
++        final boolean selenium$knockedBack;
++        if (entity instanceof LivingEntity selenium$livingTarget) {
++            selenium$knockedBack = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(selenium$livingTarget, this, power, snapshot, damageSource, damage, comesFromEffect);
++        } else {
++            selenium$knockedBack = power.horizontal() > 0.0 || power.vertical() > 0.0;
++            if (selenium$knockedBack) {
++                entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * power.horizontal(), 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * power.horizontal(), this);
++            }
++        }
++        if (selenium$knockedBack) {
+         // Selenium end
+             // Selenium start - Handle Knockback extra
+             final com.moonlightpowered.selenium.combat.CombatProfile selenium$profile = this.getBukkitEntity().getCombatProfile();
+-            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(entity, this, knockbackHorizontalAmount, knockbackVerticalAmount, oldMovement, damageSource, damage, comesFromEffect);
+             this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
+-            entity.needsSync = true;
+             if (selenium$profile.knockback().resetsSprint()) {
+                 this.setSprinting(false);
+             }
+             if (false) {
++            final double knockbackHorizontalAmount = power.horizontal();
++            final double knockbackVerticalAmount = power.vertical();
+             // Selenium end - Handle Knockback extra
+             if (entity instanceof LivingEntity livingTarget) {
+                 livingTarget.selenium$knockback(
+                     knockbackHorizontalAmount, knockbackVerticalAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events // Selenium
+                 );
+             } else {
+-                final float knockbackAmount = (knockbackHorizontalAmount + knockbackVerticalAmount) / 2.0F; // Selenium
++                final double knockbackAmount = (knockbackHorizontalAmount + knockbackVerticalAmount) / 2.0F; // Selenium
+                 entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, this); // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
+             }
+ 
+@@ -1451,13 +1461,14 @@ public abstract class Player extends Avatar implements ContainerUser {
+         }
+ 
+         Vec3 oldMovement = target.getDeltaMovement();
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target); // Selenium
+         boolean wasHurt = dealsDamage && target.hurtOrSimulate(damageSource, totalDamage);
+         if (dealsKnockback) {
+             // Selenium start
+             final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$base = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.base(this, damageSource);
+-            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource));
+-            this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, totalDamage, false);
+-            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true);
++            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource), 0.0F);
++            this.selenium$causeExtraKnockback(target, selenium$base, selenium$snapshot, damageSource, totalDamage, false);
++            this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, damageSource, totalDamage, true);
+             // Selenium end
+         }
+ 

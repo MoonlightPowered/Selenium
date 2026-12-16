@@ -1,12 +1,10 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
-import io.papermc.paper.registry.keys.EnchantmentKeys;
-import org.bukkit.util.Vector;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * How knockback is calculated and applied.
+ * How knockback is calculated.
  * <p>
  * A formula declares the attributes it will work with. Formulas that only
  * need the common values use {@link KnockbackAttributes} directly.
@@ -18,20 +16,27 @@ import org.jspecify.annotations.NullMarked;
 public interface KnockbackFormula<A extends KnockbackAttributes> {
 
     /**
-     * Calculates the velocity the victim will have after being knocked back by a hit
+     * Calculates the base knockback of a hit
+     * <p>
+     * It's called once for every hit that knocks the victim back.
+     * It must not change the entities, return the result instead
      *
      * @param context hit information
      * @param attributes attributes configured for the source of the hit
-     * @return resulting velocity of the victim
+     * @return result of the knockback
      */
-    Vector calculate(KnockbackContext context, A attributes);
+    KnockbackResult calculateBase(BaseKnockbackContext context, A attributes);
 
     /**
-     * Applies the extra knockback caused by sprinting or the {@link EnchantmentKeys#KNOCKBACK} enchantment
+     * Calculates the extra knockback of a hit, caused by sprinting or the knockback enchantment
+     * <p>
+     * It's called for every successful melee hit, including those with no power.
+     * It must not change the entities, return the result instead
      *
      * @param context hit information
      * @param attributes attributes configured for the source of the hit
+     * @return result of the knockback
      */
-    void applyExtra(ExtraKnockbackContext context, A attributes);
+    KnockbackResult calculateExtra(ExtraKnockbackContext context, A attributes);
 
 }

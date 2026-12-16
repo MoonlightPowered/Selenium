@@ -1,15 +1,13 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import org.bukkit.damage.DamageSource;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.util.Vector;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Context gathered when inflicting knockback to an entity
+ * Context gathered when inflicting knockback to a living entity
  */
 @NullMarked
 @ApiStatus.Experimental
@@ -24,11 +22,14 @@ public interface KnockbackContext {
     LivingEntity victim();
 
     /**
-     * Entity that caused the knockback, if any
+     * Entity responsible for the hit, if any
+     * <p>
+     * For projectiles this is the shooter, the projectile itself is
+     * the direct entity of the {@link #damageSource()}
      *
      * @return attacker
      */
-    @Nullable Entity attacker();
+    @Nullable LivingEntity attacker();
 
     /**
      * Source that caused the knockback
@@ -59,26 +60,17 @@ public interface KnockbackContext {
     boolean fromEffect();
 
     /**
-     * Horizontal power of the hit
+     * Final horizontal power of the hit, attributes already applied
      *
      * @return horizontal power
      */
     double horizontalPower();
 
     /**
-     * Vertical power of the hit
+     * Final vertical power of the hit, attributes already applied
      *
      * @return vertical power
      */
     double verticalPower();
-
-    /**
-     * Horizontal vector the knockback points away from
-     * <p>
-     * This vector is not normalized and has no vertical component
-     *
-     * @return direction
-     */
-    Vector direction();
 
 }

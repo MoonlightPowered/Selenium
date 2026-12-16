@@ -1,11 +1,9 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
-import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.entity.CraftLivingEntity;
 import org.bukkit.craftbukkit.util.CraftVector;
 import org.bukkit.util.Vector;
@@ -20,13 +18,13 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<KnockbackA
     }
 
     @Override
-    public Vector calculate(final KnockbackContext context, final KnockbackAttributes attributes) {
+    public KnockbackResult calculateBase(final BaseKnockbackContext context, final KnockbackAttributes attributes) {
         final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
 
         final Vec3 deltaMovement = victim.getDeltaMovement();
         final double resistanceChance = Math.clamp(victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         if (victim.getRandom().nextDouble() < resistanceChance) {
-            return CraftVector.toBukkit(deltaMovement);
+            return KnockbackResult.unchanged();
         }
 
         final Vector direction = context.direction();
@@ -43,13 +41,17 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<KnockbackA
             targetMovement = new Vec3(targetMovement.x(), attributes.verticalLimit(), targetMovement.z());
         }
 
-        return CraftVector.toBukkit(targetMovement);
+        return KnockbackResult.velocity(CraftVector.toBukkit(targetMovement));
     }
 
     @Override
-    public void applyExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+    public KnockbackResult calculateExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+        if (context.horizontalPower() <= 0.0 && context.verticalPower() <= 0.0) {
+            return KnockbackResult.unchanged();
+        }
+
         final LivingEntity attacker = ((CraftLivingEntity) context.attacker()).getHandle();
-        final Entity victim = ((CraftEntity) context.victim()).getHandle();
+        final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
 
         final Vec3 motion = new Vec3(
             -(Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower()),
@@ -57,7 +59,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<KnockbackA
             Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower()
         );
 
-        victim.addDeltaMovement(motion);
+        return KnockbackResult.velocity(CraftVector.toBukkit(victim.getDeltaMovement().add(motion)));
     }
 
 }

@@ -1,11 +1,9 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
-import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.entity.CraftLivingEntity;
 import org.bukkit.craftbukkit.util.CraftVector;
 import org.bukkit.util.Vector;
@@ -20,47 +18,41 @@ public final class ModernKnockbackFormula implements KnockbackFormula<KnockbackA
     }
 
     @Override
-    public Vector calculate(final KnockbackContext context, final KnockbackAttributes attributes) {
+    public KnockbackResult calculateBase(final BaseKnockbackContext context, final KnockbackAttributes attributes) {
         final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
         final double resistance = 1.0 - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         final Vector direction = context.direction();
-        return CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
+        return KnockbackResult.velocity(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
             victim,
             attributes,
             context.horizontalPower() * resistance,
             context.verticalPower() * resistance,
             direction.getX(),
             direction.getZ()
-        ));
+        )));
     }
 
     @Override
-    public void applyExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
-        final LivingEntity attacker = ((CraftLivingEntity) context.attacker()).getHandle();
-        final Entity victim = ((CraftEntity) context.victim()).getHandle();
-
-        if (victim instanceof final LivingEntity livingVictim) {
-            // Copied from LivingEntity#knockback
-            final double directionX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
-            final double directionZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
-            final double resistance = 1.0 - livingVictim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-            livingVictim.needsSync = true;
-            livingVictim.setDeltaMovement(ModernKnockbackFormula.computeVelocity(
-                livingVictim,
-                attributes,
-                context.horizontalPower() * resistance,
-                context.verticalPower() * resistance,
-                directionX,
-                directionZ
-            ));
-        } else {
-            victim.push(
-                -Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower(),
-                0.1,
-                Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower(),
-                attacker
-            );
+    public KnockbackResult calculateExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+        if (context.horizontalPower() <= 0.0 && context.verticalPower() <= 0.0) {
+            return KnockbackResult.unchanged();
         }
+
+        final LivingEntity attacker = ((CraftLivingEntity) context.attacker()).getHandle();
+        final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
+
+        // Copied from LivingEntity#knockback
+        final double directionX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
+        final double directionZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
+        final double resistance = 1.0 - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        return KnockbackResult.velocity(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
+            victim,
+            attributes,
+            context.horizontalPower() * resistance,
+            context.verticalPower() * resistance,
+            directionX,
+            directionZ
+        )));
     }
 
     private static Vec3 computeVelocity(final LivingEntity target, final KnockbackAttributes attributes, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ) {

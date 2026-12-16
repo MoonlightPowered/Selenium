@@ -1,12 +1,12 @@
 package com.moonlightpowered.selenium.testplugin.combat;
 
+import com.moonlightpowered.selenium.combat.knockback.BaseKnockbackContext;
 import com.moonlightpowered.selenium.combat.knockback.ExtraKnockbackContext;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
-import com.moonlightpowered.selenium.combat.knockback.KnockbackContext;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackFormula;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackResult;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
@@ -16,14 +16,14 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class TestKnockbackFormula implements KnockbackFormula<KnockbackAttributes> {
 
     @Override
-    public Vector calculate(final KnockbackContext context, final KnockbackAttributes attributes) {
+    public KnockbackResult calculateBase(final BaseKnockbackContext context, final KnockbackAttributes attributes) {
         final LivingEntity victim = context.victim();
         final Vector velocity = victim.getVelocity();
 
         final AttributeInstance resistance = victim.getAttribute(Attribute.KNOCKBACK_RESISTANCE);
         final double resistanceChance = resistance == null ? 0.0 : Math.clamp(resistance.getValue(), 0.0, 1.0);
         if (ThreadLocalRandom.current().nextDouble() < resistanceChance) {
-            return velocity;
+            return KnockbackResult.unchanged();
         }
 
         final Vector direction = context.direction();
@@ -37,14 +37,17 @@ public final class TestKnockbackFormula implements KnockbackFormula<KnockbackAtt
         if (result.getY() > attributes.verticalLimit()) {
             result.setY(attributes.verticalLimit());
         }
-        return result;
+        return KnockbackResult.velocity(result);
     }
 
     @Override
-    public void applyExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
-        final Entity victim = context.victim();
+    public KnockbackResult calculateExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+        if (context.horizontalPower() <= 0.0 && context.verticalPower() <= 0.0) {
+            return KnockbackResult.unchanged();
+        }
+
         final double yaw = Math.toRadians(context.attacker().getYaw());
-        victim.setVelocity(victim.getVelocity().add(new Vector(
+        return KnockbackResult.velocity(context.victim().getVelocity().add(new Vector(
             -Math.sin(yaw) * context.horizontalPower(),
             attributes.extraVertical(),
             Math.cos(yaw) * context.horizontalPower()

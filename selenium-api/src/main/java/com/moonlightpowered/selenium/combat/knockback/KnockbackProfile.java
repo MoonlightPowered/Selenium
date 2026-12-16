@@ -1,7 +1,6 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import io.papermc.paper.registry.keys.EnchantmentKeys;
-import org.bukkit.util.Vector;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
@@ -16,7 +15,7 @@ import org.jspecify.annotations.NullMarked;
 public interface KnockbackProfile<A extends KnockbackAttributes> {
 
     /**
-     * Formula used to calculate and apply knockback
+     * Formula used to calculate knockback
      *
      * @return formula
      */
@@ -54,22 +53,23 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
     double enchantmentFriction();
 
     /**
-     * Calculates the knockback of a hit with this profile's formula and attributes
+     * Calculates the base knockback of a hit with this profile's formula and attributes
      *
      * @param context hit information
-     * @return resulting velocity of the victim
+     * @return result of the knockback
      */
-    default Vector calculate(final KnockbackContext context) {
-        return this.formula().calculate(context, this.attributes(context.source()));
+    default KnockbackResult calculateBase(final BaseKnockbackContext context) {
+        return this.formula().calculateBase(context, this.attributes(context.source()));
     }
 
     /**
-     * Applies the extra knockback of a hit with this profile's formula and attributes
+     * Calculates the extra knockback of a hit with this profile's formula and attributes
      *
      * @param context hit information
+     * @return result of the knockback
      */
-    default void applyExtra(final ExtraKnockbackContext context) {
-        this.formula().applyExtra(context, this.attributes(context.source()));
+    default KnockbackResult calculateExtra(final ExtraKnockbackContext context) {
+        return this.formula().calculateExtra(context, this.attributes(context.source()));
     }
 
     /**

@@ -101,13 +101,26 @@ public final class KnockbackHelper {
     }
 
     /**
+     * Extra knockback power of a melee hit, keeping the raw enchantment and sprint parts
+     *
+     * @param attacker attacker
+     * @param source damage source
+     * @param enchantment vanilla knockback power, the Knockback enchantment level plus the attack knockback attribute
+     * @param sprint sprint extra knockback power, 0 if it's not a sprint hit
+     * @return horizontal, vertical, enchantment and sprint power
+     */
+    public static KnockbackPower extra(final @Nullable Entity attacker, final DamageSource source, final float enchantment, final float sprint) {
+        final KnockbackPower total = KnockbackHelper.extra(attacker, source, enchantment + sprint);
+        return new KnockbackPower(total.horizontal(), total.vertical(), enchantment, sprint);
+    }
+
+    /**
      * Calculates the base knockback using the formula of the entity responsible for the damage
      *
      * @return resulting velocity of the victim
      */
-    public static Vector calculate(
+    public static Vec3 calculateBase(
         final LivingEntity victim,
-        final @Nullable Entity attacker,
         final double horizontalPower,
         final double verticalPower,
         final double directionX,
@@ -116,9 +129,10 @@ public final class KnockbackHelper {
         final float damage,
         final boolean fromEffect
     ) {
-        return KnockbackHelper.profile(source.getEntity()).calculate(new SeleniumKnockbackContext( // TODO: Check if damage source is a better alternative
+        final Entity attacker = source.getEntity();
+        final KnockbackResult result = KnockbackHelper.profile(attacker).calculateBase(new SeleniumBaseKnockbackContext(
             victim.getBukkitEntity(),
-            attacker == null ? null : attacker.getBukkitEntity(),
+            attacker instanceof final LivingEntity living ? living.getBukkitEntity() : null,
             KnockbackHelper.source(source),
             new CraftDamageSource(source),
             damage,
@@ -127,32 +141,51 @@ public final class KnockbackHelper {
             verticalPower,
             new Vector(directionX, 0.0, directionZ)
         ));
+        return switch (result) {
+            case final KnockbackResult.Velocity velocity -> CraftVector.toVec3(velocity.velocity());
+            case KnockbackResult.Unchanged _ -> victim.getDeltaMovement();
+        };
     }
 
     /**
-     * Applies the extra knockback using the attacker's formula
+     * Calculates the extra knockback using the attacker's formula and applies it to the victim
+     *
+     * @return whether the attacker slows down and stops sprinting
      */
-    public static void applyExtra(
-        final Entity victim,
+    public static boolean applyExtra(
+        final LivingEntity victim,
         final LivingEntity attacker,
-        final double horizontalPower,
-        final double verticalPower,
-        final Vec3 previousVelocity,
+        final KnockbackPower power,
+        final VictimSnapshot snapshot,
         final DamageSource source,
         final float damage,
         final boolean fromEffect
     ) {
-        KnockbackHelper.profile(attacker).applyExtra(new SeleniumExtraKnockbackContext(
+        final KnockbackResult result = KnockbackHelper.profile(attacker).calculateExtra(new SeleniumExtraKnockbackContext(
             victim.getBukkitEntity(),
             attacker.getBukkitEntity(),
             KnockbackHelper.source(source),
             new CraftDamageSource(source),
             damage,
             fromEffect,
-            horizontalPower,
-            verticalPower,
-            CraftVector.toBukkit(previousVelocity)
+            power.horizontal(),
+            power.vertical(),
+            power.enchantment(),
+            power.sprint(),
+            CraftVector.toBukkit(snapshot.velocity()),
+            snapshot.invulnerabilityTicks()
         ));
+        return switch (result) {
+            case final KnockbackResult.Velocity velocity -> {
+                final Vec3 movement = CraftVector.toVec3(velocity.velocity());
+                if (movement.isFinite()) {
+                    victim.setDeltaMovement(movement);
+                    victim.needsSync = true;
+                }
+                yield power.isPresent();
+            }
+            case KnockbackResult.Unchanged _ -> false;
+        };
     }
 
 }
