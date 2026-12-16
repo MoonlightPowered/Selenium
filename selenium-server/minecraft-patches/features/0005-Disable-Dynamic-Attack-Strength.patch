@@ -73,7 +73,7 @@ index f417a0bc6212fc242aa21c0b28dbd39112e45cc8..ab488c7e028dd0a5696e56a2cd7e749c
      public Set<AttributeInstance> getAttributesToSync() {
          return this.attributesToSync;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 38e38daa35a110ecfa1e9f6220146f649a6029b7..ff2fcdbca4841631ba4270de16c2ed697c7a05e7 100644
+index 87343c6f5dfdfc5207177ac8b95bba5277303132..7107740e4cc9ba56a0a3ef81684a60c845f4963a 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1203,6 +1203,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -84,7 +84,7 @@ index 38e38daa35a110ecfa1e9f6220146f649a6029b7..ff2fcdbca4841631ba4270de16c2ed69
          if (fullStrengthAttack && !criticalAttack && !knockbackAttack && this.onGround()) {
              double approximateSpeedSq = this.getKnownMovement().horizontalDistanceSqr();
              double maxSpeedForSweepAttack = this.getSpeed() * 2.5;
-@@ -2072,16 +2073,19 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2079,16 +2080,19 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      public float getCurrentItemAttackStrengthDelay() {
@@ -104,7 +104,7 @@ index 38e38daa35a110ecfa1e9f6220146f649a6029b7..ff2fcdbca4841631ba4270de16c2ed69
          return Math.clamp((this.attackStrengthTicker + a) / this.getCurrentItemAttackStrengthDelay(), 0.0F, 1.0F);
      }
  
-@@ -2359,6 +2363,13 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2366,6 +2370,13 @@ public abstract class Player extends Avatar implements ContainerUser {
      public String debugInfo(final boolean includeLevelName) {
          return this.debugInfoBuilder(includeLevelName).toString();
      }
