@@ -101,7 +101,7 @@ public final class KnockbackHelper {
     }
 
     /**
-     * Calculates the base knockback using the attacker's formula
+     * Calculates the base knockback using the formula of the entity responsible for the damage
      *
      * @return resulting velocity of the victim
      */
@@ -116,7 +116,7 @@ public final class KnockbackHelper {
         final float damage,
         final boolean fromEffect
     ) {
-        return KnockbackHelper.profile(attacker).calculate(new SeleniumKnockbackContext(
+        return KnockbackHelper.profile(source.getEntity()).calculate(new SeleniumKnockbackContext( // TODO: Check if damage source is a better alternative
             victim.getBukkitEntity(),
             attacker == null ? null : attacker.getBukkitEntity(),
             KnockbackHelper.source(source),
