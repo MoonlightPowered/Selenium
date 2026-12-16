@@ -321,10 +321,10 @@ index 5b9aabad187abcca6b21976bb638d068cfdff086..f47beab99067dc8592748eb9922c0580
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa88e8bdb7 100644
+index 5db5e0a75538024ab3beaf91faada68bdfdb3e6a..dcc782d7c27e607476087e98d02989df7d51bfaf 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1530,7 +1530,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1535,7 +1535,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
@@ -333,7 +333,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              // CraftBukkit end
              this.lastHurt = originalDamage; // Selenium
              tookFullDamage = false;
-@@ -1543,7 +1543,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1548,7 +1548,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) {
                  return false;
              }
@@ -342,7 +342,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              this.lastHurt = originalDamage; // Selenium
              this.damageCooldownTime = this.invulnerableDuration; // CraftBukkit - restore use of maxNoDamageTicks
              // this.actuallyHurt(level, source, damage);
-@@ -1629,7 +1629,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1634,7 +1634,8 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
          // Paper end - Check distance in entity interactions
  
@@ -352,7 +352,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
          if (!blocked) {
              this.indicateDamage(xd, zd);
          }
-@@ -2026,9 +2027,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2031,9 +2032,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
  
      protected float getKnockback(final Entity target, final DamageSource damageSource) {
          float knockback = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
@@ -365,7 +365,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
      }
  
      protected void dropFromLootTable(final ServerLevel level, final DamageSource source, final boolean playerKilled) {
-@@ -2135,11 +2137,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2140,11 +2142,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.selenium$knockback(power, power, xd, zd, source, damage, comesFromEffect, attacker, eventCause);
      }
      public void selenium$knockback(double powerHorizontal, double powerVertical, double xd, double zd, final DamageSource source, final float damage, final boolean comesFromEffect, @Nullable Entity attacker, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause eventCause) {
@@ -387,7 +387,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              Vec3 deltaMovement = this.getDeltaMovement();
  
              while (xd * xd + zd * zd < 1.0E-5F) {
-@@ -2153,15 +2163,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2158,15 +2168,16 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  this.onGround() ? Math.min(0.4, deltaMovement.y / 2.0 + powerVertical) : deltaMovement.y, // Selenium
                  deltaMovement.z / 2.0 - deltaVector.z
              );
@@ -406,7 +406,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              // Paper end - knockback events
          }
      }
-@@ -2626,7 +2637,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2631,7 +2642,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dmg > 0.0F || !human) {
                  if (human) {
                      // PAIL: Be sure to drag all this code from the Player subclass each update.
@@ -415,7 +415,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
                      if (dmg < 3.4028235E37F) {
                          ((net.minecraft.world.entity.player.Player)this).awardStat(Stats.DAMAGE_TAKEN, Math.round(dmg * 10.0F));
                      }
-@@ -3089,7 +3100,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3094,7 +3105,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  }
              }
              // Paper end - Prevent excessive velocity through repeated crits
@@ -424,33 +424,33 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              if (this.isSprinting()) {
                  float angle = this.getYRot() * Mth.DEG_TO_RAD;
                  if (canCrit) // Paper - Prevent excessive velocity through repeated crits
-@@ -3447,10 +3458,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
-         final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
+@@ -3452,10 +3463,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+         final Entity target, final com.moonlightpowered.selenium.combat.knockback.KnockbackPower power, final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot, final boolean wasHurt, final DamageSource damageSource, final float damage, final boolean comesFromEffect
      ) {
-         if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
+         if ((power.horizontal() > 0.0 || power.vertical() > 0.0) && target instanceof LivingEntity livingTarget) {
 -            livingTarget.selenium$knockback(
--                knockbackHorizontal, knockbackVertical, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
-+            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(livingTarget, this, knockbackHorizontal, knockbackVertical, oldMovement, damageSource, damage, comesFromEffect);
+-                power.horizontal(), power.vertical(), Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
++            com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.applyExtra(livingTarget, this, power.horizontal(), power.vertical(), snapshot.velocity(), damageSource, damage, comesFromEffect);
 +            livingTarget.needsSync = true;
          // Selenium end
 -            );
              this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
          }
      }
-@@ -3599,8 +3609,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3605,8 +3615,10 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              if (dealsKnockback) {
                  // Selenium start
                  final float selenium$power = this.getKnockback(target, damageSource);
--                this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, postEnchantmentDamage, false);
--                this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, postEnchantmentDamage, true);
+-                this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(0.4F, 0.4F), selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, false);
+-                this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, true);
 +                final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$base = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.base(this, damageSource);
 +                final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource));
-+                this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, postEnchantmentDamage, false);
-+                this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, postEnchantmentDamage, true);
++                this.selenium$causeExtraKnockback(target, selenium$base, selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, false);
++                this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, true);
                  // Selenium end
              }
  
-@@ -3777,22 +3789,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3783,22 +3795,23 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          double dx = movement.x;
          double dy = movement.y;
          double dz = movement.z;
@@ -477,7 +477,7 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
              dy = 0.0;
          }
  
-@@ -5055,6 +5068,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5061,6 +5074,12 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              }
          }
      }
@@ -491,17 +491,17 @@ index 76a617557713191caab67ea153e595f9f0b48a80..c8c5d9d27540f193ff571ac516738ffa
      @Override
      public Waypoint.Icon waypointIcon() {
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 62379862a498254c2d14c1201d15c1906a440700..6a6e280dab77409c5add0c83b1c2d56da56f7ab1 100644
+index 68c7f7717f5375ef6f9c1700579e10b32f0a4683..aa6e11877f70d29b5b3ac0b7f86bb35f7388fac3 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -1649,8 +1649,8 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
-         Vec3 oldMovement = target.getDeltaMovement();
+@@ -1650,8 +1650,8 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+         final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target, damageSource); // Selenium
          boolean wasHurt = target.hurtServer(level, damageSource, dmg);
          if (wasHurt) {
 -            final float selenium$power = this.getKnockback(target, damageSource);
--            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, dmg, true); // Selenium
+-            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, dmg, true); // Selenium
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource)); // Selenium - Combat profile knockback
-+            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, dmg, true); // Selenium
++            this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, wasHurt, damageSource, dmg, true); // Selenium
              if (target instanceof LivingEntity livingTarget) {
                  weaponItem.hurtEnemy(livingTarget, this);
              }
@@ -518,20 +518,20 @@ index 9675a1731b8bdf25e2f98e90e35be53942c3f35b..babdc23f1bbc8d5565bdef5429938b58
      );
      public static final Holder<Attribute> LUCK = register("luck", new RangedAttribute("attribute.name.luck", 0.0, -1024.0, 1024.0).setSyncable(true));
 diff --git a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
-index 94d5541b0835286372c956a1527c1c5c8b32e0b3..d64f1e2327c8d84834dcb61e34b009dd3d7d78f2 100644
+index 18d4c1490750352fc1a65a48ec6f1fb414647d24..956c3900e973a0f13da4b73665db71afa0bc4b7d 100644
 --- a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
 +++ b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
-@@ -122,8 +122,8 @@ public class ChargeAttack extends Behavior<Animal> {
+@@ -144,8 +144,8 @@ public class ChargeAttack extends Behavior<Animal> {
          float speedFactor = Math.clamp(this.speed * (float)body.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.2F, 2.0F) + speedBoostPower;
          DamageSource damageSource = level.damageSources().mobAttack(body);
          float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
--        final float selenium$power = speedFactor * this.knockbackForce;
--        body.selenium$causeExtraKnockback(target, selenium$power, selenium$power, body.getDeltaMovement(), damageSource, damage, false); // Selenium
-+        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(body, damageSource, speedFactor * this.knockbackForce); // Selenium - Combat profile knockback
-+        body.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), body.getDeltaMovement(), damageSource, damage, false); // Selenium
+-        final float power = speedFactor * this.knockbackForce;
+-        body.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(power, power), snapshot, wasHurt, damageSource, damage, false);
++        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(body, damageSource, speedFactor * this.knockbackForce); // Combat profile knockback
++        body.selenium$causeExtraKnockback(target, extra, snapshot, wasHurt, damageSource, damage, false);
      }
+     // Selenium end
  
-     @Override
 diff --git a/net/minecraft/world/entity/ai/behavior/RamTarget.java b/net/minecraft/world/entity/ai/behavior/RamTarget.java
 index 8518bb01a93c626a67e468afb9f9f8ce53ba182b..0cf9fa78edbabd2a218650a5ea16db053dbff82a 100644
 --- a/net/minecraft/world/entity/ai/behavior/RamTarget.java
@@ -549,7 +549,7 @@ index 8518bb01a93c626a67e468afb9f9f8ce53ba182b..0cf9fa78edbabd2a218650a5ea16db05
              );
              this.finishRam(level, body);
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d7656eb7c 100644
+index e183601494dc8e39fc8f24e8bb7ba233b8c83f4e..38e38daa35a110ecfa1e9f6220146f649a6029b7 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
 @@ -1109,6 +1109,7 @@ public abstract class Player extends Avatar implements ContainerUser {
@@ -569,7 +569,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
                      }
  
                      float totalDamage = baseDamage + magicBoost;
-@@ -1134,9 +1135,14 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1135,9 +1136,14 @@ public abstract class Player extends Avatar implements ContainerUser {
                      boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
                      if (wasHurt) {
                          // Selenium start
@@ -581,12 +581,12 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
 +                        final float selenium$sprint = knockbackAttack ? (float) this.getBukkitEntity().getCombatProfile().knockback().sprintExtraPower() : 0.0F;
 +                        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(entity, damageSource) + selenium$sprint);
                          this.selenium$causeExtraKnockback(
--                            entity, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true
-+                            entity, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true
+-                            entity, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, totalDamage, true
++                            entity, selenium$extra, selenium$snapshot, wasHurt, damageSource, totalDamage, true
                          // Selenium end
                          );
                          if (sweepAttack) {
-@@ -1147,8 +1153,9 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1148,8 +1154,9 @@ public abstract class Player extends Avatar implements ContainerUser {
                          this.setLastHurtMob(entity);
                          this.itemAttackInteraction(entity, attackingItemStack, damageSource, true);
                          this.damageStatsAndHearts(entity, oldLivingEntityHealth);
@@ -597,7 +597,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
                          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
                      }
                  }
-@@ -1175,6 +1182,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1176,6 +1183,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && entity instanceof Projectile projectile
              && callEvent.getAsBoolean() // Paper - damage events
              && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, this, EntityReference.of(this), true, 1.0)) {
@@ -605,7 +605,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
              this.makeSound(SoundEvents.PLAYER_ATTACK_NODAMAGE); // Paper - Use makeSound to avoid duplicating client-side sound for source player
              return true;
          } else {
-@@ -1190,7 +1198,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1191,7 +1199,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              && !this.isMobilityRestricted()
              && !this.isPassenger()
              && entity instanceof LivingEntity
@@ -614,7 +614,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
      }
  
      private boolean isSweepAttack(final boolean fullStrengthAttack, final boolean criticalAttack, final boolean knockbackAttack) {
-@@ -1214,11 +1222,13 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1215,11 +1223,13 @@ public abstract class Player extends Avatar implements ContainerUser {
          final float magicBoost
      ) {
          if (criticalAttack) {
@@ -628,9 +628,9 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
              this.playServerSideSound(fullStrengthAttack ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
          }
  
-@@ -1295,6 +1305,16 @@ public abstract class Player extends Avatar implements ContainerUser {
-     ) {
-         if (knockbackHorizontalAmount > 0.0F || knockbackVerticalAmount > 0.0F) {
+@@ -1299,6 +1309,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+         final double knockbackVerticalAmount = power.vertical();
+         if (knockbackHorizontalAmount > 0.0 || knockbackVerticalAmount > 0.0) {
          // Selenium end
 +            // Selenium start - Handle Knockback extra
 +            final com.moonlightpowered.selenium.combat.CombatProfile selenium$profile = this.getBukkitEntity().getCombatProfile();
@@ -645,7 +645,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
              if (entity instanceof LivingEntity livingTarget) {
                  livingTarget.selenium$knockback(
                      knockbackHorizontalAmount, knockbackVerticalAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events // Selenium
-@@ -1310,6 +1330,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1314,6 +1334,7 @@ public abstract class Player extends Avatar implements ContainerUser {
              this.setSprinting(false);
              }
              // Paper end - Configurable sprint interruption on attack
@@ -653,7 +653,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
          }
  
          if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer && entity.syncVelocity) {
-@@ -1344,6 +1365,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1348,6 +1369,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      }
  
      private void doSweepAttack(final Entity entity, final float baseDamage, final DamageSource damageSource, final float attackStrengthScale) {
@@ -661,7 +661,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
          this.playServerSideSound(SoundEvents.PLAYER_ATTACK_SWEEP);
          if (this.level() instanceof ServerLevel serverLevel) {
              float var12 = 1.0F + (float)this.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * baseDamage;
-@@ -1359,8 +1381,9 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1363,8 +1385,9 @@ public abstract class Player extends Avatar implements ContainerUser {
                      nearby.lastDamageCancelled = false;
                      if (nearby.hurtServer(serverLevel, damageSource.knownCause(org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK), enchantedDamage) && !nearby.lastDamageCancelled) {
                          // Paper end - Only apply knockback if the event is not canceled
@@ -672,21 +672,21 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
                          );
                          EnchantmentHelper.doPostAttackEffects(serverLevel, nearby, damageSource);
                      }
-@@ -1430,9 +1453,10 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1435,9 +1458,10 @@ public abstract class Player extends Avatar implements ContainerUser {
          boolean wasHurt = dealsDamage && target.hurtOrSimulate(damageSource, totalDamage);
          if (dealsKnockback) {
              // Selenium start
 -            final float selenium$power = this.getKnockback(target, damageSource);
--            this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, totalDamage, false);
--            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true);
+-            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(0.4F, 0.4F), selenium$snapshot, wasHurt, damageSource, totalDamage, false);
+-            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, totalDamage, true);
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$base = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.base(this, damageSource);
 +            final com.moonlightpowered.selenium.combat.knockback.KnockbackPower selenium$extra = com.moonlightpowered.selenium.combat.knockback.KnockbackHelper.extra(this, damageSource, this.getKnockback(target, damageSource));
-+            this.selenium$causeExtraKnockback(target, (float) selenium$base.horizontal(), (float) selenium$base.vertical(), oldMovement, damageSource, totalDamage, false);
-+            this.selenium$causeExtraKnockback(target, (float) selenium$extra.horizontal(), (float) selenium$extra.vertical(), oldMovement, damageSource, totalDamage, true);
++            this.selenium$causeExtraKnockback(target, selenium$base, selenium$snapshot, wasHurt, damageSource, totalDamage, false);
++            this.selenium$causeExtraKnockback(target, selenium$extra, selenium$snapshot, wasHurt, damageSource, totalDamage, true);
              // Selenium end
          }
  
-@@ -1450,7 +1474,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1455,7 +1479,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          this.setLastHurtMob(target);
          this.itemAttackInteraction(target, weaponItem, damageSource, wasHurt);
          this.damageStatsAndHearts(target, oldLivingEntityHealth);
@@ -695,7 +695,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
          return true;
      }
  
-@@ -2084,7 +2108,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2089,7 +2113,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public void detectEquipmentUpdates() {
          super.detectEquipmentUpdates();
  
@@ -704,7 +704,7 @@ index 9993a1a7a655b883d4159dcc7c00b21f7b39f28b..07dfc4d8047b4a4d899bcdf4dafd481d
              return;
          }
  
-@@ -2247,6 +2271,15 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2252,6 +2276,15 @@ public abstract class Player extends Avatar implements ContainerUser {
      public boolean canSprint() {
          return true;
      }

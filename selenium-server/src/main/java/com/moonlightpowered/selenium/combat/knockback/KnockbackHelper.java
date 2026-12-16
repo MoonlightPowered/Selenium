@@ -157,6 +157,7 @@ public final class KnockbackHelper {
         final LivingEntity attacker,
         final KnockbackPower power,
         final VictimSnapshot snapshot,
+        final boolean wasHurt,
         final DamageSource source,
         final float damage,
         final boolean fromEffect
@@ -173,7 +174,7 @@ public final class KnockbackHelper {
             power.enchantment(),
             power.sprint(),
             CraftVector.toBukkit(snapshot.velocity()),
-            snapshot.invulnerabilityTicks()
+            wasHurt && snapshot.vulnerable()
         ));
         return switch (result) {
             case final KnockbackResult.Velocity velocity -> {

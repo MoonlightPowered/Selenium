@@ -54,13 +54,13 @@ public interface ExtraKnockbackContext extends KnockbackContext {
     Vector previousVelocity();
 
     /**
-     * Invulnerability ticks of the victim before the damage was dealt
+     * Whether the victim took the full damage of the hit
      * <p>
-     * The base knockback is skipped when this is above half of {@link LivingEntity#getMaximumNoDamageTicks()},
-     * unless the damage bypasses the cooldown, as the hit only upgrades the damage of the previous one
+     * A stronger hit on a victim that is still invulnerable only deals the difference with the previous one,
+     * and has no base knockback. Attacks that knock back without dealing damage didn't take the full damage either
      *
-     * @return previous invulnerability ticks
+     * @return if the full damage was dealt
      */
-    int previousInvulnerabilityTicks();
+    boolean tookFullDamage();
 
 }

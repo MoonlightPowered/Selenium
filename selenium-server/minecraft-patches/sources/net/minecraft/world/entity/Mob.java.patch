@@ -1,12 +1,15 @@
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -1649,7 +_,8 @@
+@@ -1647,9 +_,11 @@
+         dmg = EnchantmentHelper.modifyDamage(level, weaponItem, target, damageSource, dmg);
+         dmg += weaponItem.getItem().getAttackDamageBonus(target, dmg, damageSource);
          Vec3 oldMovement = target.getDeltaMovement();
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target, damageSource); // Selenium
          boolean wasHurt = target.hurtServer(level, damageSource, dmg);
          if (wasHurt) {
 -            this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, dmg, true);
 +            final float selenium$power = this.getKnockback(target, damageSource);
-+            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, dmg, true); // Selenium
++            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, dmg, true); // Selenium
              if (target instanceof LivingEntity livingTarget) {
                  weaponItem.hurtEnemy(livingTarget, this);
              }

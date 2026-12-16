@@ -1,12 +1,51 @@
 --- a/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
 +++ b/net/minecraft/world/entity/ai/behavior/ChargeAttack.java
-@@ -122,7 +_,8 @@
-         float speedFactor = Math.clamp(this.speed * (float)body.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.2F, 2.0F) + speedBoostPower;
-         DamageSource damageSource = level.damageSources().mobAttack(body);
-         float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
--        body.causeExtraKnockback(target, speedFactor * this.knockbackForce, body.getDeltaMovement(), damageSource, damage, false);
-+        final float selenium$power = speedFactor * this.knockbackForce;
-+        body.selenium$causeExtraKnockback(target, selenium$power, selenium$power, body.getDeltaMovement(), damageSource, damage, false); // Selenium
+@@ -101,8 +_,9 @@
+                 return;
+             }
+ 
+-            this.dealDamageToTarget(level, body, closestAttackTarget);
+-            this.dealKnockBack(level, body, closestAttackTarget);
++            final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(closestAttackTarget, level.damageSources().mobAttack(body)); // Selenium
++            final boolean selenium$wasHurt = this.selenium$dealDamageToTarget(level, body, closestAttackTarget); // Selenium
++            this.selenium$dealKnockBack(level, body, closestAttackTarget, selenium$snapshot, selenium$wasHurt); // Selenium
+             this.stop(level, body, timestamp);
+         }
      }
+@@ -114,6 +_,17 @@
+             EnchantmentHelper.doPostAttackEffects(level, target, damageSource);
+         }
+     }
++    // Selenium start
++    private boolean selenium$dealDamageToTarget(final ServerLevel level, final Animal body, final LivingEntity target) {
++        final DamageSource damageSource = level.damageSources().mobAttack(body);
++        final float damage = (float) body.getAttributeValue(Attributes.ATTACK_DAMAGE);
++        if (target.hurtServer(level, damageSource, damage)) {
++            EnchantmentHelper.doPostAttackEffects(level, target, damageSource);
++            return true;
++        }
++        return false;
++    }
++    // Selenium end
+ 
+     private void dealKnockBack(final ServerLevel level, final Animal body, final LivingEntity target) {
+         int movementSpeedLevel = body.hasEffect(MobEffects.SPEED) ? body.getEffect(MobEffects.SPEED).getAmplifier() + 1 : 0;
+@@ -124,6 +_,18 @@
+         float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
+         body.causeExtraKnockback(target, speedFactor * this.knockbackForce, body.getDeltaMovement(), damageSource, damage, false);
+     }
++    // Selenium start
++    private void selenium$dealKnockBack(final ServerLevel level, final Animal body, final LivingEntity target, final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot, final boolean wasHurt) {
++        int movementSpeedLevel = body.hasEffect(MobEffects.SPEED) ? body.getEffect(MobEffects.SPEED).getAmplifier() + 1 : 0;
++        int movementSlowdownLevel = body.hasEffect(MobEffects.SLOWNESS) ? body.getEffect(MobEffects.SLOWNESS).getAmplifier() + 1 : 0;
++        float speedBoostPower = 0.25F * (movementSpeedLevel - movementSlowdownLevel);
++        float speedFactor = Math.clamp(this.speed * (float)body.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.2F, 2.0F) + speedBoostPower;
++        DamageSource damageSource = level.damageSources().mobAttack(body);
++        float damage = (float)body.getAttributeValue(Attributes.ATTACK_DAMAGE);
++        final float power = speedFactor * this.knockbackForce;
++        body.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(power, power), snapshot, wasHurt, damageSource, damage, false);
++    }
++    // Selenium end
  
      @Override
+     protected void stop(final ServerLevel level, final Animal body, final long timestamp) {

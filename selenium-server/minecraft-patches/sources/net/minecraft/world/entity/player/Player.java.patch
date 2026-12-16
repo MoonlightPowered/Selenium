@@ -1,7 +1,10 @@
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1133,8 +_,11 @@
+@@ -1131,10 +_,14 @@
+                     }
+ 
                      Vec3 oldMovement = entity.getDeltaMovement();
++                    final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(entity, damageSource); // Selenium
                      boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
                      if (wasHurt) {
 -                        this.causeExtraKnockback(
@@ -9,30 +12,33 @@
 +                        // Selenium start
 +                        final float selenium$power = this.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5F : 0.0F);
 +                        this.selenium$causeExtraKnockback(
-+                            entity, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true
++                            entity, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, totalDamage, true
 +                        // Selenium end
                          );
                          if (sweepAttack) {
                              this.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
-@@ -1277,12 +_,27 @@
+@@ -1277,12 +_,30 @@
          final float damage,
          final boolean comesFromEffect
      ) {
 -        if (knockbackAmount > 0.0F) {
 +        // Selenium start
-+        this.selenium$causeExtraKnockback(entity, knockbackAmount, knockbackAmount, oldMovement, damageSource, damage, comesFromEffect);
++        this.selenium$causeExtraKnockback(entity, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(knockbackAmount, knockbackAmount), new com.moonlightpowered.selenium.combat.knockback.VictimSnapshot(oldMovement, true), true, damageSource, damage, comesFromEffect);
 +    }
 +    @Override
 +    public void selenium$causeExtraKnockback(
 +        final Entity entity,
-+        final float knockbackHorizontalAmount,
-+        final float knockbackVerticalAmount,
-+        final Vec3 oldMovement,
++        final com.moonlightpowered.selenium.combat.knockback.KnockbackPower power,
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot,
++        final boolean wasHurt,
 +        final DamageSource damageSource,
 +        final float damage,
 +        final boolean comesFromEffect
 +    ) {
-+        if (knockbackHorizontalAmount > 0.0F || knockbackVerticalAmount > 0.0F) {
++        final Vec3 oldMovement = snapshot.velocity();
++        final double knockbackHorizontalAmount = power.horizontal();
++        final double knockbackVerticalAmount = power.vertical();
++        if (knockbackHorizontalAmount > 0.0 || knockbackVerticalAmount > 0.0) {
 +        // Selenium end
              if (entity instanceof LivingEntity livingTarget) {
 -                livingTarget.knockback(
@@ -41,7 +47,7 @@
 +                    knockbackHorizontalAmount, knockbackVerticalAmount, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK // Paper - knockback events // Selenium
                  );
              } else {
-+                final float knockbackAmount = (knockbackHorizontalAmount + knockbackVerticalAmount) / 2.0F; // Selenium
++                final double knockbackAmount = (knockbackHorizontalAmount + knockbackVerticalAmount) / 2.0F; // Selenium
                  entity.push(-Mth.sin(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, 0.1, Mth.cos(this.getYRot() * Mth.DEG_TO_RAD) * knockbackAmount, this); // Paper - Add EntityKnockbackByEntityEvent and EntityPushedByEntityAttackEvent
              }
  
@@ -56,16 +62,19 @@
                          );
                          EnchantmentHelper.doPostAttackEffects(serverLevel, nearby, damageSource);
                      }
-@@ -1411,8 +_,11 @@
+@@ -1409,10 +_,14 @@
+         }
+ 
          Vec3 oldMovement = target.getDeltaMovement();
++        final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target, damageSource); // Selenium
          boolean wasHurt = dealsDamage && target.hurtOrSimulate(damageSource, totalDamage);
          if (dealsKnockback) {
 -            this.causeExtraKnockback(target, 0.4F, oldMovement, damageSource, totalDamage, false);
 -            this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, totalDamage, true);
 +            // Selenium start
 +            final float selenium$power = this.getKnockback(target, damageSource);
-+            this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, totalDamage, false);
-+            this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, totalDamage, true);
++            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(0.4F, 0.4F), selenium$snapshot, wasHurt, damageSource, totalDamage, false);
++            this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, wasHurt, damageSource, totalDamage, true);
 +            // Selenium end
          }
  

@@ -25,10 +25,10 @@ This patch relies on the following ATs:
 protected net.minecraft.world.entity.projectile.Projectile isOutsideOwnerCollisionRange()Z
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index df19821f3e3ad38328323ca21ef18eab37208241..4e2447700d455a50f7e3f42608c2e35175080351 100644
+index ff2fcdbca4841631ba4270de16c2ed697c7a05e7..b838737b5dcc82037b6a454be54f02fd12e6fa6f 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2335,6 +2335,16 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2340,6 +2340,16 @@ public abstract class Player extends Avatar implements ContainerUser {
          return false;
      }
  

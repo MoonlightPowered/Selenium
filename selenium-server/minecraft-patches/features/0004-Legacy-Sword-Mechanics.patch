@@ -5,10 +5,10 @@ Subject: [PATCH] Legacy Sword Mechanics
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a3abac196 100644
+index dcc782d7c27e607476087e98d02989df7d51bfaf..153390dad5f38f2aa68665c6cd74a8d7c1d66861 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1498,6 +1498,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1503,6 +1503,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (false && blocked) { // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to allow modification
              damage -= damageBlocked.get();
          }
@@ -16,7 +16,7 @@ index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a
          // CraftBukkit - Moved into handleEntityDamage(DamageSource, float) to get amount
          if (false && source.is(DamageTypeTags.IS_FREEZING) && this.is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) {
              damage *= 5.0F;
-@@ -1527,6 +1528,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1532,6 +1533,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              // Paper end - only call damage event when actuallyHurt will be called - move call logic down
  
              // CraftBukkit start
@@ -24,7 +24,7 @@ index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a
              if (!this.actuallyHurt(level, source, (float)event.getFinalDamage(), event)) { // Paper - fix invulnerability reduction in EntityDamageEvent - no longer subtract lastHurt, that is part of the damage event calc now
                  return false;
              }
-@@ -1556,19 +1558,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1561,19 +1563,19 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.resolvePlayerResponsibleForDamage(source);
          if (tookFullDamage) {
              BlocksAttacks blocksAttacks = itemInUse.get(DataComponents.BLOCKS_ATTACKS);
@@ -48,7 +48,7 @@ index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a
              }
          }
  
-@@ -1584,7 +1586,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1589,7 +1591,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              this.playSecondaryHurtSound(source);
          }
  
@@ -57,7 +57,7 @@ index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a
          if (success) {
              this.setLastDamageSource(source);
  
-@@ -1674,7 +1676,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1679,7 +1681,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
                  Optional<Float> damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
                  if (!dryRun) { // Paper
                  blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked.orElse(0.0F));
@@ -66,7 +66,7 @@ index 8d9aa6135a75b226e8c889aa3b9e26c0609854d5..48e74813c5dab114758d6d448839f99a
                      this.blockUsingItem(level, livingEntity, source, damage, damageBlocked.get() >= damage);
                  }
                  } // Paper
-@@ -1733,7 +1735,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1738,7 +1740,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (blocksAttacks == null) return;
  
          blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked);

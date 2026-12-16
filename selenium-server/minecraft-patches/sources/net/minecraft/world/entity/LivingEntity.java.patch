@@ -21,6 +21,27 @@
          if (entity != null) {
              // CraftBukkit start - fire PlayerDropItemEvent
              if (entityOperation != null) entityOperation.accept((org.bukkit.entity.Item) entity.getBukkitEntity());
+@@ -1462,6 +_,11 @@
+     public boolean wasHurtRecently() {
+         return this.hurtTime > 0;
+     }
++    // Selenium start
++    public boolean selenium$isInDamageCooldown(final DamageSource source) {
++        return this.damageCooldownTime > (float)this.invulnerableDuration / 2.0F && !source.is(DamageTypeTags.BYPASSES_COOLDOWN);
++    }
++    // Selenium end
+ 
+     @Override
+     public boolean hurtServer(final ServerLevel level, final DamageSource source, float damage) {
+@@ -1510,7 +_,7 @@
+ 
+         EntityDamageEvent event; // CraftBukkit // Paper - move this into the actual invuln check....
+         boolean tookFullDamage = true;
+-        if (this.damageCooldownTime > (float)this.invulnerableDuration / 2.0F && !source.is(DamageTypeTags.BYPASSES_COOLDOWN)) { // CraftBukkit - restore use of maxNoDamageTicks
++        if (this.selenium$isInDamageCooldown(source)) { // CraftBukkit - restore use of maxNoDamageTicks // Selenium
+             if (damage <= this.lastHurt) {
+                 this.applyItemBlocking(level, source, damage); // Paper - fix shields not being disabled during damage cooldown
+                 return false;
 @@ -1527,7 +_,7 @@
              }
              if (this instanceof ServerPlayer && event.getDamage() == 0 && originalDamage == 0 && (source.getWeaponItem() == null || !source.getWeaponItem().is(ItemTags.KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE))) return false; // Paper - revert to vanilla damage - players are not affected by damage that is 0 - skip damage if the vanilla damage is 0 and was not modified by plugins in the event.
@@ -148,19 +169,24 @@
 -            livingTarget.knockback(
 -                knockback, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
 +        // Selenium start
-+        this.selenium$causeExtraKnockback(target, knockback, knockback, oldMovement, damageSource, damage, comesFromEffect);
++        this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(knockback, knockback), new com.moonlightpowered.selenium.combat.knockback.VictimSnapshot(oldMovement, true), true, damageSource, damage, comesFromEffect);
 +    }
 +    public void selenium$causeExtraKnockback(
-+        final Entity target, final float knockbackHorizontal, final float knockbackVertical, final Vec3 oldMovement, final DamageSource damageSource, final float damage, final boolean comesFromEffect
++        final Entity target, final com.moonlightpowered.selenium.combat.knockback.KnockbackPower power, final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot snapshot, final boolean wasHurt, final DamageSource damageSource, final float damage, final boolean comesFromEffect
 +    ) {
-+        if ((knockbackHorizontal > 0.0F || knockbackVertical > 0.0F) && target instanceof LivingEntity livingTarget) {
++        if ((power.horizontal() > 0.0 || power.vertical() > 0.0) && target instanceof LivingEntity livingTarget) {
 +            livingTarget.selenium$knockback(
-+                knockbackHorizontal, knockbackVertical, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
++                power.horizontal(), power.vertical(), Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD), damageSource, damage, comesFromEffect, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.ENTITY_ATTACK  // Paper - knockback events
 +        // Selenium end
              );
              this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
          }
-@@ -3568,8 +_,11 @@
+@@ -3564,12 +_,16 @@
+             DamageSource damageSource = weaponItem.getDamageSource(this);
+             float postEnchantmentDamage = EnchantmentHelper.modifyDamage(serverLevel, weaponItem, target, damageSource, baseDamage);
+             Vec3 oldMovement = target.getDeltaMovement();
++            final com.moonlightpowered.selenium.combat.knockback.VictimSnapshot selenium$snapshot = com.moonlightpowered.selenium.combat.knockback.VictimSnapshot.of(target, damageSource); // Selenium
+             boolean affected = dealsKnockback;
              boolean dealtDamage = dealsDamage && target.hurtServer(serverLevel, damageSource, postEnchantmentDamage);
              affected |= dealtDamage;
              if (dealsKnockback) {
@@ -168,8 +194,8 @@
 -                this.causeExtraKnockback(target, this.getKnockback(target, damageSource), oldMovement, damageSource, postEnchantmentDamage, true);
 +                // Selenium start
 +                final float selenium$power = this.getKnockback(target, damageSource);
-+                this.selenium$causeExtraKnockback(target, 0.4F, 0.4F, oldMovement, damageSource, postEnchantmentDamage, false);
-+                this.selenium$causeExtraKnockback(target, selenium$power, selenium$power, oldMovement, damageSource, postEnchantmentDamage, true);
++                this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(0.4F, 0.4F), selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, false);
++                this.selenium$causeExtraKnockback(target, new com.moonlightpowered.selenium.combat.knockback.KnockbackPower(selenium$power, selenium$power), selenium$snapshot, dealtDamage, damageSource, postEnchantmentDamage, true);
 +                // Selenium end
              }
  

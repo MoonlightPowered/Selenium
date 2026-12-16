@@ -18,7 +18,7 @@ public record SeleniumExtraKnockbackContext(
     double enchantmentPower,
     double sprintPower,
     Vector previousVelocity,
-    int previousInvulnerabilityTicks
+    boolean tookFullDamage
 ) implements ExtraKnockbackContext {
 
     @Override
