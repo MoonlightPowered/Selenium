@@ -8,7 +8,7 @@
          if (this.ackBlockChangesUpTo > -1) {
              this.send(new ClientboundBlockChangedAckPacket(this.ackBlockChangesUpTo));
              this.ackBlockChangesUpTo = -1;
-@@ -1863,14 +_,14 @@
+@@ -1858,14 +_,14 @@
          if (level.paperConfig().chunks.preventMovingIntoUnloadedChunks) {
              flags |= ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.COLLISION_FLAG_COLLIDE_WITH_UNLOADED_CHUNKS;
          }
@@ -25,7 +25,7 @@
          for (int i = 0, len = collisionsBB.size(); i < len; ++i) {
              final AABB box = collisionsBB.get(i);
              if (!ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.voxelShapeIntersect(box, deflatedOldBox)) {
-@@ -2352,6 +_,7 @@
+@@ -2347,6 +_,7 @@
      private void removePlayerFromWorld(final @Nullable DisconnectionDetails details) {
          // Paper end - Fix kick event leave message not being sent
          this.chatMessageChain.close();
@@ -33,7 +33,7 @@
          // CraftBukkit start - Replace vanilla quit message handling with our own.
          /*
          this.server.invalidateStatus();
-@@ -2690,6 +_,8 @@
+@@ -2685,6 +_,8 @@
          String rawMessage = message.signedContent();
          if (rawMessage.isEmpty()) {
              LOGGER.warn("{} tried to send an empty message", this.player.getScoreboardName());
@@ -42,7 +42,7 @@
          } else if (this.getCraftPlayer().isConversing()) {
              final String conversationInput = rawMessage;
              this.server.processQueue.add(() -> ServerGamePacketListenerImpl.this.getCraftPlayer().acceptConversationInput(conversationInput));
-@@ -3604,6 +_,7 @@
+@@ -3599,6 +_,7 @@
              // CraftBukkit end
              if (validSlot && validData) {
                  this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);
