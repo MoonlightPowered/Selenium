@@ -71,6 +71,7 @@ public final class DetailedKnockbackFormula implements KnockbackFormula<Detailed
             Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD) * horizontalPower
         );
 
+        KnockbackHelper.slowAttacker(attacker);
         return Optional.of(ExtraKnockbackResult.of(CraftVector.toBukkit(victim.getDeltaMovement().add(motion))));
     }
 

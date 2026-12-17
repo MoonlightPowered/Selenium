@@ -17,13 +17,4 @@ public record KnockbackPower(double horizontal, double vertical, double enchantm
         this(horizontal, vertical, 0.0, 0.0);
     }
 
-    /**
-     * Whether any part of the power is above 0
-     *
-     * @return if there's power
-     */
-    public boolean isPresent() {
-        return this.horizontal > 0.0 || this.vertical > 0.0 || this.enchantment > 0.0 || this.sprint > 0.0;
-    }
-
 }

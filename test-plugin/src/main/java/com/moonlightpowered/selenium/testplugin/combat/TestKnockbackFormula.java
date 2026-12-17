@@ -5,10 +5,12 @@ import com.moonlightpowered.selenium.combat.knockback.ExtraKnockbackContext;
 import com.moonlightpowered.selenium.combat.knockback.ExtraKnockbackResult;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackFormula;
+import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackResult;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.jspecify.annotations.NullMarked;
 import java.util.Optional;
@@ -48,7 +50,15 @@ public final class TestKnockbackFormula implements KnockbackFormula<KnockbackAtt
             return Optional.empty();
         }
 
-        final double yaw = Math.toRadians(context.attacker().getYaw());
+        final LivingEntity attacker = context.attacker();
+        final KnockbackProfile<?> profile = attacker.getCombatProfile().knockback();
+        final double slowdown = profile.attackSlowdown();
+        attacker.setVelocity(attacker.getVelocity().multiply(new Vector(slowdown, 1.0, slowdown)), false);
+        if (attacker instanceof final Player player && profile.resetsSprint()) {
+            player.setSprinting(false);
+        }
+
+        final double yaw = Math.toRadians(attacker.getYaw());
         return Optional.of(ExtraKnockbackResult.of(context.victim().getVelocity().add(new Vector(
             -Math.sin(yaw) * context.horizontalPower(),
             attributes.extraVertical(),

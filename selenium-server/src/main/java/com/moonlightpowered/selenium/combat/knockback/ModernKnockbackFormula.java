@@ -46,6 +46,7 @@ public final class ModernKnockbackFormula implements KnockbackFormula<KnockbackA
         final double directionX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
         final double directionZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
         final double resistance = 1.0 - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        KnockbackHelper.slowAttacker(attacker);
         return Optional.of(ExtraKnockbackResult.of(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
             victim,
             attributes,

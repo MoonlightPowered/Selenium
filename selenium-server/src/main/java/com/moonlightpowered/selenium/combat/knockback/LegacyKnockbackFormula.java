@@ -60,6 +60,7 @@ public final class LegacyKnockbackFormula implements KnockbackFormula<KnockbackA
             Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD) * context.horizontalPower()
         );
 
+        KnockbackHelper.slowAttacker(attacker);
         return Optional.of(ExtraKnockbackResult.of(CraftVector.toBukkit(victim.getDeltaMovement().add(motion))));
     }
 

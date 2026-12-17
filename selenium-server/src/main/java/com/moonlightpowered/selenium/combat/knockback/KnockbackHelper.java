@@ -187,6 +187,20 @@ public final class KnockbackHelper {
     }
 
     /**
+     * Slows down the attacker and stops its sprint, as configured in its knockback profile
+     *
+     * @param attacker attacker, only players stop sprinting
+     */
+    public static void slowAttacker(final LivingEntity attacker) {
+        final KnockbackProfile<?> profile = KnockbackHelper.profile(attacker);
+        final double slowdown = profile.attackSlowdown();
+        attacker.setDeltaMovement(attacker.getDeltaMovement().multiply(slowdown, 1.0, slowdown));
+        if (attacker instanceof Player && profile.resetsSprint()) {
+            attacker.setSprinting(false);
+        }
+    }
+
+    /**
      * Velocity the victim has on the server after its knockback is sent
      *
      * @param snapshot state of the victim before the damage

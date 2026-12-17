@@ -34,12 +34,11 @@ public interface KnockbackFormula<A extends KnockbackAttributes> {
      * Calculates the extra knockback of a hit, caused by sprinting or the knockback enchantment
      * <p>
      * It's called for every successful melee hit, including those with no power.
-     * It must not change the entities, return the result instead
+     * It must not change the victim, return the result instead
      *
      * @param context hit information
      * @param attributes attributes configured for the source of the hit
-     * @return result of the knockback, empty to leave the velocity of the victim as it was.
-     *         The attacker doesn't slow down or stop sprinting in that case
+     * @return result of the knockback, empty to leave the velocity of the victim as it was
      */
     Optional<ExtraKnockbackResult> calculateExtra(ExtraKnockbackContext context, A attributes);
 
