@@ -101,7 +101,7 @@ index 96b88f14ccbefe739a581a23bc915be1a9a4bbf9..e415edb9b00f1497a0eb2ab914121488
          profiler.push("debugSynchronizers");
          if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index c139f3d2c3571888af50904b988c7b6a9e73571c..853f595d743ee54eb34944858db1d7b35c9fce5d 100644
+index bfa520b33db0abb676b8d69a9ab33a61c2625d5f..faf7848b2b54ed46da28416d29fac69760cbab09 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -374,7 +374,7 @@ public class ServerGamePacketListenerImpl
@@ -147,7 +147,7 @@ index c139f3d2c3571888af50904b988c7b6a9e73571c..853f595d743ee54eb34944858db1d7b3
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3833,6 +3853,10 @@ public class ServerGamePacketListenerImpl
+@@ -3840,6 +3860,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;

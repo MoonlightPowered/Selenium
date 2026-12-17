@@ -32,10 +32,10 @@ index 4c93993e67e16af65fac577403a7fa7e0a6399a4..cf23fe16129f631abcd9cecfcc12ca80
      public PacketType<ClientboundUpdateAttributesPacket> type() {
          return GamePacketTypes.CLIENTBOUND_UPDATE_ATTRIBUTES;
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index f3154bc448a990bbb18b2f58144d639a21678e1f..0f7e6c204244b7087734418a07f4bcdf018807e7 100644
+index 204fc632f0759864564a3c8515f9a92333c6d005..2e21f3e90957f94dfffc2634a19fc740b73e6562 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -439,7 +439,7 @@ public class ServerEntity {
+@@ -449,7 +449,7 @@ public class ServerEntity {
                      ((ServerPlayer) this.entity).getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }
                  // CraftBukkit end
@@ -44,7 +44,7 @@ index f3154bc448a990bbb18b2f58144d639a21678e1f..0f7e6c204244b7087734418a07f4bcdf
              }
          }
  
-@@ -508,7 +508,7 @@ public class ServerEntity {
+@@ -518,7 +518,7 @@ public class ServerEntity {
                      serverPlayer.getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }
                  // CraftBukkit end
