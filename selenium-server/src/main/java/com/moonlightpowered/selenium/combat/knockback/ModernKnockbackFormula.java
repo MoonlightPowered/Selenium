@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
+import java.util.Optional;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -18,24 +19,24 @@ public final class ModernKnockbackFormula implements KnockbackFormula<KnockbackA
     }
 
     @Override
-    public KnockbackResult calculateBase(final BaseKnockbackContext context, final KnockbackAttributes attributes) {
+    public Optional<KnockbackResult> calculateBase(final BaseKnockbackContext context, final KnockbackAttributes attributes) {
         final LivingEntity victim = ((CraftLivingEntity) context.victim()).getHandle();
         final double resistance = 1.0 - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         final Vector direction = context.direction();
-        return KnockbackResult.velocity(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
+        return Optional.of(KnockbackResult.of(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
             victim,
             attributes,
             context.horizontalPower() * resistance,
             context.verticalPower() * resistance,
             direction.getX(),
             direction.getZ()
-        )));
+        ))));
     }
 
     @Override
-    public KnockbackResult calculateExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
+    public Optional<ExtraKnockbackResult> calculateExtra(final ExtraKnockbackContext context, final KnockbackAttributes attributes) {
         if (context.horizontalPower() <= 0.0 && context.verticalPower() <= 0.0) {
-            return KnockbackResult.unchanged();
+            return Optional.empty();
         }
 
         final LivingEntity attacker = ((CraftLivingEntity) context.attacker()).getHandle();
@@ -45,14 +46,14 @@ public final class ModernKnockbackFormula implements KnockbackFormula<KnockbackA
         final double directionX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
         final double directionZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
         final double resistance = 1.0 - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-        return KnockbackResult.velocity(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
+        return Optional.of(ExtraKnockbackResult.of(CraftVector.toBukkit(ModernKnockbackFormula.computeVelocity(
             victim,
             attributes,
             context.horizontalPower() * resistance,
             context.verticalPower() * resistance,
             directionX,
             directionZ
-        )));
+        ))));
     }
 
     private static Vec3 computeVelocity(final LivingEntity target, final KnockbackAttributes attributes, final double horizontalPower, final double verticalPower, final double directionX, final double directionZ) {

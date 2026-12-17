@@ -2,6 +2,7 @@ package com.moonlightpowered.selenium.combat.knockback;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
+import java.util.Optional;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -130,7 +131,7 @@ public final class KnockbackHelper {
         final boolean fromEffect
     ) {
         final Entity attacker = source.getEntity();
-        final KnockbackResult result = KnockbackHelper.profile(attacker).calculateBase(new SeleniumBaseKnockbackContext(
+        final Optional<KnockbackResult> result = KnockbackHelper.profile(attacker).calculateBase(new SeleniumBaseKnockbackContext(
             victim.getBukkitEntity(),
             attacker instanceof final LivingEntity living ? living.getBukkitEntity() : null,
             KnockbackHelper.source(source),
@@ -141,18 +142,17 @@ public final class KnockbackHelper {
             verticalPower,
             new Vector(directionX, 0.0, directionZ)
         ));
-        return switch (result) {
-            case final KnockbackResult.Velocity velocity -> CraftVector.toVec3(velocity.velocity());
-            case KnockbackResult.Unchanged _ -> victim.getDeltaMovement();
-        };
+        return result.map(KnockbackResult::velocity)
+            .map(CraftVector::toVec3)
+            .orElseGet(victim::getDeltaMovement);
     }
 
     /**
      * Calculates the extra knockback using the attacker's formula and applies it to the victim
      *
-     * @return whether the attacker slows down and stops sprinting
+     * @return result of the formula
      */
-    public static boolean applyExtra(
+    public static Optional<ExtraKnockbackResult> applyExtra(
         final LivingEntity victim,
         final LivingEntity attacker,
         final KnockbackPower power,
@@ -162,7 +162,7 @@ public final class KnockbackHelper {
         final float damage,
         final boolean fromEffect
     ) {
-        final KnockbackResult result = KnockbackHelper.profile(attacker).calculateExtra(new SeleniumExtraKnockbackContext(
+        final Optional<ExtraKnockbackResult> result = KnockbackHelper.profile(attacker).calculateExtra(new SeleniumExtraKnockbackContext(
             victim.getBukkitEntity(),
             attacker.getBukkitEntity(),
             KnockbackHelper.source(source),
@@ -176,17 +176,29 @@ public final class KnockbackHelper {
             CraftVector.toBukkit(snapshot.velocity()),
             wasHurt && snapshot.vulnerable()
         ));
-        return switch (result) {
-            case final KnockbackResult.Velocity velocity -> {
-                final Vec3 movement = CraftVector.toVec3(velocity.velocity());
-                if (movement.isFinite()) {
-                    victim.setDeltaMovement(movement);
-                    victim.needsSync = true;
-                }
-                yield power.isPresent();
-            }
-            case KnockbackResult.Unchanged _ -> false;
-        };
+        result.map(KnockbackResult::velocity)
+            .map(CraftVector::toVec3)
+            .filter(Vec3::isFinite)
+            .ifPresent(movement -> {
+                victim.setDeltaMovement(movement);
+                victim.needsSync = true;
+            });
+        return result;
+    }
+
+    /**
+     * Velocity the victim has on the server after its knockback is sent
+     *
+     * @param snapshot state of the victim before the damage
+     * @param result result of the extra knockback
+     * @return velocity of the result, or the one before the damage if it has none or isn't finite
+     */
+    public static Vec3 velocityAfterSync(final VictimSnapshot snapshot, final @Nullable ExtraKnockbackResult result) {
+        return Optional.ofNullable(result)
+            .flatMap(ExtraKnockbackResult::velocityAfterSync)
+            .map(CraftVector::toVec3)
+            .filter(Vec3::isFinite)
+            .orElse(snapshot.velocity());
     }
 
 }

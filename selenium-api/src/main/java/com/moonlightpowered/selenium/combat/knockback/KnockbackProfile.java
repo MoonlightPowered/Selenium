@@ -1,6 +1,7 @@
 package com.moonlightpowered.selenium.combat.knockback;
 
 import io.papermc.paper.registry.keys.EnchantmentKeys;
+import java.util.Optional;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
@@ -56,9 +57,9 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
      * Calculates the base knockback of a hit with this profile's formula and attributes
      *
      * @param context hit information
-     * @return result of the knockback
+     * @return result of the knockback, empty to leave the velocity of the victim as it was
      */
-    default KnockbackResult calculateBase(final BaseKnockbackContext context) {
+    default Optional<KnockbackResult> calculateBase(final BaseKnockbackContext context) {
         return this.formula().calculateBase(context, this.attributes(context.source()));
     }
 
@@ -66,9 +67,9 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
      * Calculates the extra knockback of a hit with this profile's formula and attributes
      *
      * @param context hit information
-     * @return result of the knockback
+     * @return result of the knockback, empty to leave the velocity of the victim as it was
      */
-    default KnockbackResult calculateExtra(final ExtraKnockbackContext context) {
+    default Optional<ExtraKnockbackResult> calculateExtra(final ExtraKnockbackContext context) {
         return this.formula().calculateExtra(context, this.attributes(context.source()));
     }
 
