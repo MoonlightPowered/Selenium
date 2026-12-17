@@ -1,0 +1,23 @@
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
+@@ -215,6 +_,12 @@
+ 
+     @Override
+     public void setVelocity(Vector velocity) {
++        // Selenium start
++        this.setVelocity(velocity, true);
++    }
++    @Override
++    public void setVelocity(Vector velocity, final boolean sync) {
++        // Selenium end
+         Preconditions.checkArgument(velocity != null, "velocity");
+         velocity.checkFinite();
+         // Paper start - Warn server owners when plugins try to set super high velocities
+@@ -223,6 +_,7 @@
+         }
+         // Paper end
+         this.entity.setDeltaMovement(CraftVector.toVec3(velocity));
++        if (sync) // Selenium
+         this.entity.syncVelocity = true;
+     }
+ 

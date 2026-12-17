@@ -1,0 +1,19 @@
+--- a/src/main/java/org/bukkit/entity/Entity.java
++++ b/src/main/java/org/bukkit/entity/Entity.java
+@@ -80,6 +_,16 @@
+      * @param velocity New velocity to travel with
+      */
+     public void setVelocity(@NotNull Vector velocity);
++    // Selenium start
++    /**
++     * Sets this entity's velocity in meters per tick
++     *
++     * @param velocity New velocity to travel with
++     * @param sync Should synchronize velocity with the client
++     */
++    public default void setVelocity(@NotNull Vector velocity, final boolean sync) {
++    }
++    // Selenium end
+ 
+     /**
+      * Gets this entity's current velocity
