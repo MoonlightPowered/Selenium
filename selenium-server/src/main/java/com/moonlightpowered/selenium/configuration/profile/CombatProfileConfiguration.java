@@ -87,6 +87,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         final A melee = knockback.attributes(KnockbackSource.MELEE);
         this.knockback = type.toSection(melee);
         this.rules.resetSprint = knockback.resetsSprint();
+        this.rules.attackSlowdown = knockback.attackSlowdown();
         this.rules.sprintExtraPower = knockback.sprintExtraPower();
         this.rules.enchantmentFriction = knockback.enchantmentFriction();
         for (final KnockbackSource source : KnockbackSource.values()) {
@@ -301,6 +302,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         final SeleniumKnockbackProfile.Builder<A> knockback = new SeleniumKnockbackProfile.Builder<>(this.type.formula())
             .attributes(this.knockback)
             .resetsSprint(this.rules.resetSprint)
+            .attackSlowdown(this.rules.attackSlowdown)
             .sprintExtraPower(this.rules.sprintExtraPower)
             .enchantmentFriction(this.rules.enchantmentFriction);
         this.impact.forEach((source, impact) -> {
@@ -426,6 +428,11 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         @Comment("Should the attacker stop sprinting after landing a hit")
         public boolean resetSprint = true;
+
+        @Comment("""
+            Multiplier applied to the attacker's horizontal velocity after landing a hit with extra knockback
+            Use 1 to keep the velocity as it was""")
+        public double attackSlowdown = 0.6;
 
         @Comment("""
             Extra knockback power added when landing a hit while sprinting

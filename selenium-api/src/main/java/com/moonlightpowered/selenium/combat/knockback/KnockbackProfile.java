@@ -38,6 +38,16 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
     boolean resetsSprint();
 
     /**
+     * Multiplier applied to the attacker's horizontal velocity after landing a hit with extra knockback,
+     * caused by sprinting or the {@link EnchantmentKeys#KNOCKBACK} enchantment
+     * <p>
+     * 1.0 keeps the velocity as it was
+     *
+     * @return multiplier
+     */
+    double attackSlowdown();
+
+    /**
      * Extra knockback power added when landing a hit while sprinting
      * <p>
      * It's added on top of the extra knockback power of the Knockback enchantment
@@ -105,6 +115,12 @@ public interface KnockbackProfile<A extends KnockbackAttributes> {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder<A> resetsSprint(boolean value);
+
+        /**
+         * @see KnockbackProfile#attackSlowdown()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder<A> attackSlowdown(double value);
 
         /**
          * @see KnockbackProfile#sprintExtraPower()
