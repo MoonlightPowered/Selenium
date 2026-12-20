@@ -32,6 +32,11 @@ import java.util.function.Consumer;
  *     }
  * }
  * }</pre>
+ * <p>
+ * You can also register profiles in {@link org.bukkit.plugin.java.JavaPlugin#onEnable()} by getting the
+ * {@link io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager} from the plugin. Those are registered
+ * once every plugin is enabled, so they can't be referenced from Selenium's configuration files and entities
+ * loaded before that don't keep them.
  *
  * @see io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents#COMBAT_PROFILES
  */
@@ -53,7 +58,8 @@ public interface CombatProfiles extends Registrar {
      * Registers a combat profile under its {@link CombatProfile#key()}
      *
      * @param profile profile
-     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces
+     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces,
+     * or is already registered
      */
     void register(CombatProfile profile);
 
@@ -62,7 +68,8 @@ public interface CombatProfiles extends Registrar {
      *
      * @param key unique key of the profile
      * @param builder configures the profile
-     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces
+     * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces,
+     * or is already registered
      */
     default void register(final Key key, final Consumer<CombatProfile.Builder> builder) {
         final CombatProfile.Builder profile = this.builder(key);

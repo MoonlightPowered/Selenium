@@ -12,6 +12,7 @@ import org.bukkit.World;
 import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,12 +45,28 @@ public final class CombatProfileLifecycle {
     }
 
     /**
-     * Calls the {@code COMBAT_PROFILES} lifecycle event so plugins can register their profiles
+     * Calls the {@code COMBAT_PROFILES} lifecycle event for bootstrappers, before any configuration is read
      */
     public static void bootstrap() {
-        final SeleniumCombatProfileRegistrar registrar = new SeleniumCombatProfileRegistrar();
-        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES, registrar, BootstrapContext.class);
-        PROFILES.putAll(registrar.profiles());
+        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES, new SeleniumCombatProfileRegistrar(), BootstrapContext.class);
+    }
+
+    /**
+     * Calls the {@code COMBAT_PROFILES} lifecycle event for plugins, once all of them are enabled
+     */
+    public static void callPluginEvent() {
+        LifecycleEventRunner.INSTANCE.callStaticRegistrarEvent(LifecycleEvents.COMBAT_PROFILES, new SeleniumCombatProfileRegistrar(), Plugin.class);
+    }
+
+    public static CombatProfile.Builder builder(final Key key) {
+        CombatProfileLifecycle.checkPluginNamespace(key);
+        return new SeleniumCombatProfile.Builder(key);
+    }
+
+    public static void registerPlugin(final CombatProfile profile) {
+        final Key key = profile.key();
+        CombatProfileLifecycle.checkPluginNamespace(key);
+        Preconditions.checkArgument(PROFILES.putIfAbsent(key, profile) == null, "A combat profile is already registered under '%s'", key.asString());
     }
 
     /**

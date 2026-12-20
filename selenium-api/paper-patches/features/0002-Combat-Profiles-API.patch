@@ -5,7 +5,7 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java b/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
-index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f938512f2 100644
+index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..335d11a254b2c63c74dc1f95a6202cb81f684e57 100644
 --- a/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
 +++ b/src/main/java/io/papermc/paper/plugin/lifecycle/event/types/LifecycleEvents.java
 @@ -24,6 +24,12 @@ public final class LifecycleEvents {
@@ -13,11 +13,11 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..0a156ace0a76a608c2394d8cb5f34e0f
       */
      public static final LifecycleEventType.Prioritizable<LifecycleEventOwner, ReloadableRegistrarEvent<Commands>> COMMANDS = prioritized("commands", LifecycleEventOwner.class);
 +    /**
-+     * This event is for registering combat profiles to Selenium's combat profile service. You can register a handler for these events
-+     * only in {@link io.papermc.paper.plugin.bootstrap.PluginBootstrap#bootstrap(BootstrapContext)}.
++     * This event is for registering combat profiles to Selenium's combat profile service. You can register a handler for this event in
++     * {@link io.papermc.paper.plugin.bootstrap.PluginBootstrap#bootstrap(BootstrapContext)} or {@link org.bukkit.plugin.java.JavaPlugin#onEnable()}.
 +     * @see com.moonlightpowered.selenium.combat.CombatProfiles an example of a profile being registered
 +     */
-+    public static final LifecycleEventType.Prioritizable<BootstrapContext, RegistrarEvent<com.moonlightpowered.selenium.combat.CombatProfiles>> COMBAT_PROFILES = bootstrapPrioritized("combat_profiles");
++    public static final LifecycleEventType.Prioritizable<LifecycleEventOwner, RegistrarEvent<com.moonlightpowered.selenium.combat.CombatProfiles>> COMBAT_PROFILES = prioritized("combat_profiles", LifecycleEventOwner.class);
  
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events

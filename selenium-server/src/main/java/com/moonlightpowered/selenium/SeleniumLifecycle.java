@@ -18,7 +18,7 @@ public final class SeleniumLifecycle {
     }
 
     /**
-     * Runs the lifecycle events plugins register combat profiles with
+     * Runs the lifecycle events bootstrappers register combat profiles with
      */
     public static void bootstrap() {
         CombatProfileLifecycle.bootstrap();
@@ -53,6 +53,13 @@ public final class SeleniumLifecycle {
     public static void loadCombatProfiles() {
         CombatProfileLoader.loadAll();
         CombatProfileLifecycle.resolveConfigured();
+    }
+
+    /**
+     * Runs the lifecycle events plugins register combat profiles with, once they are enabled
+     */
+    public static void registerPluginCombatProfiles() {
+        CombatProfileLifecycle.callPluginEvent();
     }
 
 }

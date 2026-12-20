@@ -51,10 +51,10 @@ index c4896a87f30e1b7cf7e7b4041a7aec26a611a344..9dd65dd989969810746af65b869e53f2
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 4ed4daea0df29d57467e0bb2d744ff9ed417e6ee..a25d4522eb5aff842db9e45a01711199d21b791e 100644
+index 80eb4d846310341e8d642541087c83b98a7310f5..0bc61d4a7f81c9a441cbad842d82cb5f2ca9ace9 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1290,7 +1290,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1291,7 +1291,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // Paper end - Add onboarding message for initial server start
              // Paper start - Improve outdated version checking
              if (System.getProperty("paper.disableStartupVersionCheck") == null && io.papermc.paper.configuration.GlobalConfiguration.get().updateChecker.enabled) {
