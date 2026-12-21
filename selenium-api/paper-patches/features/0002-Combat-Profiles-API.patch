@@ -22,10 +22,10 @@ index d5b63fb1c6a11ab4f1ade9bbbe1f73a3fdaba03e..335d11a254b2c63c74dc1f95a6202cb8
      /**
       * These events are for registering tags to the server's tag system. You can register a handler for these events
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 832dd1f220458b04314558fb08c8dad51a206ef2..afcdc8d8a9334edf8f5e6e373fadc0fac663fd10 100644
+index 832dd1f220458b04314558fb08c8dad51a206ef2..24e8720d647eea28d06bcad1a76f7f9aba6bd2d7 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2809,4 +2809,41 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2809,4 +2809,49 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       * @return The contact information, or {@code null} if not set
       */
      @Nullable String getContact();
@@ -64,6 +64,14 @@ index 832dd1f220458b04314558fb08c8dad51a206ef2..afcdc8d8a9334edf8f5e6e373fadc0fa
 +     */
 +    default com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 +        return null;
++    }
++    /**
++     * Rebuilds a combat profile and refreshes the entities using it, so they pick up its current values
++     *
++     * @param key profile key
++     * @throws IllegalArgumentException if no combat profile is registered under the key
++     */
++    default void reloadCombatProfile(net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
 +    }
 +    // Selenium end - Combat Profiles API
  }

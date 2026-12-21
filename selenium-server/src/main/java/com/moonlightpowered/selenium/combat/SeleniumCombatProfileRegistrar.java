@@ -5,6 +5,7 @@ import io.papermc.paper.plugin.lifecycle.event.registrar.PaperRegistrar;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import java.util.function.Consumer;
 
 @NullMarked
 public final class SeleniumCombatProfileRegistrar implements CombatProfiles, PaperRegistrar<LifecycleEventOwner> {
@@ -24,6 +25,11 @@ public final class SeleniumCombatProfileRegistrar implements CombatProfiles, Pap
     @Override
     public void register(final CombatProfile profile) {
         CombatProfileLifecycle.registerPlugin(profile);
+    }
+
+    @Override
+    public void register(final Key key, final Consumer<CombatProfile.Builder> builder) {
+        CombatProfileLifecycle.registerPlugin(new RebuildableCombatProfile(key, builder));
     }
 
 }

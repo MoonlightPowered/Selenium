@@ -12,9 +12,9 @@ import java.util.function.Consumer;
  * the server, before any configuration is read, so profiles registered through it can be
  * referenced from Selenium's configuration files and commands.
  * <p>
- * Profiles are registered once and are immutable. Plugins that make their profiles configurable
- * manage their own configuration and may register a {@link CombatProfile} implementation that
- * delegates to a replaceable snapshot.
+ * Profiles registered with a builder can be rebuilt with {@link org.bukkit.Server#reloadCombatProfile(Key)},
+ * which runs the builder again. Plugins that make their profiles configurable manage their own
+ * configuration and read it from the builder.
  * <p>
  * An example of a plugin registering a combat profile that only changes the knockback:
  * <pre>{@code
@@ -64,17 +64,15 @@ public interface CombatProfiles extends Registrar {
     void register(CombatProfile profile);
 
     /**
-     * Builds and registers a combat profile
+     * Builds and registers a combat profile. The builder is kept and runs again every time the
+     * profile is reloaded.
      *
      * @param key unique key of the profile
-     * @param builder configures the profile
+     * @param builder configures the profile, seeded with the values of {@link CombatProfileKeys#LEGACY}
      * @throws IllegalArgumentException if the key is under the {@code minecraft} or {@code selenium} namespaces,
      * or is already registered
+     * @see org.bukkit.Server#reloadCombatProfile(Key)
      */
-    default void register(final Key key, final Consumer<CombatProfile.Builder> builder) {
-        final CombatProfile.Builder profile = this.builder(key);
-        builder.accept(profile);
-        this.register(profile.build());
-    }
+    void register(Key key, Consumer<CombatProfile.Builder> builder);
 
 }

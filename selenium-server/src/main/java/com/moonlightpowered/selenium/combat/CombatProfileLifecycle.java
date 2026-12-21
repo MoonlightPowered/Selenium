@@ -70,6 +70,22 @@ public final class CombatProfileLifecycle {
     }
 
     /**
+     * Rebuilds a profile registered with a builder and refreshes the entities using it. Any other
+     * profile only gets its entities refreshed.
+     *
+     * @param key profile key
+     * @return entities that got refreshed
+     */
+    public static EntityCount reload(final Key key) {
+        final CombatProfile profile = PROFILES.get(key);
+        Preconditions.checkArgument(profile != null, "No combat profile is registered under '%s'", key.asString());
+        if (profile instanceof final RebuildableCombatProfile rebuildable) {
+            rebuildable.rebuild();
+        }
+        return CombatProfileLifecycle.refreshEntitiesUsing(key);
+    }
+
+    /**
      * Throws if the key uses a namespace plugins are not allowed to register under
      *
      * @param key key to check

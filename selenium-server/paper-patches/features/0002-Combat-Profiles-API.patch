@@ -5,10 +5,10 @@ Subject: [PATCH] Combat Profiles API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index a4874a39e67f510477061039935002f9c862996d..f2daacc5425b540f290de934c68e09c8ff88a931 100644
+index a4874a39e67f510477061039935002f9c862996d..701df6632e9fb3ebb1afa2321fe745e58a126adc 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2869,4 +2869,22 @@ public final class CraftServer implements Server {
+@@ -2869,4 +2869,26 @@ public final class CraftServer implements Server {
      public String getContact() {
          return this.console.statusContactDetails();
      }
@@ -28,6 +28,10 @@ index a4874a39e67f510477061039935002f9c862996d..f2daacc5425b540f290de934c68e09c8
 +    @Override
 +    public com.moonlightpowered.selenium.combat.@org.jspecify.annotations.NonNull CombatProfile getFallbackCombatProfile() {
 +        return com.moonlightpowered.selenium.combat.CombatProfileLifecycle.fallbackProfile();
++    }
++    @Override
++    public void reloadCombatProfile(final net.kyori.adventure.key.@org.jspecify.annotations.NonNull Key key) {
++        com.moonlightpowered.selenium.combat.CombatProfileLifecycle.reload(key);
 +    }
 +    // Selenium end - Combat Profiles API
  }
