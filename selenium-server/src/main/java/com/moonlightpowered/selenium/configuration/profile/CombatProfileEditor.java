@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium.configuration.profile;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackAttributes;
 import io.papermc.paper.configuration.Configuration;
 import net.minecraft.resources.Identifier;
@@ -172,7 +172,7 @@ public final class CombatProfileEditor {
      * @see CombatProfileConfiguration#of(CombatProfile)
      */
     public static CommentedConfigurationNode tree(final CombatProfile profile) {
-        if (profile instanceof final StoredCombatProfile stored) {
+        if (profile instanceof final ConfiguredCombatProfile stored) {
             final CommentedConfigurationNode node = stored.node();
             node.removeChild(Configuration.VERSION_FIELD);
             return node;
@@ -190,7 +190,7 @@ public final class CombatProfileEditor {
      * @param stored configured profile
      * @return new tree, free to modify
      */
-    public static CommentedConfigurationNode defaults(final StoredCombatProfile stored) {
+    public static CommentedConfigurationNode defaults(final ConfiguredCombatProfile stored) {
         final CommentedConfigurationNode node = CombatProfileEditor.DEFAULTS.computeIfAbsent(stored.type(), CombatProfileEditor::createDefaults).copy();
         node.node("details", "display-name").raw(stored.key().value());
         return node;
@@ -229,12 +229,12 @@ public final class CombatProfileEditor {
     }
 
     /**
-     * Paths {@link #set(StoredCombatProfile, String, String)} accepts for a configured profile
+     * Paths {@link #set(ConfiguredCombatProfile, String, String)} accepts for a configured profile
      *
      * @param stored configured profile
      * @return paths
      */
-    public static List<String> editablePaths(final StoredCombatProfile stored) {
+    public static List<String> editablePaths(final ConfiguredCombatProfile stored) {
         return CombatProfileEditor.paths(CombatProfileEditor.defaults(stored));
     }
 
@@ -260,7 +260,7 @@ public final class CombatProfileEditor {
      * @param path path
      * @return kind, empty if the path doesn't exist or isn't a single value
      */
-    public static Optional<ValueKind> kind(final StoredCombatProfile stored, final String path) {
+    public static Optional<ValueKind> kind(final ConfiguredCombatProfile stored, final String path) {
         if (!CombatProfileEditor.isWellFormed(path)) {
             return Optional.empty();
         }
@@ -321,7 +321,7 @@ public final class CombatProfileEditor {
      * @param rawValue input, parsed by the {@link ValueKind} of the path
      * @return result, {@link Result.Unchanged} if the profile already uses this value
      */
-    public static Result set(final StoredCombatProfile stored, final String path, final String rawValue) {
+    public static Result set(final ConfiguredCombatProfile stored, final String path, final String rawValue) {
         final Optional<ValueKind> kind = CombatProfileEditor.kind(stored, path);
         if (kind.isEmpty()) {
             return new Result.Rejected(CombatProfileEditor.unknownPathReason(stored, path));
@@ -352,7 +352,7 @@ public final class CombatProfileEditor {
      * @param path path of a value, section or list
      * @return result, {@link Result.Unchanged} if everything already uses the default
      */
-    public static Result reset(final StoredCombatProfile stored, final String path) {
+    public static Result reset(final ConfiguredCombatProfile stored, final String path) {
         if (!CombatProfileEditor.isWellFormed(path)) {
             return new Result.Rejected("does not exist");
         }
@@ -388,7 +388,7 @@ public final class CombatProfileEditor {
      * @param blockOrTag {@code <namespace>:<block>} or {@code #<namespace>:<tag>}, the namespace defaults to minecraft
      * @return result
      */
-    public static Result addAssistedBlock(final StoredCombatProfile stored, final String blockOrTag) {
+    public static Result addAssistedBlock(final ConfiguredCombatProfile stored, final String blockOrTag) {
         final String block;
         try {
             block = CombatProfileEditor.parseAssisted(blockOrTag);
@@ -416,7 +416,7 @@ public final class CombatProfileEditor {
      * @param blockOrTag block or tag of the entry
      * @return result
      */
-    public static Result removeAssistedBlock(final StoredCombatProfile stored, final String blockOrTag) {
+    public static Result removeAssistedBlock(final ConfiguredCombatProfile stored, final String blockOrTag) {
         final String block = CombatProfileEditor.canonicalAssisted(blockOrTag);
         return CombatProfileEditor.edit(stored, (root, expected) -> {
             final ConfigurationNode list = CombatProfileEditor.node(root, ASSISTED_BLOCKS_PATH);
@@ -437,7 +437,7 @@ public final class CombatProfileEditor {
      * @param value new value
      * @return result, {@link Result.Unchanged} if the flag already has this value
      */
-    public static Result setAssistedFlag(final StoredCombatProfile stored, final String blockOrTag, final AssistedFlag flag, final boolean value) {
+    public static Result setAssistedFlag(final ConfiguredCombatProfile stored, final String blockOrTag, final AssistedFlag flag, final boolean value) {
         final String block = CombatProfileEditor.canonicalAssisted(blockOrTag);
         return CombatProfileEditor.edit(stored, (root, expected) -> {
             final ConfigurationNode list = CombatProfileEditor.node(root, ASSISTED_BLOCKS_PATH);
@@ -455,7 +455,7 @@ public final class CombatProfileEditor {
      * @param stored configured profile
      * @return result, {@link Result.Unchanged} if the file has the values already in use
      */
-    public static Result reload(final StoredCombatProfile stored) {
+    public static Result reload(final ConfiguredCombatProfile stored) {
         try {
             return CombatProfileEditor.reloadAndRefresh(stored, CombatProfileEditor.tree(stored));
         } catch (final Rejection rejection) {
@@ -463,11 +463,11 @@ public final class CombatProfileEditor {
         }
     }
 
-    private static Result edit(final StoredCombatProfile stored, final Mutation mutation) {
+    private static Result edit(final ConfiguredCombatProfile stored, final Mutation mutation) {
         return CombatProfileEditor.edit(stored, List.of(mutation), null);
     }
 
-    private static Result edit(final StoredCombatProfile stored, final List<Mutation> attempts, final @Nullable String reason) {
+    private static Result edit(final ConfiguredCombatProfile stored, final List<Mutation> attempts, final @Nullable String reason) {
         try {
             return CombatProfileEditor.edit(stored, stored.type(), attempts, reason);
         } catch (final Rejection rejection) {
@@ -476,7 +476,7 @@ public final class CombatProfileEditor {
     }
 
     // Applies the first attempt that maps and keeps its values, otherwise rejects with the first attempt's reason
-    private static <A extends KnockbackAttributes> Result edit(final StoredCombatProfile stored, final CombatType<A> type, final List<Mutation> attempts, final @Nullable String reason) throws Rejection {
+    private static <A extends KnockbackAttributes> Result edit(final ConfiguredCombatProfile stored, final CombatType<A> type, final List<Mutation> attempts, final @Nullable String reason) throws Rejection {
         if (!Files.isRegularFile(stored.file())) {
             throw new Rejection("the file no longer exists, reload the profiles");
         }
@@ -505,7 +505,7 @@ public final class CombatProfileEditor {
         throw rejections.getFirst();
     }
 
-    private static <A extends KnockbackAttributes> void validate(final StoredCombatProfile stored, final CombatType<A> type, final ConfigurationNode original, final ConfigurationNode root, final Map<String, Object> expected, final @Nullable String reason) throws Rejection {
+    private static <A extends KnockbackAttributes> void validate(final ConfiguredCombatProfile stored, final CombatType<A> type, final ConfigurationNode original, final ConfigurationNode root, final Map<String, Object> expected, final @Nullable String reason) throws Rejection {
         final CombatProfileConfiguration<A> configuration;
         try {
             configuration = CombatProfileConfiguration.fromNode(type, stored.key(), root);
@@ -539,7 +539,7 @@ public final class CombatProfileEditor {
         }
     }
 
-    private static <A extends KnockbackAttributes> boolean maps(final StoredCombatProfile stored, final CombatType<A> type, final ConfigurationNode root) {
+    private static <A extends KnockbackAttributes> boolean maps(final ConfiguredCombatProfile stored, final CombatType<A> type, final ConfigurationNode root) {
         try {
             CombatProfileConfiguration.fromNode(type, stored.key(), root);
             return true;
@@ -548,7 +548,7 @@ public final class CombatProfileEditor {
         }
     }
 
-    private static Result commit(final StoredCombatProfile stored, final ConfigurationNode root) throws Rejection {
+    private static Result commit(final ConfiguredCombatProfile stored, final ConfigurationNode root) throws Rejection {
         final ConfigurationNode before = CombatProfileEditor.tree(stored);
         if (CombatProfileEditor.diff(before, root).isEmpty()) {
             return new Result.Unchanged();
@@ -563,7 +563,7 @@ public final class CombatProfileEditor {
         return CombatProfileEditor.reloadAndRefresh(stored, before);
     }
 
-    private static Result reloadAndRefresh(final StoredCombatProfile stored, final ConfigurationNode before) throws Rejection {
+    private static Result reloadAndRefresh(final ConfiguredCombatProfile stored, final ConfigurationNode before) throws Rejection {
         if (!CombatProfileLoader.reload(stored)) {
             throw new Rejection("the profile could not be reloaded, check the console");
         }
@@ -643,7 +643,7 @@ public final class CombatProfileEditor {
         }
     }
 
-    private static String unknownPathReason(final StoredCombatProfile stored, final String path) {
+    private static String unknownPathReason(final ConfiguredCombatProfile stored, final String path) {
         if (CombatProfileEditor.isWellFormed(path) && !CombatProfileEditor.node(CombatProfileEditor.defaults(stored), path).virtual()) {
             return "is not a single value";
         }

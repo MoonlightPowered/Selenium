@@ -1,7 +1,7 @@
 package com.moonlightpowered.selenium.command.view;
 
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumGlyphs;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
@@ -58,7 +58,7 @@ public final class CombatProfileFeedback {
      * @param result result of the edit
      * @return reply
      */
-    public static Reply set(final StoredCombatProfile stored, final String path, final String input, final CombatProfileEditor.Result result) {
+    public static Reply set(final ConfiguredCombatProfile stored, final String path, final String input, final CombatProfileEditor.Result result) {
         return switch (result) {
             case final CombatProfileEditor.Result.Rejected rejected -> Reply.of(CombatProfileFeedback.rejectedValue(stored, path, input, rejected.reason()));
             case CombatProfileEditor.Result.Unchanged _ -> Reply.of(CombatProfileFeedback.already(stored, path));
@@ -83,7 +83,7 @@ public final class CombatProfileFeedback {
      * @param result result of the edit
      * @return lines
      */
-    public static List<Component> reset(final StoredCombatProfile stored, final String path, final CombatProfileEditor.Result result) {
+    public static List<Component> reset(final ConfiguredCombatProfile stored, final String path, final CombatProfileEditor.Result result) {
         final boolean single = CombatProfileEditor.kind(stored, path).isPresent();
         return switch (result) {
             case final CombatProfileEditor.Result.Rejected rejected -> List.of(CombatProfileFeedback.rejectedPath(stored, path, rejected.reason()));
@@ -134,7 +134,7 @@ public final class CombatProfileFeedback {
      * @param result result of the edit
      * @return reply
      */
-    public static Reply blockAdded(final StoredCombatProfile stored, final String input, final CombatProfileEditor.Result result) {
+    public static Reply blockAdded(final ConfiguredCombatProfile stored, final String input, final CombatProfileEditor.Result result) {
         return CombatProfileFeedback.block(stored, input, result, Component.text()
             .append(Component.text("Added ", SeleniumMessages.SUCCESS))
             .append(Component.text(AssistedBlocks.shortForm(input), SeleniumMessages.INFO))
@@ -149,7 +149,7 @@ public final class CombatProfileFeedback {
      * @param result result of the edit
      * @return reply
      */
-    public static Reply blockRemoved(final StoredCombatProfile stored, final String input, final CombatProfileEditor.Result result) {
+    public static Reply blockRemoved(final ConfiguredCombatProfile stored, final String input, final CombatProfileEditor.Result result) {
         return CombatProfileFeedback.block(stored, input, result, Component.text()
             .append(Component.text("Removed ", SeleniumMessages.SUCCESS))
             .append(Component.text(AssistedBlocks.shortForm(input), SeleniumMessages.INFO))
@@ -166,7 +166,7 @@ public final class CombatProfileFeedback {
      * @param result result of the edit
      * @return reply
      */
-    public static Reply flagSet(final StoredCombatProfile stored, final String input, final CombatProfileEditor.AssistedFlag flag, final boolean value, final CombatProfileEditor.Result result) {
+    public static Reply flagSet(final ConfiguredCombatProfile stored, final String input, final CombatProfileEditor.AssistedFlag flag, final boolean value, final CombatProfileEditor.Result result) {
         final Component trace = Component.text()
             .append(Component.text(AssistedBlocks.shortForm(input) + ": ", SeleniumMessages.INFO))
             .append(Component.text(AssistedBlocks.flagId(flag) + " ", SeleniumMessages.SECONDARY))
@@ -182,7 +182,7 @@ public final class CombatProfileFeedback {
         return CombatProfileFeedback.block(stored, input, result, trace);
     }
 
-    private static Reply block(final StoredCombatProfile stored, final String input, final CombatProfileEditor.Result result, final Component trace) {
+    private static Reply block(final ConfiguredCombatProfile stored, final String input, final CombatProfileEditor.Result result, final Component trace) {
         return switch (result) {
             case final CombatProfileEditor.Result.Rejected rejected -> Reply.of(CombatProfileFeedback.rejected(stored, "'" + input + "' " + rejected.reason(), rejected.reason()));
             case CombatProfileEditor.Result.Unchanged _ -> Reply.of(Component.text()
@@ -204,7 +204,7 @@ public final class CombatProfileFeedback {
      * @param result result of the reload
      * @return line
      */
-    public static Component reloaded(final StoredCombatProfile stored, final CombatProfileEditor.Result result) {
+    public static Component reloaded(final ConfiguredCombatProfile stored, final CombatProfileEditor.Result result) {
         final String key = stored.key().asString();
         return switch (result) {
             case final CombatProfileEditor.Result.Rejected rejected -> Component.text("Failed to reload " + key + ": " + rejected.reason(), SeleniumMessages.ERROR);
@@ -231,7 +231,7 @@ public final class CombatProfileFeedback {
      * @param path path of a value, section or list
      * @return section, null for the summary
      */
-    public static @Nullable String sectionOf(final StoredCombatProfile stored, final String path) {
+    public static @Nullable String sectionOf(final ConfiguredCombatProfile stored, final String path) {
         if (CombatProfileEditor.kind(stored, path).isPresent() || path.equals(CombatProfileEditor.ASSISTED_BLOCKS_PATH)) {
             return CombatProfileView.parentOrNull(path);
         }
@@ -240,11 +240,11 @@ public final class CombatProfileFeedback {
 
     // Parts
 
-    private static Component label(final StoredCombatProfile stored) {
+    private static Component label(final ConfiguredCombatProfile stored) {
         return Component.text(ProfileClickCommands.profile(stored.key()) + ": ", SeleniumMessages.SECONDARY);
     }
 
-    private static Component already(final StoredCombatProfile stored, final String path) {
+    private static Component already(final ConfiguredCombatProfile stored, final String path) {
         final String value = CombatProfileEditor.value(CombatProfileEditor.tree(stored), path).orElse("?");
         return Component.text()
             .append(CombatProfileFeedback.label(stored))
@@ -306,7 +306,7 @@ public final class CombatProfileFeedback {
     /**
      * Confirmation of a typed edit: the trace of the menu, preceded by the profile and followed by the refreshed entities
      */
-    private static Component confirmation(final StoredCombatProfile stored, final Component trace, final CombatProfileEditor.Result.Applied applied) {
+    private static Component confirmation(final ConfiguredCombatProfile stored, final Component trace, final CombatProfileEditor.Result.Applied applied) {
         return Component.text()
             .append(CombatProfileFeedback.label(stored))
             .append(trace)
@@ -330,14 +330,14 @@ public final class CombatProfileFeedback {
 
     // Errors
 
-    private static Component rejectedValue(final StoredCombatProfile stored, final String path, final String input, final String reason) {
+    private static Component rejectedValue(final ConfiguredCombatProfile stored, final String path, final String input, final String reason) {
         if (reason.equals(CombatProfileFeedback.DOES_NOT_EXIST) || reason.equals(CombatProfileFeedback.NOT_A_SINGLE_VALUE)) {
             return CombatProfileFeedback.rejectedPath(stored, path, reason);
         }
         return CombatProfileFeedback.rejected(stored, path + ": '" + input + "' " + reason, reason);
     }
 
-    private static Component rejectedPath(final StoredCombatProfile stored, final String path, final String reason) {
+    private static Component rejectedPath(final ConfiguredCombatProfile stored, final String path, final String reason) {
         if (reason.equals(CombatProfileFeedback.NOT_A_SINGLE_VALUE)) {
             return CombatProfileFeedback.section(path);
         }
@@ -354,7 +354,7 @@ public final class CombatProfileFeedback {
      * @param path path
      * @return error
      */
-    public static Component notAValue(final StoredCombatProfile stored, final String path) {
+    public static Component notAValue(final ConfiguredCombatProfile stored, final String path) {
         final boolean section = path.equals(CombatProfileEditor.ASSISTED_BLOCKS_PATH) || CombatProfileEditor.sections(CombatProfileEditor.defaults(stored)).contains(path);
         return section ? CombatProfileFeedback.section(path) : CombatProfileFeedback.unknownPath(path);
     }
@@ -368,7 +368,7 @@ public final class CombatProfileFeedback {
     }
 
     // Reasons about the file rather than the input, like "the file could not be read", read better on their own
-    private static Component rejected(final StoredCombatProfile stored, final String message, final String reason) {
+    private static Component rejected(final ConfiguredCombatProfile stored, final String message, final String reason) {
         if (reason.startsWith("the ")) {
             return Component.text("Can't edit " + ProfileClickCommands.profile(stored.key()) + ", " + reason, SeleniumMessages.ERROR);
         }

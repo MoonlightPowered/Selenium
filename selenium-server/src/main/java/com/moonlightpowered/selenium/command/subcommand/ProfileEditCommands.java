@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.view.AssistedBlocks;
 import com.moonlightpowered.selenium.command.view.CombatProfileFeedback;
 import com.moonlightpowered.selenium.command.view.CombatProfileView;
@@ -30,7 +30,7 @@ final class ProfileEditCommands {
 
     static int set(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         final String value = context.getArgument(ProfileSubcommand.ARG_VALUE, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.set(stored, path, value);
@@ -39,7 +39,7 @@ final class ProfileEditCommands {
 
     static int reset(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.reset(stored, path);
         final CombatProfileFeedback.Reply reply = new CombatProfileFeedback.Reply(CombatProfileFeedback.reset(stored, path, result), null, null);
@@ -56,7 +56,7 @@ final class ProfileEditCommands {
 
     static int setBlockFlag(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String block = context.getArgument(ProfileSubcommand.ARG_BLOCK, String.class);
         final CombatProfileEditor.AssistedFlag flag = context.getArgument(ProfileSubcommand.ARG_FLAG, CombatProfileEditor.AssistedFlag.class);
         final boolean enabled = context.getArgument(ProfileSubcommand.ARG_ENABLED, Boolean.class);
@@ -70,7 +70,7 @@ final class ProfileEditCommands {
      */
     static int edit(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         if (!(sender instanceof final Player player)) {
             SeleniumComponents.sendError(sender, "Only players can edit in chat, use /selenium profile set " + ProfileClickCommands.profile(stored.key()) + " " + path + " <value>");
@@ -116,7 +116,7 @@ final class ProfileEditCommands {
             return 0;
         }
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String block = context.getArgument(ProfileSubcommand.ARG_BLOCK, String.class);
         final CombatProfileEditor.AssistedFlag flag = context.getArgument(ProfileSubcommand.ARG_FLAG, CombatProfileEditor.AssistedFlag.class);
 
@@ -135,7 +135,7 @@ final class ProfileEditCommands {
 
     private static int addBlock(final CommandContext<CommandSourceStack> context, final boolean quiet) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String block = context.getArgument(ProfileSubcommand.ARG_BLOCK, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.addAssistedBlock(stored, block);
         return ProfileEditCommands.reply(sender, stored, CombatProfileView.ASSISTED_BLOCKS_SECTION, result, CombatProfileFeedback.blockAdded(stored, block, result), quiet);
@@ -143,13 +143,13 @@ final class ProfileEditCommands {
 
     private static int removeBlock(final CommandContext<CommandSourceStack> context, final boolean quiet) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String block = context.getArgument(ProfileSubcommand.ARG_BLOCK, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.removeAssistedBlock(stored, block);
         return ProfileEditCommands.reply(sender, stored, CombatProfileView.ASSISTED_BLOCKS_SECTION, result, CombatProfileFeedback.blockRemoved(stored, block, result), quiet);
     }
 
-    private static int setBlockFlag(final CommandSender sender, final StoredCombatProfile stored, final String block, final CombatProfileEditor.AssistedFlag flag, final boolean enabled, final boolean quiet) {
+    private static int setBlockFlag(final CommandSender sender, final ConfiguredCombatProfile stored, final String block, final CombatProfileEditor.AssistedFlag flag, final boolean enabled, final boolean quiet) {
         final CombatProfileEditor.Result result = CombatProfileEditor.setAssistedFlag(stored, block, flag, enabled);
         return ProfileEditCommands.reply(sender, stored, CombatProfileView.ASSISTED_BLOCKS_SECTION, result, CombatProfileFeedback.flagSet(stored, block, flag, enabled, result), quiet);
     }
@@ -166,7 +166,7 @@ final class ProfileEditCommands {
         if (sender instanceof Player) {
             return true;
         }
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         SeleniumComponents.sendError(sender, "Only players can use the editor, use /selenium profile blocks " + action + " " + ProfileClickCommands.profile(stored.key()) + " ...");
         return false;
     }
@@ -175,10 +175,10 @@ final class ProfileEditCommands {
      * Suggests the current and default value of a path, and both booleans for toggles
      */
     static CompletableFuture<Suggestions> suggestValue(final CommandContext<CommandSourceStack> context, final SuggestionsBuilder builder) {
-        final StoredCombatProfile stored;
+        final ConfiguredCombatProfile stored;
         final String path;
         try {
-            stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+            stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
             path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         } catch (final IllegalArgumentException e) {
             return builder.buildFuture();
@@ -211,7 +211,7 @@ final class ProfileEditCommands {
      * @param quiet whether the edit comes from the editor, only for players
      * @return command result
      */
-    private static int reply(final CommandSender sender, final StoredCombatProfile stored, final @Nullable String section, final CombatProfileEditor.Result result, final CombatProfileFeedback.Reply reply, final boolean quiet) {
+    private static int reply(final CommandSender sender, final ConfiguredCombatProfile stored, final @Nullable String section, final CombatProfileEditor.Result result, final CombatProfileFeedback.Reply reply, final boolean quiet) {
         if (result instanceof CombatProfileEditor.Result.Rejected) {
             SeleniumComponents.send(sender, reply.confirmation());
             return 0;

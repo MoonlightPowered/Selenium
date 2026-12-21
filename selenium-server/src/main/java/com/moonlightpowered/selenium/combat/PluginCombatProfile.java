@@ -14,13 +14,13 @@ import java.util.function.Consumer;
  * the profile itself, so the values are swapped in place.
  */
 @NullMarked
-public final class RebuildableCombatProfile implements CombatProfile {
+public final class PluginCombatProfile implements CombatProfile {
 
     private final Key key;
     private final Consumer<CombatProfile.Builder> source;
     private volatile CombatProfile snapshot;
 
-    RebuildableCombatProfile(final Key key, final Consumer<CombatProfile.Builder> source) {
+    PluginCombatProfile(final Key key, final Consumer<CombatProfile.Builder> source) {
         this.key = key;
         this.source = source;
         this.snapshot = this.build();

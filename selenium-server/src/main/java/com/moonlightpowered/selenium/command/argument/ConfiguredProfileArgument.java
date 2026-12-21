@@ -6,7 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileLoader;
 import com.moonlightpowered.selenium.key.SeleniumKey;
@@ -19,7 +19,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
-public class ConfiguredProfileArgument implements CustomArgumentType.Converted<StoredCombatProfile, Key> {
+public class ConfiguredProfileArgument implements CustomArgumentType.Converted<ConfiguredCombatProfile, Key> {
 
     private static final DynamicCommandExceptionType ERROR_INVALID_COMBAT_PROFILE = new DynamicCommandExceptionType(key ->
         MessageComponentSerializer.message().serialize(Component.text(String.format("'%s' is not a configured combat profile", key), SeleniumMessages.ERROR))
@@ -27,7 +27,7 @@ public class ConfiguredProfileArgument implements CustomArgumentType.Converted<S
 
     @Override
     @SuppressWarnings("PatternValidation")
-    public StoredCombatProfile convert(final Key nativeType) throws CommandSyntaxException {
+    public ConfiguredCombatProfile convert(final Key nativeType) throws CommandSyntaxException {
         // Keys typed without a namespace are parsed as minecraft:<value>, allow omitting the namespace
         final Key key = nativeType.namespace().equals(Key.MINECRAFT_NAMESPACE) ? SeleniumKey.key(nativeType.value()) : nativeType;
         return CombatProfileLoader.find(key)

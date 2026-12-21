@@ -79,7 +79,7 @@ public final class CombatProfileLifecycle {
     public static EntityCount reload(final Key key) {
         final CombatProfile profile = PROFILES.get(key);
         Preconditions.checkArgument(profile != null, "No combat profile is registered under '%s'", key.asString());
-        if (profile instanceof final RebuildableCombatProfile rebuildable) {
+        if (profile instanceof final PluginCombatProfile rebuildable) {
             rebuildable.rebuild();
         }
         return CombatProfileLifecycle.refreshEntitiesUsing(key);
@@ -117,7 +117,7 @@ public final class CombatProfileLifecycle {
      * @param profile profile
      * @return true if no profile was previously registered under its key
      */
-    public static boolean register(final StoredCombatProfile profile) {
+    public static boolean register(final ConfiguredCombatProfile profile) {
         return PROFILES.put(profile.key(), profile) == null;
     }
 

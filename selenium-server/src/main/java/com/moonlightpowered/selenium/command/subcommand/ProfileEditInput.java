@@ -1,6 +1,6 @@
 package com.moonlightpowered.selenium.command.subcommand;
 
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.command.input.ChatInputEndReason;
 import com.moonlightpowered.selenium.command.input.ChatInputHandler;
@@ -48,7 +48,7 @@ final class ProfileEditInput implements ChatInputHandler {
      * @param stored profile
      * @param path path of a single value
      */
-    static void begin(final Player player, final StoredCombatProfile stored, final String path) {
+    static void begin(final Player player, final ConfiguredCombatProfile stored, final String path) {
         final Target target = new Target(stored.key(), path);
         final Component prompt = Component.text()
             .append(Component.text("Editing ", SeleniumMessages.PRIMARY))
@@ -96,7 +96,7 @@ final class ProfileEditInput implements ChatInputHandler {
 
     @Override
     public boolean onInput(final Player player, final String input) {
-        final Optional<StoredCombatProfile> stored = CombatProfileLoader.find(this.target.key());
+        final Optional<ConfiguredCombatProfile> stored = CombatProfileLoader.find(this.target.key());
         if (stored.isEmpty()) {
             SeleniumComponents.sendError(player, "Combat profile " + this.target.key().asString() + " no longer exists");
             return true;

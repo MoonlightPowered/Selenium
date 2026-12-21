@@ -3,7 +3,7 @@ package com.moonlightpowered.selenium.command.view;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumGlyphs;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
@@ -46,10 +46,10 @@ public final class CombatProfileView {
      * @param defaults values of a fresh file of its type when editable
      * @param marked path the viewer is typing a value for
      */
-    private record Shown(CombatProfile profile, ConfigurationNode tree, @Nullable StoredCombatProfile stored, @Nullable ConfigurationNode defaults, @Nullable String marked) {
+    private record Shown(CombatProfile profile, ConfigurationNode tree, @Nullable ConfiguredCombatProfile stored, @Nullable ConfigurationNode defaults, @Nullable String marked) {
 
         static Shown of(final CombatProfile profile, final boolean editable, final @Nullable String marked) {
-            if (editable && profile instanceof final StoredCombatProfile stored) {
+            if (editable && profile instanceof final ConfiguredCombatProfile stored) {
                 return new Shown(profile, CombatProfileEditor.tree(profile), stored, CombatProfileEditor.defaults(stored), marked);
             }
             return new Shown(profile, CombatProfileEditor.tree(profile), null, null, null);
@@ -101,7 +101,7 @@ public final class CombatProfileView {
      * @return key
      */
     public static TextComponent key(final CombatProfile profile) {
-        return Component.text(profile.key().asString(), profile instanceof StoredCombatProfile ? SeleniumMessages.INFO : SeleniumMessages.FROZEN);
+        return Component.text(profile.key().asString(), profile instanceof ConfiguredCombatProfile ? SeleniumMessages.INFO : SeleniumMessages.FROZEN);
     }
 
     /**
@@ -136,7 +136,7 @@ public final class CombatProfileView {
         if (CombatProfileLifecycle.fallbackProfile().key().equals(profile.key())) {
             lines.add(Component.text("Fallback profile", SeleniumMessages.PRIMARY));
         }
-        if (profile instanceof final StoredCombatProfile stored) {
+        if (profile instanceof final ConfiguredCombatProfile stored) {
             lines.add(Component.text("File: " + stored.file(), SeleniumMessages.SECONDARY));
         } else {
             lines.add(Component.text("Read-only", SeleniumMessages.FROZEN));
@@ -148,7 +148,7 @@ public final class CombatProfileView {
     }
 
     private static String origin(final CombatProfile profile) {
-        if (profile instanceof final StoredCombatProfile stored) {
+        if (profile instanceof final ConfiguredCombatProfile stored) {
             return "Configured, " + stored.type().id();
         }
         if (profile.key().namespace().equals(Key.MINECRAFT_NAMESPACE)) {
@@ -175,7 +175,7 @@ public final class CombatProfileView {
             .append(profile.displayName())
             .append(Component.text(" (" + profile.key().asString() + ")", SeleniumMessages.SECONDARY))
             .hoverEvent(SeleniumComponents.hover(CombatProfileView.describe(profile, count))));
-        if (!(profile instanceof StoredCombatProfile)) {
+        if (!(profile instanceof ConfiguredCombatProfile)) {
             title.append(Component.space()).append(SeleniumComponents.bracketed(ButtonLabel.READ_ONLY, SeleniumMessages.FROZEN).hoverEvent(SeleniumComponents.hover(List.of(
                 Component.text("Built-in and plugin profiles can't be edited", SeleniumMessages.SECONDARY),
                 Component.text("Make an editable one with", SeleniumMessages.SECONDARY),
@@ -187,7 +187,7 @@ public final class CombatProfileView {
         lines.add(Component.empty());
         lines.add(SeleniumComponents.line(Component.text()
             .append(Component.text("Type: ", SeleniumMessages.SECONDARY))
-            .append(Component.text(CombatProfileView.type(profile), profile instanceof StoredCombatProfile ? SeleniumMessages.INFO : SeleniumMessages.FROZEN))
+            .append(Component.text(CombatProfileView.type(profile), profile instanceof ConfiguredCombatProfile ? SeleniumMessages.INFO : SeleniumMessages.FROZEN))
             .build()));
 
         final List<String> sections = CombatProfileView.children(CombatProfileEditor.sections(shown.tree), null);
@@ -216,7 +216,7 @@ public final class CombatProfileView {
      * @return type id, {@code custom} for formulas of no combat type, like the ones of plugins
      */
     private static String type(final CombatProfile profile) {
-        if (profile instanceof final StoredCombatProfile stored) {
+        if (profile instanceof final ConfiguredCombatProfile stored) {
             return stored.type().id();
         }
         return CombatType.byFormula(profile.knockback().formula()).map(CombatType::id).orElse("custom");
@@ -285,7 +285,7 @@ public final class CombatProfileView {
             row.append(Component.text(" type a value", SeleniumMessages.SECONDARY));
         }
 
-        final @Nullable StoredCombatProfile stored = shown.stored;
+        final @Nullable ConfiguredCombatProfile stored = shown.stored;
         if (stored == null) {
             return SeleniumComponents.line(row.build());
         }
@@ -315,7 +315,7 @@ public final class CombatProfileView {
         final List<Component> lines = new ArrayList<>();
         lines.add(SeleniumComponents.line(Component.text(CombatProfileView.name(CombatProfileEditor.ASSISTED_BLOCKS_PATH) + ": " + (entries.isEmpty() ? "none" : entries.size()), SeleniumMessages.SECONDARY)));
 
-        final @Nullable StoredCombatProfile stored = shown.stored;
+        final @Nullable ConfiguredCombatProfile stored = shown.stored;
         for (final CombatProfileEditor.AssistedEntry entry : entries) {
             if (stored == null) {
                 final List<String> flags = new ArrayList<>();

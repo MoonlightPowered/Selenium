@@ -2,7 +2,7 @@ package com.moonlightpowered.selenium.configuration.profile;
 
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.configuration.SeleniumConfigurations;
 import com.moonlightpowered.selenium.key.SeleniumKey;
 import net.kyori.adventure.key.Key;
@@ -50,7 +50,7 @@ public final class CombatProfileLoader {
     public static final String DIRECTORY_NAME = "combat";
     private static final String EXTENSION = ".yml";
 
-    private static final ConcurrentMap<Key, StoredCombatProfile> PROFILES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Key, ConfiguredCombatProfile> PROFILES = new ConcurrentHashMap<>();
 
     private static Path directory() {
         return SeleniumConfigurations.get().configDir().resolve(DIRECTORY_NAME);
@@ -64,11 +64,11 @@ public final class CombatProfileLoader {
         return PROFILES.keySet();
     }
 
-    public static Collection<StoredCombatProfile> all() {
+    public static Collection<ConfiguredCombatProfile> all() {
         return PROFILES.values();
     }
 
-    public static Optional<StoredCombatProfile> find(final Key key) {
+    public static Optional<ConfiguredCombatProfile> find(final Key key) {
         return Optional.ofNullable(PROFILES.get(key));
     }
 
@@ -87,7 +87,7 @@ public final class CombatProfileLoader {
             }
 
             files.forEach((key, file) -> {
-                final StoredCombatProfile existing = PROFILES.get(key);
+                final ConfiguredCombatProfile existing = PROFILES.get(key);
                 if (existing != null) {
                     if (!existing.file().equals(file)) {
                         LOGGER.warn("Two combat profiles exist under the same name at '{}' and '{}', skipping...", file, existing.file());
@@ -103,7 +103,7 @@ public final class CombatProfileLoader {
 
     public static List<Key> reloadAll() {
         final List<Key> failed = new ArrayList<>();
-        for (final StoredCombatProfile stored : List.copyOf(PROFILES.values())) {
+        for (final ConfiguredCombatProfile stored : List.copyOf(PROFILES.values())) {
             if (!Files.isRegularFile(stored.file())) {
                 LOGGER.info("Combat profile file '{}' no longer exists, removing '{}'", stored.file(), stored.key().asString());
                 CombatProfileLoader.remove(stored.key());
@@ -117,7 +117,7 @@ public final class CombatProfileLoader {
         return failed;
     }
 
-    public static boolean reload(final StoredCombatProfile stored) {
+    public static boolean reload(final ConfiguredCombatProfile stored) {
         try {
             stored.reload();
             return true;
@@ -131,7 +131,7 @@ public final class CombatProfileLoader {
         return CombatProfileLoader.create(type, name, null);
     }
 
-    public static Result copy(final StoredCombatProfile source, final String name) {
+    public static Result copy(final ConfiguredCombatProfile source, final String name) {
         return CombatProfileLoader.create(source.type(), name, source.file());
     }
 
@@ -161,7 +161,7 @@ public final class CombatProfileLoader {
     }
 
     public static Result delete(final Key key) {
-        final StoredCombatProfile stored = PROFILES.get(key);
+        final ConfiguredCombatProfile stored = PROFILES.get(key);
         if (stored == null) {
             return Result.NOT_FOUND;
         }
@@ -179,7 +179,7 @@ public final class CombatProfileLoader {
 
     private static boolean load(final Key key, final CombatType<?> type, final Path file) {
         try {
-            final StoredCombatProfile profile = StoredCombatProfile.load(key, type, file);
+            final ConfiguredCombatProfile profile = ConfiguredCombatProfile.load(key, type, file);
             PROFILES.put(key, profile);
             CombatProfileLifecycle.register(profile);
             return true;

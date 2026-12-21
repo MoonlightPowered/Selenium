@@ -7,7 +7,7 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
 import net.kyori.adventure.key.Key;
@@ -75,7 +75,7 @@ public final class ProfilePathArgument implements CustomArgumentType.Converted<S
         if (this.kind == Kind.SECTION) {
             return CombatProfileEditor.sections(CombatProfileEditor.tree(profile));
         }
-        if (!(profile instanceof final StoredCombatProfile stored)) {
+        if (!(profile instanceof final ConfiguredCombatProfile stored)) {
             return List.of();
         }
         final List<String> paths = new ArrayList<>(CombatProfileEditor.editablePaths(stored));

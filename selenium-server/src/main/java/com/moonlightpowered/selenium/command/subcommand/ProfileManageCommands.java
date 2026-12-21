@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.moonlightpowered.selenium.combat.CombatProfileLifecycle;
 import com.moonlightpowered.selenium.combat.CombatType;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.command.view.ButtonLabel;
 import com.moonlightpowered.selenium.command.view.CombatProfileFeedback;
@@ -51,7 +51,7 @@ final class ProfileManageCommands {
         final String name = context.getArgument(ProfileSubcommand.ARG_NAME, String.class);
         final CombatProfileLoader.Result result = CombatProfileLoader.create(type, name);
         final String success = "Created " + type.id() + " combat profile ";
-        final Optional<StoredCombatProfile> stored = SeleniumKey.tryParse(name).flatMap(CombatProfileLoader::find);
+        final Optional<ConfiguredCombatProfile> stored = SeleniumKey.tryParse(name).flatMap(CombatProfileLoader::find);
         if (result != CombatProfileLoader.Result.SUCCESS || displayName == null || stored.isEmpty()) {
             ProfileManageCommands.sendResult(sender, result, name, success);
             return result == CombatProfileLoader.Result.SUCCESS ? Command.SINGLE_SUCCESS : 0;
@@ -70,7 +70,7 @@ final class ProfileManageCommands {
     }
 
     static int copy(final CommandContext<CommandSourceStack> context) {
-        final StoredCombatProfile source = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile source = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String name = context.getArgument(ProfileSubcommand.ARG_NAME, String.class);
         final CombatProfileLoader.Result result = CombatProfileLoader.copy(source, name);
         ProfileManageCommands.sendResult(context.getSource().getSender(), result, name, "Copied " + source.key().asString() + " into combat profile ");
@@ -79,7 +79,7 @@ final class ProfileManageCommands {
 
     static int delete(final CommandContext<CommandSourceStack> context) {
         final CommandSender sender = context.getSource().getSender();
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         // Counted before, deleting moves them to the default profile
         final int users = CombatProfileLifecycle.countEntities().getOrDefault(stored.key(), CombatProfileLifecycle.EntityCount.NONE).total();
         final CombatProfileLoader.Result result = CombatProfileLoader.delete(stored.key());
@@ -95,7 +95,7 @@ final class ProfileManageCommands {
     }
 
     static int reload(final CommandContext<CommandSourceStack> context) {
-        final StoredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, StoredCombatProfile.class);
+        final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.reload(stored);
         SeleniumComponents.send(context.getSource().getSender(), CombatProfileFeedback.reloaded(stored, result));
         return result instanceof CombatProfileEditor.Result.Rejected ? 0 : Command.SINGLE_SUCCESS;

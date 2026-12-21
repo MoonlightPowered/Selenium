@@ -14,7 +14,7 @@ import org.spongepowered.configurate.ConfigurateException;
 import java.nio.file.Path;
 
 @NullMarked
-public final class StoredCombatProfile implements CombatProfile {
+public final class ConfiguredCombatProfile implements CombatProfile {
 
     private final Key key;
     private final CombatType<?> type;
@@ -22,7 +22,7 @@ public final class StoredCombatProfile implements CombatProfile {
     private volatile SeleniumCombatProfile snapshot;
     private volatile CommentedConfigurationNode node;
 
-    private StoredCombatProfile(final Key key, final CombatType<?> type, final Path file, final Loaded loaded) {
+    private ConfiguredCombatProfile(final Key key, final CombatType<?> type, final Path file, final Loaded loaded) {
         this.key = key;
         this.type = type;
         this.file = file;
@@ -30,8 +30,8 @@ public final class StoredCombatProfile implements CombatProfile {
         this.node = loaded.node();
     }
 
-    public static StoredCombatProfile load(final Key key, final CombatType<?> type, final Path file) throws ConfigurateException {
-        return new StoredCombatProfile(key, type, file, StoredCombatProfile.parse(key, type, file));
+    public static ConfiguredCombatProfile load(final Key key, final CombatType<?> type, final Path file) throws ConfigurateException {
+        return new ConfiguredCombatProfile(key, type, file, ConfiguredCombatProfile.parse(key, type, file));
     }
 
     private static <A extends KnockbackAttributes> Loaded parse(final Key key, final CombatType<A> type, final Path file) throws ConfigurateException {
@@ -42,7 +42,7 @@ public final class StoredCombatProfile implements CombatProfile {
     }
 
     public void reload() throws ConfigurateException {
-        final Loaded loaded = StoredCombatProfile.parse(this.key, this.type, this.file);
+        final Loaded loaded = ConfiguredCombatProfile.parse(this.key, this.type, this.file);
         this.node = loaded.node();
         this.snapshot = loaded.snapshot();
     }

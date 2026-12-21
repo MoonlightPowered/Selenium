@@ -29,7 +29,7 @@ public final class SeleniumCombatProfileRegistrar implements CombatProfiles, Pap
 
     @Override
     public void register(final Key key, final Consumer<CombatProfile.Builder> builder) {
-        CombatProfileLifecycle.registerPlugin(new RebuildableCombatProfile(key, builder));
+        CombatProfileLifecycle.registerPlugin(new PluginCombatProfile(key, builder));
     }
 
 }

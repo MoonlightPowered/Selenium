@@ -4,7 +4,7 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import com.moonlightpowered.selenium.combat.StoredCombatProfile;
+import com.moonlightpowered.selenium.combat.ConfiguredCombatProfile;
 import com.moonlightpowered.selenium.command.argument.AssistedBlockArgument;
 import com.moonlightpowered.selenium.command.argument.AssistedFlagArgument;
 import com.moonlightpowered.selenium.command.argument.CombatProfileArgument;
@@ -207,7 +207,7 @@ public final class ProfileSubcommand {
             );
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, StoredCombatProfile> configuredProfile() {
+    private static RequiredArgumentBuilder<CommandSourceStack, ConfiguredCombatProfile> configuredProfile() {
         return Commands.argument(ARG_PROFILE, new ConfiguredProfileArgument());
     }
 
