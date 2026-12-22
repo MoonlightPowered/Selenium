@@ -137,7 +137,7 @@ public final class PearlHelper {
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
@@ -147,7 +147,7 @@ public final class PearlHelper {
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
                 if (assisted.matches(adjacentBlockState)) {
-                    teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                    teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
             }
@@ -157,6 +157,14 @@ public final class PearlHelper {
         }
 
         return teleportPos;
+    }
+
+    // Projectiles store their yaw mirrored, which swaps east and west, cannot use Entity#getDirection
+    private static Direction travelDirection(final Vec3 velocity) {
+        if (Math.abs(velocity.x()) > Math.abs(velocity.z())) {
+            return velocity.x() > 0.0D ? Direction.EAST : Direction.WEST;
+        }
+        return velocity.z() > 0.0D ? Direction.SOUTH : Direction.NORTH;
     }
 
     private static Vec3 performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
