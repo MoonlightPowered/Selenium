@@ -131,7 +131,7 @@ public final class PearlHelper {
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
-        final boolean isHitBlockStateAssisted = assisted.matches(hitBlockState);
+        final boolean isHitBlockStateAssisted = PearlHelper.isTraversable(assisted, level, hitBlockPos, hitBlockState);
 
         Vec3 teleportPos = originalTeleport;
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
@@ -146,7 +146,7 @@ public final class PearlHelper {
                     hitBlockPos.getZ()
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-                if (assisted.matches(adjacentBlockState)) {
+                if (PearlHelper.isTraversable(assisted, level, adjacentBlockPos, adjacentBlockState)) {
                     teleportPos = PearlHelper.applyChainTeleport(assisted, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
@@ -205,7 +205,7 @@ public final class PearlHelper {
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
-            if (assisted.matches(state)) {
+            if (PearlHelper.isTraversable(assisted, level, pos, state)) {
                 continue;
             }
             if (PearlHelper.collisionShape(level, pos).isEmpty()) {
@@ -216,6 +216,11 @@ public final class PearlHelper {
             return Optional.empty();
         }
         return Optional.empty();
+    }
+
+    // Exclude full blocks, prevents double slabs from being traversable
+    private static boolean isTraversable(final AssistedKeys assisted, final ServerLevel level, final BlockPos pos, final BlockState state) {
+        return assisted.matches(state) && !PearlHelper.collisionShape(level, pos).moonrise$isFullBlock();
     }
 
     private static Optional<BlockPos> locateBelowStandingBlock(final ServerLevel level, final BlockPos position, final int leniency, final int used) {
