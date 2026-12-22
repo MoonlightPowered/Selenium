@@ -59,14 +59,12 @@ public final class PearlHelper {
         if (profile.chainTeleportMaxDistance() > 0) {
             final ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
             chain = outcome.result();
-            if (outcome.position() != null) {
-                teleportPos = outcome.position();
-            }
+            teleportPos = outcome.position().orElse(teleportPos);
         }
         if (chain != ChainResult.SUCCESSFUL) {
-            final Vec3 diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, hitResult);
-            if (diagonal != null) {
-                teleportPos = diagonal;
+            final Optional<Vec3> diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, hitResult);
+            if (diagonal.isPresent()) {
+                teleportPos = diagonal.get();
                 clip = ClipResult.DIAGONAL;
             }
         }
@@ -75,13 +73,12 @@ public final class PearlHelper {
     }
 
     private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
-        Vec3 start = pearl.selenium$lastFittingPosition;
-        if (start == null) {
-            start = PearlHelper.fittingPosition(level, owner, originalTeleport);
-        }
-        if (start == null) {
+        final Optional<Vec3> fitting = Optional.ofNullable(pearl.selenium$lastFittingPosition)
+            .or(() -> PearlHelper.fittingPosition(level, owner, originalTeleport));
+        if (fitting.isEmpty()) {
             return new PearlLanding(owner.position(), ChainResult.NONE, ClipResult.UNSAFE);
         }
+        final Vec3 start = fitting.get();
         final Vec3 path = hitResult.getLocation().subtract(start);
         final Vec3 travelled = PearlHelper.sweep(level, owner, PearlHelper.standingBox(owner, start), path);
         return new PearlLanding(start.add(travelled), ChainResult.NONE, travelled.equals(path) ? ClipResult.NONE : ClipResult.PREVENTED);
@@ -94,23 +91,21 @@ public final class PearlHelper {
         if (player.getBukkitEntity().getCombatProfile().pearl().allowsClippingIntoBlocks()) {
             return;
         }
-        final Vec3 fitting = PearlHelper.fittingPosition(level, player, pearl.position());
-        if (fitting != null) {
-            pearl.selenium$lastFittingPosition = fitting;
-        }
+        PearlHelper.fittingPosition(level, player, pearl.position())
+            .ifPresent(fitting -> pearl.selenium$lastFittingPosition = fitting);
     }
 
-    private static @Nullable Vec3 fittingPosition(final ServerLevel level, final ServerPlayer owner, final Vec3 pearlPosition) {
+    private static Optional<Vec3> fittingPosition(final ServerLevel level, final ServerPlayer owner, final Vec3 pearlPosition) {
         final AABB box = PearlHelper.standingBox(owner, pearlPosition);
         if (PearlHelper.fits(level, owner, box)) {
-            return pearlPosition;
+            return Optional.of(pearlPosition);
         }
         final AABB feet = box.setMaxY(box.minY + FEET_PROBE_HEIGHT);
         if (!PearlHelper.fits(level, owner, feet)) {
-            return null;
+            return Optional.empty();
         }
         final Vec3 lowered = pearlPosition.add(PearlHelper.sweep(level, owner, feet, new Vec3(0.0D, -box.getYsize(), 0.0D)));
-        return PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, lowered)) ? lowered : null;
+        return PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, lowered)) ? Optional.of(lowered) : Optional.empty();
     }
 
     private static boolean fits(final ServerLevel level, final ServerPlayer owner, final AABB box) {
@@ -166,11 +161,11 @@ public final class PearlHelper {
         return velocity.z() > 0.0D ? Direction.SOUTH : Direction.NORTH;
     }
 
-    private static @Nullable Vec3 performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final BlockHitResult hitResult) {
+    private static Optional<Vec3> performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final BlockHitResult hitResult) {
         final Vec3 ownerPosition = owner.position();
         final BlockPos ownerBlockPos = BlockPos.containing(ownerPosition);
         if (hitResult.getBlockPos().distManhattan(new Vec3i(ownerBlockPos.getX(), ownerBlockPos.getY(), ownerBlockPos.getZ())) > 1) { // Only lower adjacent blocks can trigger this
-            return null;
+            return Optional.empty();
         }
 
         final Vec3 pearlVelocity = pearl.getDeltaMovement();
@@ -180,7 +175,7 @@ public final class PearlHelper {
             && (ANGLE_225 - ANGLE_TOLERANCE > angle || angle > ANGLE_225 + ANGLE_TOLERANCE)
             && (ANGLE_315 - ANGLE_TOLERANCE > angle || angle > ANGLE_315 + ANGLE_TOLERANCE)
         ) {
-            return null;
+            return Optional.empty();
         }
 
         final Vec3 pearlUnitVelocity = pearlVelocity.normalize();
@@ -193,10 +188,10 @@ public final class PearlHelper {
         final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
         final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
         if (!assisted.matches(adjacentXBlockState) || !assisted.matches(adjacentZBlockState)) {
-            return null;
+            return Optional.empty();
         }
 
-        return pearl.position();
+        return Optional.of(pearl.position());
     }
 
     private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
@@ -254,7 +249,7 @@ public final class PearlHelper {
         return true;
     }
 
-    private record ChainOutcome(ChainResult result, @Nullable Vec3 position) {
+    private record ChainOutcome(ChainResult result, @Nullable Vec3 positionOrNull) {
 
         static final ChainOutcome NONE = new ChainOutcome(ChainResult.NONE, null);
         static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
@@ -262,6 +257,10 @@ public final class PearlHelper {
 
         static ChainOutcome successful(final Vec3 position) {
             return new ChainOutcome(ChainResult.SUCCESSFUL, position);
+        }
+
+        public Optional<Vec3> position() {
+            return Optional.ofNullable(this.positionOrNull);
         }
 
     }
