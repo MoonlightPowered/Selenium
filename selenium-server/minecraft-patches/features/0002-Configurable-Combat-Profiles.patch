@@ -17,7 +17,7 @@ index 93285a9794ee87387e9b033950edae69e2d5abe4..c6ed9b49a4a7592da35b6132c6e51922
          this.addEntityCallback(entity);
  
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 6764e3a009e4769bc7525b9d1c67f0cb6c154445..a7fe304c917c8c53bc2a10d1ca5a5a9d15028d56 100644
+index 60ae6370cabdbda29a399a901148d7e82f0099a0..5bb1d151860a9affeea1592be0522bda4e86388b 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -2113,19 +2113,19 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -1223,7 +1223,7 @@ index 5bc3f2972f8537006e34a6d80b9213a389e1aeaf..d5d47670d151a32b8e41911a740d6033
      @Override
      public void handleEntityEvent(final @EntityEvent.Value byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..eda3762dc410c7a901b0ff6d5615015bdc437acc 100644
+index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..c3f4175a6a6284cd43cdf24a52b6d3625301eb62 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -33,14 +33,56 @@ import org.jspecify.annotations.Nullable;
@@ -1312,7 +1312,7 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..eda3762dc410c7a901b0ff6d5615015b
 +                        // Selenium start
 +                        final Vec3 selenium$velocity = selenium$pearlProfile.keepsVelocityAfterTeleport() ? player.getDeltaMovement() : Vec3.ZERO;
 +                        ServerPlayer newOwner = player.selenium$teleport(new TeleportTransition(
-+                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$landing.chain(), selenium$landing.clip());
++                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$landing.chain(), selenium$landing.correction());
 +                        // Selenium end
                          if (newOwner == null) {
                              this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);

@@ -2,7 +2,7 @@ package com.moonlightpowered.selenium.combat.pearl;
 
 import ca.spottedleaf.moonrise.patches.collisions.CollisionUtil;
 import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult;
-import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult;
+import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.CorrectionResult;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,12 +49,12 @@ public final class PearlHelper {
     public static PearlLanding resolveLanding(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         Vec3 teleportPos = originalTeleport;
         ChainResult chain = ChainResult.NONE;
-        ClipResult clip = ClipResult.NONE;
+        CorrectionResult correction = CorrectionResult.NONE;
 
         if (!profile.allowsClippingIntoBlocks()) {
             final PearlLanding prevention = PearlHelper.performClippingPrevention(pearl, owner, level, teleportPos, hitResult);
             teleportPos = prevention.position();
-            clip = prevention.clip();
+            correction = prevention.correction();
         }
         if (profile.chainTeleportMaxDistance() > 0) {
             final ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
@@ -65,23 +65,23 @@ public final class PearlHelper {
             final Optional<Vec3> diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, hitResult);
             if (diagonal.isPresent()) {
                 teleportPos = diagonal.get();
-                clip = ClipResult.DIAGONAL;
+                correction = CorrectionResult.DIAGONAL;
             }
         }
 
-        return new PearlLanding(teleportPos, chain, clip);
+        return new PearlLanding(teleportPos, chain, correction);
     }
 
     private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final Optional<Vec3> fitting = Optional.ofNullable(pearl.selenium$lastFittingPosition)
             .or(() -> PearlHelper.fittingPosition(level, owner, originalTeleport));
         if (fitting.isEmpty()) {
-            return new PearlLanding(owner.position(), ChainResult.NONE, ClipResult.UNSAFE);
+            return new PearlLanding(owner.position(), ChainResult.NONE, CorrectionResult.UNSAFE);
         }
         final Vec3 start = fitting.get();
         final Vec3 path = hitResult.getLocation().subtract(start);
         final Vec3 travelled = PearlHelper.sweep(level, owner, PearlHelper.standingBox(owner, start), path);
-        return new PearlLanding(start.add(travelled), ChainResult.NONE, travelled.equals(path) ? ClipResult.NONE : ClipResult.PREVENTED);
+        return new PearlLanding(start.add(travelled), ChainResult.NONE, travelled.equals(path) ? CorrectionResult.NONE : CorrectionResult.ADJUSTED);
     }
 
     public static void trackFittingPosition(final ThrownEnderpearl pearl, final @Nullable Entity owner) {

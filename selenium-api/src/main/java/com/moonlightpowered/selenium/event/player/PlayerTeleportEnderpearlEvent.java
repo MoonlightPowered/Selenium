@@ -19,14 +19,14 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
 
     private final Location originalDestination;
     private final ChainResult chainResult;
-    private final ClipResult clipResult;
+    private final CorrectionResult correctionResult;
 
     @ApiStatus.Internal
-    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final ChainResult chainResult, final ClipResult clipResult, final Set<TeleportFlag.Relative> teleportFlags) {
+    public PlayerTeleportEnderpearlEvent(final Player player, final Location from, final Location to, final Location originalDestination, final ChainResult chainResult, final CorrectionResult correctionResult, final Set<TeleportFlag.Relative> teleportFlags) {
         super(player, from, to, TeleportCause.ENDER_PEARL, teleportFlags);
         this.originalDestination = originalDestination;
         this.chainResult = chainResult;
-        this.clipResult = clipResult;
+        this.correctionResult = correctionResult;
     }
 
     /**
@@ -48,12 +48,12 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     }
 
     /**
-     * Gets the block clipping result
+     * Gets the destination correction result
      *
-     * @return clipping result
+     * @return correction result
      */
-    public ClipResult getClipResult() {
-        return this.clipResult;
+    public CorrectionResult getCorrectionResult() {
+        return this.correctionResult;
     }
 
     @Override
@@ -88,9 +88,9 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
     }
 
     /**
-     * Pearl clipping prevention result
+     * Pearl destination correction result
      */
-    public enum ClipResult {
+    public enum CorrectionResult {
         /**
          * No correction needed
          */
@@ -98,7 +98,7 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         /**
          * The player destination was corrected to prevent them from clipping
          */
-        PREVENTED,
+        ADJUSTED,
         /**
          * No place was found to teleport the player without clipping
          */

@@ -14,9 +14,9 @@
      @Override
      public @Nullable ServerPlayer teleport(TeleportTransition transition) { // Paper - make non-final
 +        // Selenium start
-+        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.NONE);
++        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.CorrectionResult.NONE);
 +    }
-+    public @Nullable ServerPlayer selenium$teleport(TeleportTransition transition, final Vec3 selenium$originalTo, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult selenium$chaining, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult selenium$clipping) {
++    public @Nullable ServerPlayer selenium$teleport(TeleportTransition transition, final Vec3 selenium$originalTo, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult selenium$chaining, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.CorrectionResult selenium$correction) {
 +        // Selenium end
          if (this.isSleeping()) return null; // CraftBukkit - SPIGOT-3154
          if (this.isRemoved()) {
@@ -30,7 +30,7 @@
 +            tpEvent = new com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent(
 +                this.getBukkitEntity(), enter, exit.clone(),
 +                org.bukkit.craftbukkit.util.CraftLocation.toBukkit(selenium$originalTo, newLevel, absolutePosition.yRot(), absolutePosition.xRot()),
-+                selenium$chaining, selenium$clipping,
++                selenium$chaining, selenium$correction,
 +                org.bukkit.craftbukkit.entity.CraftEntity.relativesToAPI(transition.relatives())
 +            );
 +            // Selenium end
