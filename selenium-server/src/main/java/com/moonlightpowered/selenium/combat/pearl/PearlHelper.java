@@ -1,5 +1,7 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
+import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult;
+import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NullMarked;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 @NullMarked
 public final class PearlHelper {
@@ -38,7 +41,32 @@ public final class PearlHelper {
 
     private static final double ANGLE_TOLERANCE = 15.0;
 
-    public static Vec3 performClippingPrevention(final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+    public static PearlLanding resolveLanding(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+        Vec3 teleportPos = originalTeleport;
+        ChainResult chain = ChainResult.NONE;
+        ClipResult clip = ClipResult.ALLOWED;
+
+        if (!profile.allowsClippingIntoBlocks()) {
+            teleportPos = PearlHelper.performClippingPrevention(level, teleportPos, hitResult);
+            clip = ClipResult.PREVENTED;
+        }
+        if (profile.chainTeleportMaxDistance() > 0) {
+            final Vec3 preAssistance = teleportPos;
+            teleportPos = PearlHelper.performAssistance(pearl, profile, level, preAssistance, hitResult);
+            chain = teleportPos == preAssistance ? ChainResult.FAILED : ChainResult.SUCCESSFUL;
+        }
+        if (chain != ChainResult.SUCCESSFUL) {
+            final Vec3 preAssistance = teleportPos;
+            teleportPos = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, preAssistance, hitResult);
+            if (teleportPos != preAssistance) {
+                clip = ClipResult.DIAGONAL;
+            }
+        }
+
+        return new PearlLanding(teleportPos, chain, clip);
+    }
+
+    private static Vec3 performClippingPrevention(final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
 
@@ -86,27 +114,18 @@ public final class PearlHelper {
         return teleportPos;
     }
 
-    public static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
-        final List<ResourceKey<Block>> assistedBlocks = profile.assistedBlocks()
-            .stream()
-            .filter(PearlAssistedBlock::allowsChainTeleport)
-            .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
-            .toList();
-        final List<TagKey<Block>> assistedTags = profile.assistedTags()
-            .stream()
-            .filter(PearlAssistedBlock::allowsChainTeleport)
-            .map(tag -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(tag.key())))
-            .toList();
+    private static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+        final AssistedKeys assisted = AssistedKeys.of(profile, PearlAssistedBlock::allowsChainTeleport);
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
-        final boolean isHitBlockStateAssisted = hitBlockState.selenium$isAny(assistedBlocks, assistedTags);
+        final boolean isHitBlockStateAssisted = assisted.matches(hitBlockState);
 
         Vec3 teleportPos = originalTeleport;
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
                     .orElse(teleportPos);
             } else {
                 final BlockPos adjacentBlockPos = new BlockPos(
@@ -115,20 +134,20 @@ public final class PearlHelper {
                     hitBlockPos.getZ()
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-                if (adjacentBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
-                    teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
+                if (assisted.matches(adjacentBlockState)) {
+                    teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, pearl.getDirection(), profile.chainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
             }
-        } else if (isHitBlockStateAssisted){
-            teleportPos = PearlHelper.applyChainTeleport(assistedBlocks, assistedTags, level, hitBlockPos, direction.getOpposite(), profile.chainTeleportMaxDistance())
+        } else if (isHitBlockStateAssisted) {
+            teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, direction.getOpposite(), profile.chainTeleportMaxDistance())
                 .orElse(teleportPos);
         }
 
         return teleportPos;
     }
 
-    public static Vec3 performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+    private static Vec3 performDiagonalClipping(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final Vec3 ownerPosition = owner.position();
         final BlockPos ownerBlockPos = BlockPos.containing(ownerPosition);
         if (hitResult.getBlockPos().distManhattan(new Vec3i(ownerBlockPos.getX(), ownerBlockPos.getY(), ownerBlockPos.getZ())) > 1) { // Only lower adjacent blocks can trigger this
@@ -150,35 +169,26 @@ public final class PearlHelper {
         final int data3DZ = (int) (pearlUnitVelocity.z() > 0 ? Math.ceil(pearlUnitVelocity.z()) : Math.floor(pearlUnitVelocity.z()));
         final BlockPos adjacentX = ownerBlockPos.offset(data3DX, 0 , 0);
         final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
-        final List<ResourceKey<Block>> assistedBlocks = profile.assistedBlocks()
-            .stream()
-            .filter(PearlAssistedBlock::allowsClipDiagonally)
-            .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
-            .toList();
-        final List<TagKey<Block>> assistedTags = profile.assistedTags()
-            .stream()
-            .filter(PearlAssistedBlock::allowsClipDiagonally)
-            .map(block -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
-            .toList();
+        final AssistedKeys assisted = AssistedKeys.of(profile, PearlAssistedBlock::allowsClipDiagonally);
 
         final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
         final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
-        if (!adjacentXBlockState.selenium$isAny(assistedBlocks, assistedTags) || !adjacentZBlockState.selenium$isAny(assistedBlocks, assistedTags)) {
+        if (!assisted.matches(adjacentXBlockState) || !assisted.matches(adjacentZBlockState)) {
             return originalTeleport;
         }
 
         return pearl.position();
     }
 
-    private static Optional<Vec3> applyChainTeleport(final List<ResourceKey<Block>> assistedBlocks, final List<TagKey<Block>> assistedTags, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
+    private static Optional<Vec3> applyChainTeleport(final AssistedKeys assisted, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
         BlockPos pos = position;
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
-            if (state.selenium$isAny(assistedBlocks, assistedTags)) {
+            if (assisted.matches(state)) {
                 continue;
             }
-            if (ClipContext.Block.COLLIDER.get(state, level, pos, CollisionContext.empty()).isEmpty()) {
+            if (PearlHelper.collisionShape(level, pos).isEmpty()) {
                 pos = PearlHelper.locateBelowStandingBlock(level, pos, leniency, i)
                     .orElse(pos);
                 return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
@@ -191,13 +201,16 @@ public final class PearlHelper {
         BlockPos pos = position;
         for (int i = used; i < leniency; ++i) {
             final BlockPos below = pos.below();
-            final BlockState state = level.getBlockState(below);
-            if (!ClipContext.Block.COLLIDER.get(state, level, below, CollisionContext.empty()).isEmpty()) {
+            if (!PearlHelper.collisionShape(level, below).isEmpty()) {
                 return Optional.of(pos);
             }
             pos = below;
         }
         return Optional.empty();
+    }
+
+    private static VoxelShape collisionShape(final ServerLevel level, final BlockPos pos) {
+        return ClipContext.Block.COLLIDER.get(level.getBlockState(pos), level, pos, CollisionContext.empty());
     }
 
     public static boolean canInteractWithBlockState(final PearlProfile profile, final BlockState state) {
@@ -214,6 +227,28 @@ public final class PearlHelper {
             }
         }
         return true;
+    }
+
+    private record AssistedKeys(List<ResourceKey<Block>> blocks, List<TagKey<Block>> tags) {
+
+        static AssistedKeys of(final PearlProfile profile, final Predicate<PearlAssistedBlock> filter) {
+            final List<ResourceKey<Block>> blocks = profile.assistedBlocks()
+                .stream()
+                .filter(filter)
+                .map(block -> ResourceKey.create(Registries.BLOCK, PaperAdventure.asVanilla(block.key())))
+                .toList();
+            final List<TagKey<Block>> tags = profile.assistedTags()
+                .stream()
+                .filter(filter)
+                .map(tag -> TagKey.create(Registries.BLOCK, PaperAdventure.asVanilla(tag.key())))
+                .toList();
+            return new AssistedKeys(blocks, tags);
+        }
+
+        boolean matches(final BlockState state) {
+            return state.selenium$isAny(this.blocks, this.tags);
+        }
+
     }
 
 }

@@ -1223,7 +1223,7 @@ index 5bc3f2972f8537006e34a6d80b9213a389e1aeaf..d5d47670d151a32b8e41911a740d6033
      @Override
      public void handleEntityEvent(final @EntityEvent.Value byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..e6a8769f5b98978e126a1cc623db7aa43009e40e 100644
+index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..6de9aaabf97e78d857591b2fbf736459e33671aa 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -33,14 +33,55 @@ import org.jspecify.annotations.Nullable;
@@ -1291,32 +1291,16 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..e6a8769f5b98978e126a1cc623db7aa4
      }
  
      @Override
-@@ -105,18 +146,44 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -105,18 +146,28 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
 +                        // Selenium start
-+                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult selenium$chaining = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE;
-+                        com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.ALLOWED;
 +                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().pearl();
-+                        if (hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult) {
-+                            if (!selenium$pearlProfile.allowsClippingIntoBlocks()) {
-+                                teleportPos = com.moonlightpowered.selenium.combat.pearl.PearlHelper.performClippingPrevention(level, teleportPos, selenium$blockHitResult);
-+                                selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.PREVENTED;
-+                            }
-+                            if (selenium$pearlProfile.chainTeleportMaxDistance() > 0) {
-+                                final Vec3 selenium$preAssistance = teleportPos;
-+                                teleportPos = com.moonlightpowered.selenium.combat.pearl.PearlHelper.performAssistance(this, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
-+                                selenium$chaining = teleportPos == selenium$preAssistance ? com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.FAILED : com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.SUCCESSFUL;
-+                            }
-+                            if (selenium$chaining != com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.SUCCESSFUL) {
-+                                final Vec3 selenium$preAssistance = teleportPos;
-+                                teleportPos = com.moonlightpowered.selenium.combat.pearl.PearlHelper.performDiagonalClipping(this, player, selenium$pearlProfile, level, selenium$preAssistance, selenium$blockHitResult);
-+                                if (teleportPos != selenium$preAssistance) {
-+                                    selenium$clipping = com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.DIAGONAL;
-+                                }
-+                            }
-+                        }
++                        final com.moonlightpowered.selenium.combat.pearl.PearlLanding selenium$landing = hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult
++                            ? com.moonlightpowered.selenium.combat.pearl.PearlHelper.resolveLanding(this, player, selenium$pearlProfile, level, teleportPos, selenium$blockHitResult)
++                            : com.moonlightpowered.selenium.combat.pearl.PearlLanding.unassisted(teleportPos);
++                        teleportPos = selenium$landing.position();
 +                        // Selenium end
                          // CraftBukkit start
                          // Store pre teleportation position as the teleport has been moved up.
@@ -1327,7 +1311,7 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..e6a8769f5b98978e126a1cc623db7aa4
 +                        // Selenium start
 +                        final Vec3 selenium$velocity = selenium$pearlProfile.keepsVelocityAfterTeleport() ? player.getDeltaMovement() : Vec3.ZERO;
 +                        ServerPlayer newOwner = player.selenium$teleport(new TeleportTransition(
-+                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$chaining, selenium$clipping);
++                            level, teleportPos, selenium$velocity, 0.0F, 0.0F, Relative.ROTATION, TeleportTransition.DO_NOTHING).withCause(org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.ENDER_PEARL), this.oldPosition(), selenium$landing.chain(), selenium$landing.clip());
 +                        // Selenium end
                          if (newOwner == null) {
                              this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);
@@ -1339,7 +1323,7 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..e6a8769f5b98978e126a1cc623db7aa4
                              Endermite endermite = EntityTypes.ENDERMITE.create(level, EntitySpawnReason.TRIGGERED);
                              if (endermite != null) {
                                  endermite.snapTo(preTeleportX, preTeleportY, preTeleportZ, preTeleportYRot, preTeleportXRot); // Paper - spawn endermite at pre teleport position as teleport has been moved up
-@@ -136,7 +203,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -136,7 +187,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                          if (newOwner != null) {
                              newOwner.resetFallDistance();
                              newOwner.resetCurrentImpulseContext();
