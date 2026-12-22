@@ -193,6 +193,7 @@ public final class PearlHelper {
                     .orElse(pos);
                 return Optional.of(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
             }
+            return Optional.empty();
         }
         return Optional.empty();
     }
