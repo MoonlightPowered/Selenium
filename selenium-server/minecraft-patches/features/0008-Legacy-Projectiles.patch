@@ -301,10 +301,10 @@ index a7b1f28c4bbcfe8815cb4c88a4fb21f084142e31..1eb6512ca820323289f9b10121d1f3c9
      }
  
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 6de9aaabf97e78d857591b2fbf736459e33671aa..a57e6410f5b092cabf19b1b731285a2640c76c6f 100644
+index eda3762dc410c7a901b0ff6d5615015bdc437acc..baf44f9ec2d47da7791abaeeda1e939e53c4daa8 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-@@ -252,6 +252,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -254,6 +254,21 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
              super.tick();
          }
      }

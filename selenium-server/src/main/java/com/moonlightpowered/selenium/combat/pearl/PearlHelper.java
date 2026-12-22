@@ -1,5 +1,6 @@
 package com.moonlightpowered.selenium.combat.pearl;
 
+import ca.spottedleaf.moonrise.patches.collisions.CollisionUtil;
 import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult;
 import com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult;
 import io.papermc.paper.adventure.PaperAdventure;
@@ -12,6 +13,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
@@ -22,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -32,7 +37,7 @@ public final class PearlHelper {
         throw new IllegalStateException();
     }
 
-    private static final double CLIPPING_SETBACK = 0.5D;
+    private static final double FEET_PROBE_HEIGHT = 0.01D;
 
     private static final double ANGLE_45 = 45.0;
     private static final double ANGLE_135 = 135.0;
@@ -47,7 +52,7 @@ public final class PearlHelper {
         ClipResult clip = ClipResult.ALLOWED;
 
         if (!profile.allowsClippingIntoBlocks()) {
-            teleportPos = PearlHelper.performClippingPrevention(level, teleportPos, hitResult);
+            teleportPos = PearlHelper.performClippingPrevention(pearl, owner, level, teleportPos, hitResult);
             clip = ClipResult.PREVENTED;
         }
         if (profile.chainTeleportMaxDistance() > 0) {
@@ -66,52 +71,59 @@ public final class PearlHelper {
         return new PearlLanding(teleportPos, chain, clip);
     }
 
-    private static Vec3 performClippingPrevention(final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
-        final Direction direction = hitResult.getDirection();
-        final BlockPos hitBlockPos = hitResult.getBlockPos();
-
-        Vec3 teleportPos;
-        if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
-            final BlockPos adjacentBlockPos = new BlockPos(
-                hitBlockPos.getX(),
-                hitBlockPos.getY() + direction.getStepY(),
-                hitBlockPos.getZ()
-            );
-            final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-            final VoxelShape shape = ClipContext.Block.COLLIDER.get(adjacentBlockState, level, hitBlockPos, CollisionContext.empty());
-            teleportPos = new Vec3(Math.floor(originalTeleport.x()) + 0.5, originalTeleport.y(), Math.floor(originalTeleport.z()) + 0.5); // Center
-            if (!shape.isEmpty() && !shape.moonrise$isFullBlock()) {
-                final AABB aabb = shape.bounds();
-
-                final double minX = (double) adjacentBlockPos.getX() + aabb.minX;
-                final double maxX = (double) adjacentBlockPos.getX() + aabb.maxX;
-                final double minZ = (double) adjacentBlockPos.getZ() + aabb.minZ;
-                final double maxZ = (double) adjacentBlockPos.getZ() + aabb.maxZ;
-
-                final double east = originalTeleport.x() - minX;
-                final double west = maxX - originalTeleport.x();
-                final double north = originalTeleport.z() - minZ;
-                final double south = maxZ - originalTeleport.z();
-
-                final double minimum = Math.min(Math.min(east, west), Math.min(north, south));
-                if (minimum == east) {
-                    teleportPos = new Vec3(originalTeleport.x() - CLIPPING_SETBACK, originalTeleport.y(), originalTeleport.z());
-                } else if (minimum == west) {
-                    teleportPos = new Vec3(originalTeleport.x() + CLIPPING_SETBACK, originalTeleport.y(), originalTeleport.z());
-                } else if (minimum == north) {
-                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() - CLIPPING_SETBACK);
-                } else {
-                    teleportPos = new Vec3(originalTeleport.x(), originalTeleport.y(), originalTeleport.z() + CLIPPING_SETBACK);
-                }
-            }
-        } else {
-            teleportPos = new Vec3(
-                originalTeleport.x() + ((double) direction.getStepX() * CLIPPING_SETBACK),
-                originalTeleport.y(),
-                originalTeleport.z() + ((double) direction.getStepZ() * CLIPPING_SETBACK)
-            );
+    private static Vec3 performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+        Vec3 start = pearl.selenium$lastFittingPosition;
+        if (start == null) {
+            start = PearlHelper.fittingPosition(level, owner, originalTeleport);
         }
-        return teleportPos;
+        if (start == null) {
+            return owner.position();
+        }
+        final Vec3 path = hitResult.getLocation().subtract(start);
+        return start.add(PearlHelper.sweep(level, owner, PearlHelper.standingBox(owner, start), path));
+    }
+
+    public static void trackFittingPosition(final ThrownEnderpearl pearl, final @Nullable Entity owner) {
+        if (!(owner instanceof ServerPlayer player) || !(pearl.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (player.getBukkitEntity().getCombatProfile().pearl().allowsClippingIntoBlocks()) {
+            return;
+        }
+        final Vec3 fitting = PearlHelper.fittingPosition(level, player, pearl.position());
+        if (fitting != null) {
+            pearl.selenium$lastFittingPosition = fitting;
+        }
+    }
+
+    private static @Nullable Vec3 fittingPosition(final ServerLevel level, final ServerPlayer owner, final Vec3 pearlPosition) {
+        final AABB box = PearlHelper.standingBox(owner, pearlPosition);
+        if (PearlHelper.fits(level, owner, box)) {
+            return pearlPosition;
+        }
+        final AABB feet = box.setMaxY(box.minY + FEET_PROBE_HEIGHT);
+        if (!PearlHelper.fits(level, owner, feet)) {
+            return null;
+        }
+        final Vec3 lowered = pearlPosition.add(PearlHelper.sweep(level, owner, feet, new Vec3(0.0D, -box.getYsize(), 0.0D)));
+        return PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, lowered)) ? lowered : null;
+    }
+
+    private static boolean fits(final ServerLevel level, final ServerPlayer owner, final AABB box) {
+        return level.noCollision(owner, box.deflate(1.0E-7));
+    }
+
+    // See Entity#collide
+    private static Vec3 sweep(final ServerLevel level, final ServerPlayer owner, final AABB box, final Vec3 movement) {
+        final List<VoxelShape> voxels = new ArrayList<>();
+        final List<AABB> boxes = new ArrayList<>();
+        CollisionUtil.getCollisionsForBlocksOrWorldBorder(level, owner, box.expandTowards(movement), voxels, boxes, CollisionUtil.COLLISION_FLAG_CHECK_BORDER, null);
+        return CollisionUtil.performCollisions(movement, box, voxels, boxes);
+    }
+
+    // TODO: Maybe only force standing on legacy profiles?
+    private static AABB standingBox(final ServerPlayer owner, final Vec3 feet) {
+        return owner.getDimensions(Pose.STANDING).makeBoundingBox(feet);
     }
 
     private static Vec3 performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
