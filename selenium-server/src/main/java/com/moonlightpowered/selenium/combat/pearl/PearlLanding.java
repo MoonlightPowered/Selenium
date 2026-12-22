@@ -9,7 +9,7 @@ import org.jspecify.annotations.NullMarked;
 public record PearlLanding(Vec3 position, ChainResult chain, ClipResult clip) {
 
     public static PearlLanding unassisted(final Vec3 position) {
-        return new PearlLanding(position, ChainResult.NONE, ClipResult.ALLOWED);
+        return new PearlLanding(position, ChainResult.NONE, ClipResult.NONE);
     }
 
 }

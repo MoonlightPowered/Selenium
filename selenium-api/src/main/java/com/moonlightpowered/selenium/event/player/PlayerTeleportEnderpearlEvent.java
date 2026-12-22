@@ -65,15 +65,47 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
         return HANDLER_LIST;
     }
 
+    /**
+     * Pearl chain teleportation result
+     */
     public enum ChainResult {
+        /**
+         * No chain teleportation done
+         */
         NONE,
+        /**
+         * Successful chain teleportation
+         */
         SUCCESSFUL,
-        FAILED,
+        /**
+         * Chain teleportation attempted but blocked by a non-chainable block
+         */
+        BLOCKED,
+        /**
+         * Chain teleportation attempted but was too long
+         */
+        OUT_OF_REACH,
     }
 
+    /**
+     * Pearl clipping prevention result
+     */
     public enum ClipResult {
-        ALLOWED,
+        /**
+         * No correction needed
+         */
+        NONE,
+        /**
+         * The player destination was corrected to prevent them from clipping
+         */
         PREVENTED,
+        /**
+         * No place was found to teleport the player without clipping
+         */
+        UNSAFE,
+        /**
+         * The player was let through a corner diagonally
+         */
         DIAGONAL,
     }
 

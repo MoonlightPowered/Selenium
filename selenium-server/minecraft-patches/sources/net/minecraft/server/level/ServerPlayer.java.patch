@@ -14,7 +14,7 @@
      @Override
      public @Nullable ServerPlayer teleport(TeleportTransition transition) { // Paper - make non-final
 +        // Selenium start
-+        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.ALLOWED);
++        return this.selenium$teleport(transition, transition.position(), com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult.NONE, com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult.NONE);
 +    }
 +    public @Nullable ServerPlayer selenium$teleport(TeleportTransition transition, final Vec3 selenium$originalTo, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ChainResult selenium$chaining, final com.moonlightpowered.selenium.event.player.PlayerTeleportEnderpearlEvent.ClipResult selenium$clipping) {
 +        // Selenium end
