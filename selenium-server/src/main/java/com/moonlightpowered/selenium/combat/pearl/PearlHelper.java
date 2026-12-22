@@ -147,7 +147,7 @@ public final class PearlHelper {
                 );
                 final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
                 if (assisted.matches(adjacentBlockState)) {
-                    teleportPos = PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance())
+                    teleportPos = PearlHelper.applyChainTeleport(assisted, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance())
                         .orElse(teleportPos);
                 }
             }
