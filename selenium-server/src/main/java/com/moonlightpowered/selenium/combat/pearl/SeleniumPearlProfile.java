@@ -13,6 +13,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
     private final float throwerDamage;
     private final float hitEntityDamage;
     private final int chainTeleportMaxDistance;
+    private final ChainLanding chainTeleportLanding;
     private final List<PearlAssistedBlock> assistedBlocks;
     private final List<PearlAssistedBlock> assistedTags;
 
@@ -23,6 +24,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
         this.throwerDamage = builder.throwerDamage;
         this.hitEntityDamage = builder.hitEntityDamage;
         this.chainTeleportMaxDistance = builder.chainTeleportMaxDistance;
+        this.chainTeleportLanding = builder.chainTeleportLanding;
         this.assistedBlocks = List.copyOf(builder.assistedBlocks);
         this.assistedTags = List.copyOf(builder.assistedTags);
     }
@@ -58,6 +60,11 @@ public final class SeleniumPearlProfile implements PearlProfile {
     }
 
     @Override
+    public ChainLanding chainTeleportLanding() {
+        return this.chainTeleportLanding;
+    }
+
+    @Override
     public List<PearlAssistedBlock> assistedBlocks() {
         return this.assistedBlocks;
     }
@@ -75,6 +82,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
         private float throwerDamage = 5.0F;
         private float hitEntityDamage = 0.0F;
         private int chainTeleportMaxDistance = 0;
+        private ChainLanding chainTeleportLanding = ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
         private List<PearlAssistedBlock> assistedBlocks = List.of();
         private List<PearlAssistedBlock> assistedTags = List.of();
 
@@ -88,6 +96,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
             this.throwerDamage = other.throwerDamage();
             this.hitEntityDamage = other.hitEntityDamage();
             this.chainTeleportMaxDistance = other.chainTeleportMaxDistance();
+            this.chainTeleportLanding = other.chainTeleportLanding();
             this.assistedBlocks = List.copyOf(other.assistedBlocks());
             this.assistedTags = List.copyOf(other.assistedTags());
         }
@@ -125,6 +134,12 @@ public final class SeleniumPearlProfile implements PearlProfile {
         @Override
         public Builder chainTeleportMaxDistance(final int value) {
             this.chainTeleportMaxDistance = value;
+            return this;
+        }
+
+        @Override
+        public Builder chainTeleportLanding(final ChainLanding value) {
+            this.chainTeleportLanding = value;
             return this;
         }
 

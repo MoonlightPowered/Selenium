@@ -58,6 +58,13 @@ public interface PearlProfile {
     int chainTeleportMaxDistance();
 
     /**
+     * Where a chained teleport places the player
+     *
+     * @return landing
+     */
+    ChainLanding chainTeleportLanding();
+
+    /**
      * Blocks that receive teleport assistance
      *
      * @return assisted blocks
@@ -70,6 +77,24 @@ public interface PearlProfile {
      * @return assisted block tags
      */
     List<PearlAssistedBlock> assistedTags();
+
+    /**
+     * Where a chained teleport places the player
+     */
+    enum ChainLanding {
+        /**
+         * Inside the last assisted block of the chain, clipping into blocks
+         */
+        INSIDE_BLOCK,
+        /**
+         * Past the last assisted block of the chain, clipping into blocks
+         */
+        BEYOND_BLOCK,
+        /**
+         * Past the last assisted block of the chain, only if the player fits there
+         */
+        BEYOND_BLOCK_UNOBSTRUCTED
+    }
 
     /**
      * A builder for a pearl profile
@@ -112,6 +137,12 @@ public interface PearlProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder chainTeleportMaxDistance(int value);
+
+        /**
+         * @see PearlProfile#chainTeleportLanding()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder chainTeleportLanding(ChainLanding value);
 
         /**
          * Sets the assisted blocks

@@ -58,13 +58,17 @@ public final class PearlHelper {
         }
         if (profile.chainTeleportMaxDistance() > 0) {
             ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
-            if (outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position))).isPresent()) {
-                outcome = ChainOutcome.OBSTRUCTED;
+            final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position)));
+            if (obstructed.isPresent()) {
+                outcome = profile.chainTeleportLanding() == PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED ? ChainOutcome.OBSTRUCTED : ChainOutcome.clipped(obstructed.get());
             }
             chain = outcome.result();
-            teleportPos = outcome.position().orElse(teleportPos);
+            if (outcome.position().isPresent()) {
+                teleportPos = outcome.position().get();
+                correction = CorrectionResult.NONE;
+            }
         }
-        if (chain != ChainResult.SUCCESSFUL) {
+        if (chain != ChainResult.SUCCESSFUL && chain != ChainResult.CLIPPED) {
             final Optional<Vec3> diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, hitResult);
             if (diagonal.isPresent()) {
                 teleportPos = diagonal.get();
@@ -138,7 +142,7 @@ public final class PearlHelper {
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance());
+                return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
             }
             final BlockPos adjacentBlockPos = new BlockPos(
                 hitBlockPos.getX(),
@@ -147,10 +151,10 @@ public final class PearlHelper {
             );
             final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
             if (PearlHelper.isTraversable(assisted, level, adjacentBlockPos, adjacentBlockState)) {
-                return PearlHelper.applyChainTeleport(assisted, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile.chainTeleportMaxDistance());
+                return PearlHelper.applyChainTeleport(assisted, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
             }
         } else if (isHitBlockStateAssisted) {
-            return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, direction.getOpposite(), profile.chainTeleportMaxDistance());
+            return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, direction.getOpposite(), profile);
         }
 
         return ChainOutcome.NONE;
@@ -197,20 +201,26 @@ public final class PearlHelper {
         return Optional.of(pearl.position());
     }
 
-    private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerLevel level, final BlockPos position, final Direction direction, final int leniency) {
+    private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerLevel level, final BlockPos position, final Direction direction, final PearlProfile profile) {
+        final int leniency = profile.chainTeleportMaxDistance();
         BlockPos pos = position;
+        BlockPos lastAssisted = position;
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
             if (PearlHelper.isTraversable(assisted, level, pos, state)) {
+                lastAssisted = pos;
                 continue;
             }
-            if (PearlHelper.collisionShape(level, pos).isEmpty()) {
-                pos = PearlHelper.locateBelowStandingBlock(level, pos, leniency, i)
-                    .orElse(pos);
-                return ChainOutcome.successful(new Vec3((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5));
+            if (!PearlHelper.collisionShape(level, pos).isEmpty()) {
+                return ChainOutcome.BLOCKED;
             }
-            return ChainOutcome.BLOCKED;
+            if (profile.chainTeleportLanding() == PearlProfile.ChainLanding.INSIDE_BLOCK) {
+                return ChainOutcome.successful(Vec3.atBottomCenterOf(lastAssisted));
+            }
+            pos = PearlHelper.locateBelowStandingBlock(level, pos, leniency, i)
+                .orElse(pos);
+            return ChainOutcome.successful(Vec3.atBottomCenterOf(pos));
         }
         return ChainOutcome.OUT_OF_REACH;
     }
@@ -258,6 +268,10 @@ public final class PearlHelper {
         static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
         static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, null);
         static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, null);
+
+        static ChainOutcome clipped(final Vec3 position) {
+            return new ChainOutcome(ChainResult.CLIPPED, position);
+        }
 
         static ChainOutcome successful(final Vec3 position) {
             return new ChainOutcome(ChainResult.SUCCESSFUL, position);

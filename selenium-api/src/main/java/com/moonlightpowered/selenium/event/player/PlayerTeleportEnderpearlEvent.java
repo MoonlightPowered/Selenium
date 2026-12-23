@@ -78,6 +78,10 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
          */
         SUCCESSFUL,
         /**
+         * Successful chain teleportation, but the player doesn't fit at the destination
+         */
+        CLIPPED,
+        /**
          * Chain teleportation attempted but blocked by a non-chainable block
          */
         BLOCKED,

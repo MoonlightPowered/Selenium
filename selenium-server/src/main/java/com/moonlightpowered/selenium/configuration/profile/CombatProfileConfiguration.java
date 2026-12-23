@@ -113,6 +113,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.pearls.throwerDamage = pearl.throwerDamage();
         this.pearls.hitEntityDamage = pearl.hitEntityDamage();
         this.pearls.chainTeleportMaxDistance = Pearls.chainDistance(pearl.chainTeleportMaxDistance());
+        this.pearls.chainTeleportLanding = pearl.chainTeleportLanding();
         if (!pearl.assistedBlocks().isEmpty() || !pearl.assistedTags().isEmpty()) {
             final List<AssistedBlock> entries = new ArrayList<>();
             pearl.assistedBlocks().forEach(block -> entries.add(new AssistedBlock(block.key().asString(), block)));
@@ -550,6 +551,13 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         public IntOr.Disabled chainTeleportMaxDistance = IntOr.Disabled.DISABLED;
 
         @Comment("""
+            Where a chained teleport places the player
+            INSIDE_BLOCK: inside the last assisted block of the chain, clipping into blocks
+            BEYOND_BLOCK: past the last assisted block, clipping into blocks
+            BEYOND_BLOCK_UNOBSTRUCTED: past the last assisted block, only if the player fits there""")
+        public PearlProfile.ChainLanding chainTeleportLanding = PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
+
+        @Comment("""
             Blocks that can assist pearl teleports
             Use '<namespace>:<block>' for blocks and '#<namespace>:<tag>' for block tags""")
         public List<AssistedBlock> assistedBlocks = List.of(
@@ -602,6 +610,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
                 .throwerDamage(this.throwerDamage)
                 .hitEntityDamage(this.hitEntityDamage)
                 .chainTeleportMaxDistance(this.chainTeleportMaxDistance.or(0))
+                .chainTeleportLanding(this.chainTeleportLanding)
                 .assistedBlocks(blocks)
                 .assistedTags(tags);
         }
