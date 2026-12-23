@@ -139,12 +139,13 @@ public final class PearlHelper {
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
         final BlockState hitBlockState = level.getBlockState(hitBlockPos);
-        final boolean isHitBlockStateAssisted = PearlHelper.isTraversable(assisted, level, hitBlockPos, hitBlockState);
+        final Direction chainDirection = direction.getAxis().isVertical() ? PearlHelper.travelDirection(pearl.getDeltaMovement()) : direction.getOpposite();
+        final boolean isHitBlockStateAssisted = PearlHelper.isTraversable(assisted, level, hitBlockPos, hitBlockState, chainDirection);
 
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
+                return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, chainDirection, profile);
             }
             final BlockPos adjacentBlockPos = new BlockPos(
                 hitBlockPos.getX(),
@@ -152,11 +153,11 @@ public final class PearlHelper {
                 hitBlockPos.getZ()
             );
             final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
-            if (PearlHelper.isTraversable(assisted, level, adjacentBlockPos, adjacentBlockState)) {
-                return PearlHelper.applyChainTeleport(assisted, owner, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
+            if (PearlHelper.isTraversable(assisted, level, adjacentBlockPos, adjacentBlockState, chainDirection)) {
+                return PearlHelper.applyChainTeleport(assisted, owner, level, adjacentBlockPos, chainDirection, profile);
             }
         } else if (isHitBlockStateAssisted) {
-            return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, direction.getOpposite(), profile);
+            return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, chainDirection, profile);
         }
 
         return ChainOutcome.NONE;
@@ -214,7 +215,7 @@ public final class PearlHelper {
         for (int i = 0; i < leniency; ++i) {
             pos = pos.relative(direction);
             final BlockState state = level.getBlockState(pos);
-            if (PearlHelper.isTraversable(assisted, level, pos, state)) {
+            if (PearlHelper.isTraversable(assisted, level, pos, state, direction)) {
                 lastAssisted = pos;
                 continue;
             }
@@ -234,9 +235,10 @@ public final class PearlHelper {
         return ChainOutcome.OUT_OF_REACH;
     }
 
-    // Exclude full blocks, prevents double slabs from being traversable
-    private static boolean isTraversable(final AssistedKeys assisted, final ServerLevel level, final BlockPos pos, final BlockState state) {
-        return assisted.matches(state) && !PearlHelper.collisionShape(level, pos).moonrise$isFullBlock();
+    // A full face on the travel axis is a wall, like a double slab or the back of a stair
+    private static boolean isTraversable(final AssistedKeys assisted, final ServerLevel level, final BlockPos pos, final BlockState state, final Direction direction) {
+        final VoxelShape shape = PearlHelper.collisionShape(level, pos);
+        return assisted.matches(state) && !Block.isFaceFull(shape, direction) && !Block.isFaceFull(shape, direction.getOpposite());
     }
 
     private static Optional<BlockPos> locateFloor(final ServerLevel level, final BlockPos position, final int maxDrop) {
