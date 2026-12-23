@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.function.Predicate;
 
@@ -58,7 +59,7 @@ public final class PearlHelper {
             correction = prevention.correction();
         }
         if (profile.allowsChainTeleport()) {
-            ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
+            ChainOutcome outcome = PearlHelper.performAssistance(pearl, owner, profile, level, hitResult);
             final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position)));
             if (obstructed.isPresent()) {
                 outcome = profile.chainTeleportLanding() == PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED ? ChainOutcome.OBSTRUCTED : ChainOutcome.clipped(obstructed.get());
@@ -133,7 +134,7 @@ public final class PearlHelper {
         return owner.getDimensions(Pose.STANDING).makeBoundingBox(feet);
     }
 
-    private static ChainOutcome performAssistance(final ThrownEnderpearl pearl, final PearlProfile profile, final ServerLevel level, final BlockHitResult hitResult) {
+    private static ChainOutcome performAssistance(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final BlockHitResult hitResult) {
         final AssistedKeys assisted = AssistedKeys.of(profile, PearlAssistedBlock::allowsChainTeleport);
         final Direction direction = hitResult.getDirection();
         final BlockPos hitBlockPos = hitResult.getBlockPos();
@@ -143,7 +144,7 @@ public final class PearlHelper {
         if (direction.get3DDataValue() <= 1) { // Only UP (0) and DOWN (1)
             // Check adjacent only if the hit block is not assisted (imagine hitting a slab on the top)
             if (isHitBlockStateAssisted) {
-                return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
+                return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
             }
             final BlockPos adjacentBlockPos = new BlockPos(
                 hitBlockPos.getX(),
@@ -152,10 +153,10 @@ public final class PearlHelper {
             );
             final BlockState adjacentBlockState = level.getBlockState(adjacentBlockPos);
             if (PearlHelper.isTraversable(assisted, level, adjacentBlockPos, adjacentBlockState)) {
-                return PearlHelper.applyChainTeleport(assisted, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
+                return PearlHelper.applyChainTeleport(assisted, owner, level, adjacentBlockPos, PearlHelper.travelDirection(pearl.getDeltaMovement()), profile);
             }
         } else if (isHitBlockStateAssisted) {
-            return PearlHelper.applyChainTeleport(assisted, level, hitBlockPos, direction.getOpposite(), profile);
+            return PearlHelper.applyChainTeleport(assisted, owner, level, hitBlockPos, direction.getOpposite(), profile);
         }
 
         return ChainOutcome.NONE;
@@ -202,7 +203,11 @@ public final class PearlHelper {
         return Optional.of(pearl.position());
     }
 
-    private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerLevel level, final BlockPos position, final Direction direction, final PearlProfile profile) {
+    private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerPlayer owner, final ServerLevel level, final BlockPos position, final Direction direction, final PearlProfile profile) {
+        final OptionalDouble maxThrowerDistance = profile.chainTeleportMaxThrowerDistance();
+        if (maxThrowerDistance.isPresent() && Vec3.atBottomCenterOf(position).distanceToSqr(owner.position()) > Mth.square(maxThrowerDistance.getAsDouble())) {
+            return ChainOutcome.TOO_FAR;
+        }
         final int leniency = profile.chainTeleportMaxDistance();
         BlockPos pos = position;
         BlockPos lastAssisted = position;
@@ -271,6 +276,7 @@ public final class PearlHelper {
         static final ChainOutcome NONE = new ChainOutcome(ChainResult.NONE, null);
         static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
         static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, null);
+        static final ChainOutcome TOO_FAR = new ChainOutcome(ChainResult.TOO_FAR, null);
         static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, null);
         static final ChainOutcome NO_FLOOR = new ChainOutcome(ChainResult.NO_FLOOR, null);
 

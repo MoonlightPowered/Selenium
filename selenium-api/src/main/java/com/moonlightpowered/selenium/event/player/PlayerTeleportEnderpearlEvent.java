@@ -90,6 +90,10 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
          */
         OUT_OF_REACH,
         /**
+         * Chain teleportation attempted but the thrower was too far
+         */
+        TOO_FAR,
+        /**
          * Chain teleportation attempted but the player doesn't fit at the destination
          */
         OBSTRUCTED,

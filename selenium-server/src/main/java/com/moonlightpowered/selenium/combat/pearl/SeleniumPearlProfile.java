@@ -4,6 +4,7 @@ import com.google.common.base.Preconditions;
 import org.jspecify.annotations.NullMarked;
 import java.util.Collection;
 import java.util.List;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
 @NullMarked
@@ -18,6 +19,8 @@ public final class SeleniumPearlProfile implements PearlProfile {
     private final int chainTeleportMaxDistance;
     private final int chainTeleportMaxDrop;
     private final boolean chainTeleportRequiresFloor;
+    private final double chainTeleportMaxThrowerDistance;
+    private final boolean chainTeleportIgnoresThrowerDistance;
     private final ChainLanding chainTeleportLanding;
     private final List<PearlAssistedBlock> assistedBlocks;
     private final List<PearlAssistedBlock> assistedTags;
@@ -32,6 +35,8 @@ public final class SeleniumPearlProfile implements PearlProfile {
         this.chainTeleportMaxDistance = builder.chainTeleportMaxDistance;
         this.chainTeleportMaxDrop = builder.chainTeleportMaxDrop;
         this.chainTeleportRequiresFloor = builder.chainTeleportRequiresFloor;
+        this.chainTeleportMaxThrowerDistance = builder.chainTeleportMaxThrowerDistance;
+        this.chainTeleportIgnoresThrowerDistance = builder.chainTeleportIgnoresThrowerDistance;
         this.chainTeleportLanding = builder.chainTeleportLanding;
         this.assistedBlocks = List.copyOf(builder.assistedBlocks);
         this.assistedTags = List.copyOf(builder.assistedTags);
@@ -78,6 +83,11 @@ public final class SeleniumPearlProfile implements PearlProfile {
     }
 
     @Override
+    public OptionalDouble chainTeleportMaxThrowerDistance() {
+        return this.chainTeleportIgnoresThrowerDistance ? OptionalDouble.empty() : OptionalDouble.of(this.chainTeleportMaxThrowerDistance);
+    }
+
+    @Override
     public ChainLanding chainTeleportLanding() {
         return this.chainTeleportLanding;
     }
@@ -102,7 +112,9 @@ public final class SeleniumPearlProfile implements PearlProfile {
         private boolean allowsChainTeleport = false;
         private int chainTeleportMaxDistance = 3;
         private int chainTeleportMaxDrop = 0;
-        private boolean chainTeleportRequiresFloor = false;
+        private boolean chainTeleportRequiresFloor = true;
+        private double chainTeleportMaxThrowerDistance = 5.0;
+        private boolean chainTeleportIgnoresThrowerDistance = true;
         private ChainLanding chainTeleportLanding = ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
         private List<PearlAssistedBlock> assistedBlocks = List.of();
         private List<PearlAssistedBlock> assistedTags = List.of();
@@ -120,6 +132,8 @@ public final class SeleniumPearlProfile implements PearlProfile {
             this.chainTeleportMaxDistance = other.chainTeleportMaxDistance();
             this.chainTeleportMaxDrop = other.chainTeleportMaxDrop().orElse(0);
             this.chainTeleportRequiresFloor = other.chainTeleportMaxDrop().isEmpty();
+            this.chainTeleportMaxThrowerDistance = other.chainTeleportMaxThrowerDistance().orElse(6.0);
+            this.chainTeleportIgnoresThrowerDistance = other.chainTeleportMaxThrowerDistance().isEmpty();
             this.chainTeleportLanding = other.chainTeleportLanding();
             this.assistedBlocks = List.copyOf(other.assistedBlocks());
             this.assistedTags = List.copyOf(other.assistedTags());
@@ -178,6 +192,20 @@ public final class SeleniumPearlProfile implements PearlProfile {
         @Override
         public Builder chainTeleportRequiresFloor() {
             this.chainTeleportRequiresFloor = true;
+            return this;
+        }
+
+        @Override
+        public Builder chainTeleportMaxThrowerDistance(final double value) {
+            Preconditions.checkArgument(value >= 0.0, "The max thrower distance cannot be negative: %s", value);
+            this.chainTeleportMaxThrowerDistance = value;
+            this.chainTeleportIgnoresThrowerDistance = false;
+            return this;
+        }
+
+        @Override
+        public Builder chainTeleportIgnoresThrowerDistance() {
+            this.chainTeleportIgnoresThrowerDistance = true;
             return this;
         }
 

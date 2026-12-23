@@ -16,6 +16,7 @@ import com.moonlightpowered.selenium.combat.projectile.ProjectileType;
 import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.configuration.Configuration;
 import io.papermc.paper.configuration.serializer.FloatSerializer;
+import io.papermc.paper.configuration.type.number.DoubleOr;
 import io.papermc.paper.configuration.type.number.IntOr;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -51,7 +52,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.OptionalInt;
 
 @NullMarked
 public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
@@ -115,6 +115,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.pearls.chainTeleport.enabled = pearl.allowsChainTeleport();
         this.pearls.chainTeleport.maxDistance = pearl.chainTeleportMaxDistance();
         this.pearls.chainTeleport.maxDrop = new IntOr.Disabled(pearl.chainTeleportMaxDrop());
+        this.pearls.chainTeleport.maxThrowerDistance = new DoubleOr.Disabled(pearl.chainTeleportMaxThrowerDistance());
         this.pearls.chainTeleport.landing = pearl.chainTeleportLanding();
         if (!pearl.assistedBlocks().isEmpty() || !pearl.assistedTags().isEmpty()) {
             final List<AssistedBlock> entries = new ArrayList<>();
@@ -168,7 +169,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             configuration = CombatProfileConfiguration.seeded(type.get(), profile, displayName);
         } else {
             final KnockbackProfile<? extends KnockbackAttributes> knockback = profile.knockback();
-            configuration = new CombatProfileConfiguration<KnockbackAttributes>(CombatType.LEGACY, profile, knockback, displayName);
+            configuration = new CombatProfileConfiguration<>(CombatType.LEGACY, profile, knockback, displayName);
         }
         if (profile.pearl().assistedBlocks().isEmpty() && profile.pearl().assistedTags().isEmpty()) {
             configuration.pearls.assistedBlocks = new ArrayList<>();
@@ -206,6 +207,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         return options.header(HEADER).serializers(serializers -> serializers
             .register(FloatSerializer.INSTANCE)
             .register(IntOr.Disabled.SERIALIZER)
+            .register(DoubleOr.Disabled.SERIALIZER)
             .registerAnnotatedObjects(MAPPER));
     }
 
@@ -597,6 +599,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
                 .assistedBlocks(blocks)
                 .assistedTags(tags);
             this.chainTeleport.maxDrop.value().ifPresentOrElse(builder::chainTeleportMaxDrop, builder::chainTeleportRequiresFloor);
+            this.chainTeleport.maxThrowerDistance.value().ifPresentOrElse(builder::chainTeleportMaxThrowerDistance, builder::chainTeleportIgnoresThrowerDistance);
         }
 
     }
@@ -612,6 +615,9 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
         @Comment("Maximum distance in blocks a teleport is lowered to reach a floor, requires a floor when disabled")
         public IntOr.Disabled maxDrop = IntOr.Disabled.DISABLED;
+
+        @Comment("Maximum distance in blocks between the thrower and the assisted block, ignores the distance when disabled")
+        public DoubleOr.Disabled maxThrowerDistance = DoubleOr.Disabled.DISABLED;
 
         @Comment("""
             Where a chained teleport places the player

@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 import java.util.Collection;
 import java.util.List;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
 /**
@@ -71,6 +72,13 @@ public interface PearlProfile {
      * @return distance in blocks
      */
     OptionalInt chainTeleportMaxDrop();
+
+    /**
+     * Maximum distance between the thrower and the assisted block for a teleport to be chained, when empty ignores the distance
+     *
+     * @return distance in blocks
+     */
+    OptionalDouble chainTeleportMaxThrowerDistance();
 
     /**
      * Where a chained teleport places the player
@@ -170,6 +178,18 @@ public interface PearlProfile {
          */
         @Contract(value = "-> this", mutates = "this")
         Builder chainTeleportRequiresFloor();
+
+        /**
+         * @see PearlProfile#chainTeleportMaxThrowerDistance()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder chainTeleportMaxThrowerDistance(double value);
+
+        /**
+         * Makes chained teleports ignore the thrower distance, leaving {@link PearlProfile#chainTeleportMaxThrowerDistance()} empty
+         */
+        @Contract(value = "-> this", mutates = "this")
+        Builder chainTeleportIgnoresThrowerDistance();
 
         /**
          * @see PearlProfile#chainTeleportLanding()
