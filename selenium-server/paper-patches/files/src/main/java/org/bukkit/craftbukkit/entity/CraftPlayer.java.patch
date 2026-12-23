@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-@@ -2224,6 +_,16 @@
+@@ -2227,6 +_,16 @@
              this.sendCustomPayload(id, message);
          }
      }
@@ -17,7 +17,7 @@
  
      private void sendCustomPayload(Identifier id, byte[] message) {
          ClientboundCustomPayloadPacket packet = new ClientboundCustomPayloadPacket(new DiscardedPayload(id, message));
-@@ -3373,6 +_,13 @@
+@@ -3384,6 +_,13 @@
          }
      }
  

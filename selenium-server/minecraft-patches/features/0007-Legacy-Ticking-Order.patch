@@ -88,7 +88,7 @@ index 03a660e9da2beceae8a56613c8d385fc6419d25f..b2404ea45e9503261839c811c3c8665d
  
          profiler.popPush("unload");
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 96b88f14ccbefe739a581a23bc915be1a9a4bbf9..e415edb9b00f1497a0eb2ab914121488f18280c9 100644
+index 508319b4a9bbb01570c99529ac85659217d4e97e..cb0b38ca94eec322e20619035ae537cd2ab1d018 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -926,7 +926,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -101,7 +101,7 @@ index 96b88f14ccbefe739a581a23bc915be1a9a4bbf9..e415edb9b00f1497a0eb2ab914121488
          profiler.push("debugSynchronizers");
          if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 994652bdbd1503033e3c25b7074103062c2b81d6..970e46c91a7148a021cf772e132249a211773102 100644
+index fd47ddc5143901cb724be281d4f8daeb989f6434..792d08a2e77e66864742708d9d6d51772a627fd0 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -374,7 +374,7 @@ public class ServerGamePacketListenerImpl
@@ -139,7 +139,7 @@ index 994652bdbd1503033e3c25b7074103062c2b81d6..970e46c91a7148a021cf772e132249a2
      private boolean tickPlayer() {
          this.resetPosition();
          this.player.xo = this.player.getX();
-@@ -1493,6 +1512,7 @@ public class ServerGamePacketListenerImpl
+@@ -1496,6 +1515,7 @@ public class ServerGamePacketListenerImpl
                      if (this.updateAwaitingTeleport()) {
                          this.player.absSnapRotationTo(Mth.wrapDegrees(requestedYRot), Mth.wrapDegrees(requestedXRot));
                      } else {
@@ -147,7 +147,7 @@ index 994652bdbd1503033e3c25b7074103062c2b81d6..970e46c91a7148a021cf772e132249a2
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3835,6 +3855,10 @@ public class ServerGamePacketListenerImpl
+@@ -3840,6 +3860,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;

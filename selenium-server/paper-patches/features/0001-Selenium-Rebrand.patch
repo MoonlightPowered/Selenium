@@ -32,18 +32,18 @@ index 96997fcdeb98fd74fedbb0a0f103e34cde991f50..ba59ce0eacb707b01dcc98cfa0ac3a70
                  metrics.addCustomChart(new Metrics.DrilldownPie("java_version", () -> {
                      Map<String, Map<String, Integer>> map = new HashMap<>();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 576e0a24d934abf9db9a1f3407c1917fed1ed625..482068ba89d3f57a09d84a382214c0a72c2d46af 100644
+index bdcb4b0bf3c07fb9c88a3a69b817b0cafd0584f5..f500b05d198c42b1e1cd91b943a333efc5f36772 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -56,7 +56,7 @@ public final class PaperConsole {
+@@ -63,7 +63,7 @@ public final class PaperConsole {
  
      private LineReader buildReader(LineReaderBuilder builder) {
          builder
 -                .appName("Pufferfish") // Pufferfish - Rebrand
 +                .appName("Selenium") // Pufferfish - Rebrand // Selenium - Rebrand
                  .variable(LineReader.HISTORY_FILE, PaperCacheDir.moveFromServerRootAndGet(".console_history", "console_history"))
-                 .completer(new ConsoleCommandCompleter(this.server))
-                 .option(LineReader.Option.COMPLETE_IN_WORD, true);
+                 .completer(new ConsoleCommandCompleter(this.server, this.commandView))
+                 .option(LineReader.Option.COMPLETE_IN_WORD, true)
 diff --git a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
 index 6de10e2c55e09820cfa4e5326bf9cdb407325d30..478edaed17a21b833f851ed1e913b06b161fd9be 100644
 --- a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
