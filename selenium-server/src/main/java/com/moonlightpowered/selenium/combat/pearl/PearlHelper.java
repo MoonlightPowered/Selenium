@@ -57,7 +57,10 @@ public final class PearlHelper {
             correction = prevention.correction();
         }
         if (profile.chainTeleportMaxDistance() > 0) {
-            final ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
+            ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
+            if (outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position))).isPresent()) {
+                outcome = ChainOutcome.OBSTRUCTED;
+            }
             chain = outcome.result();
             teleportPos = outcome.position().orElse(teleportPos);
         }
@@ -254,6 +257,7 @@ public final class PearlHelper {
         static final ChainOutcome NONE = new ChainOutcome(ChainResult.NONE, null);
         static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
         static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, null);
+        static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, null);
 
         static ChainOutcome successful(final Vec3 position) {
             return new ChainOutcome(ChainResult.SUCCESSFUL, position);
