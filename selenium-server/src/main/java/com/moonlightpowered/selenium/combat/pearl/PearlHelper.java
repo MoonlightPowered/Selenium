@@ -179,20 +179,25 @@ public final class PearlHelper {
             return Optional.empty();
         }
 
-        final Vec3 pearlUnitVelocity = pearlVelocity.normalize();
-        final int data3DX = (int) (pearlUnitVelocity.x() > 0 ? Math.ceil(pearlUnitVelocity.x()) : Math.floor(pearlUnitVelocity.x()));
-        final int data3DZ = (int) (pearlUnitVelocity.z() > 0 ? Math.ceil(pearlUnitVelocity.z()) : Math.floor(pearlUnitVelocity.z()));
-        final BlockPos adjacentX = ownerBlockPos.offset(data3DX, 0 , 0);
-        final BlockPos adjacentZ = ownerBlockPos.offset(0, 0 , data3DZ);
-        final AssistedKeys assisted = AssistedKeys.of(profile, PearlAssistedBlock::allowsClipDiagonally);
+        final BlockPos adjacentX = ownerBlockPos.offset(Mth.sign(pearlVelocity.x()), 0, 0);
+        final BlockPos adjacentZ = ownerBlockPos.offset(0, 0, Mth.sign(pearlVelocity.z()));
+        final AssistedKeys allowed = AssistedKeys.of(profile, PearlAssistedBlock::allowsClipDiagonally);
+        final AssistedKeys listed = AssistedKeys.of(profile, _ -> true);
 
         final BlockState adjacentXBlockState = level.getBlockState(adjacentX);
         final BlockState adjacentZBlockState = level.getBlockState(adjacentZ);
-        if (!assisted.matches(adjacentXBlockState) || !assisted.matches(adjacentZBlockState)) {
+        final boolean isAdjacentXAllowed = allowed.matches(adjacentXBlockState);
+        final boolean isAdjacentZAllowed = allowed.matches(adjacentZBlockState);
+        if (!isAdjacentXAllowed && !isAdjacentZAllowed) { // Only one now
+            return Optional.empty();
+        }
+        if ((!isAdjacentXAllowed && listed.matches(adjacentXBlockState)) || (!isAdjacentZAllowed && listed.matches(adjacentZBlockState))) {
             return Optional.empty();
         }
 
-        return Optional.of(pearl.position());
+        final double cornerX = ownerBlockPos.getX() + (pearlVelocity.x() > 0.0D ? 1.0D : 0.0D);
+        final double cornerZ = ownerBlockPos.getZ() + (pearlVelocity.z() > 0.0D ? 1.0D : 0.0D);
+        return Optional.of(new Vec3(cornerX, ownerPosition.y(), cornerZ));
     }
 
     private static boolean isDiagonal(final Vec3 velocity) {
