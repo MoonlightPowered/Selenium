@@ -9,8 +9,6 @@ import java.util.OptionalInt;
 @NullMarked
 public final class SeleniumPearlProfile implements PearlProfile {
 
-    private static final int REQUIRES_FLOOR = -1;
-
     private final boolean spawnsEndermites;
     private final boolean allowsClippingIntoBlocks;
     private final boolean keepsVelocityAfterTeleport;
@@ -19,6 +17,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
     private final boolean allowsChainTeleport;
     private final int chainTeleportMaxDistance;
     private final int chainTeleportMaxDrop;
+    private final boolean chainTeleportRequiresFloor;
     private final ChainLanding chainTeleportLanding;
     private final List<PearlAssistedBlock> assistedBlocks;
     private final List<PearlAssistedBlock> assistedTags;
@@ -32,6 +31,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
         this.allowsChainTeleport = builder.allowsChainTeleport;
         this.chainTeleportMaxDistance = builder.chainTeleportMaxDistance;
         this.chainTeleportMaxDrop = builder.chainTeleportMaxDrop;
+        this.chainTeleportRequiresFloor = builder.chainTeleportRequiresFloor;
         this.chainTeleportLanding = builder.chainTeleportLanding;
         this.assistedBlocks = List.copyOf(builder.assistedBlocks);
         this.assistedTags = List.copyOf(builder.assistedTags);
@@ -74,7 +74,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
 
     @Override
     public OptionalInt chainTeleportMaxDrop() {
-        return this.chainTeleportMaxDrop == REQUIRES_FLOOR ? OptionalInt.empty() : OptionalInt.of(this.chainTeleportMaxDrop);
+        return this.chainTeleportRequiresFloor ? OptionalInt.empty() : OptionalInt.of(this.chainTeleportMaxDrop);
     }
 
     @Override
@@ -102,6 +102,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
         private boolean allowsChainTeleport = false;
         private int chainTeleportMaxDistance = 3;
         private int chainTeleportMaxDrop = 0;
+        private boolean chainTeleportRequiresFloor = false;
         private ChainLanding chainTeleportLanding = ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
         private List<PearlAssistedBlock> assistedBlocks = List.of();
         private List<PearlAssistedBlock> assistedTags = List.of();
@@ -117,7 +118,8 @@ public final class SeleniumPearlProfile implements PearlProfile {
             this.hitEntityDamage = other.hitEntityDamage();
             this.allowsChainTeleport = other.allowsChainTeleport();
             this.chainTeleportMaxDistance = other.chainTeleportMaxDistance();
-            this.chainTeleportMaxDrop = other.chainTeleportMaxDrop().orElse(REQUIRES_FLOOR);
+            this.chainTeleportMaxDrop = other.chainTeleportMaxDrop().orElse(0);
+            this.chainTeleportRequiresFloor = other.chainTeleportMaxDrop().isEmpty();
             this.chainTeleportLanding = other.chainTeleportLanding();
             this.assistedBlocks = List.copyOf(other.assistedBlocks());
             this.assistedTags = List.copyOf(other.assistedTags());
@@ -169,12 +171,13 @@ public final class SeleniumPearlProfile implements PearlProfile {
         public Builder chainTeleportMaxDrop(final int value) {
             Preconditions.checkArgument(value >= 0, "The max drop cannot be negative: %s", value);
             this.chainTeleportMaxDrop = value;
+            this.chainTeleportRequiresFloor = false;
             return this;
         }
 
         @Override
         public Builder chainTeleportRequiresFloor() {
-            this.chainTeleportMaxDrop = REQUIRES_FLOOR;
+            this.chainTeleportRequiresFloor = true;
             return this;
         }
 
