@@ -109,6 +109,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         final PearlProfile pearl = seed.pearl();
         this.pearls.spawnEndermites = pearl.spawnsEndermites();
         this.pearls.allowClippingIntoBlocks = pearl.allowsClippingIntoBlocks();
+        this.pearls.allowCrawlLandings = pearl.allowsCrawlLandings();
         this.pearls.keepVelocityAfterTeleport = pearl.keepsVelocityAfterTeleport();
         this.pearls.throwerDamage = pearl.throwerDamage();
         this.pearls.hitEntityDamage = pearl.hitEntityDamage();
@@ -542,6 +543,9 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         @Comment("Should pearls be able to teleport players partially inside blocks")
         public boolean allowClippingIntoBlocks = true;
 
+        @Comment("Should pearls be able to teleport players into spaces where they only fit crouching or crawling")
+        public boolean allowCrawlLandings = false;
+
         @Comment("Should players keep their velocity after being teleported")
         public boolean keepVelocityAfterTeleport = false;
 
@@ -590,6 +594,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
 
             builder.spawnsEndermites(this.spawnEndermites)
                 .allowsClippingIntoBlocks(this.allowClippingIntoBlocks)
+                .allowsCrawlLandings(this.allowCrawlLandings)
                 .keepsVelocityAfterTeleport(this.keepVelocityAfterTeleport)
                 .throwerDamage(this.throwerDamage)
                 .hitEntityDamage(this.hitEntityDamage)

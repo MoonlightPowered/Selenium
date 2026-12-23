@@ -54,13 +54,13 @@ public final class PearlHelper {
         CorrectionResult correction = CorrectionResult.NONE;
 
         if (!profile.allowsClippingIntoBlocks()) {
-            final PearlLanding prevention = PearlHelper.performClippingPrevention(pearl, owner, level, teleportPos, hitResult);
+            final PearlLanding prevention = PearlHelper.performClippingPrevention(pearl, owner, profile, level, teleportPos, hitResult);
             teleportPos = prevention.position();
             correction = prevention.correction();
         }
         if (profile.allowsChainTeleport()) {
             ChainOutcome outcome = PearlHelper.performAssistance(pearl, owner, profile, level, hitResult);
-            final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position)));
+            final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.landingBox(owner, profile, position)));
             if (obstructed.isPresent()) {
                 outcome = profile.chainTeleportLanding() == PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED ? ChainOutcome.OBSTRUCTED : ChainOutcome.clipped(obstructed.get());
             }
@@ -81,15 +81,15 @@ public final class PearlHelper {
         return new PearlLanding(teleportPos, chain, correction);
     }
 
-    private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+    private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         final Optional<Vec3> fitting = Optional.ofNullable(pearl.selenium$lastFittingPosition)
-            .or(() -> PearlHelper.fittingPosition(level, owner, originalTeleport));
+            .or(() -> PearlHelper.fittingPosition(level, owner, profile, originalTeleport));
         if (fitting.isEmpty()) {
             return new PearlLanding(owner.position(), ChainResult.NONE, CorrectionResult.UNSAFE);
         }
         final Vec3 start = fitting.get();
         final Vec3 path = hitResult.getLocation().subtract(start);
-        final Vec3 travelled = PearlHelper.sweep(level, owner, PearlHelper.standingBox(owner, start), path);
+        final Vec3 travelled = PearlHelper.sweep(level, owner, PearlHelper.landingBox(owner, profile, start), path);
         return new PearlLanding(start.add(travelled), ChainResult.NONE, travelled.equals(path) ? CorrectionResult.NONE : CorrectionResult.ADJUSTED);
     }
 
@@ -97,15 +97,16 @@ public final class PearlHelper {
         if (!(owner instanceof ServerPlayer player) || !(pearl.level() instanceof ServerLevel level)) {
             return;
         }
-        if (player.getBukkitEntity().getCombatProfile().pearl().allowsClippingIntoBlocks()) {
+        final PearlProfile profile = player.getBukkitEntity().getCombatProfile().pearl();
+        if (profile.allowsClippingIntoBlocks()) {
             return;
         }
-        PearlHelper.fittingPosition(level, player, pearl.position())
+        PearlHelper.fittingPosition(level, player, profile, pearl.position())
             .ifPresent(fitting -> pearl.selenium$lastFittingPosition = fitting);
     }
 
-    private static Optional<Vec3> fittingPosition(final ServerLevel level, final ServerPlayer owner, final Vec3 pearlPosition) {
-        final AABB box = PearlHelper.standingBox(owner, pearlPosition);
+    private static Optional<Vec3> fittingPosition(final ServerLevel level, final ServerPlayer owner, final PearlProfile profile, final Vec3 pearlPosition) {
+        final AABB box = PearlHelper.landingBox(owner, profile, pearlPosition);
         if (PearlHelper.fits(level, owner, box)) {
             return Optional.of(pearlPosition);
         }
@@ -114,7 +115,7 @@ public final class PearlHelper {
             return Optional.empty();
         }
         final Vec3 lowered = pearlPosition.add(PearlHelper.sweep(level, owner, feet, new Vec3(0.0D, -box.getYsize(), 0.0D)));
-        return PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, lowered)) ? Optional.of(lowered) : Optional.empty();
+        return PearlHelper.fits(level, owner, PearlHelper.landingBox(owner, profile, lowered)) ? Optional.of(lowered) : Optional.empty();
     }
 
     private static boolean fits(final ServerLevel level, final ServerPlayer owner, final AABB box) {
@@ -129,9 +130,8 @@ public final class PearlHelper {
         return CollisionUtil.performCollisions(movement, box, voxels, boxes);
     }
 
-    // TODO: Maybe only force standing on legacy profiles?
-    private static AABB standingBox(final ServerPlayer owner, final Vec3 feet) {
-        return owner.getDimensions(Pose.STANDING).makeBoundingBox(feet);
+    private static AABB landingBox(final ServerPlayer owner, final PearlProfile profile, final Vec3 feet) {
+        return owner.getDimensions(profile.allowsCrawlLandings() ? Pose.SWIMMING : Pose.STANDING).makeBoundingBox(feet);
     }
 
     private static ChainOutcome performAssistance(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final BlockHitResult hitResult) {

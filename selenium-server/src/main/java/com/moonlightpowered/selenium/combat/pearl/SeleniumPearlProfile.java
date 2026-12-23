@@ -12,6 +12,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
 
     private final boolean spawnsEndermites;
     private final boolean allowsClippingIntoBlocks;
+    private final boolean allowsCrawlLandings;
     private final boolean keepsVelocityAfterTeleport;
     private final float throwerDamage;
     private final float hitEntityDamage;
@@ -28,6 +29,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
     private SeleniumPearlProfile(final Builder builder) {
         this.spawnsEndermites = builder.spawnsEndermites;
         this.allowsClippingIntoBlocks = builder.allowsClippingIntoBlocks;
+        this.allowsCrawlLandings = builder.allowsCrawlLandings;
         this.keepsVelocityAfterTeleport = builder.keepsVelocityAfterTeleport;
         this.throwerDamage = builder.throwerDamage;
         this.hitEntityDamage = builder.hitEntityDamage;
@@ -50,6 +52,11 @@ public final class SeleniumPearlProfile implements PearlProfile {
     @Override
     public boolean allowsClippingIntoBlocks() {
         return this.allowsClippingIntoBlocks;
+    }
+
+    @Override
+    public boolean allowsCrawlLandings() {
+        return this.allowsCrawlLandings;
     }
 
     @Override
@@ -106,6 +113,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
 
         private boolean spawnsEndermites = true;
         private boolean allowsClippingIntoBlocks = true;
+        private boolean allowsCrawlLandings = false;
         private boolean keepsVelocityAfterTeleport = false;
         private float throwerDamage = 5.0F;
         private float hitEntityDamage = 0.0F;
@@ -125,6 +133,7 @@ public final class SeleniumPearlProfile implements PearlProfile {
         public Builder(final PearlProfile other) {
             this.spawnsEndermites = other.spawnsEndermites();
             this.allowsClippingIntoBlocks = other.allowsClippingIntoBlocks();
+            this.allowsCrawlLandings = other.allowsCrawlLandings();
             this.keepsVelocityAfterTeleport = other.keepsVelocityAfterTeleport();
             this.throwerDamage = other.throwerDamage();
             this.hitEntityDamage = other.hitEntityDamage();
@@ -148,6 +157,12 @@ public final class SeleniumPearlProfile implements PearlProfile {
         @Override
         public Builder allowsClippingIntoBlocks(final boolean value) {
             this.allowsClippingIntoBlocks = value;
+            return this;
+        }
+
+        @Override
+        public Builder allowsCrawlLandings(final boolean value) {
+            this.allowsCrawlLandings = value;
             return this;
         }
 

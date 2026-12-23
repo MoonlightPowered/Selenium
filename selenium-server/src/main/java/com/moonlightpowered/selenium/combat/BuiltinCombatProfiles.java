@@ -107,6 +107,7 @@ public final class BuiltinCombatProfiles {
         .projectile(ProjectileType.FISHING_HOOK, ProjectileAttributes.of(1.5F, 0.03, 0.98F, 0.3F, 0.16F, 0.10000000149011612F, 1.0F))
         .inheritShooterVelocity(true)
         .pearl(new SeleniumPearlProfile.Builder()
+            .allowsCrawlLandings(true)
             .keepsVelocityAfterTeleport(false)
             .build()
         )

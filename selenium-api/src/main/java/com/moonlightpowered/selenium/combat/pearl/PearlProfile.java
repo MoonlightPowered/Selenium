@@ -32,6 +32,13 @@ public interface PearlProfile {
     boolean allowsClippingIntoBlocks();
 
     /**
+     * Should pearls be able to teleport players into spaces where they only fit crouching or crawling
+     *
+     * @return boolean
+     */
+    boolean allowsCrawlLandings();
+
+    /**
      * Should players keep their velocity after being teleported
      *
      * @return boolean
@@ -136,6 +143,12 @@ public interface PearlProfile {
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder allowsClippingIntoBlocks(boolean value);
+
+        /**
+         * @see PearlProfile#allowsCrawlLandings()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder allowsCrawlLandings(boolean value);
 
         /**
          * @see PearlProfile#keepsVelocityAfterTeleport()
