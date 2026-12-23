@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -44,18 +45,21 @@ public final class PearlHelper {
     private static final double DIAGONAL_TOLERANCE = 15.0;
     private static final double DIAGONAL_MIN_RATIO = Math.tan(Math.toRadians(45.0 - DIAGONAL_TOLERANCE));
 
-    public static PearlLanding resolveLanding(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+    public static PearlLanding resolveLanding(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final HitResult hitResult) {
         Vec3 teleportPos = originalTeleport;
         ChainResult chain = ChainResult.NONE;
         CorrectionResult correction = CorrectionResult.NONE;
 
         if (!profile.allowsClippingIntoBlocks()) {
-            final PearlLanding prevention = PearlHelper.performClippingPrevention(pearl, owner, profile, level, teleportPos, hitResult);
+            final PearlLanding prevention = PearlHelper.performClippingPrevention(pearl, owner, profile, level, teleportPos, hitResult.getLocation());
             teleportPos = prevention.position();
             correction = prevention.correction();
         }
+        if (!(hitResult instanceof BlockHitResult blockHitResult)) {
+            return new PearlLanding(teleportPos, chain, correction);
+        }
         if (profile.allowsChainTeleport()) {
-            ChainOutcome outcome = PearlHelper.performAssistance(pearl, owner, profile, level, hitResult);
+            ChainOutcome outcome = PearlHelper.performAssistance(pearl, owner, profile, level, blockHitResult);
             final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.landingBox(owner, profile, position)));
             if (obstructed.isPresent()) {
                 outcome = profile.chainTeleportLanding() == PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED ? ChainOutcome.OBSTRUCTED : ChainOutcome.clipped(obstructed.get());
@@ -67,7 +71,7 @@ public final class PearlHelper {
             }
         }
         if (chain != ChainResult.SUCCESSFUL && chain != ChainResult.CLIPPED) {
-            final Optional<Vec3> diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, hitResult);
+            final Optional<Vec3> diagonal = PearlHelper.performDiagonalClipping(pearl, owner, profile, level, blockHitResult);
             if (diagonal.isPresent()) {
                 teleportPos = diagonal.get();
                 correction = CorrectionResult.DIAGONAL;
@@ -77,14 +81,14 @@ public final class PearlHelper {
         return new PearlLanding(teleportPos, chain, correction);
     }
 
-    private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
+    private static PearlLanding performClippingPrevention(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final Vec3 hitLocation) {
         final Optional<Vec3> fitting = Optional.ofNullable(pearl.selenium$lastFittingPosition)
             .or(() -> PearlHelper.fittingPosition(level, owner, profile, originalTeleport));
         if (fitting.isEmpty()) {
             return new PearlLanding(owner.position(), ChainResult.NONE, CorrectionResult.UNSAFE);
         }
         final Vec3 start = fitting.get();
-        final Vec3 path = hitResult.getLocation().subtract(start);
+        final Vec3 path = hitLocation.subtract(start);
         final Vec3 travelled = PearlHelper.sweep(level, owner, PearlHelper.landingBox(owner, profile, start), path);
         return new PearlLanding(start.add(travelled), ChainResult.NONE, travelled.equals(path) ? CorrectionResult.NONE : CorrectionResult.ADJUSTED);
     }

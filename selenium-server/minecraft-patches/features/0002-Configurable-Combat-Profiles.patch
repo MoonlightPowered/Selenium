@@ -1223,7 +1223,7 @@ index 5bc3f2972f8537006e34a6d80b9213a389e1aeaf..d5d47670d151a32b8e41911a740d6033
      @Override
      public void handleEntityEvent(final @EntityEvent.Value byte id) {
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
-index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..c3f4175a6a6284cd43cdf24a52b6d3625301eb62 100644
+index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..70f025b139c174d9e4fa037d09b0b49460688d0b 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 +++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.java
 @@ -33,14 +33,56 @@ import org.jspecify.annotations.Nullable;
@@ -1292,15 +1292,13 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..c3f4175a6a6284cd43cdf24a52b6d362
      }
  
      @Override
-@@ -105,18 +147,28 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -105,18 +147,26 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  Vec3 teleportPos = this.oldPosition();
                  if (owner instanceof ServerPlayer player) {
                      if (player.connection.isAcceptingMessages()) {
 +                        // Selenium start
 +                        final com.moonlightpowered.selenium.combat.pearl.PearlProfile selenium$pearlProfile = player.getBukkitEntity().getCombatProfile().pearl();
-+                        final com.moonlightpowered.selenium.combat.pearl.PearlLanding selenium$landing = hitResult instanceof net.minecraft.world.phys.BlockHitResult selenium$blockHitResult
-+                            ? com.moonlightpowered.selenium.combat.pearl.PearlHelper.resolveLanding(this, player, selenium$pearlProfile, level, teleportPos, selenium$blockHitResult)
-+                            : com.moonlightpowered.selenium.combat.pearl.PearlLanding.unassisted(teleportPos);
++                        final com.moonlightpowered.selenium.combat.pearl.PearlLanding selenium$landing = com.moonlightpowered.selenium.combat.pearl.PearlHelper.resolveLanding(this, player, selenium$pearlProfile, level, teleportPos, hitResult);
 +                        teleportPos = selenium$landing.position();
 +                        // Selenium end
                          // CraftBukkit start
@@ -1324,7 +1322,7 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..c3f4175a6a6284cd43cdf24a52b6d362
                              Endermite endermite = EntityTypes.ENDERMITE.create(level, EntitySpawnReason.TRIGGERED);
                              if (endermite != null) {
                                  endermite.snapTo(preTeleportX, preTeleportY, preTeleportZ, preTeleportYRot, preTeleportXRot); // Paper - spawn endermite at pre teleport position as teleport has been moved up
-@@ -136,7 +188,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -136,7 +186,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                          if (newOwner != null) {
                              newOwner.resetFallDistance();
                              newOwner.resetCurrentImpulseContext();
@@ -1333,7 +1331,7 @@ index 5b3d997fa4a91accfc1692ecfd9e17a0fc6b0416..c3f4175a6a6284cd43cdf24a52b6d362
                          }
  
                          this.playSound(level, teleportPos);
-@@ -183,6 +235,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
+@@ -183,6 +233,7 @@ public class ThrownEnderpearl extends ThrowableItemProjectile {
                  && serverPlayer.level().getGameRules().get(GameRules.ENDER_PEARLS_VANISH_ON_DEATH)) {
                  this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.DESPAWN); // CraftBukkit - add Bukkit remove cause
              } else {
