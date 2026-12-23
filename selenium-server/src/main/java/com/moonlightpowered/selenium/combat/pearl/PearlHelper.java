@@ -41,12 +41,8 @@ public final class PearlHelper {
 
     private static final double FEET_PROBE_HEIGHT = 0.01D;
 
-    private static final double ANGLE_45 = 45.0;
-    private static final double ANGLE_135 = 135.0;
-    private static final double ANGLE_225 = 225.0;
-    private static final double ANGLE_315 = 315.0;
-
-    private static final double ANGLE_TOLERANCE = 15.0;
+    private static final double DIAGONAL_TOLERANCE = 15.0;
+    private static final double DIAGONAL_MIN_RATIO = Math.tan(Math.toRadians(45.0 - DIAGONAL_TOLERANCE));
 
     public static PearlLanding resolveLanding(final ThrownEnderpearl pearl, final ServerPlayer owner, final PearlProfile profile, final ServerLevel level, final Vec3 originalTeleport, final BlockHitResult hitResult) {
         Vec3 teleportPos = originalTeleport;
@@ -179,12 +175,7 @@ public final class PearlHelper {
         }
 
         final Vec3 pearlVelocity = pearl.getDeltaMovement();
-        double angle = Math.abs(Mth.wrapDegrees(Mth.atan2(pearlVelocity.z(), pearlVelocity.x()) * Mth.RAD_TO_DEG));
-        if ((ANGLE_45 - ANGLE_TOLERANCE > angle || angle > ANGLE_45 + ANGLE_TOLERANCE)
-            && (ANGLE_135 - ANGLE_TOLERANCE > angle || angle > ANGLE_135 + ANGLE_TOLERANCE)
-            && (ANGLE_225 - ANGLE_TOLERANCE > angle || angle > ANGLE_225 + ANGLE_TOLERANCE)
-            && (ANGLE_315 - ANGLE_TOLERANCE > angle || angle > ANGLE_315 + ANGLE_TOLERANCE)
-        ) {
+        if (!PearlHelper.isDiagonal(pearlVelocity)) {
             return Optional.empty();
         }
 
@@ -202,6 +193,13 @@ public final class PearlHelper {
         }
 
         return Optional.of(pearl.position());
+    }
+
+    private static boolean isDiagonal(final Vec3 velocity) {
+        final double x = Math.abs(velocity.x());
+        final double z = Math.abs(velocity.z());
+        final double larger = Math.max(x, z);
+        return larger > 0.0D && Math.min(x, z) / larger >= DIAGONAL_MIN_RATIO;
     }
 
     private static ChainOutcome applyChainTeleport(final AssistedKeys assisted, final ServerPlayer owner, final ServerLevel level, final BlockPos position, final Direction direction, final PearlProfile profile) {
