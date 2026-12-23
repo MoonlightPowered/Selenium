@@ -93,6 +93,10 @@ public class PlayerTeleportEnderpearlEvent extends PlayerTeleportEvent {
          * Chain teleportation attempted but the player doesn't fit at the destination
          */
         OBSTRUCTED,
+        /**
+         * Chain teleportation attempted but the destination has no floor
+         */
+        NO_FLOOR,
     }
 
     /**

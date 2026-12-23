@@ -112,8 +112,10 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         this.pearls.keepVelocityAfterTeleport = pearl.keepsVelocityAfterTeleport();
         this.pearls.throwerDamage = pearl.throwerDamage();
         this.pearls.hitEntityDamage = pearl.hitEntityDamage();
-        this.pearls.chainTeleportMaxDistance = Pearls.chainDistance(pearl.chainTeleportMaxDistance());
-        this.pearls.chainTeleportLanding = pearl.chainTeleportLanding();
+        this.pearls.chainTeleport.enabled = pearl.allowsChainTeleport();
+        this.pearls.chainTeleport.maxDistance = pearl.chainTeleportMaxDistance();
+        this.pearls.chainTeleport.maxDrop = new IntOr.Disabled(pearl.chainTeleportMaxDrop());
+        this.pearls.chainTeleport.landing = pearl.chainTeleportLanding();
         if (!pearl.assistedBlocks().isEmpty() || !pearl.assistedTags().isEmpty()) {
             final List<AssistedBlock> entries = new ArrayList<>();
             pearl.assistedBlocks().forEach(block -> entries.add(new AssistedBlock(block.key().asString(), block)));
@@ -547,15 +549,7 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
         @Comment("Damage dealt to the entity hit by the pearl")
         public float hitEntityDamage = 0.0F;
 
-        @Comment("Maximum distance in blocks a teleport can be chained when hitting an assisted block")
-        public IntOr.Disabled chainTeleportMaxDistance = IntOr.Disabled.DISABLED;
-
-        @Comment("""
-            Where a chained teleport places the player
-            INSIDE_BLOCK: inside the last assisted block of the chain, clipping into blocks
-            BEYOND_BLOCK: past the last assisted block, clipping into blocks
-            BEYOND_BLOCK_UNOBSTRUCTED: past the last assisted block, only if the player fits there""")
-        public PearlProfile.ChainLanding chainTeleportLanding = PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
+        public ChainTeleport chainTeleport = new ChainTeleport();
 
         @Comment("""
             Blocks that can assist pearl teleports
@@ -567,18 +561,6 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             new AssistedBlock("#minecraft:slabs", false, false, false),
             new AssistedBlock("#selenium:glass", false, false, false)
         );
-
-        @PostProcess
-        private void postProcess() {
-            if (this.chainTeleportMaxDistance.test(distance -> distance < 1)) {
-                LOGGER.error("The config entry 'pearls.chain-teleport-max-distance' is {}, but it must be at least 1. Disabling chained teleports...", this.chainTeleportMaxDistance.intValue());
-                this.chainTeleportMaxDistance = IntOr.Disabled.DISABLED;
-            }
-        }
-
-        static IntOr.Disabled chainDistance(final int value) {
-            return value > 0 ? new IntOr.Disabled(OptionalInt.of(value)) : IntOr.Disabled.DISABLED;
-        }
 
         void apply(final PearlProfile.Builder builder) {
             final List<PearlAssistedBlock> blocks = new ArrayList<>();
@@ -609,10 +591,41 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
                 .keepsVelocityAfterTeleport(this.keepVelocityAfterTeleport)
                 .throwerDamage(this.throwerDamage)
                 .hitEntityDamage(this.hitEntityDamage)
-                .chainTeleportMaxDistance(this.chainTeleportMaxDistance.or(0))
-                .chainTeleportLanding(this.chainTeleportLanding)
+                .allowsChainTeleport(this.chainTeleport.enabled)
+                .chainTeleportMaxDistance(this.chainTeleport.maxDistance)
+                .chainTeleportLanding(this.chainTeleport.landing)
                 .assistedBlocks(blocks)
                 .assistedTags(tags);
+            this.chainTeleport.maxDrop.value().ifPresentOrElse(builder::chainTeleportMaxDrop, builder::chainTeleportRequiresFloor);
+        }
+
+    }
+
+    @ConfigSerializable
+    public static final class ChainTeleport {
+
+        @Comment("Should teleports be chained when hitting an assisted block")
+        public boolean enabled = false;
+
+        @Comment("Maximum distance in blocks a teleport can be chained")
+        public int maxDistance = 3;
+
+        @Comment("Maximum distance in blocks a teleport is lowered to reach a floor, requires a floor when disabled")
+        public IntOr.Disabled maxDrop = IntOr.Disabled.DISABLED;
+
+        @Comment("""
+            Where a chained teleport places the player
+            INSIDE_BLOCK: inside the last assisted block of the chain, clipping into blocks
+            BEYOND_BLOCK: past the last assisted block, clipping into blocks
+            BEYOND_BLOCK_UNOBSTRUCTED: past the last assisted block, only if the player fits there""")
+        public PearlProfile.ChainLanding landing = PearlProfile.ChainLanding.BEYOND_BLOCK_UNOBSTRUCTED;
+
+        @PostProcess
+        private void postProcess() {
+            if (this.maxDistance < 1) {
+                LOGGER.error("The config entry 'pearls.chain-teleport.max-distance' is {}, but it must be at least 1. Using 1...", this.maxDistance);
+                this.maxDistance = 1;
+            }
         }
 
     }

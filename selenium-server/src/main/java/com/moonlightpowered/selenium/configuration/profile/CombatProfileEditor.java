@@ -49,7 +49,10 @@ public final class CombatProfileEditor {
     public static final String ASSISTED_BLOCKS_PATH = "pearls.assisted-blocks";
 
     private static final String ASSISTED_BLOCK_KEY = "block";
-    private static final Map<String, Integer> MINIMUMS = Map.of("general.max-fire-ticks-per-contact", 1);
+    private static final Map<String, Integer> MINIMUMS = Map.of(
+        "general.max-fire-ticks-per-contact", 1,
+        "pearls.chain-teleport.max-distance", 1
+    );
     private static final ConcurrentMap<CombatType<?>, CommentedConfigurationNode> DEFAULTS = new ConcurrentHashMap<>();
 
     /**

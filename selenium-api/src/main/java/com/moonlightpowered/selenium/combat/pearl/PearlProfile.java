@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 import java.util.Collection;
 import java.util.List;
+import java.util.OptionalInt;
 
 /**
  * How an {@link EnderPearl} behaves on impact
@@ -51,11 +52,25 @@ public interface PearlProfile {
     float hitEntityDamage();
 
     /**
-     * Maximum distance a teleport can be chained when hitting an assisted block, {@code 0} disables chaining
+     * Should teleports be chained when hitting an assisted block
+     *
+     * @return boolean
+     */
+    boolean allowsChainTeleport();
+
+    /**
+     * Maximum distance a teleport can be chained when hitting an assisted block
      *
      * @return distance in blocks
      */
     int chainTeleportMaxDistance();
+
+    /**
+     * Maximum distance a chained teleport is lowered to reach a floor, when empty requires a floor
+     *
+     * @return distance in blocks
+     */
+    OptionalInt chainTeleportMaxDrop();
 
     /**
      * Where a chained teleport places the player
@@ -133,10 +148,28 @@ public interface PearlProfile {
         Builder hitEntityDamage(float value);
 
         /**
+         * @see PearlProfile#allowsChainTeleport()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder allowsChainTeleport(boolean value);
+
+        /**
          * @see PearlProfile#chainTeleportMaxDistance()
          */
         @Contract(value = "_ -> this", mutates = "this")
         Builder chainTeleportMaxDistance(int value);
+
+        /**
+         * @see PearlProfile#chainTeleportMaxDrop()
+         */
+        @Contract(value = "_ -> this", mutates = "this")
+        Builder chainTeleportMaxDrop(int value);
+
+        /**
+         * Makes chained teleports require a floor, leaving {@link PearlProfile#chainTeleportMaxDrop()} empty
+         */
+        @Contract(value = "-> this", mutates = "this")
+        Builder chainTeleportRequiresFloor();
 
         /**
          * @see PearlProfile#chainTeleportLanding()

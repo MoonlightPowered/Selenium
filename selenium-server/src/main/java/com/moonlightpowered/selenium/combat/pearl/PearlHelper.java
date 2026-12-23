@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.function.Predicate;
 
 @NullMarked
@@ -56,7 +57,7 @@ public final class PearlHelper {
             teleportPos = prevention.position();
             correction = prevention.correction();
         }
-        if (profile.chainTeleportMaxDistance() > 0) {
+        if (profile.allowsChainTeleport()) {
             ChainOutcome outcome = PearlHelper.performAssistance(pearl, profile, level, hitResult);
             final Optional<Vec3> obstructed = outcome.position().filter(position -> !PearlHelper.fits(level, owner, PearlHelper.standingBox(owner, position)));
             if (obstructed.isPresent()) {
@@ -218,9 +219,12 @@ public final class PearlHelper {
             if (profile.chainTeleportLanding() == PearlProfile.ChainLanding.INSIDE_BLOCK) {
                 return ChainOutcome.successful(Vec3.atBottomCenterOf(lastAssisted));
             }
-            pos = PearlHelper.locateBelowStandingBlock(level, pos, leniency, i)
-                .orElse(pos);
-            return ChainOutcome.successful(Vec3.atBottomCenterOf(pos));
+            final OptionalInt maxDrop = profile.chainTeleportMaxDrop();
+            final Optional<BlockPos> floor = PearlHelper.locateFloor(level, pos, maxDrop.orElse(0));
+            if (floor.isEmpty() && maxDrop.isEmpty()) {
+                return ChainOutcome.NO_FLOOR;
+            }
+            return ChainOutcome.successful(Vec3.atBottomCenterOf(floor.orElse(pos)));
         }
         return ChainOutcome.OUT_OF_REACH;
     }
@@ -230,9 +234,9 @@ public final class PearlHelper {
         return assisted.matches(state) && !PearlHelper.collisionShape(level, pos).moonrise$isFullBlock();
     }
 
-    private static Optional<BlockPos> locateBelowStandingBlock(final ServerLevel level, final BlockPos position, final int leniency, final int used) {
+    private static Optional<BlockPos> locateFloor(final ServerLevel level, final BlockPos position, final int maxDrop) {
         BlockPos pos = position;
-        for (int i = used; i < leniency; ++i) {
+        for (int i = 0; i <= maxDrop; ++i) {
             final BlockPos below = pos.below();
             if (!PearlHelper.collisionShape(level, below).isEmpty()) {
                 return Optional.of(pos);
@@ -268,6 +272,7 @@ public final class PearlHelper {
         static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
         static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, null);
         static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, null);
+        static final ChainOutcome NO_FLOOR = new ChainOutcome(ChainResult.NO_FLOOR, null);
 
         static ChainOutcome clipped(final Vec3 position) {
             return new ChainOutcome(ChainResult.CLIPPED, position);
