@@ -195,6 +195,11 @@ public final class PearlHelper {
             return Optional.empty();
         }
 
+        final BlockPos diagonal = ownerBlockPos.offset(Mth.sign(pearlVelocity.x()), 0, Mth.sign(pearlVelocity.z()));
+        if (!PearlHelper.collisionShape(level, diagonal).isEmpty() && !allowed.matches(level.getBlockState(diagonal))) {
+            return Optional.empty();
+        }
+
         final double cornerX = ownerBlockPos.getX() + (pearlVelocity.x() > 0.0D ? 1.0D : 0.0D);
         final double cornerZ = ownerBlockPos.getZ() + (pearlVelocity.z() > 0.0D ? 1.0D : 0.0D);
         return Optional.of(new Vec3(cornerX, ownerPosition.y(), cornerZ));
