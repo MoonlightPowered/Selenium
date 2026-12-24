@@ -53,13 +53,13 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
     private static final ServerBuildInfo BUILD_INFO = ServerBuildInfo.buildInfo();
     private static final String USER_AGENT = BUILD_INFO.brandName() + "/" + BUILD_INFO.asString(VERSION_SIMPLE) + " (https://moonlightpowered.com)";
 
-    private record Response(int status, @Nullable JsonElement body, @Nullable String failure) {
+    private record Response(int status, Optional<JsonElement> body, Optional<String> failure) {
         boolean notFound() {
             return this.status == HttpURLConnection.HTTP_NOT_FOUND;
         }
 
         boolean failed() {
-            return this.failure != null;
+            return this.failure.isPresent();
         }
     }
 
@@ -70,7 +70,7 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
         void warnUnavailable(final String service, final Response response) {
             if (!this.warned) {
                 this.warned = true;
-                LOGGER.warn("Could not check for updates, {} is unavailable: {}", service, response.failure() != null ? response.failure() : "HTTP " + response.status());
+                LOGGER.warn("Could not check for updates, {} is unavailable: {}", service, response.failure().orElse("HTTP " + response.status()));
             }
         }
 
@@ -194,13 +194,13 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
         if (response.notFound()) {
             return DISTANCE_UNKNOWN;
         }
-        if (response.failed() || response.body() == null) {
+        if (response.failed() || response.body().isEmpty()) {
             reporter.warnUnavailable("Sandrone", response);
             return DISTANCE_SERVICE_DOWN;
         }
 
         try {
-            final int latest = response.body().getAsJsonObject().get("id").getAsInt();
+            final int latest = response.body().get().getAsJsonObject().get("id").getAsInt();
             return Math.max(latest - currentBuild, 0);
         } catch (final RuntimeException ex) {
             reporter.warnUnexpected("Sandrone", ex);
@@ -211,12 +211,12 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
     private static Optional<MinecraftVersionFetcher> fetchMinecraftVersionList(final String currentVersion, final Reporter reporter) {
         try {
             final Response response = SeleniumVersionFetcher.get(API);
-            if (response.failed() || response.body() == null) {
+            if (response.failed() || response.body().isEmpty()) {
                 reporter.warnUnavailable("Sandrone", response);
                 return Optional.empty();
             }
 
-            final JsonObject versions = response.body().getAsJsonObject().getAsJsonObject("versions");
+            final JsonObject versions = response.body().get().getAsJsonObject().getAsJsonObject("versions");
             final List<String> versionList = new ArrayList<>();
             for (final String family : versions.keySet()) {
                 for (final JsonElement version : versions.getAsJsonArray(family)) {
@@ -233,12 +233,12 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
                 if (build.notFound()) {
                     continue;
                 }
-                if (build.failed() || build.body() == null) {
+                if (build.failed() || build.body().isEmpty()) {
                     reporter.warnUnavailable("Sandrone", build);
                     return Optional.empty();
                 }
 
-                if (SeleniumVersionFetcher.isStable(build.body().getAsJsonObject().get("channel").getAsString())) {
+                if (SeleniumVersionFetcher.isStable(build.body().get().getAsJsonObject().get("channel").getAsString())) {
                     final int distance = versionList.indexOf(currentVersion) - versionList.indexOf(latestVersion);
                     if (distance < 0) {
                         return Optional.empty();
@@ -263,13 +263,13 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
         if (response.notFound()) {
             return DISTANCE_UNKNOWN; // Unknown commit
         }
-        if (response.failed() || response.body() == null) {
+        if (response.failed() || response.body().isEmpty()) {
             reporter.warnUnavailable("GitHub", response);
             return DISTANCE_SERVICE_DOWN;
         }
 
         try {
-            final JsonObject obj = response.body().getAsJsonObject();
+            final JsonObject obj = response.body().get().getAsJsonObject();
             final String status = obj.get("status").getAsString();
             return switch (status) {
                 case "identical" -> 0;
@@ -294,24 +294,24 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
             final int status = connection.getResponseCode();
             if (status == HttpURLConnection.HTTP_NOT_FOUND) {
                 LOGGER.debug("HTTP 404 from {}", url);
-                return new Response(status, null, null);
+                return new Response(status, Optional.empty(), Optional.empty());
             }
             if (status / 100 != 2) {
-                return new Response(status, null, SeleniumVersionFetcher.describeFailure(connection, status));
+                return new Response(status, Optional.empty(), Optional.of(SeleniumVersionFetcher.describeFailure(connection, status)));
             }
 
             try (final BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
-                return new Response(status, JsonParser.parseReader(reader), null);
+                return new Response(status, Optional.of(JsonParser.parseReader(reader)), Optional.empty());
             } catch (final JsonParseException ex) {
                 if (ex instanceof JsonIOException && ex.getCause() instanceof final IOException io) {
                     throw io;
                 }
-                return new Response(status, null, "invalid response (not JSON)");
+                return new Response(status, Optional.empty(), Optional.of("invalid response (not JSON)"));
             }
         } catch (final SocketTimeoutException ex) {
-            return new Response(STATUS_FAILED, null, "timed out");
+            return new Response(STATUS_FAILED, Optional.empty(), Optional.of("timed out"));
         } catch (final IOException | RuntimeException ex) {
-            return new Response(STATUS_FAILED, null, "connection failed (" + SeleniumVersionFetcher.oneLine(ex.toString()) + ")");
+            return new Response(STATUS_FAILED, Optional.empty(), Optional.of("connection failed (" + SeleniumVersionFetcher.oneLine(ex.toString()) + ")"));
         } finally {
             if (connection != null) {
                 connection.disconnect();
