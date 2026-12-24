@@ -344,7 +344,7 @@ public final class CombatProfileEditor {
                 expected.put(path, candidate);
             });
         }
-        return CombatProfileEditor.edit(stored, attempts, input.reason());
+        return CombatProfileEditor.edit(stored, attempts, input.reason().orElse(null));
     }
 
     /**
@@ -584,31 +584,31 @@ public final class CombatProfileEditor {
         return switch (kind) {
             case BOOLEAN -> {
                 if (trimmed.equalsIgnoreCase("true") || trimmed.equalsIgnoreCase("false")) {
-                    yield new Input(List.of(Boolean.parseBoolean(trimmed)), null);
+                    yield new Input(List.of(Boolean.parseBoolean(trimmed)), Optional.empty());
                 }
-                yield new Input(List.of(CombatProfileEditor.lenient(input)), "must be true or false");
+                yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be true or false"));
             }
             case INTEGER -> {
                 final @Nullable Integer value = CombatProfileEditor.parseInteger(trimmed);
                 if (value == null) {
-                    yield new Input(List.of(CombatProfileEditor.lenient(input)), "must be a whole number");
+                    yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be a whole number"));
                 }
                 final @Nullable Integer minimum = MINIMUMS.get(path);
                 if (minimum != null && value < minimum) {
                     throw new Rejection("must be at least " + minimum);
                 }
-                yield new Input(List.of(value), null);
+                yield new Input(List.of(value), Optional.empty());
             }
             case DECIMAL -> {
                 final @Nullable Double value = CombatProfileEditor.parseDecimal(trimmed);
                 if (value == null) {
-                    yield new Input(List.of(CombatProfileEditor.lenient(input)), "must be a number");
+                    yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be a number"));
                 }
-                yield new Input(List.of(value), null);
+                yield new Input(List.of(value), Optional.empty());
             }
             case TEXT -> {
                 final Object lenient = CombatProfileEditor.lenient(input);
-                yield new Input(lenient.equals(input) ? List.of(input) : List.of(input, lenient), null);
+                yield new Input(lenient.equals(input) ? List.of(input) : List.of(input, lenient), Optional.empty());
             }
         };
     }
@@ -820,9 +820,9 @@ public final class CombatProfileEditor {
      * Values to try for an input, in order
      *
      * @param candidates values to try
-     * @param reason rejection reason when none is accepted, null to describe what the value would load as
+     * @param reason rejection reason when none is accepted, empty to describe what the value would load as
      */
-    private record Input(List<Object> candidates, @Nullable String reason) {
+    private record Input(List<Object> candidates, Optional<String> reason) {
     }
 
     @FunctionalInterface
