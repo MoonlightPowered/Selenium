@@ -2,7 +2,6 @@ package com.moonlightpowered.selenium.command.view;
 
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileConfiguration;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
-import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NullMarked;
 import java.util.Optional;
 
@@ -46,19 +45,15 @@ public final class AssistedBlocks {
     }
 
     public static String canonical(final String block) {
-        final Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(block);
-        if (identifier == null) {
-            return block;
-        }
-        return (CombatProfileConfiguration.AssistedBlock.isTag(block) ? "#" : "") + identifier;
+        return CombatProfileConfiguration.AssistedBlock.identifier(block)
+            .map(identifier -> (CombatProfileConfiguration.AssistedBlock.isTag(block) ? "#" : "") + identifier)
+            .orElse(block);
     }
 
     public static String shortForm(final String block) {
-        final Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(block);
-        if (identifier == null) {
-            return block;
-        }
-        return (CombatProfileConfiguration.AssistedBlock.isTag(block) ? "#" : "") + identifier.toShortString();
+        return CombatProfileConfiguration.AssistedBlock.identifier(block)
+            .map(identifier -> (CombatProfileConfiguration.AssistedBlock.isTag(block) ? "#" : "") + identifier.toShortString())
+            .orElse(block);
     }
 
 }

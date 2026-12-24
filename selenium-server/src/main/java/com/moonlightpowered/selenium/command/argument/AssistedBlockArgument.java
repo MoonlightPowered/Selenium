@@ -7,7 +7,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import com.moonlightpowered.selenium.combat.CombatProfile;
 import com.moonlightpowered.selenium.command.SeleniumMessages;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
@@ -57,14 +56,12 @@ public final class AssistedBlockArgument implements CustomArgumentType<String, K
     public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
         final String remaining = builder.getRemainingLowerCase();
         if (this.suggest == Suggest.ENTRIES) {
-            final CombatProfile profile = ProfilePathArgument.profile(context, this.profileArgument);
-            if (profile != null) {
-                for (final CombatProfileEditor.AssistedEntry entry : CombatProfileEditor.assistedBlocks(CombatProfileEditor.tree(profile))) {
-                    if (entry.block().startsWith(remaining)) {
-                        builder.suggest(entry.block());
-                    }
-                }
-            }
+            ProfilePathArgument.profile(context, this.profileArgument)
+                .map(profile -> CombatProfileEditor.assistedBlocks(CombatProfileEditor.tree(profile)))
+                .ifPresent(entries -> entries.stream()
+                    .map(CombatProfileEditor.AssistedEntry::block)
+                    .filter(block -> block.startsWith(remaining))
+                    .forEach(builder::suggest));
             return builder.buildFuture();
         }
 

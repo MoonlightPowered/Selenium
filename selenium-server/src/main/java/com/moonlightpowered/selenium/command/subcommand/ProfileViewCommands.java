@@ -82,7 +82,7 @@ final class ProfileViewCommands {
         }
         // Single values show the section holding them
         if (CombatProfileEditor.paths(CombatProfileEditor.tree(profile.get())).contains(path)) {
-            ProfileViewCommands.sendSection(sender, profile.get(), CombatProfileView.parentOrNull(path));
+            ProfileViewCommands.sendSection(sender, profile.get(), CombatProfileView.parent(path).orElse(null));
             return Command.SINGLE_SUCCESS;
         }
         SeleniumComponents.sendError(sender, "'" + path + "' is not a section of this profile");
@@ -106,7 +106,7 @@ final class ProfileViewCommands {
      * @param section section, null for the summary
      */
     static void sendSection(final CommandSender sender, final CombatProfile profile, final @Nullable String section) {
-        final String marked = sender instanceof final Player player ? ProfileEditInput.editing(player, profile.key()) : null;
+        final String marked = sender instanceof final Player player ? ProfileEditInput.editing(player, profile.key()).orElse(null) : null;
         ProfileViewCommands.sendSection(sender, profile, section, marked);
     }
 

@@ -17,7 +17,6 @@ import org.spongepowered.configurate.ConfigurationNode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -36,7 +35,7 @@ public final class CombatProfileView {
     /**
      * Section holding the assisted blocks, its view lists them
      */
-    public static final String ASSISTED_BLOCKS_SECTION = Objects.requireNonNull(CombatProfileView.parentOrNull(CombatProfileEditor.ASSISTED_BLOCKS_PATH));
+    public static final String ASSISTED_BLOCKS_SECTION = CombatProfileView.parent(CombatProfileEditor.ASSISTED_BLOCKS_PATH).orElseThrow();
 
     /**
      * Profile as shown to a viewer
@@ -64,8 +63,8 @@ public final class CombatProfileView {
             return CombatProfileEditor.value(this.tree, path).orElse("?");
         }
 
-        @Nullable String defaultValue(final String path) {
-            return this.defaults.flatMap(defaults -> CombatProfileEditor.value(defaults, path)).orElse(null);
+        Optional<String> defaultValue(final String path) {
+            return this.defaults.flatMap(defaults -> CombatProfileEditor.value(defaults, path));
         }
 
     }
@@ -269,8 +268,8 @@ public final class CombatProfileView {
         }
         final List<Component> buttons = new ArrayList<>(SeleniumComponents.wrap(children));
 
-        final String parent = CombatProfileView.parentOrNull(section);
-        buttons.add(SeleniumComponents.line(SeleniumComponents.button(ButtonLabel.BACK, ProfileClickCommands.info(profile.key(), parent), parent == null ? "Back to the summary" : "Back to " + parent)));
+        final Optional<String> parent = CombatProfileView.parent(section);
+        buttons.add(SeleniumComponents.line(SeleniumComponents.button(ButtonLabel.BACK, ProfileClickCommands.info(profile.key(), parent.orElse(null)), parent.map(name -> "Back to " + name).orElse("Back to the summary"))));
         return SeleniumComponents.page(lines, buttons);
     }
 
@@ -300,15 +299,14 @@ public final class CombatProfileView {
         if (shown.stored.isEmpty()) {
             return Component.text(value, SeleniumMessages.FROZEN);
         }
-        final String defaultValue = shown.defaultValue(path);
-        if (defaultValue == null || defaultValue.equals(value)) {
-            return Component.text(value, SeleniumMessages.INFO);
-        }
-        return Component.text()
-            .append(Component.text(value, SeleniumMessages.CHANGED))
-            .append(Component.space())
-            .append(Component.text(defaultValue, SeleniumMessages.DEFAULT_VALUE).hoverEvent(SeleniumComponents.hover("Default value")))
-            .build();
+        return shown.defaultValue(path)
+            .filter(defaultValue -> !defaultValue.equals(value))
+            .<Component>map(defaultValue -> Component.text()
+                .append(Component.text(value, SeleniumMessages.CHANGED))
+                .append(Component.space())
+                .append(Component.text(defaultValue, SeleniumMessages.DEFAULT_VALUE).hoverEvent(SeleniumComponents.hover("Default value")))
+                .build())
+            .orElseGet(() -> Component.text(value, SeleniumMessages.INFO));
     }
 
     private static List<Component> assistedBlocks(final Shown shown) {
@@ -383,18 +381,18 @@ public final class CombatProfileView {
      * @return children, in the order of the paths
      */
     private static List<String> children(final List<String> paths, final @Nullable String section) {
-        return paths.stream().filter(path -> Objects.equals(CombatProfileView.parentOrNull(path), section)).toList();
+        return paths.stream().filter(path -> CombatProfileView.parent(path).equals(Optional.ofNullable(section))).toList();
     }
 
     /**
      * Section holding a path
      *
      * @param path path
-     * @return parent section, null for top level paths
+     * @return parent section, empty for top level paths
      */
-    public static @Nullable String parentOrNull(final String path) {
+    public static Optional<String> parent(final String path) {
         final int dot = path.lastIndexOf('.');
-        return dot < 0 ? null : path.substring(0, dot);
+        return dot < 0 ? Optional.empty() : Optional.of(path.substring(0, dot));
     }
 
     /**

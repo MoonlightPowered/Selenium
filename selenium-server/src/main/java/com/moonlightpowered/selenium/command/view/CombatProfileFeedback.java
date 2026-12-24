@@ -63,14 +63,12 @@ public final class CombatProfileFeedback {
             case final CombatProfileEditor.Result.Rejected rejected -> Reply.of(CombatProfileFeedback.rejectedValue(stored, path, input, rejected.reason()));
             case CombatProfileEditor.Result.Unchanged _ -> Reply.of(CombatProfileFeedback.already(stored, path));
             case final CombatProfileEditor.Result.Applied applied -> {
-                final Component alsoApplied = CombatProfileFeedback.alsoApplied(applied, other -> !other.path().equals(path));
-                final CombatProfileEditor.Change change = applied.change(path).orElse(null);
-                if (change == null) {
+                final Component alsoApplied = CombatProfileFeedback.alsoApplied(applied, other -> !other.path().equals(path)).orElse(null);
+                yield applied.change(path)
+                    .map(change -> CombatProfileFeedback.change(change, ""))
+                    .map(trace -> Reply.of(CombatProfileFeedback.confirmation(stored, trace, applied), trace, alsoApplied))
                     // The value was already in use, only changes made in the file got applied
-                    yield Reply.of(CombatProfileFeedback.already(stored, path), null, alsoApplied);
-                }
-                final Component trace = CombatProfileFeedback.change(change, "");
-                yield Reply.of(CombatProfileFeedback.confirmation(stored, trace, applied), trace, alsoApplied);
+                    .orElseGet(() -> Reply.of(CombatProfileFeedback.already(stored, path), null, alsoApplied));
             }
         };
     }
@@ -93,16 +91,15 @@ public final class CombatProfileFeedback {
             );
             case final CombatProfileEditor.Result.Applied applied -> {
                 final List<Component> lines = new ArrayList<>();
-                final CombatProfileEditor.Change change = single ? applied.change(path).orElse(null) : null;
-                if (single && change == null) {
-                    lines.add(CombatProfileFeedback.already(stored, path));
-                } else if (change != null) {
-                    lines.add(Component.text()
-                        .append(CombatProfileFeedback.label(stored))
-                        .append(Component.text(path + " reset to ", SeleniumMessages.SUCCESS))
-                        .append(Component.text(change.newValue().orElse("nothing"), SeleniumMessages.INFO))
-                        .append(Component.text(" (was " + change.oldValue().orElse("nothing") + ")", SeleniumMessages.SECONDARY))
-                        .build());
+                if (single) {
+                    lines.add(applied.change(path)
+                        .<Component>map(change -> Component.text()
+                            .append(CombatProfileFeedback.label(stored))
+                            .append(Component.text(path + " reset to ", SeleniumMessages.SUCCESS))
+                            .append(Component.text(change.newValue().orElse("nothing"), SeleniumMessages.INFO))
+                            .append(Component.text(" (was " + change.oldValue().orElse("nothing") + ")", SeleniumMessages.SECONDARY))
+                            .build())
+                        .orElseGet(() -> CombatProfileFeedback.already(stored, path)));
                 } else {
                     final List<CombatProfileEditor.Change> own = applied.changes().stream().filter(other -> CombatProfileFeedback.isUnder(other.path(), path)).toList();
                     lines.add(Component.text()
@@ -117,10 +114,8 @@ public final class CombatProfileFeedback {
                             .append(Component.text(" more", SeleniumMessages.SECONDARY))));
                     }
                 }
-                final Component alsoApplied = CombatProfileFeedback.alsoApplied(applied, other -> !CombatProfileFeedback.isUnder(other.path(), path));
-                if (alsoApplied != null) {
-                    lines.add(SeleniumComponents.line(alsoApplied));
-                }
+                CombatProfileFeedback.alsoApplied(applied, other -> !CombatProfileFeedback.isUnder(other.path(), path))
+                    .ifPresent(alsoApplied -> lines.add(SeleniumComponents.line(alsoApplied)));
                 yield lines;
             }
         };
@@ -191,7 +186,7 @@ public final class CombatProfileFeedback {
                 .build());
             case final CombatProfileEditor.Result.Applied applied -> {
                 final String block = AssistedBlocks.canonical(input);
-                final Component alsoApplied = CombatProfileFeedback.alsoApplied(applied, change -> !CombatProfileFeedback.isEntry(change.path(), block));
+                final Component alsoApplied = CombatProfileFeedback.alsoApplied(applied, change -> !CombatProfileFeedback.isEntry(change.path(), block)).orElse(null);
                 yield Reply.of(CombatProfileFeedback.confirmation(stored, trace, applied), trace, alsoApplied);
             }
         };
@@ -229,13 +224,13 @@ public final class CombatProfileFeedback {
      *
      * @param stored configured profile
      * @param path path of a value, section or list
-     * @return section, null for the summary
+     * @return section, empty for the summary
      */
-    public static @Nullable String sectionOf(final ConfiguredCombatProfile stored, final String path) {
+    public static Optional<String> sectionOf(final ConfiguredCombatProfile stored, final String path) {
         if (CombatProfileEditor.kind(stored, path).isPresent() || path.equals(CombatProfileEditor.ASSISTED_BLOCKS_PATH)) {
-            return CombatProfileView.parentOrNull(path);
+            return CombatProfileView.parent(path);
         }
-        return CombatProfileEditor.sections(CombatProfileEditor.defaults(stored)).contains(path) ? path : CombatProfileView.parentOrNull(path);
+        return CombatProfileEditor.sections(CombatProfileEditor.defaults(stored)).contains(path) ? Optional.of(path) : CombatProfileView.parent(path);
     }
 
     // Parts
@@ -292,15 +287,15 @@ public final class CombatProfileFeedback {
      *
      * @param applied result of the edit
      * @param other matches the changes the edit didn't make itself
-     * @return line, null if there are none
+     * @return line, empty if there are none
      */
-    private static @Nullable Component alsoApplied(final CombatProfileEditor.Result.Applied applied, final Predicate<CombatProfileEditor.Change> other) {
+    private static Optional<Component> alsoApplied(final CombatProfileEditor.Result.Applied applied, final Predicate<CombatProfileEditor.Change> other) {
         final List<CombatProfileEditor.Change> others = applied.changes().stream().filter(other).toList();
         if (others.isEmpty()) {
-            return null;
+            return Optional.empty();
         }
-        return Component.text("Also applied " + others.size() + (others.size() == 1 ? " change" : " changes") + " made in the file", SeleniumMessages.SECONDARY)
-            .hoverEvent(SeleniumComponents.hover(CombatProfileFeedback.changeList(others)));
+        return Optional.of(Component.text("Also applied " + others.size() + (others.size() == 1 ? " change" : " changes") + " made in the file", SeleniumMessages.SECONDARY)
+            .hoverEvent(SeleniumComponents.hover(CombatProfileFeedback.changeList(others))));
     }
 
     /**

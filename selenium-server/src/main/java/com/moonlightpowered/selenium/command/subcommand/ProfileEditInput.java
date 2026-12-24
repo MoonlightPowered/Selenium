@@ -63,13 +63,12 @@ final class ProfileEditInput implements ChatInputHandler {
      *
      * @param player player
      * @param key profile key
-     * @return path, null if the player isn't editing this profile
+     * @return path, empty if the player isn't editing this profile
      */
-    static @Nullable String editing(final Player player, final Key key) {
+    static Optional<String> editing(final Player player, final Key key) {
         return ProfileEditInput.target(player)
             .filter(target -> target.key().equals(key))
-            .map(Target::path)
-            .orElse(null);
+            .map(Target::path);
     }
 
     /**
@@ -80,7 +79,7 @@ final class ProfileEditInput implements ChatInputHandler {
     static void endAll(final Key key) {
         final List<Player> editing = new ArrayList<>();
         for (final Player player : Bukkit.getOnlinePlayers()) {
-            if (ProfileEditInput.editing(player, key) != null) {
+            if (ProfileEditInput.editing(player, key).isPresent()) {
                 editing.add(player);
             }
         }
@@ -112,7 +111,7 @@ final class ProfileEditInput implements ChatInputHandler {
         }
         // Quiet like the rest of the editor. The session only ends once this returns, so the row
         // must not be marked, and the action bar is cleared after this, so the trace waits for onEnd
-        ProfileViewCommands.sendMenu(player, stored.get(), CombatProfileView.parentOrNull(this.target.path()));
+        ProfileViewCommands.sendMenu(player, stored.get(), CombatProfileView.parent(this.target.path()).orElse(null));
         reply.alsoApplied().ifPresent(alsoApplied -> SeleniumComponents.send(player, alsoApplied));
         this.trace = reply.trace().orElse(null);
         return true;
@@ -138,7 +137,7 @@ final class ProfileEditInput implements ChatInputHandler {
     }
 
     private void sendMenu(final Player player) {
-        CombatProfileLoader.find(this.target.key()).ifPresent(stored -> ProfileViewCommands.sendMenu(player, stored, CombatProfileView.parentOrNull(this.target.path())));
+        CombatProfileLoader.find(this.target.key()).ifPresent(stored -> ProfileViewCommands.sendMenu(player, stored, CombatProfileView.parent(this.target.path()).orElse(null)));
     }
 
 }

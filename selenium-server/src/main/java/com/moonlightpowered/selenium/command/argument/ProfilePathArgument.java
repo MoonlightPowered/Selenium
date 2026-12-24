@@ -12,12 +12,12 @@ import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
 import io.papermc.paper.command.brigadier.argument.CustomArgumentType;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
@@ -63,11 +63,7 @@ public final class ProfilePathArgument implements CustomArgumentType.Converted<S
 
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
-        final CombatProfile profile = ProfilePathArgument.profile(context, this.profileArgument);
-        if (profile == null) {
-            return builder.buildFuture();
-        }
-        ProfilePathArgument.suggest(builder, this.candidates(profile));
+        ProfilePathArgument.profile(context, this.profileArgument).ifPresent(profile -> ProfilePathArgument.suggest(builder, this.candidates(profile)));
         return builder.buildFuture();
     }
 
@@ -91,22 +87,22 @@ public final class ProfilePathArgument implements CustomArgumentType.Converted<S
      *
      * @param context context
      * @param name name of the argument
-     * @return profile, null if the argument is missing or the profile no longer exists
+     * @return profile, empty if the argument is missing or the profile no longer exists
      */
-    static @Nullable CombatProfile profile(final CommandContext<?> context, final String name) {
+    static Optional<CombatProfile> profile(final CommandContext<?> context, final String name) {
         final Object argument;
         try {
             argument = context.getArgument(name, Object.class);
         } catch (final IllegalArgumentException e) {
-            return null;
+            return Optional.empty();
         }
         if (argument instanceof final CombatProfile profile) {
-            return profile;
+            return Optional.of(profile);
         }
         if (argument instanceof final Key key) {
-            return CombatProfileLifecycle.find(key).orElse(null);
+            return CombatProfileLifecycle.find(key);
         }
-        return null;
+        return Optional.empty();
     }
 
     /**

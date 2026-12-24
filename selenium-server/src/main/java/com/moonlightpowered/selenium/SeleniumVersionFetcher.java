@@ -14,7 +14,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -100,9 +99,9 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
             } else {
                 updateMessage = SeleniumVersionFetcher.statusMessage(SeleniumVersionFetcher.fetchDistance(new Reporter()));
             }
-            final Component history = this.getHistory();
-
-            return history != null ? Component.textOfChildren(updateMessage, Component.newline(), history) : updateMessage;
+            return this.getHistory()
+                .<Component>map(history -> Component.textOfChildren(updateMessage, Component.newline(), history))
+                .orElse(updateMessage);
         } catch (final RuntimeException ex) {
             LOGGER.warn("Unexpected error while building the version message: {}", SeleniumVersionFetcher.oneLine(ex.toString()));
             return SeleniumVersionFetcher.statusMessage(DISTANCE_ERROR);
@@ -334,20 +333,12 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
         return rateLimited ? "rate limited (HTTP " + status + ")" : "HTTP " + status;
     }
 
-    private @Nullable Component getHistory() {
-        final VersionHistoryManager.VersionData data = VersionHistoryManager.INSTANCE.getVersionData();
-        if (data == null) {
-            return null;
-        }
-
-        final String oldVersion = data.getOldVersion();
-        if (oldVersion == null) {
-            return null;
-        }
-
-        return Component.text(" ■ ", NamedTextColor.GRAY)
-            .append(Component.text("Previous version: ", COLOR_SECONDARY))
-            .append(Component.text(oldVersion, NamedTextColor.GRAY, TextDecoration.ITALIC));
+    private Optional<Component> getHistory() {
+        return Optional.ofNullable(VersionHistoryManager.INSTANCE.getVersionData())
+            .map(VersionHistoryManager.VersionData::getOldVersion)
+            .map(oldVersion -> Component.text(" ■ ", NamedTextColor.GRAY)
+                .append(Component.text("Previous version: ", COLOR_SECONDARY))
+                .append(Component.text(oldVersion, NamedTextColor.GRAY, TextDecoration.ITALIC)));
     }
 
 }

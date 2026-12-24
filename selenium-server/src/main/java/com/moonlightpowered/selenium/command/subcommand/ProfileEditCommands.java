@@ -33,7 +33,7 @@ final class ProfileEditCommands {
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         final String value = context.getArgument(ProfileSubcommand.ARG_VALUE, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.set(stored, path, value);
-        return ProfileEditCommands.reply(sender, stored, CombatProfileView.parentOrNull(path), result, CombatProfileFeedback.set(stored, path, value, result), false);
+        return ProfileEditCommands.reply(sender, stored, CombatProfileView.parent(path).orElse(null), result, CombatProfileFeedback.set(stored, path, value, result), false);
     }
 
     static int reset(final CommandContext<CommandSourceStack> context) {
@@ -42,7 +42,7 @@ final class ProfileEditCommands {
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.reset(stored, path);
         final CombatProfileFeedback.Reply reply = new CombatProfileFeedback.Reply(CombatProfileFeedback.reset(stored, path, result), Optional.empty(), Optional.empty());
-        return ProfileEditCommands.reply(sender, stored, CombatProfileFeedback.sectionOf(stored, path), result, reply, false);
+        return ProfileEditCommands.reply(sender, stored, CombatProfileFeedback.sectionOf(stored, path).orElse(null), result, reply, false);
     }
 
     static int addBlock(final CommandContext<CommandSourceStack> context) {
@@ -85,11 +85,11 @@ final class ProfileEditCommands {
             final boolean current = Boolean.parseBoolean(CombatProfileEditor.value(CombatProfileEditor.tree(stored), path).orElse("false"));
             final String value = String.valueOf(!current);
             final CombatProfileEditor.Result result = CombatProfileEditor.set(stored, path, value);
-            return ProfileEditCommands.reply(sender, stored, CombatProfileView.parentOrNull(path), result, CombatProfileFeedback.set(stored, path, value, result), true);
+            return ProfileEditCommands.reply(sender, stored, CombatProfileView.parent(path).orElse(null), result, CombatProfileFeedback.set(stored, path, value, result), true);
         }
 
         ProfileEditInput.begin(player, stored, path);
-        ProfileViewCommands.sendSection(player, stored, CombatProfileView.parentOrNull(path));
+        ProfileViewCommands.sendSection(player, stored, CombatProfileView.parent(path).orElse(null));
         return Command.SINGLE_SUCCESS;
     }
 

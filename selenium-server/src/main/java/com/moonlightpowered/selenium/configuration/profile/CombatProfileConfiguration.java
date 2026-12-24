@@ -30,7 +30,6 @@ import org.geysermc.configurate.yaml.BlankLineStyle;
 import org.geysermc.configurate.yaml.NodeStyle;
 import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -573,11 +572,12 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             final List<PearlAssistedBlock> tags = new ArrayList<>();
             for (final AssistedBlock entry : this.assistedBlocks) {
                 final boolean isTag = AssistedBlock.isTag(entry.block);
-                final Identifier identifier = AssistedBlock.identifier(entry.block);
-                if (identifier == null) {
+                final Optional<Identifier> parsed = AssistedBlock.identifier(entry.block);
+                if (parsed.isEmpty()) {
                     LOGGER.error("The key '{}' uses an invalid format, be sure to follow '<namespace>:<value>'", entry.block);
                     continue;
                 }
+                final Identifier identifier = parsed.get();
 
                 if (!AssistedBlock.exists(identifier, isTag)) {
                     LOGGER.warn("No {} exists under the key '{}'", isTag ? "tag" : "block", entry.block);
@@ -675,8 +675,8 @@ public final class CombatProfileConfiguration<A extends KnockbackAttributes> {
             return block.startsWith("#");
         }
 
-        public static @Nullable Identifier identifier(final String block) {
-            return Identifier.tryParse(AssistedBlock.isTag(block) ? block.substring(1) : block);
+        public static Optional<Identifier> identifier(final String block) {
+            return Optional.ofNullable(Identifier.tryParse(AssistedBlock.isTag(block) ? block.substring(1) : block));
         }
 
         public static boolean exists(final Identifier identifier, final boolean tag) {
