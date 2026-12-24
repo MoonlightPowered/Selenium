@@ -12,7 +12,6 @@ import com.moonlightpowered.selenium.command.view.ProfileClickCommands;
 import com.moonlightpowered.selenium.command.view.SeleniumComponents;
 import com.moonlightpowered.selenium.configuration.profile.CombatProfileEditor;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
-import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
@@ -42,7 +41,7 @@ final class ProfileEditCommands {
         final ConfiguredCombatProfile stored = context.getArgument(ProfileSubcommand.ARG_PROFILE, ConfiguredCombatProfile.class);
         final String path = context.getArgument(ProfileSubcommand.ARG_PATH, String.class);
         final CombatProfileEditor.Result result = CombatProfileEditor.reset(stored, path);
-        final CombatProfileFeedback.Reply reply = new CombatProfileFeedback.Reply(CombatProfileFeedback.reset(stored, path, result), null, null);
+        final CombatProfileFeedback.Reply reply = new CombatProfileFeedback.Reply(CombatProfileFeedback.reset(stored, path, result), Optional.empty(), Optional.empty());
         return ProfileEditCommands.reply(sender, stored, CombatProfileFeedback.sectionOf(stored, path), result, reply, false);
     }
 
@@ -225,14 +224,8 @@ final class ProfileEditCommands {
             SeleniumComponents.send(player, reply.confirmation());
             return Command.SINGLE_SUCCESS;
         }
-        final @Nullable Component alsoApplied = reply.alsoApplied();
-        if (alsoApplied != null) {
-            SeleniumComponents.send(player, alsoApplied);
-        }
-        final @Nullable Component trace = reply.trace();
-        if (trace != null) {
-            player.sendActionBar(trace);
-        }
+        reply.alsoApplied().ifPresent(alsoApplied -> SeleniumComponents.send(player, alsoApplied));
+        reply.trace().ifPresent(player::sendActionBar);
         return Command.SINGLE_SUCCESS;
     }
 

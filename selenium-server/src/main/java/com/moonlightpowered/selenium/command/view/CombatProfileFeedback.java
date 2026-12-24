@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 @NullMarked
@@ -30,21 +31,21 @@ public final class CombatProfileFeedback {
      * the {@code trace} on the action bar.
      *
      * @param confirmation lines of the typed command, also the error when rejected
-     * @param trace short trace of what changed, without the profile, null when nothing changed
-     * @param alsoApplied line about changes made in the file that got applied along, null if none
+     * @param trace short trace of what changed, without the profile, empty when nothing changed
+     * @param alsoApplied line about changes made in the file that got applied along, empty if none
      */
-    public record Reply(List<Component> confirmation, @Nullable Component trace, @Nullable Component alsoApplied) {
+    public record Reply(List<Component> confirmation, Optional<Component> trace, Optional<Component> alsoApplied) {
 
         public Reply {
             confirmation = List.copyOf(confirmation);
         }
 
         static Reply of(final Component line) {
-            return new Reply(List.of(line), null, null);
+            return new Reply(List.of(line), Optional.empty(), Optional.empty());
         }
 
         static Reply of(final Component line, final @Nullable Component trace, final @Nullable Component alsoApplied) {
-            return new Reply(alsoApplied == null ? List.of(line) : List.of(line, SeleniumComponents.line(alsoApplied)), trace, alsoApplied);
+            return new Reply(alsoApplied == null ? List.of(line) : List.of(line, SeleniumComponents.line(alsoApplied)), Optional.ofNullable(trace), Optional.ofNullable(alsoApplied));
         }
 
     }

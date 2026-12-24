@@ -113,11 +113,8 @@ final class ProfileEditInput implements ChatInputHandler {
         // Quiet like the rest of the editor. The session only ends once this returns, so the row
         // must not be marked, and the action bar is cleared after this, so the trace waits for onEnd
         ProfileViewCommands.sendMenu(player, stored.get(), CombatProfileView.parentOrNull(this.target.path()));
-        final @Nullable Component alsoApplied = reply.alsoApplied();
-        if (alsoApplied != null) {
-            SeleniumComponents.send(player, alsoApplied);
-        }
-        this.trace = reply.trace();
+        reply.alsoApplied().ifPresent(alsoApplied -> SeleniumComponents.send(player, alsoApplied));
+        this.trace = reply.trace().orElse(null);
         return true;
     }
 
