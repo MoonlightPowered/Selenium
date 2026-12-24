@@ -121,10 +121,10 @@ public final class CombatProfileEditor {
      * id is the entry's {@code block}, and the id as the value when the whole entry was added or removed.
      *
      * @param path path of the value
-     * @param oldValue display value before, null if it didn't exist
-     * @param newValue display value after, null if it no longer exists
+     * @param oldValue display value before, empty if it didn't exist
+     * @param newValue display value after, empty if it no longer exists
      */
-    public record Change(String path, @Nullable String oldValue, @Nullable String newValue) {
+    public record Change(String path, Optional<String> oldValue, Optional<String> newValue) {
     }
 
     /**
@@ -768,14 +768,14 @@ public final class CombatProfileEditor {
                 final String entryPath = path + "[" + entry.getKey() + "]";
                 final @Nullable ConfigurationNode afterEntry = afterEntries.get(entry.getKey());
                 if (afterEntry == null) {
-                    changes.add(new Change(entryPath, entry.getKey(), null));
+                    changes.add(new Change(entryPath, Optional.of(entry.getKey()), Optional.empty()));
                 } else {
                     CombatProfileEditor.diff(entryPath, entry.getValue(), afterEntry, changes);
                 }
             }
             for (final String id : afterEntries.keySet()) {
                 if (!beforeEntries.containsKey(id)) {
-                    changes.add(new Change(path + "[" + id + "]", null, id));
+                    changes.add(new Change(path + "[" + id + "]", Optional.empty(), Optional.of(id)));
                 }
             }
             return;
@@ -784,7 +784,7 @@ public final class CombatProfileEditor {
         final @Nullable String oldValue = CombatProfileEditor.display(before.raw());
         final @Nullable String newValue = CombatProfileEditor.display(after.raw());
         if (!Objects.equals(oldValue, newValue)) {
-            changes.add(new Change(path, oldValue, newValue));
+            changes.add(new Change(path, Optional.ofNullable(oldValue), Optional.ofNullable(newValue)));
         }
     }
 

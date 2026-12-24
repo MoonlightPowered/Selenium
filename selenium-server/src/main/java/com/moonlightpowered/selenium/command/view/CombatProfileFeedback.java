@@ -11,7 +11,6 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -101,8 +100,8 @@ public final class CombatProfileFeedback {
                     lines.add(Component.text()
                         .append(CombatProfileFeedback.label(stored))
                         .append(Component.text(path + " reset to ", SeleniumMessages.SUCCESS))
-                        .append(Component.text(Objects.requireNonNullElse(change.newValue(), "nothing"), SeleniumMessages.INFO))
-                        .append(Component.text(" (was " + Objects.requireNonNullElse(change.oldValue(), "nothing") + ")", SeleniumMessages.SECONDARY))
+                        .append(Component.text(change.newValue().orElse("nothing"), SeleniumMessages.INFO))
+                        .append(Component.text(" (was " + change.oldValue().orElse("nothing") + ")", SeleniumMessages.SECONDARY))
                         .build());
                 } else {
                     final List<CombatProfileEditor.Change> own = applied.changes().stream().filter(other -> CombatProfileFeedback.isUnder(other.path(), path)).toList();
@@ -253,11 +252,11 @@ public final class CombatProfileFeedback {
             .build();
     }
 
-    private static Component transition(final @Nullable String oldValue, final @Nullable String newValue) {
+    private static Component transition(final CombatProfileEditor.Change change) {
         return Component.text()
-            .append(Component.text(Objects.requireNonNullElse(oldValue, "nothing"), SeleniumMessages.SECONDARY))
+            .append(Component.text(change.oldValue().orElse("nothing"), SeleniumMessages.SECONDARY))
             .append(Component.text(" " + SeleniumGlyphs.TO + " ", SeleniumMessages.SECONDARY))
-            .append(Component.text(Objects.requireNonNullElse(newValue, "nothing"), SeleniumMessages.SUCCESS))
+            .append(Component.text(change.newValue().orElse("nothing"), SeleniumMessages.SUCCESS))
             .build();
     }
 
@@ -280,7 +279,7 @@ public final class CombatProfileFeedback {
         final String path = change.path().startsWith(relativeTo + ".") ? change.path().substring(relativeTo.length() + 1) : change.path();
         return Component.text()
             .append(Component.text(path + " ", SeleniumMessages.INFO))
-            .append(CombatProfileFeedback.transition(change.oldValue(), change.newValue()))
+            .append(CombatProfileFeedback.transition(change))
             .build();
     }
 
