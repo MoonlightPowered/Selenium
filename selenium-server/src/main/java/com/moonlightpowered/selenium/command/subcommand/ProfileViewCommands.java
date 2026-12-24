@@ -106,7 +106,7 @@ final class ProfileViewCommands {
      * @param section section, null for the summary
      */
     static void sendSection(final CommandSender sender, final CombatProfile profile, final @Nullable String section) {
-        final @Nullable String marked = sender instanceof final Player player ? ProfileEditInput.editing(player, profile.key()) : null;
+        final String marked = sender instanceof final Player player ? ProfileEditInput.editing(player, profile.key()) : null;
         ProfileViewCommands.sendSection(sender, profile, section, marked);
     }
 

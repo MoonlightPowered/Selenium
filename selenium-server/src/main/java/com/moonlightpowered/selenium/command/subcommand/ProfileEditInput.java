@@ -122,7 +122,7 @@ final class ProfileEditInput implements ChatInputHandler {
     public void onEnd(final Player player, final ChatInputEndReason reason) {
         switch (reason) {
             case COMPLETED -> {
-                final @Nullable Component trace = this.trace;
+                final Component trace = this.trace;
                 if (trace != null) {
                     player.sendActionBar(trace);
                 }

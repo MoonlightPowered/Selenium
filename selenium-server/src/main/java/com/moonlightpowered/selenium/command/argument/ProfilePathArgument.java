@@ -63,7 +63,7 @@ public final class ProfilePathArgument implements CustomArgumentType.Converted<S
 
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
-        final @Nullable CombatProfile profile = ProfilePathArgument.profile(context, this.profileArgument);
+        final CombatProfile profile = ProfilePathArgument.profile(context, this.profileArgument);
         if (profile == null) {
             return builder.buildFuture();
         }

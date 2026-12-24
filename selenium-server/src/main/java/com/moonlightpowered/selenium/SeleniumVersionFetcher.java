@@ -335,7 +335,7 @@ public final class SeleniumVersionFetcher implements VersionFetcher {
     }
 
     private @Nullable Component getHistory() {
-        final VersionHistoryManager.@Nullable VersionData data = VersionHistoryManager.INSTANCE.getVersionData();
+        final VersionHistoryManager.VersionData data = VersionHistoryManager.INSTANCE.getVersionData();
         if (data == null) {
             return null;
         }

@@ -271,7 +271,7 @@ public final class CombatProfileEditor {
         if (!CombatProfileEditor.isScalar(node)) {
             return Optional.empty();
         }
-        final @Nullable Object raw = node.raw();
+        final Object raw = node.raw();
         if (raw instanceof Boolean) {
             return Optional.of(ValueKind.BOOLEAN);
         }
@@ -521,7 +521,7 @@ public final class CombatProfileEditor {
         }
 
         for (final Map.Entry<String, Object> entry : expected.entrySet()) {
-            final @Nullable Object loaded = CombatProfileEditor.node(root, entry.getKey()).raw();
+            final Object loaded = CombatProfileEditor.node(root, entry.getKey()).raw();
             if (CombatProfileEditor.sameValue(entry.getValue(), loaded)) {
                 continue;
             }
@@ -589,18 +589,18 @@ public final class CombatProfileEditor {
                 yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be true or false"));
             }
             case INTEGER -> {
-                final @Nullable Integer value = CombatProfileEditor.parseInteger(trimmed);
+                final Integer value = CombatProfileEditor.parseInteger(trimmed);
                 if (value == null) {
                     yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be a whole number"));
                 }
-                final @Nullable Integer minimum = MINIMUMS.get(path);
+                final Integer minimum = MINIMUMS.get(path);
                 if (minimum != null && value < minimum) {
                     throw new Rejection("must be at least " + minimum);
                 }
                 yield new Input(List.of(value), Optional.empty());
             }
             case DECIMAL -> {
-                final @Nullable Double value = CombatProfileEditor.parseDecimal(trimmed);
+                final Double value = CombatProfileEditor.parseDecimal(trimmed);
                 if (value == null) {
                     yield new Input(List.of(CombatProfileEditor.lenient(input)), Optional.of("must be a number"));
                 }
@@ -615,11 +615,11 @@ public final class CombatProfileEditor {
 
     private static Object lenient(final String input) {
         final String trimmed = input.trim();
-        final @Nullable Integer integer = CombatProfileEditor.parseInteger(trimmed);
+        final Integer integer = CombatProfileEditor.parseInteger(trimmed);
         if (integer != null) {
             return integer;
         }
-        final @Nullable Double decimal = CombatProfileEditor.parseDecimal(trimmed);
+        final Double decimal = CombatProfileEditor.parseDecimal(trimmed);
         if (decimal != null) {
             return decimal;
         }
@@ -655,7 +655,7 @@ public final class CombatProfileEditor {
 
     private static String parseAssisted(final String input) throws Rejection {
         final boolean tag = CombatProfileConfiguration.AssistedBlock.isTag(input);
-        final @Nullable Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(input);
+        final Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(input);
         if (identifier == null) {
             throw new Rejection("must be <namespace>:<block> or #<namespace>:<tag>");
         }
@@ -666,7 +666,7 @@ public final class CombatProfileEditor {
     }
 
     private static String canonicalAssisted(final String input) {
-        final @Nullable Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(input);
+        final Identifier identifier = CombatProfileConfiguration.AssistedBlock.identifier(input);
         if (identifier == null) {
             return input;
         }
@@ -689,11 +689,11 @@ public final class CombatProfileEditor {
         if (loaded == null) {
             return false;
         }
-        final @Nullable Double loadedNumber = CombatProfileEditor.number(loaded);
+        final Double loadedNumber = CombatProfileEditor.number(loaded);
         if (loadedNumber != null && !Double.isFinite(loadedNumber)) {
             return false;
         }
-        final @Nullable Double expectedNumber = CombatProfileEditor.number(expected);
+        final Double expectedNumber = CombatProfileEditor.number(expected);
         if (expectedNumber != null && loadedNumber != null) {
             return Double.compare(expectedNumber, loadedNumber) == 0
                 || Float.compare(expectedNumber.floatValue(), loadedNumber.floatValue()) == 0;
@@ -766,7 +766,7 @@ public final class CombatProfileEditor {
             final Map<String, ConfigurationNode> afterEntries = CombatProfileEditor.listEntries(after);
             for (final Map.Entry<String, ConfigurationNode> entry : beforeEntries.entrySet()) {
                 final String entryPath = path + "[" + entry.getKey() + "]";
-                final @Nullable ConfigurationNode afterEntry = afterEntries.get(entry.getKey());
+                final ConfigurationNode afterEntry = afterEntries.get(entry.getKey());
                 if (afterEntry == null) {
                     changes.add(new Change(entryPath, Optional.of(entry.getKey()), Optional.empty()));
                 } else {
@@ -781,8 +781,8 @@ public final class CombatProfileEditor {
             return;
         }
 
-        final @Nullable String oldValue = CombatProfileEditor.display(before.raw());
-        final @Nullable String newValue = CombatProfileEditor.display(after.raw());
+        final String oldValue = CombatProfileEditor.display(before.raw());
+        final String newValue = CombatProfileEditor.display(after.raw());
         if (!Objects.equals(oldValue, newValue)) {
             changes.add(new Change(path, Optional.ofNullable(oldValue), Optional.ofNullable(newValue)));
         }
@@ -793,8 +793,8 @@ public final class CombatProfileEditor {
         final List<? extends ConfigurationNode> children = list.childrenList();
         for (int i = 0; i < children.size(); i++) {
             final ConfigurationNode child = children.get(i);
-            final @Nullable String block = child.isMap() ? child.node(ASSISTED_BLOCK_KEY).getString() : null;
-            final @Nullable String scalar = CombatProfileEditor.isScalar(child) ? CombatProfileEditor.display(child.raw()) : null;
+            final String block = child.isMap() ? child.node(ASSISTED_BLOCK_KEY).getString() : null;
+            final String scalar = CombatProfileEditor.isScalar(child) ? CombatProfileEditor.display(child.raw()) : null;
             final String id = block != null ? block : scalar != null ? scalar : String.valueOf(i);
             entries.putIfAbsent(id, child);
         }

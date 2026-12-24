@@ -269,7 +269,7 @@ public final class CombatProfileView {
         }
         final List<Component> buttons = new ArrayList<>(SeleniumComponents.wrap(children));
 
-        final @Nullable String parent = CombatProfileView.parentOrNull(section);
+        final String parent = CombatProfileView.parentOrNull(section);
         buttons.add(SeleniumComponents.line(SeleniumComponents.button(ButtonLabel.BACK, ProfileClickCommands.info(profile.key(), parent), parent == null ? "Back to the summary" : "Back to " + parent)));
         return SeleniumComponents.page(lines, buttons);
     }
@@ -300,7 +300,7 @@ public final class CombatProfileView {
         if (shown.stored.isEmpty()) {
             return Component.text(value, SeleniumMessages.FROZEN);
         }
-        final @Nullable String defaultValue = shown.defaultValue(path);
+        final String defaultValue = shown.defaultValue(path);
         if (defaultValue == null || defaultValue.equals(value)) {
             return Component.text(value, SeleniumMessages.INFO);
         }
