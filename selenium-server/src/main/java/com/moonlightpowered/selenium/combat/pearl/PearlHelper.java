@@ -285,25 +285,21 @@ public final class PearlHelper {
         return true;
     }
 
-    private record ChainOutcome(ChainResult result, @Nullable Vec3 positionOrNull) {
+    private record ChainOutcome(ChainResult result, Optional<Vec3> position) {
 
-        static final ChainOutcome NONE = new ChainOutcome(ChainResult.NONE, null);
-        static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, null);
-        static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, null);
-        static final ChainOutcome TOO_FAR = new ChainOutcome(ChainResult.TOO_FAR, null);
-        static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, null);
-        static final ChainOutcome NO_FLOOR = new ChainOutcome(ChainResult.NO_FLOOR, null);
+        static final ChainOutcome NONE = new ChainOutcome(ChainResult.NONE, Optional.empty());
+        static final ChainOutcome BLOCKED = new ChainOutcome(ChainResult.BLOCKED, Optional.empty());
+        static final ChainOutcome OUT_OF_REACH = new ChainOutcome(ChainResult.OUT_OF_REACH, Optional.empty());
+        static final ChainOutcome TOO_FAR = new ChainOutcome(ChainResult.TOO_FAR, Optional.empty());
+        static final ChainOutcome OBSTRUCTED = new ChainOutcome(ChainResult.OBSTRUCTED, Optional.empty());
+        static final ChainOutcome NO_FLOOR = new ChainOutcome(ChainResult.NO_FLOOR, Optional.empty());
 
         static ChainOutcome clipped(final Vec3 position) {
-            return new ChainOutcome(ChainResult.CLIPPED, position);
+            return new ChainOutcome(ChainResult.CLIPPED, Optional.of(position));
         }
 
         static ChainOutcome successful(final Vec3 position) {
-            return new ChainOutcome(ChainResult.SUCCESSFUL, position);
-        }
-
-        public Optional<Vec3> position() {
-            return Optional.ofNullable(this.positionOrNull);
+            return new ChainOutcome(ChainResult.SUCCESSFUL, Optional.of(position));
         }
 
     }
