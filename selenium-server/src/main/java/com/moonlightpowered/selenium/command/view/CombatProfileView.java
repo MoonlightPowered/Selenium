@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Views of combat profiles: the list, the summary of a profile and its sections, which double as
@@ -42,17 +43,17 @@ public final class CombatProfileView {
      *
      * @param profile profile
      * @param tree values of the profile
-     * @param stored the profile when the viewer can edit it, null otherwise
-     * @param defaults values of a fresh file of its type when editable
-     * @param marked path the viewer is typing a value for
+     * @param stored the profile when the viewer can edit it, empty otherwise
+     * @param defaults values of a fresh file of its type when editable, empty otherwise
+     * @param marked path the viewer is typing a value for, empty if none
      */
-    private record Shown(CombatProfile profile, ConfigurationNode tree, @Nullable ConfiguredCombatProfile stored, @Nullable ConfigurationNode defaults, @Nullable String marked) {
+    private record Shown(CombatProfile profile, ConfigurationNode tree, Optional<ConfiguredCombatProfile> stored, Optional<ConfigurationNode> defaults, Optional<String> marked) {
 
         static Shown of(final CombatProfile profile, final boolean editable, final @Nullable String marked) {
             if (editable && profile instanceof final ConfiguredCombatProfile stored) {
-                return new Shown(profile, CombatProfileEditor.tree(profile), stored, CombatProfileEditor.defaults(stored), marked);
+                return new Shown(profile, CombatProfileEditor.tree(profile), Optional.of(stored), Optional.of(CombatProfileEditor.defaults(stored)), Optional.ofNullable(marked));
             }
-            return new Shown(profile, CombatProfileEditor.tree(profile), null, null, null);
+            return new Shown(profile, CombatProfileEditor.tree(profile), Optional.empty(), Optional.empty(), Optional.empty());
         }
 
         Key key() {
@@ -64,7 +65,7 @@ public final class CombatProfileView {
         }
 
         @Nullable String defaultValue(final String path) {
-            return this.defaults == null ? null : CombatProfileEditor.value(this.defaults, path).orElse(null);
+            return this.defaults.flatMap(defaults -> CombatProfileEditor.value(defaults, path)).orElse(null);
         }
 
     }
@@ -274,7 +275,7 @@ public final class CombatProfileView {
     }
 
     private static Component row(final Shown shown, final String path) {
-        final boolean marked = path.equals(shown.marked);
+        final boolean marked = shown.marked.filter(path::equals).isPresent();
         final TextComponent.Builder row = Component.text();
         if (marked) {
             row.append(Component.text(SeleniumGlyphs.ARROW + " ", SeleniumMessages.PRIMARY));
@@ -285,10 +286,10 @@ public final class CombatProfileView {
             row.append(Component.text(" type a value", SeleniumMessages.SECONDARY));
         }
 
-        final @Nullable ConfiguredCombatProfile stored = shown.stored;
-        if (stored == null) {
+        if (shown.stored.isEmpty()) {
             return SeleniumComponents.line(row.build());
         }
+        final ConfiguredCombatProfile stored = shown.stored.get();
         final boolean toggle = CombatProfileEditor.kind(stored, path).orElse(null) == CombatProfileEditor.ValueKind.BOOLEAN;
         // Booleans are toggled by edit right away, other values start listening for one
         return SeleniumComponents.line(SeleniumComponents.runEdit(row.build(), ProfileClickCommands.edit(shown.key(), path), toggle ? "Click to toggle" : "Click to edit"));
@@ -296,7 +297,7 @@ public final class CombatProfileView {
 
     private static Component value(final Shown shown, final String path) {
         final String value = shown.value(path);
-        if (shown.stored == null) {
+        if (shown.stored.isEmpty()) {
             return Component.text(value, SeleniumMessages.FROZEN);
         }
         final @Nullable String defaultValue = shown.defaultValue(path);
@@ -315,9 +316,9 @@ public final class CombatProfileView {
         final List<Component> lines = new ArrayList<>();
         lines.add(SeleniumComponents.line(Component.text(CombatProfileView.name(CombatProfileEditor.ASSISTED_BLOCKS_PATH) + ": " + (entries.isEmpty() ? "none" : entries.size()), SeleniumMessages.SECONDARY)));
 
-        final @Nullable ConfiguredCombatProfile stored = shown.stored;
+        final boolean editable = shown.stored.isPresent();
         for (final CombatProfileEditor.AssistedEntry entry : entries) {
-            if (stored == null) {
+            if (!editable) {
                 final List<String> flags = new ArrayList<>();
                 for (final CombatProfileEditor.AssistedFlag flag : CombatProfileEditor.AssistedFlag.values()) {
                     if (entry.flag(flag)) {
@@ -351,7 +352,7 @@ public final class CombatProfileView {
                 .build()));
         }
 
-        if (stored != null) {
+        if (editable) {
             lines.add(SeleniumComponents.listLine(SeleniumComponents.suggestButton(ButtonLabel.ADD_BLOCK, ProfileClickCommands.editBlockAdd(shown.key()), "Click to add a block or #tag")));
         }
         return lines;
