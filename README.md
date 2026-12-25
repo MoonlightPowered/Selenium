@@ -43,7 +43,7 @@ with Selenium, as both do the same thing.
 Goals and Non-goals
 ------
 ### Goals
-1. Selenium will restore al the required server-side changes for players to experience 1.8 combat
+1. Selenium will restore all the required server-side changes for players to experience 1.8 combat
   in modern versions. This means players running 1.8 clients will experience 1:1 1.8 combat when the server
   runs ViaRewind
 2. Support the latest version of Minecraft on the server, and both 1.8 and the latest version of any client.
@@ -83,18 +83,7 @@ the upstream code and patches follow [Paper's License](https://github.com/PaperM
 
 See [PaperMC/Paper](https://github.com/PaperMC/Paper), and [PaperMC/Paperweight](https://github.com/PaperMC/paperweight) for the license of material used by this project.
 
-When contributing to Selenium, code and patches will be assumed to be released under the MIT license. \
-When forking Selenium, you get all the freedom granted by the MIT license. \
-When taking substantial code or patches from Selenium (without forking), we do ask the following: 
-
-1. Do not omit, relocate or rename the packages or classes of this project.
-2. If your project includes a grand part of Selenium, consider forking instead.
-3. If your project has included the entirety of Selenium, be sure to include your fork as brand-compatible with `moonlight:selenium` in `ServerBuildInfoImpl#isBrandCompatible`.
-
-The goal of Selenium is to give server owners that are stuck in 1.8 an alternative Bukkit/Paper sub-ecosystem to migrate to, while preserving
-the server-side changes that make 1.8 PvP possible, without sacrificing modern features for modern players. \
-For this to be possible, plugins made with 1.8 combat in mind need a standard to follow, a consistent API that can
-work in any platform that implements these server-side combat changes and features.
+When contributing to Selenium, code and patches will be assumed to be released under the MIT license.
 
 How To (Plugin Developers)
 ------
