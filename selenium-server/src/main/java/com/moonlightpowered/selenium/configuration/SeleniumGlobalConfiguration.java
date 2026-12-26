@@ -50,8 +50,7 @@ public class SeleniumGlobalConfiguration extends ConfigurationPart {
 
         @Comment("""
             Modern Minecraft ticks players independently from their connection, 1.8 does it when the
-            server receives a move packet. Might cause players to not tick under high ping.
-            """)
+            server receives a move packet. Might cause players to not tick under high ping.""")
         public IntOr.Disabled maxServerTicksWithoutClientTicks = IntOr.Disabled.DISABLED;
 
         @PostProcess
