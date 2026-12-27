@@ -101,7 +101,7 @@ index 508319b4a9bbb01570c99529ac85659217d4e97e..cb0b38ca94eec322e20619035ae537cd
          profiler.push("debugSynchronizers");
          if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index fd47ddc5143901cb724be281d4f8daeb989f6434..792d08a2e77e66864742708d9d6d51772a627fd0 100644
+index 2677f177f2002fa65cd3b71b228852c7a5a002da..94ff61b15a56d0f86395e835b0dcc7083e17925c 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -374,7 +374,7 @@ public class ServerGamePacketListenerImpl
@@ -139,7 +139,7 @@ index fd47ddc5143901cb724be281d4f8daeb989f6434..792d08a2e77e66864742708d9d6d5177
      private boolean tickPlayer() {
          this.resetPosition();
          this.player.xo = this.player.getX();
-@@ -1496,6 +1515,7 @@ public class ServerGamePacketListenerImpl
+@@ -1501,6 +1520,7 @@ public class ServerGamePacketListenerImpl
                      if (this.updateAwaitingTeleport()) {
                          this.player.absSnapRotationTo(Mth.wrapDegrees(requestedYRot), Mth.wrapDegrees(requestedXRot));
                      } else {
@@ -147,7 +147,7 @@ index fd47ddc5143901cb724be281d4f8daeb989f6434..792d08a2e77e66864742708d9d6d5177
                          this.handlePlayerPositionChange(
                              packet.getX(this.player.getX()),
                              packet.getY(this.player.getY()),
-@@ -3840,6 +3860,10 @@ public class ServerGamePacketListenerImpl
+@@ -3846,6 +3866,10 @@ public class ServerGamePacketListenerImpl
  
          this.receivedMovementThisTick = false;
          this.receivedPositionThisTick = false;

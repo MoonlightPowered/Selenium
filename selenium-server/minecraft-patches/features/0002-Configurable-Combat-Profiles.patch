@@ -73,10 +73,10 @@ index 24a417a003c2c6fcbf85900999d7585a8b7aec22..f259306271d5837cbe8ae5cc3bc30e25
      }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb989f6434 100644
+index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7a5a002da 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1118,7 +1118,7 @@ public class ServerGamePacketListenerImpl
+@@ -1123,7 +1123,7 @@ public class ServerGamePacketListenerImpl
  
              this.send(new ClientboundSetHeldSlotPacket(inventory.getSelectedSlot()));
              this.player.inventoryMenu.broadcastChanges();
@@ -85,7 +85,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
          }
      }
  
-@@ -1767,7 +1767,7 @@ public class ServerGamePacketListenerImpl
+@@ -1772,7 +1772,7 @@ public class ServerGamePacketListenerImpl
                      this.player.setOnGroundWithMovement(isOnGround, horizontalCollision, clientDeltaMovement);
                      this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(clientDeltaMovement, isOnGround);
                      this.handlePlayerKnownMovement(clientDeltaMovement);
@@ -94,7 +94,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                          this.player.resetFallDistance();
                      }
  
-@@ -2022,7 +2022,7 @@ public class ServerGamePacketListenerImpl
+@@ -2027,7 +2027,7 @@ public class ServerGamePacketListenerImpl
                      }
                      break;
                  case SWAP_ITEM_WITH_OFFHAND:
@@ -103,7 +103,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                          ItemStack swap = this.player.getItemInHand(InteractionHand.OFF_HAND);
                          // CraftBukkit start - inspiration taken from DispenserRegistry (See SpigotCraft#394)
                          org.bukkit.inventory.ItemStack mainHand = CraftItemStack.asBukkitMirror(swap);
-@@ -2044,7 +2044,7 @@ public class ServerGamePacketListenerImpl
+@@ -2049,7 +2049,7 @@ public class ServerGamePacketListenerImpl
                          }
                          // CraftBukkit end
                          this.player.stopUsingItem();
@@ -112,7 +112,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                      }
                      break;
                  case DROP_ITEM:
-@@ -2065,22 +2065,22 @@ public class ServerGamePacketListenerImpl
+@@ -2070,22 +2070,22 @@ public class ServerGamePacketListenerImpl
                          }
                          // CraftBukkit end
                          this.player.drop(false);
@@ -139,7 +139,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                      break;
                  case START_DESTROY_BLOCK:
                  case CHANGE_DESTROY_DIRECTION:
-@@ -2114,7 +2114,7 @@ public class ServerGamePacketListenerImpl
+@@ -2119,7 +2119,7 @@ public class ServerGamePacketListenerImpl
                          }
                      }
                      // Paper end - Send block entities after destroy prediction
@@ -148,7 +148,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                      break;
                  default:
                      throw new IllegalArgumentException("Invalid player action");
-@@ -2196,12 +2196,19 @@ public class ServerGamePacketListenerImpl
+@@ -2201,12 +2201,19 @@ public class ServerGamePacketListenerImpl
                          } else {
                              SwingAnimation swingAnimation = itemStack.getInteractAnimation();
                              // Paper start - Allow using signs inside spawn protection
@@ -169,7 +169,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                                  InteractionResult interactionResult = this.player.gameMode.useItemOn(this.player, level, itemStack, hand, blockHit);
                                  if (interactionResult.consumesAction()) {
                                      CriteriaTriggers.ANY_BLOCK_USE.trigger(this.player, blockHit.getBlockPos(), itemStack);
-@@ -2227,6 +2234,7 @@ public class ServerGamePacketListenerImpl
+@@ -2232,6 +2239,7 @@ public class ServerGamePacketListenerImpl
                                      this.player
                                          .swingAndResetAttackStrength(hand, swingAnimation, success.swingSource() != InteractionResult.SwingSource.PREDICTED);
                                  }
@@ -177,7 +177,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                              // Paper start - Fix inventory desync; MC-99075
                              // From level.mayInteract(this.player, pos)
                              } else if (this.server.isUnderSpawnProtection(level, pos, player)) {
-@@ -2243,7 +2251,7 @@ public class ServerGamePacketListenerImpl
+@@ -2248,7 +2256,7 @@ public class ServerGamePacketListenerImpl
                              this.send(new ClientboundBlockUpdatePacket(level, pos));
                              this.send(new ClientboundBlockUpdatePacket(level, pos.relative(direction)));
                          }
@@ -186,7 +186,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
                          // Paper - Remove unused warning
                      }
                  }
-@@ -2412,7 +2420,7 @@ public class ServerGamePacketListenerImpl
+@@ -2417,7 +2425,7 @@ public class ServerGamePacketListenerImpl
  
              this.player.getInventory().setSelectedSlot(packet.getSlot());
              this.player.resetLastActionTime();
@@ -195,7 +195,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
          } else {
              LOGGER.warn("{} tried to set an invalid carried item", this.player.getPlainTextName());
              this.disconnect(Component.literal("Invalid hotbar selection (Hacking?)"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_ACTION); // CraftBukkit // Paper - kick event cause
-@@ -2951,7 +2959,7 @@ public class ServerGamePacketListenerImpl
+@@ -2957,7 +2965,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), true, net.minecraft.world.InteractionHand.MAIN_HAND, null);
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -204,7 +204,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
          }
      }
  
-@@ -3044,7 +3052,7 @@ public class ServerGamePacketListenerImpl
+@@ -3050,7 +3058,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), false, packet.hand(), packet.location());
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -213,7 +213,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
          }
      }
  
-@@ -3425,6 +3433,11 @@ public class ServerGamePacketListenerImpl
+@@ -3431,6 +3439,11 @@ public class ServerGamePacketListenerImpl
                              }
                          }
                          // Paper end - cartography item event
@@ -225,7 +225,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
  
                          event.setCancelled(cancelled);
                          net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
-@@ -3459,11 +3472,19 @@ public class ServerGamePacketListenerImpl
+@@ -3465,11 +3478,19 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -246,7 +246,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
-@@ -3552,7 +3573,7 @@ public class ServerGamePacketListenerImpl
+@@ -3558,7 +3579,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -255,7 +255,7 @@ index 4b4c79855230bd3c63a31ef8a71abd0797282bab..fd47ddc5143901cb724be281d4f8daeb
              }
          }
      }
-@@ -3611,7 +3632,7 @@ public class ServerGamePacketListenerImpl
+@@ -3617,7 +3638,7 @@ public class ServerGamePacketListenerImpl
                  if (itemStack.selenium$hasServerOnlyDefaults()) this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), ItemStack.EMPTY); else // Selenium - Workaround for creative mode not
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();
