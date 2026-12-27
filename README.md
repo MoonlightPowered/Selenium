@@ -11,7 +11,7 @@ Selenium is a [Paper](https://github.com/PaperMC/Paper)/[Pufferfish](https://git
 </div>
 
 > [!CAUTION]
-> This project introduced modifications to the tickloop order, it might and will
+> This project introduces modifications to the tickloop order, it might and will
 > cause misbehavior on plugins that rely on "Event A" triggering before "Event B". \
 > Plugins or minigames designed to work with modern mechanics such as cooldown are
 > not considered incompatible, but are up to the owner to adapt. \
