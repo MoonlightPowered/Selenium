@@ -73,7 +73,7 @@ index 24a417a003c2c6fcbf85900999d7585a8b7aec22..f259306271d5837cbe8ae5cc3bc30e25
      }
  
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7a5a002da 100644
+index 318d60c0206970fe14a0397a145d4e9b57d053ce..aa0304bd7b14137b93fda7546501fbb060a10781 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -1123,7 +1123,7 @@ public class ServerGamePacketListenerImpl
@@ -195,7 +195,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
          } else {
              LOGGER.warn("{} tried to set an invalid carried item", this.player.getPlainTextName());
              this.disconnect(Component.literal("Invalid hotbar selection (Hacking?)"), org.bukkit.event.player.PlayerKickEvent.Cause.ILLEGAL_ACTION); // CraftBukkit // Paper - kick event cause
-@@ -2957,7 +2965,7 @@ public class ServerGamePacketListenerImpl
+@@ -2956,7 +2964,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), true, net.minecraft.world.InteractionHand.MAIN_HAND, null);
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -204,7 +204,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
          }
      }
  
-@@ -3050,7 +3058,7 @@ public class ServerGamePacketListenerImpl
+@@ -3049,7 +3057,7 @@ public class ServerGamePacketListenerImpl
                  CraftEventFactory.callPlayerUseUnknownEntityEvent(ServerGamePacketListenerImpl.this.player, packet.entityId(), false, packet.hand(), packet.location());
              }
              // Paper end - PlayerUseUnknownEntityEvent
@@ -213,7 +213,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
          }
      }
  
-@@ -3431,6 +3439,11 @@ public class ServerGamePacketListenerImpl
+@@ -3430,6 +3438,11 @@ public class ServerGamePacketListenerImpl
                              }
                          }
                          // Paper end - cartography item event
@@ -225,7 +225,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
  
                          event.setCancelled(cancelled);
                          net.minecraft.world.inventory.AbstractContainerMenu oldContainer = this.player.containerMenu; // SPIGOT-1224
-@@ -3465,11 +3478,19 @@ public class ServerGamePacketListenerImpl
+@@ -3464,11 +3477,19 @@ public class ServerGamePacketListenerImpl
                          this.player.containerMenu.broadcastChanges();
                      }
                      if (packet.buttonNum() == Inventory.SLOT_OFFHAND && this.player.containerMenu != this.player.inventoryMenu) this.player.containerSynchronizer.sendOffHandSlotChange(); // Paper - update offhand data when the player is clicking in an inventory not their own as the sychronizer does not include offhand slots
@@ -246,7 +246,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
  
      @Override
      public void handlePlaceRecipe(final ServerboundPlaceRecipePacket packet) {
-@@ -3558,7 +3579,7 @@ public class ServerGamePacketListenerImpl
+@@ -3557,7 +3578,7 @@ public class ServerGamePacketListenerImpl
                  if (clickAccepted) {
                      this.player.containerMenu.broadcastChanges();
                  }
@@ -255,7 +255,7 @@ index c77dd954a84fd25c9d844176d258a320913d62f0..2677f177f2002fa65cd3b71b228852c7
              }
          }
      }
-@@ -3617,7 +3638,7 @@ public class ServerGamePacketListenerImpl
+@@ -3616,7 +3637,7 @@ public class ServerGamePacketListenerImpl
                  if (itemStack.selenium$hasServerOnlyDefaults()) this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), ItemStack.EMPTY); else // Selenium - Workaround for creative mode not
                  this.player.inventoryMenu.setRemoteSlot(packet.slotNum(), itemStack);
                  this.player.inventoryMenu.broadcastChanges();

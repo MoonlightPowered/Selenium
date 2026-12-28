@@ -53,6 +53,9 @@ manifest.mf
 # other stuff
 /run
 
+# Runs a local build of papercut in this clone
+papercut-wrapper.local.properties
+
 /selenium-server/build.gradle.kts
 /selenium-server/src/minecraft
 /pufferfish-server

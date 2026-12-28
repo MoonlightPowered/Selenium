@@ -1,34 +1,15 @@
 --- a/pufferfish-server/build.gradle.kts
 +++ b/pufferfish-server/build.gradle.kts
-@@ -34,9 +_,26 @@
-             outputDir = rootDirectory.dir("paper-server")
-         }
-     }
--    activeFork = pufferfish
-     // Pufferfish end - Rebrand
+@@ -21,7 +_,7 @@
  
-+    // Selenium start - Rebrand
-+    val selenium = forks.register("selenium") {
-+        forks = pufferfish
-+        upstream.patchRepo("paperServer") {
-+            upstreamRepo = pufferfish.patchedRepo("paperServer")
-+            patchesDir = rootDirectory.dir("selenium-server/paper-patches")
-+            outputDir = rootDirectory.dir("paper-server")
-+        }
-+        upstream.patchDir("pufferfishServer") {
-+            upstreamPath = "pufferfish-server"
-+            excludes = setOf("src/minecraft", "paper-patches", "minecraft-patches", "build.gradle.kts", "build.gradle.kts.patch")
-+            patchesDir = rootDirectory.dir("selenium-server/pufferfish-patches")
-+            outputDir = rootDirectory.dir("pufferfish-server")
-+        }
-+    }
-+    activeFork = selenium
-+    // Selenium end - Rebrand
-+
-     //updatingMinecraft {
-     //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
-     //}
-@@ -115,10 +_,18 @@
+ // Pufferfish start - Rebrand
+ paperweight {
+-    bundlerJarName = "pufferfish"
++    bundlerJarName = "selenium" // Selenium
+ }
+ // Pufferfish end - Rebrand
+ 
+@@ -56,10 +_,18 @@
      main {
          java { srcDir("../paper-server/src/main/java") }
          resources { srcDir("../paper-server/src/main/resources") }
@@ -47,7 +28,7 @@
      }
  }
  // Pufferfish end - Rebrand
-@@ -140,7 +_,7 @@
+@@ -81,7 +_,7 @@
  }
  
  dependencies {
@@ -56,7 +37,7 @@
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -199,14 +_,14 @@
+@@ -141,14 +_,14 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
@@ -76,7 +57,7 @@
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),
              "Git-Branch" to gitBranch,
-@@ -341,7 +_,7 @@
+@@ -283,7 +_,7 @@
  }
  
  sandrone {

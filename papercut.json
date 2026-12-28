@@ -1,0 +1,92 @@
+{
+    "$schema": "papercut/schema.json",
+    "name": "selenium",
+    "downloads": {
+        "repositories": [
+            "https://repo.papermc.io/repository/maven-public"
+        ]
+    },
+    "upstream": {
+        "name": "pufferfish",
+        "git": "https://github.com/SerlithNetwork/Puffernot.git",
+        "commit": "4174532480ac86a5467c7e3f399f73963499d521"
+    },
+    "minecraft": {
+        "patches": "selenium-server/minecraft-patches",
+        "output": "selenium-server/src/minecraft",
+        "accessTransformers": "build-data/selenium.at",
+        "imports": "build-data/dev-imports.txt"
+    },
+    "upstreamDirs": [
+        {
+            "from": "paper-server",
+            "exclude": [
+                "src/minecraft",
+                "patches",
+                "build.gradle.kts"
+            ],
+            "patches": "selenium-server/paper-patches",
+            "output": "paper-server"
+        },
+        {
+            "from": "pufferfish-server",
+            "exclude": [
+                "src/minecraft",
+                "paper-patches",
+                "minecraft-patches",
+                "build.gradle.kts",
+                "build.gradle.kts.patch"
+            ],
+            "patches": "selenium-server/pufferfish-patches",
+            "output": "pufferfish-server"
+        },
+        {
+            "from": "paper-api",
+            "exclude": [
+                "build.gradle.kts"
+            ],
+            "patches": "selenium-api/paper-patches",
+            "output": "paper-api"
+        },
+        {
+            "from": "pufferfish-api",
+            "exclude": [
+                "paper-patches",
+                "build.gradle.kts",
+                "build.gradle.kts.patch"
+            ],
+            "patches": "selenium-api/pufferfish-patches",
+            "output": "pufferfish-api"
+        },
+        {
+            "from": "paper-checkstyle",
+            "exclude": [
+                "build.gradle.kts"
+            ],
+            "patches": "selenium-checkstyle/paper-patches",
+            "output": "paper-checkstyle"
+        },
+        {
+            "from": ".checkstyle",
+            "patches": "selenium-checkstyle/config-patches",
+            "output": ".checkstyle"
+        }
+    ],
+    "upstreamFiles": [
+        {
+            "from": "pufferfish-server/build.gradle.kts",
+            "patch": "selenium-server/build.gradle.kts.patch",
+            "output": "selenium-server/build.gradle.kts"
+        },
+        {
+            "from": "pufferfish-api/build.gradle.kts",
+            "patch": "selenium-api/build.gradle.kts.patch",
+            "output": "selenium-api/build.gradle.kts"
+        },
+        {
+            "from": "pufferfish-checkstyle/build.gradle.kts",
+            "patch": "selenium-checkstyle/build.gradle.kts.patch",
+            "output": "selenium-checkstyle/build.gradle.kts"
+        }
+    ]
+}

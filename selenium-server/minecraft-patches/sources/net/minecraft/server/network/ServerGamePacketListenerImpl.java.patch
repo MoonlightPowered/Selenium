@@ -42,7 +42,7 @@
          } else if (this.getCraftPlayer().isConversing()) {
              final String conversationInput = rawMessage;
              this.server.processQueue.add(() -> ServerGamePacketListenerImpl.this.getCraftPlayer().acceptConversationInput(conversationInput));
-@@ -3610,6 +_,7 @@
+@@ -3609,6 +_,7 @@
              // CraftBukkit end
              if (validSlot && validData) {
                  this.player.inventoryMenu.getSlot(packet.slotNum()).setByPlayer(itemStack);

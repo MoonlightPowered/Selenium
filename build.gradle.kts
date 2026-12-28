@@ -3,55 +3,11 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 plugins {
     java // TODO java launcher tasks
-    id("io.papermc.paperweight.patcher") version "2.0.0-beta.24"
+    id("io.papermc.paperweight.patcher") version "2.0.0-beta.25" apply false
 }
 
 val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 val moonlightMavenPublicUrl = "https://repo.moonlightpowered.com/releases"
-
-paperweight {
-    upstreams.register("pufferfish") {
-        repo = github("SerlithNetwork", "Puffernot")
-        ref = providers.gradleProperty("pufferfishCommit")
-
-        patchFile {
-            path = "pufferfish-server/build.gradle.kts"
-            outputFile = file("selenium-server/build.gradle.kts")
-            patchFile = file("selenium-server/build.gradle.kts.patch")
-        }
-        patchFile {
-            path = "pufferfish-api/build.gradle.kts"
-            outputFile = file("selenium-api/build.gradle.kts")
-            patchFile = file("selenium-api/build.gradle.kts.patch")
-        }
-        patchFile {
-            path = "pufferfish-checkstyle/build.gradle.kts"
-            outputFile = file("selenium-checkstyle/build.gradle.kts")
-            patchFile = file("selenium-checkstyle/build.gradle.kts.patch")
-        }
-        patchRepo("paperApi") {
-            upstreamPath = "paper-api"
-            patchesDir = file("selenium-api/paper-patches")
-            outputDir = file("paper-api")
-        }
-        patchDir("pufferfishApi") {
-            upstreamPath = "pufferfish-api"
-            excludes = setOf("build.gradle.kts", "build.gradle.kts.patch", "paper-patches")
-            patchesDir = file("selenium-api/pufferfish-patches")
-            outputDir = file("pufferfish-api")
-        }
-        patchRepo("paperCheckstyle") {
-            upstreamPath = "paper-checkstyle"
-            patchesDir = file("selenium-checkstyle/paper-patches")
-            outputDir = file("paper-checkstyle")
-        }
-        patchRepo("paperCheckstyleConfig") {
-            upstreamPath = ".checkstyle"
-            patchesDir = file("selenium-checkstyle/config-patches")
-            outputDir = file(".checkstyle")
-        }
-    }
-}
 
 subprojects {
     apply {
